@@ -32,8 +32,8 @@ if ('note' in data.rights) throw new Error('rights.note 是寫給維護的人的
 // 「1947 年」與兩句未署。舊欄名 date 不准與 dateIso 並存——它裝的是目次原文，已改叫 dateOriginal。
 // 四份產物各自要看到物件，看到 0 個就是欄位改名或結構變了，而不是全部合格。
 {
-  const { DATE_LABEL_SHAPE, UNDATED_BOOK, UNDATED_PRINT, dateLabelMatches } = await import('./lib/date-label.mjs');
-  const labelOk = (label) => DATE_LABEL_SHAPE.test(label) || label === UNDATED_BOOK || label === UNDATED_PRINT;
+  const { DATE_LABEL_SHAPE, UNDATED_BOOK, UNDATED_PRINT, UNDATED_EVENT, dateLabelMatches } = await import('./lib/date-label.mjs');
+  const labelOk = (label) => DATE_LABEL_SHAPE.test(label) || label === UNDATED_BOOK || label === UNDATED_PRINT || label === UNDATED_EVENT;
   // 判準自己先驗：好的過、ISO 與民國紀年都不過，精度不合的不過
   if (!dateLabelMatches('1942 年 7 月 28 日', '1942-07-28') || !dateLabelMatches('1944 年 2 月', '1944-02')
     || labelOk('1942-07-28') || labelOk('民國三十一年七月二十八日') || dateLabelMatches('1942 年', '1942-07-28')) {
@@ -68,7 +68,7 @@ if ('note' in data.rights) throw new Error('rights.note 是寫給維護的人的
       if ('dateIso' in node) {
         seen += 1;
         if (!('dateLabel' in node)) bad.push(`${where} 有 dateIso 沒有 dateLabel`);
-        else if (!dateLabelMatches(node.dateLabel, node.dateIso, UNDATED_BOOK) && !dateLabelMatches(node.dateLabel, node.dateIso, UNDATED_PRINT)) {
+        else if (!dateLabelMatches(node.dateLabel, node.dateIso, UNDATED_BOOK) && !dateLabelMatches(node.dateLabel, node.dateIso, UNDATED_PRINT) && !dateLabelMatches(node.dateLabel, node.dateIso, UNDATED_EVENT)) {
           bad.push(`${where} 的 dateLabel「${node.dateLabel}」與 dateIso ${node.dateIso} 對不上`);
         }
         if ('date' in node) bad.push(`${where} 還帶舊欄 date，原文紀年改叫 dateOriginal`);

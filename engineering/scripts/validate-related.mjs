@@ -106,6 +106,19 @@ for (const s of subjectsFile.subjects) {
       if (!a.note) fail(`主題 ${s.slug} 的議題 ${t.id} 在 ${a.id} 缺 note`)
     }
   }
+  // 會議表（選配）：主題所涉的一串會議，一次一列；pieces 列該次會議上的講詞與文件，須是本題成員
+  if (s.events) {
+    if (!s.eventsLabel) fail(`主題 ${s.slug} 有 events 而缺 eventsLabel`)
+    const sessions = new Set()
+    for (const e of s.events) {
+      if (!Number.isInteger(e.session) || sessions.has(e.session)) fail(`主題 ${s.slug} 的會議次序「${e.session}」不是整數或重複`)
+      sessions.add(e.session)
+      if (!('dateIso' in e)) fail(`主題 ${s.slug} 第 ${e.session} 次會議缺 dateIso（未知寫 null）`)
+      if (e.dateIso !== null && !/^\d{4}(-\d{2}(-\d{2})?)?$/.test(e.dateIso)) fail(`主題 ${s.slug} 第 ${e.session} 次會議的 dateIso「${e.dateIso}」形狀不對`)
+      for (const k of ['note', 'source']) if (!e[k]) fail(`主題 ${s.slug} 第 ${e.session} 次會議缺 ${k}`)
+      for (const id of e.pieces ?? []) if (!s.members.includes(id)) fail(`主題 ${s.slug} 第 ${e.session} 次會議列了 ${id}，它不是本題成員`)
+    }
+  }
 }
 
 // 停用網址：落點要是現行的主題頁或補編裡的錨點；停用的網址不得與現行網址相撞。
@@ -187,6 +200,7 @@ for (const s of subjects.values()) {
     push(`subjects.json:${s.slug}:threads.${t.id}.summary`, t.summary, 'prose')
     t.appearances.forEach((a) => push(`subjects.json:${s.slug}:threads.${t.id}.${a.id}`, a.note, 'prose'))
   }
+  for (const e of s.events ?? []) push(`subjects.json:${s.slug}:events.${e.session}`, e.note, 'prose')
 }
 for (const d of docs.values()) {
   for (const k of ['titleNote', 'authorNote', 'translatorNote', 'dateNote', 'account']) push(`related_index.json:${d.id}:${k}`, d[k], 'prose')
@@ -292,7 +306,8 @@ if (rootAt < 0) {
     ['補編漏排一件', (t) => edit(t, 'data/derived/supplement.json', (j) => { j.order.pop() })],
     ['主題只剩一件', (t) => edit(t, 'data/derived/subjects.json', (j) => { j.subjects[0].members = j.subjects[0].members.slice(0, 1) })],
     ['主題成員不存在', (t) => edit(t, 'data/derived/subjects.json', (j) => { j.subjects[0].members.push('ZJH-999') })],
-    ['議題列了非成員', (t) => edit(t, 'data/derived/subjects.json', (j) => { j.subjects.find((x) => x.threads).threads[0].appearances.push({ id: 'ZJH-001', note: '測試' }) })],
+    ['會議表列了非成員', (t) => edit(t, 'data/derived/subjects.json', (j) => { j.subjects.find((x) => x.events).events[0].pieces.push('ZJH-001') })],
+    ['議題列了非成員',(t) => edit(t, 'data/derived/subjects.json', (j) => { j.subjects.find((x) => x.threads).threads[0].appearances.push({ id: 'ZJH-001', note: '測試' }) })],
     ['錨點重複', (t) => edit(t, 'data/derived/related_index.json', (j) => { j.documents[1].anchor = j.documents[0].anchor })],
     ['停用網址落點不存在', (t) => edit(t, 'data/derived/retired-urls.json', (j) => { j.urls[0].to = '/zhujiahua/subject/nonesuch' })],
     ['文獻還帶 caseId', (t) => edit(t, 'data/derived/related_index.json', (j) => { j.documents[0].caseId = 'ZJC-01' })],

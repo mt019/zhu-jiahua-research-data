@@ -16,7 +16,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { dateLabel, UNDATED_BOOK, UNDATED_PRINT } from './lib/date-label.mjs'
+import { dateLabel, UNDATED_BOOK, UNDATED_EVENT, UNDATED_PRINT } from './lib/date-label.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..')
 const read = (rel) => JSON.parse(readFileSync(join(root, rel), 'utf8'))
@@ -68,7 +68,13 @@ const subjects = subjectsFile.subjects.map((s) => {
   const book = members.filter((m) => m.kind === 'book').length
   // 抬頭與總覽頁印的件數一行，前端只挑著印
   const countsLabel = [book ? `書內 ${book} 篇` : null, members.length - book ? `書外 ${members.length - book} 件` : null].filter(Boolean).join('、')
-  return { ...s, members, yearsLabel, countsLabel }
+  // 會議表：日期標示照文獻的形狀算好；pieces 攤成成員列，前端直接連到全文或補編
+  const events = s.events?.map((e) => ({
+    ...e,
+    dateLabel: dateLabel(e.dateIso, UNDATED_EVENT),
+    pieces: (e.pieces ?? []).map(memberRow),
+  }))
+  return { ...s, members, yearsLabel, countsLabel, ...(events ? { events } : {}) }
 })
 
 const subjectsOf = (id) => subjectsFile.subjects.filter((s) => s.members.includes(id)).map((s) => s.slug)

@@ -8,6 +8,8 @@
 
 export const UNDATED_BOOK = '原書未載日期'
 export const UNDATED_PRINT = '原刊未署日期'
+// 會議表裡日期沒有任何報導或講詞記下的那一次（法律教育委員會第二次會議）
+export const UNDATED_EVENT = '日期未見記載'
 
 export const DATE_LABEL_SHAPE = /^[12]\d{3} 年(?: (?:[1-9]|1[0-2]) 月(?: (?:[1-9]|[12]\d|3[01]) 日)?)?$/
 

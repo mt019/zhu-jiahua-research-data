@@ -3719,6 +3719,14 @@
           "bookStartPage": 233
         },
         {
+          "id": "ZJH-075",
+          "title": "法律教育的一種看法",
+          "part": "叁、教育言論",
+          "dateIso": "1946-06-27",
+          "dateLabel": "1946 年 6 月 27 日",
+          "bookStartPage": 308
+        },
+        {
           "id": "ZJH-088",
           "title": "我們對於青年的希望",
           "part": "叁、教育言論",
@@ -3745,8 +3753,8 @@
       ],
       "tree": {
         "title": "1946　民國 35 年",
-        "hint": "本年收入《言論集》5 篇",
-        "mark": 0.35714285714285715
+        "hint": "本年收入《言論集》6 篇",
+        "mark": 0.37857142857142856
       },
       "text": {
         "paragraphs": [
@@ -3836,14 +3844,6 @@
           "bookStartPage": 369
         },
         {
-          "id": "ZJH-075",
-          "title": "法律教育的一種看法",
-          "part": "叁、教育言論",
-          "dateIso": "1947-06-27",
-          "dateLabel": "1947 年 6 月 27 日",
-          "bookStartPage": 308
-        },
-        {
           "id": "ZJH-048",
           "title": "聯合國教育科學文化組織中國委員會第一屆大會開幕致詞",
           "part": "叁、教育言論",
@@ -3886,12 +3886,22 @@
           "dateLabel": "1947 年",
           "source": "《新運導報》",
           "href": "/zhujiahua/part/supplement#1947-teachers-day"
+        },
+        {
+          "id": "ZJR-015",
+          "title": "法律教育第一次報告書",
+          "author": "龐德",
+          "relation": "同會",
+          "dateIso": "1947",
+          "dateLabel": "1947 年",
+          "source": "《中華法學雜誌》",
+          "href": "/zhujiahua/part/supplement#1947-pound-first-report"
         }
       ],
       "tree": {
         "title": "1947　民國 36 年",
-        "hint": "本年收入《言論集》10 篇，書外文獻 1 件",
-        "mark": 0.4642857142857143
+        "hint": "本年收入《言論集》9 篇，書外文獻 2 件",
+        "mark": 0.44285714285714284
       },
       "text": {
         "paragraphs": [
@@ -4099,11 +4109,41 @@
           "dateLabel": "1948 年",
           "source": "《教育通訊》",
           "href": "/zhujiahua/part/supplement#1948-teachers-day"
+        },
+        {
+          "id": "ZJR-014",
+          "title": "從歐美法律教育的經驗談到中國法律教育",
+          "author": "龐德",
+          "relation": "同會",
+          "dateIso": "1948",
+          "dateLabel": "1948 年",
+          "source": "《教育通訊》",
+          "href": "/zhujiahua/part/supplement#1948-pound-lecture"
+        },
+        {
+          "id": "ZJR-012",
+          "title": "抄發法律教育委員會決議",
+          "author": "教育部",
+          "relation": "同會",
+          "dateIso": "1948-03-01",
+          "dateLabel": "1948 年 3 月 1 日",
+          "source": "《教育部公報》",
+          "href": "/zhujiahua/part/supplement#1948-law-committee-resolutions"
+        },
+        {
+          "id": "ZJR-013",
+          "title": "修訂法律學系必修科目表",
+          "author": "朱家驊",
+          "relation": "自撰",
+          "dateIso": "1948-10-22",
+          "dateLabel": "1948 年 10 月 22 日",
+          "source": "《教育部公報》",
+          "href": "/zhujiahua/part/supplement#1948-law-curriculum-order"
         }
       ],
       "tree": {
         "title": "1948　民國 37 年",
-        "hint": "本年收入《言論集》18 篇，書外文獻 1 件",
+        "hint": "本年收入《言論集》18 篇，書外文獻 4 件",
         "mark": 0.6357142857142857
       },
       "text": {

@@ -74,6 +74,8 @@
 
 主題是受控詞表，一題一筆，在 `subjects.json`：`slug`（網址 `/zhujiahua/subject/<slug>` 的一段，上線後不改）、`name`、`scope`（收錄範圍一句）、`account`、`openQuestions`、`members`、`seo`（`title`、`description`、`keywords`）。成員可以是書內的篇（ZJH-），也可以是書外的件（ZJR-），順序就是主題頁的排列；一題至少兩件，一件成不了主題，其考述寫在該件自己。同一件可以屬於幾個主題。主題可另帶 `threads`（議題）：每條有 `id`、`label`、`summary` 與 `appearances`（本題成員的 `id` 加 `note`，寫該件怎麼談這個議題，取自該件原文，不跨件推論），主題頁在成員列之後按議題重排一次；首例是法律教育（2026-09-29，由原本手寫在 `zhu-jiahua-app.json` 的 `legalEducation.themes` 移入）。書內篇的成員列另帶 `textPath`，有校訂全文者主題頁直接連到全文頁。首批四題：教師節、中國工程師學會、哥德四行詩的譯法、中德關係。主題不追求窮盡，收錄範圍寫在 `scope`；書內 198 篇逐篇編主題是持續的工作，驗證器不以覆蓋率為失敗條件。
 
+主題另可帶 `events`（會議表，2026-09-29 法律教育起）與表題 `eventsLabel`：一次會議一列，`session`（次序，整數、不重複）、`dateIso`（未知寫 null）、選配的 `dateNote` 與 `place`、`note`（該次會議的議題或決議，取自報導或講詞原文）、`pieces`（該次會議上的講詞與文件，須是本題成員）、`source`（出處）。報導本身不是朱家驊的文字，不收成主題成員，只當會議表的出處。主題頁把會議表排在成員列之後、議題之前。同日 `related_index.json` 的 relation 加「同會」：出自朱家驊以教育部長身分致詞的同一個委員會的文件，例如委員會顧問龐德的報告書與講詞、教育部抄發委員會決議的訓令；朱家驊署名的訓令仍記「自撰」。第 5 至第 8 件材料（兩道訓令、龐德兩件）照既有形狀填，程式只動了驗證器的會議表檢查。
+
 快照（`related-documents.json`，`schemaVersion` 2）帶 `documents`（各件另帶 `subjects`）、`supplement.order`、`subjects`（成員攤成列：`kind` 為 book 或 supplement、`anchor`、`title`、日期、`where`；另帶 `yearsLabel`）、`retiredUrls` 與 `view`（`subjectsByPiece` 供書內篇頁列出所屬主題）。書內篇的成員列取自 `zhu-jiahua-app.json` 的篇目索引，所以 `build-related.mjs` 要排在 `build-app-toc.mjs` 之後。
 
 網址錨點改為讀者看得懂的形狀，編號不上網址。書內的篇取原書起頁 `p330`，同一頁起兩篇時第二篇起加序號（`p12-2`；目前是第 12、661、723 頁），由 `build-app-toc.mjs` 寫進篇目索引的 `anchor`，`validate-processed.mjs` 驗它與起頁相符且唯一。書外的件取「年份-短名」（`1942-lanzhou-telegram`），記在 `related_index.json` 的 `anchor`；讀稿的節標錨點跟著改成 `<該件錨點>-h<段>`。錨點上線後不改；舊網址裡的 `#ZJH-NNN`、`#ZJR-NNN` 由前端的對照表接住。
