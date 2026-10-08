@@ -66,3 +66,10 @@ engineering/gap-batch/batch-*/
 
 # 著作權標示的母本，build-app-toc.mjs 合進公開快照
 !data/materials/rights.json
+
+# 演講錄音轉錄：音檔與辨識中間產物不進版控；說明、校正詞典、替換紀錄與閱讀版進。
+data/raw/lectures/*/audio/
+data/raw/lectures/*/asr/*
+!data/raw/lectures/*/asr/terms.json
+!data/raw/lectures/*/asr/prompt.txt
+!data/raw/lectures/*/asr/lecture.corrections.tsv
