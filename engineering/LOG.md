@@ -1,5 +1,22 @@
 # 工程紀錄
 
+## 2026-10-10｜朱家驊檔的引用盤點
+
+站主問近史所朱家驊檔哪些還沒被人用過。檔案館不公開調閱紀錄，改從已刊文獻的注反查，做法與限度寫在 `docs/archive-usage.md`。
+
+| 項目 | 內容 |
+|---|---|
+| 全宗目錄 | `fetch-imh-catalog.py`：2,382 筆＝2,354 冊＋全宗、副全宗各 1＋系列 26；與全宗介紹頁所記 2,354 冊相同 |
+| 引用統計 | `build-archive-usage.py`：登記 5 篇文獻、141 筆引用，見引 26 冊，其餘 2,328 冊在所登記文獻中未見 |
+| 檢查 | `build-archive-usage.py --check` 與 `test-archive-usage.py`（6 項負向測試）接進 `npm run validate` |
+| 候選文獻 | 知網全文檢索 `FT:朱家骅档案` 4,151 筆，清單落 `data/derived/archive-usage/candidates/` |
+| 新收文獻 | 李定榮 2021 臺大碩論（`data/raw/articles/xu-beihong/theses/`）、周東華 2023《近代史研究》（`data/raw/articles/jiaotu-kangzhan/`）、袁經緯 2022《國史館館刊》、知網八篇（`xu-beihong/cnki/`） |
+| 共用腳本 | `phenom-wealth-data/engineering/scripts/cnki-search-download.mjs` 加 `CNKI_PAGES`、`CNKI_JSON`，逐頁落檔 |
+
+目錄抓取的頭兩版都被自己的筆數檢查擋下：翻頁時帶了整組查詢參數，24 頁內容全同；結果頁混著不印館藏號的系列紀錄。兩者的寫法已記進 skill `archives-mh-sinica-search`。
+
+301-01-02-032〈要說的幾句話（在浙省廣播電臺演講）〉著錄 1944-03，周東華 2023 據《杭報》1937 年 12 月 9 日考定同題廣播講於 1937 年 12 月 5 日並稱朱家驊檔案無此稿，待調閱該冊。袁經緯 2022 注 69 的 301-01-03-203 為 301-01-23-203 之誤植，記在 `unmatched-ids.tsv`。
+
 ## 2026-10-08（續）｜魏肯演講移往翻譯倉
 
 站主裁定演講稿件歸翻譯倉。`data/raw/lectures/20261008-hoover-wakin/` 整個目錄移至 `~/Documents/NTU/1142/Translation/HooverArchives/Quellen/演講轉錄/20261008_胡佛研究所檔案館邁向第二個百年/`，本倉刪除該目錄與 `.gitignore` 的五行，提交 `343e1fe` 的內容自此只在歷史裡。
