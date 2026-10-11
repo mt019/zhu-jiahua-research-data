@@ -71,6 +71,12 @@ def short_catalog(d):
     f.write_text('\n'.join(lines[:-5]) + '\n')
 
 
+def malformed_unregistered(d):
+    f = d / 'citations-manual.tsv'
+    keep = [x for x in f.read_text().splitlines() if '301-07-001-132' not in x]
+    f.write_text('\n'.join(keep) + '\n')
+
+
 CASES = [
     ('全文檔不存在', missing_text, '全文檔不存在'),
     ('引用了目錄沒有的館藏號', unknown_id, '301-01-99-999'),
@@ -78,6 +84,7 @@ CASES = [
     ('登記不寫館藏號而實際抽得到', false_noid, '撤掉 noIdReason'),
     ('一篇文獻都沒讀到', no_works, '看到 0 篇文獻'),
     ('目錄少了幾冊', short_catalog, 'meta 記'),
+    ('形似館藏號而未登記', malformed_unregistered, '301-07-001-132'),
 ]
 
 

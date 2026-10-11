@@ -30,6 +30,8 @@ ROOT = Path(__file__).resolve().parents[2]
 D = ROOT / 'data/derived/archive-usage'
 FOND = '301'
 ID_RE = re.compile(r'301-0\d-\d{2}-\d{3,4}')
+# 形似本全宗館藏號的字串；與 ID_RE 不重疊而又出現者，多半是原刊漏印一段（龐桂芬 2009 圖 3 印成 301-07-001-132）
+LOOSE_RE = re.compile(r'301-\d{1,2}-\d[\d-]*')
 MIN_TEXT = 500  # 去空白後少於此數視為沒有全文
 FW = str.maketrans('０１２３４５６７８９－：()', '0123456789-:（）')
 
@@ -86,6 +88,17 @@ def extract(work_id, text):
     return out
 
 
+def malformed(text):
+    """全文裡形似館藏號而 ID_RE 認不得的字串。正則對不上會靜默略過，所以另外列出來。"""
+    t = norm(text)
+    spans = [m.span() for m in ID_RE.finditer(t)]
+    out = []
+    for m in LOOSE_RE.finditer(t):
+        if not any(a <= m.start() < b for a, b in spans):
+            out.append(m.group(0).rstrip('-'))
+    return out
+
+
 def dedupe(cites):
     seen, out = set(), []
     for c in cites:
@@ -130,6 +143,10 @@ def build():
         if got and w.get('noIdReason'):
             problems.append(f'{w["id"]}：登記為不寫館藏號（{w["noIdReason"]}），實際抽到 {len(got)} 筆，撤掉 noIdReason')
         cites.extend(got)
+        for tok in malformed(text):
+            if not any(r['work'] == w['id'] and tok in r.get('note', '') for r in manual):
+                problems.append(f'{w["id"]}：「{tok}」形似館藏號而不合格式，回原文判定所指的冊，'
+                                f'登記進 citations-manual.tsv 並在 note 寫入原印號碼')
     known = {w['id'] for w in works}
     for r in manual:
         if r['work'] not in known:
