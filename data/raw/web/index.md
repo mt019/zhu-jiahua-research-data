@@ -72,6 +72,10 @@ Google Books API 當日額度已盡，DigiZeitschriften 2025 年底停止服務�
 BA52896374 的其他題名「Dissertations of Dr. Chu Chia-Hua」抄自《言論集》PDF 第 786 頁的英文書名頁。
 線索編號 LEAD-010。
 
+## `reminiscences-cn/`、`reminiscences-tw/`
+
+2026-10-10 起，親歷者回憶朱家驊的文獻。`reminiscences-cn/` 收大陸端的五件原始頁面與《湖州文史》第九輯朱廷華篇的本機掃描裁頁；`reminiscences-tw/` 收國家圖書館期刊文獻資訊網的檢索結果頁、臺大 Primo 回應與《傳記文學》各取件路徑的留痕。兩個目錄各自的 `index.md` 一件一列；線索表在 `engineering/leads/reminiscences-{cn,tw,cnki}.md`。知網取得的七篇在 `data/raw/articles/reminiscences-cnki/`，本機藏書裁出的七篇在 `data/raw/books/reminiscences/`。
+
 ## `teachers-day-dates/`
 
 2026-09-29，教師節兩篇（ZJH-080、ZJH-083）的日期查核。`gazette/` 是政府公報資訊網的七件逐則 PDF 與 `transcriptions.md` 逐字抄錄；`bksy/` 是全國報刊索引的六篇 PDF、辨讀稿與 `bksy-records.json`（網址、位元組數、SHA256）；`archives/` 是國史館與近史所檔案館的檢索頁與詳目頁，`index.md` 一件一列記網址、抓取時間、狀態與 SHA256。結論在 `data/derived/date-checks.json`。

@@ -3,13 +3,27 @@ node_modules/
 data/raw/books/*
 !data/raw/books/.gitkeep
 !data/raw/books/index.md
+!data/raw/books/reminiscences/
+data/raw/books/reminiscences/*
+!data/raw/books/reminiscences/index.md
+!data/raw/books/reminiscences/目錄.md
 data/raw/web/*
 !data/raw/web/.gitkeep
 # 外部網頁的留痕清單：原始 HTML 與純文字不進版控，這一份清單進。
 !data/raw/web/index.md
+# 回憶文獻的留痕清單：子目錄的 index.md 進版控，原始檔與辨讀稿不進。
+!data/raw/web/reminiscences-cn/
+data/raw/web/reminiscences-cn/*
+!data/raw/web/reminiscences-cn/index.md
+!data/raw/web/reminiscences-tw/
+data/raw/web/reminiscences-tw/*
+!data/raw/web/reminiscences-tw/index.md
 data/raw/articles/*
 !data/raw/articles/.gitkeep
 !data/raw/articles/index.md
+!data/raw/articles/reminiscences-cnki/
+data/raw/articles/reminiscences-cnki/*
+!data/raw/articles/reminiscences-cnki/index.md
 data/raw/reports/*
 !data/raw/reports/.gitkeep
 data/materials/*
