@@ -24,6 +24,11 @@ data/raw/articles/*
 !data/raw/articles/reminiscences-cnki/
 data/raw/articles/reminiscences-cnki/*
 !data/raw/articles/reminiscences-cnki/index.md
+# 《傳記文學》取件：清單與各篇的著錄進版控，PDF 與全文不進。
+!data/raw/articles/reminiscences-biolit/
+data/raw/articles/reminiscences-biolit/*
+!data/raw/articles/reminiscences-biolit/index.md
+!data/raw/articles/reminiscences-biolit/fetched.json
 data/raw/reports/*
 !data/raw/reports/.gitkeep
 data/materials/*
