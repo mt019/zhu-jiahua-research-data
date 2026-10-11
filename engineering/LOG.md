@@ -10,7 +10,7 @@
 
 | 電子書站全文檢索（站主貼入兩批結果） | `engineering/leads/reminiscences-tw.md` 第五節、`reminiscences-cn.md` 第五節 | 陶英惠《往事不能如煙》記 2000 年 6 月 3 日演講〈朱家驊與中央研究院〉，講稿刊《中外雜誌》68 卷 2 至 5 期；張玉法《浮生日錄》同記該場；黃克武書引黃麗安《朱家驊與中央研究院》（國史館 2010）。許廣平憶魯迅各書與《兩地書》原信登記為中山大學時期的待核材料。全文一本未取 |
 
-| 《傳記文學》（聯合百科，站主接上臺大校園網路後再試） | `data/raw/articles/reminiscences-biolit/`（24 篇的 PDF 影像、資料庫全文、著錄，index.md 與 fetched.json 進版控）；`data/derived/reminiscences/udpweb-bio-search-20261011.jsonl`（兩個詞 801 列）；`engineering/scripts/udpweb-fetch.py`；skill `udpweb-fetch` | `p.udpweb.com/udpes/api` 以臺大 IP 取 JWT，六篇全部取得；第 29 卷第 6 期為「朱家驊先生座談會」紀錄十六篇一併取；另取李宗侗 5:6 書信、關國煊 43:2、陳桂清 60:1。下載額度回 -1。PDF 無文字層，全文是資料庫自打的，均未校 |
+| 《傳記文學》（聯合百科，站主接上臺大校園網路後再試） | `data/raw/articles/reminiscences-biolit/`（24 篇的 PDF 影像、資料庫全文、著錄，index.md 與 fetched.json 進版控）；`data/derived/reminiscences/udpweb-bio-search-20261011.jsonl`（兩個詞 801 列）；`engineering/scripts/udpweb-fetch.py`；skill `udpweb-fetch` | `p.udpweb.com/udpes/api` 以臺大 IP 取 JWT，六篇全部取得；第 29 卷第 6 期為「朱家驊先生座談會」紀錄十六篇一併取；另取李宗侗 5:6 書信、關國煊 43:2、陳桂清 60:1。下載額度回 -1。PDF 無文字層，全文是資料庫自打的，均未校。同一供應商其餘各庫（近代中國、人社學刊、中研院學刊）再搜「朱家驊」，取楊仲揆、張健、嘉言選錄（《近代中國》）、龐桂芬（《檔案季刊》8:2，原列為待以月旦取件）、胡頌平年譜簡編（史語所集刊 35:1）五篇；《中外雜誌》《大陸雜誌》不在這家供應商 |
 
 知網取件的腳本仍在 `phenom-wealth-data/engineering/scripts/`，本倉跨倉引用，要不要搬到共用層待站主裁定。
 三個留痕子目錄的 `index.md` 自本日起進版控（`.gitignore` 放行），`data/raw/web/index.md` 加指路節。
