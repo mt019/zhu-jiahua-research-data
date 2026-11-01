@@ -201,6 +201,17 @@ const items = toc.items.map((item, idx) => {
   return out
 })
 
+// 人工對原頁核定的篇界：下一篇前面的部次／節標不算前篇正文。
+const boundaryReviews = JSON.parse(readFileSync('data/materials/speeches/boundary-reviews.json', 'utf8')).reviews
+for (const review of boundaryReviews) {
+  const current = items.find((item) => item.id === review.pieceId)
+  const next = items.find((item) => item.id === review.nextPieceId)
+  if (current?.pdfPage !== review.startPdfPage || next?.pdfPage !== review.nextStartPdfPage || next.bookStartPage !== review.nextStartBookPage) {
+    throw new Error(`人工篇界核定的來源位置已改變：${review.pieceId}`)
+  }
+  next.sharesStartPage = false
+}
+
 // 訖頁：下一篇的標題行往前推一頁；下一篇的標題上面還有正文時，兩篇共用那一頁。
 for (let i = 0; i < items.length; i += 1) {
   const cur = items[i]
@@ -228,6 +239,13 @@ for (let i = items.length - 1; i >= 0; i -= 1) {
     last.pdfPageCount = last.endPdfPage - last.pdfPage + 1
   }
   break
+}
+
+for (const review of boundaryReviews) {
+  const current = items.find((item) => item.id === review.pieceId)
+  if (current.endPdfPage !== review.endPdfPage || current.endBookPage !== review.endBookPage) {
+    throw new Error(`篇界產物與原頁核定不符：${review.pieceId}`)
+  }
 }
 
 const matched = items.filter((i) => i.matched).length

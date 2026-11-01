@@ -69,8 +69,12 @@ for (const it of pageMap.items) {
 }
 // 缺頁歸給哪一篇，依 toc_index.json 現行的起頁自己算：page_map 的 gaps 裡那一欄記的是
 // 2026-08-19 更正之前的起頁，照它歸會把原書 124 頁記到 ZJH-034 而不是 ZJH-033。
+// 頁碼跳號仍留在 page_map；人工核定在篇外的頁，不當作該篇缺正文。
+const boundaryReviews = JSON.parse(readFileSync('data/materials/speeches/boundary-reviews.json', 'utf8')).reviews
+const nonBodyGaps = new Set(boundaryReviews.flatMap((review) => review.nonBodyGaps))
 const missingByPiece = new Map()
 for (const g of pageMap.gaps) {
+  if (nonBodyGaps.has(g.bookPage)) continue
   let owner = null
   for (const t of toc) {
     if (t.bookStartPage <= g.bookPage) owner = t

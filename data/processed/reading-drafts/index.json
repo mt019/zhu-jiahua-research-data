@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-09-29",
+  "generatedAt": "2026-11-01",
   "status": "未校辨讀稿",
   "count": 200,
   "reviewedCount": 1,
-  "totalChars": 544016,
+  "totalChars": 544005,
   "items": [
     {
       "id": "ZJH-FM-001",
@@ -681,13 +681,11 @@
     },
     {
       "id": "ZJH-083",
-      "charCount": 2846,
-      "noiseRemoved": 3,
-      "pageCount": 6,
-      "paragraphCount": 10,
-      "missingBookPages": [
-        350
-      ]
+      "charCount": 2835,
+      "noiseRemoved": 2,
+      "pageCount": 5,
+      "paragraphCount": 9,
+      "missingBookPages": []
     },
     {
       "id": "ZJH-084",

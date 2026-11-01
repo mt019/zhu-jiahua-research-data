@@ -2098,11 +2098,11 @@
         "status": "待核",
         "source": "Google Cloud Vision 辨讀稿的正文標題行，見 data/derived/piece_heads.json",
         "pdfStartPage": 384,
-        "pdfEndPage": 389,
-        "bookEndPage": 351,
-        "pdfPageCount": 6,
+        "pdfEndPage": 388,
+        "bookEndPage": 349,
+        "pdfPageCount": 5,
         "sharesStartPage": true,
-        "sharesEndPage": true,
+        "sharesEndPage": false,
         "occasion": null,
         "dateInText": "民國四十年九月二十八日"
       }
@@ -2125,7 +2125,7 @@
         "pdfEndPage": 392,
         "bookEndPage": 354,
         "pdfPageCount": 4,
-        "sharesStartPage": true,
+        "sharesStartPage": false,
         "sharesEndPage": true,
         "occasion": "在廬山講演",
         "dateInText": "民國二十六年"

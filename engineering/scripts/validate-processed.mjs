@@ -308,6 +308,22 @@ if (draftFiles.length) {
   const pieceHeads = JSON.parse(
     await readFile(new URL('../../data/derived/piece_heads.json', import.meta.url), 'utf8'),
   );
+  // 人工核過的篇界同時驗產物，防止只刪缺頁旗標卻仍混入下一節。
+  const boundaryReviews = JSON.parse(await readFile(new URL('../../data/materials/speeches/boundary-reviews.json', import.meta.url), 'utf8')).reviews;
+  for (const review of boundaryReviews) {
+    const head = pieceHeads.items.find((item) => item.id === review.pieceId);
+    const next = pieceHeads.items.find((item) => item.id === review.nextPieceId);
+    const draft = drafts.find(([, item]) => item.id === review.pieceId)?.[1];
+    if (!draft || head?.endPdfPage !== review.endPdfPage || head?.endBookPage !== review.endBookPage || next?.sharesStartPage !== false
+      || !draft.paragraphs.at(-1)?.endsWith(review.lastText)
+      || draft.pageBreaks.some((mark) => mark.bookPage > review.endBookPage)
+      || review.nonBodyGaps.some((page) => draft.missingBookPages.includes(page))) {
+      throw new Error(`已核定篇界與讀稿不符：${review.pieceId}`);
+    }
+    if (review.nonBodyGaps.some((page) => !pageMap.gaps.some((gap) => gap.bookPage === page))) {
+      throw new Error(`原始頁碼跳號記錄被移除：${review.pieceId}`);
+    }
+  }
   const exceptions = JSON.parse(
     await readFile(new URL('../../data/materials/speeches/coverage-exceptions.json', import.meta.url), 'utf8'),
   );

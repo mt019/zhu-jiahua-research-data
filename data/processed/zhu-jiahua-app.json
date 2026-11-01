@@ -2051,10 +2051,10 @@
         "dateSources": [
           "原書目次：民國四十年九月二十八日"
         ],
-        "bookEndPage": 351,
+        "bookEndPage": 349,
         "bookEndPageStatus": "待核",
-        "sharesEndPage": true,
-        "bookExtent": "345–351"
+        "sharesEndPage": false,
+        "bookExtent": "345–349"
       },
       {
         "id": "ZJH-084",
