@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "reviews": [
+    {
+      "pieceId": "ZJH-083",
+      "nextPieceId": "ZJH-084",
+      "startPdfPage": 384,
+      "endPdfPage": 388,
+      "endBookPage": 349,
+      "lastText": "作一簡單的說明來紀念孔子。",
+      "nextStartPdfPage": 389,
+      "nextStartBookPage": 351,
+      "nonBodyGaps": [
+        350
+      ],
+      "checkedAt": "2026-11-01",
+      "evidence": [
+        "gcv/pages/PDF388：印頁349，本文以「作一簡單的說明來紀念孔子。」結束，餘白無後續正文。",
+        "gcv/pages/PDF389：印頁351，前置文字是下一節「六、青年修養與國家民族」，下接〈個人修養與民族復興〉。"
+      ],
+      "note": "350影像未見；空白背頁僅為推定。確認的是前篇正文止於349，350不應算作該篇正文缺失。原始page_map跳號記錄保留。"
+    }
+  ]
+}

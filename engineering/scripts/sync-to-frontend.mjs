@@ -8,8 +8,10 @@ const source = resolve(here, '../../data/processed/zhu-jiahua-app.json');
 // 前端是 phenom-zhujiahua（studies.phenomcanvas.com/zhujiahua/），不是 my-canvas-lab。
 // 這支腳本原本寫進 canvas，而 canvas 那份在 2026-08-16 拆站之後只是留著轉址的舊路由；
 // 2026-08-19 到 08-20 的三週讀稿工作因此全部落在拆掉的那一份上，線上的站一個字都沒動。
-const target = process.argv[2]
-  ? resolve(process.cwd(), process.argv[2])
+const pieceArg = process.argv.slice(2).find((arg) => arg.startsWith('--piece='));
+const targetArg = process.argv.slice(2).find((arg) => !arg.startsWith('--'));
+const target = targetArg
+  ? resolve(process.cwd(), targetArg)
   : resolve(here, '../../../phenom-zhujiahua/src/data/zhuJiahua.json');
 
 // 搬過去的每一個檔記 sha256，寫成 zhuJiahua.sync.json；前端的 validate:synced 拿它對帳，
@@ -20,6 +22,56 @@ const manifest = { source: 'zhu-jiahua-research-data，npm run sync', generatedA
 async function copyTracked(from, to) {
   await copyFile(from, to);
   manifest.files[relative(frontendRoot, to)] = createHash('sha256').update(await readFile(to)).digest('hex');
+}
+
+// 修復單篇時保留前端目前的研究收錄範圍；完整 sync 仍沿用原流程。
+if (pieceArg) {
+  const id = pieceArg.slice('--piece='.length);
+  if (!/^ZJH-\d{3}$/.test(id)) throw new Error('單篇同步需要有效的篇目編號');
+  const manifestTarget = resolve(dirname(target), 'zhuJiahua.sync.json');
+  Object.assign(manifest, JSON.parse(await readFile(manifestTarget, 'utf8')));
+  manifest.generatedAt = new Date().toISOString().slice(0, 10);
+  const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'));
+  const writeTracked = async (path, value) => {
+    await writeFile(path, `${JSON.stringify(value, null, 2)}\n`);
+    manifest.files[relative(frontendRoot, path)] = createHash('sha256').update(await readFile(path)).digest('hex');
+  };
+  const replace = (oldItems, freshItems) => {
+    const next = freshItems.find((item) => item.id === id);
+    if (!next || !oldItems.some((item) => item.id === id)) throw new Error(`單篇同步找不到 ${id}`);
+    return oldItems.map((item) => item.id === id ? next : item);
+  };
+  const oldApp = await readJson(target), freshApp = await readJson(source);
+  oldApp.tableOfContents.items = replace(oldApp.tableOfContents.items, freshApp.tableOfContents.items);
+  await writeTracked(target, oldApp);
+  const draftPath = resolve(dirname(target), `zhuJiahua/drafts/${id}.json`);
+  await copyTracked(resolve(here, `../../data/processed/reading-drafts/${id}.json`), draftPath);
+  const indexPath = resolve(dirname(draftPath), 'index.json');
+  const oldIndex = await readJson(indexPath), freshIndex = await readJson(resolve(here, '../../data/processed/reading-drafts/index.json'));
+  const previousChars = oldIndex.items.find((item) => item.id === id).charCount;
+  oldIndex.items = replace(oldIndex.items, freshIndex.items);
+  oldIndex.totalChars += oldIndex.items.find((item) => item.id === id).charCount - previousChars;
+  oldIndex.generatedAt = freshIndex.generatedAt;
+  await writeTracked(indexPath, oldIndex);
+  const corpusPath = resolve(dirname(target), 'zhuJiahuaSearchCorpus.json');
+  const oldCorpus = await readJson(corpusPath), freshCorpus = await readJson(resolve(here, '../../data/processed/search-corpus.json'));
+  const previousText = oldCorpus.records.find((item) => item.id === id).text;
+  oldCorpus.records = replace(oldCorpus.records, freshCorpus.records);
+  oldCorpus.stats.chars += [...oldCorpus.records.find((item) => item.id === id).text].length - [...previousText].length;
+  oldCorpus.generatedAt = freshCorpus.generatedAt;
+  await writeTracked(corpusPath, oldCorpus);
+  // 現存的其他生成檔若不在舊清單，先與資料主本逐位元核對才補登；不新增收錄。
+  const relatedDir = resolve(dirname(target), 'zhuJiahua/related');
+  for (const file of (await readdir(relatedDir)).filter((name) => name.endsWith('.json'))) {
+    const path = resolve(relatedDir, file), key = relative(frontendRoot, path);
+    if (manifest.files[key]) continue;
+    const current = await readFile(path), upstream = await readFile(resolve(here, '../../data/processed/external-drafts', file));
+    if (!current.equals(upstream)) throw new Error(`現存讀稿與資料主本不符：${file}`);
+    manifest.files[key] = createHash('sha256').update(current).digest('hex');
+  }
+  await writeFile(manifestTarget, `${JSON.stringify(manifest, null, 2)}\n`);
+  console.log(`已單篇同步 ${id}：正文、篇目、字數索引及搜尋；其餘收錄維持原樣。`);
+  process.exit(0);
 }
 
 await mkdir(dirname(target), { recursive: true });

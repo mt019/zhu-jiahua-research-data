@@ -1505,10 +1505,10 @@
       "sharesStartPage": true,
       "impliedOffset": 39,
       "offsetInBand": true,
-      "endPdfPage": 389,
-      "sharesEndPage": true,
-      "endBookPage": 351,
-      "pdfPageCount": 6
+      "endPdfPage": 388,
+      "sharesEndPage": false,
+      "endBookPage": 349,
+      "pdfPageCount": 5
     },
     {
       "id": "ZJH-084",
@@ -1520,7 +1520,7 @@
       "titleInText": "個人修養與民族復興",
       "dateInText": "民國二十六年",
       "occasion": "在廬山講演",
-      "sharesStartPage": true,
+      "sharesStartPage": false,
       "impliedOffset": 38,
       "offsetInBand": true,
       "endPdfPage": 392,
