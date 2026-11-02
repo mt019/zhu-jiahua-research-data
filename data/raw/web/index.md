@@ -79,3 +79,30 @@ BA52896374 的其他題名「Dissertations of Dr. Chu Chia-Hua」抄自《言論
 ## `teachers-day-dates/`
 
 2026-09-29，教師節兩篇（ZJH-080、ZJH-083）的日期查核。`gazette/` 是政府公報資訊網的七件逐則 PDF 與 `transcriptions.md` 逐字抄錄；`bksy/` 是全國報刊索引的六篇 PDF、辨讀稿與 `bksy-records.json`（網址、位元組數、SHA256）；`archives/` 是國史館與近史所檔案館的檢索頁與詳目頁，`index.md` 一件一列記網址、抓取時間、狀態與 SHA256。結論在 `data/derived/date-checks.json`。
+
+## `register-gloss/`
+
+2026-11-02，索引人名表 gloss 的外部來源原頁；逐字引句、來源等級與據以寫成的 gloss 在 `data/materials/register/names-gloss.tsv`。
+
+| 檔 | 網址 | 內容 | Wayback |
+|---|---|---|---|
+| `dewiki-Erich_Paulun.wikitext` | https://de.wikipedia.org/wiki/Erich_Paulun （`action=raw`） | 寶隆生平，引其博士論文履歷與 1909 年訃聞 | 20261101234105 |
+| `dewiki-Paul_Krieg.wikitext` | https://de.wikipedia.org/wiki/Paul_Krieg | Krieg 生平 | 20261101234044 |
+| `dewiki-Tongji-Universitaet.wikitext` | https://de.wikipedia.org/wiki/Tongji-Universität | 歷任校長的德文名與中文名 | |
+| `zhwiki-同济大学.wikitext`、`zhwiki-沈敦和.wikitext`、`zhwiki-丁文渊.wikitext`、`zhwiki-江逢治.wikitext` | zh.wikipedia.org 各條 | 校史、三人生平 | |
+| `tudresden-dresdner-dozenten-tongji.html` | https://tu-dresden.de/ua/dokumentationen/pressespiegel/dresdner-dozenten-an-der-tongji-universitaet-china | 李樂曾，德勒斯登工大檔案館網頁，記 Berrens | 20261101233946 |
+| `shtong-上海卫生志-西医.html` | http://www.shtong.gov.cn/…/userobject1ai64998.html，取 Wayback 2017-02-27 存檔 | 《上海衛生志》第十八篇第二章第二節，GB18030 編碼 | 20170227205859 |
+| `leipzig-engineers-38524.html`、`-38541.html`、`-38542.html` | https://int-heuristweb-prod.intersect.org.au/heurist/Leipzig_Chinese_Engineers/view/38524 | 萊比錫大學中國工程師資料庫的黃伯樵記錄；該站憑證過期，以不驗證憑證方式取件 | 20261101234011（38524） |
+
+2026-11-02 第二批（agent 取件，引句由主對話逐條回檔核過；Wayback 未推）：
+
+| 檔 | 網址 | 內容 |
+|---|---|---|
+| `Paulun_HKTelegraph_19090313.jpg` | https://www.dr-erich-paulun.info/dokumente/HKT%2013.05.1909.jpg | Hong Kong Telegraph 1909-03-13 第 97 頁〈Death of Dr. Paulun〉掃描，Paulun 家屬網站藏；圖檔名作 13.05，報頭作 March 13 |
+| `Paulun_HKTelegraph_uebersetzung.html`、`Paulun_drpaulun_{dokumente,lebensdaten,geschichte,home}.html` | https://www.dr-erich-paulun.info/ 各頁 | 訃聞德譯、生平年表（Pasewalk 教會出生與受洗紀錄） |
+| `Paulun_Tuebingen.html`、`Paulun_TumGerhardt.pdf`、`Paulun_Aerzteblatt.html`、`DeutscheBiographie_Paulun.html`、`Paulun_NdsBib.html`、`Paulun_eaoi.html`、`Paulun_dewiki.html`、`Paulun_wiki_en.html`、`Paulun_sohu_zhuan.html` | 圖賓根大學中國中心、慕尼黑工大、Deutsches Ärzteblatt、Deutsche Biographie、下薩克森人物資料庫（作 1860 年生）、維基、搜狐〈宝隆博士传〉中譯 | 寶隆生平佐證 |
+| `Tongji_lrxz.html` | https://www.tongji.edu.cn/xxgk1/lrld1/lrxz.htm | 同濟大學〈歷任校長〉：福沙伯、阮尚介、翁之龍、丁文淵任期 |
+| `Schab_tjjt_7611.html`、`Schab_ggw_history.html`、`Schab_tjh_jianshi.html`、`Tongji_news8073.html` | https://tjjt.tongji.edu.cn/info/1635/7611.htm；https://ggw.tongji.edu.cn/ 〈同济百年历史沿革〉；同濟醫院簡史；同濟新聞網 | 福沙伯（Von Schab）、沈德来 |
+| `Weng_news40476.html`、`Weng_famous.html` | 同濟新聞網〈抗战时期的迁校历程〉等 | 翁之龍，無生卒 |
+| `Krieg_zhwiki.html`、`Ding_zhwiki.html`、`Shen_zhwiki.html`、`TongDe_wiki_en.html`、`TongjiMed_wiki_en.html` | 維基各條 | 克礼、丁文渊、沈敦和、同德醫學院、同濟醫學院 |
+| `Shen_ecnu.html`、`Shen_gongyishibao.html`、`Shen_shm_lvhaihuan.html`、`Shen_redcross_org.html`、`Shen_ifeng.html`、`Shen_chinafamilies.html`、`Shen_ruc_qsyj.html`、`Shen_usj.txt`、`Shen_usj_297.pdf` | 華東師大、公益時報、上海書評、紅十字會、鳳凰網、chinafamilies、《清史研究》2005 英文摘要、澳門聖若瑟大學期刊 O'Brien 文 | 沈敦和職銜（副會長）與生年（引 Sun 2012，推得 1866） |

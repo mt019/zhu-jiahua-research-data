@@ -1,0 +1,20 @@
+# 人名實體表：欄位照翻譯倉 Register/names.tsv，另加 source（本表所記事實見於何處）與 verification_status（照《人文來風》relations.tsv：project_attested 只見於本書、needs_verification 身分待核、verified_external 已核外部一手來源）。
+# works 列出必須命中的篇號；gloss（生卒、身分）只抄 names-gloss.tsv 的 A、B 級來源列，C、D 級留作線索；兩表一致由 --check 核。比對與出現處判定見 build-register-occurrences.mjs。
+sort	display	patterns_en	patterns_de	role	note	works	patterns_zh	gloss	source	verification_status
+寶隆	寶隆			person	德國醫生，同濟醫院三醫生之首，光緒三十三年得端方協助創辦同濟醫學校；本篇記其在作者入學那年秋季開學後不久去世，醫院因此改稱寶隆醫院。比對式同時命中「寶隆醫院」，機構名判否	ZJH-073	寶隆	Erich Paulun，1862–1909，德國醫生，生於 Pasewalk	ZJH-073 原書頁 299、300、302；gloss 見 names-gloss.tsv	verified_external
+福醫生	福醫生			person	德國醫生，同濟醫院三醫生之一；三校共同組織「康拉妥里洪」的主席，主持醫學校。原書只記姓的譯音加稱謂，西文名待查	ZJH-073	福醫生		ZJH-073 原書頁 299、301	project_attested
+克利醫生	克利醫生			person	德國醫生，同濟醫院三醫生之一。原書只記姓的譯音加稱謂，西文名待查	ZJH-073	克利醫生		ZJH-073 原書頁 299	project_attested
+端方	端方			person	本篇記其以兩江總督協助寶隆創辦同濟醫學校，並選送南京陸軍小學、陸師學校學生入學	ZJH-073	端方		ZJH-073 原書頁 299、300	project_attested
+沈仲禮	沈仲禮			person	本篇記其時任中國紅十字會會長，選送十名學生入學。疑即沈敦和（字仲禮），待核	ZJH-073	沈仲禮		ZJH-073 原書頁 299	needs_verification
+黃鐘	黃鐘			person	端方選送的陸師學校學生，與作者同年入學。比對式在別篇命中樂律名「黃鐘」時判否	ZJH-073	黃鐘		ZJH-073 原書頁 300	project_attested
+黃伯樵	黃伯樵			person	陸軍小學學生，與作者同年入學；機械學校頭班生，民國五年第一班機械電機生畢業。胡頌平《年譜簡編》1908 年目記其原名國強，後改名異，以字行	ZJH-073	黃伯樵	1891 年生，江蘇太倉人，1916 年同濟機械科，上海市公用局局長、京滬滬杭甬鐵路管理局局長	ZJH-073 原書頁 300、301、302；gloss 見 names-gloss.tsv	verified_external
+沈德萊	沈德萊			person	德國人，中學教員出身，語言學校校長，篇內又稱「沈校長」。胡頌平《年譜簡編》1909 年目作「德文主任沈德萊(Dr. Schindler)」	ZJH-073	沈德萊;沈校長	Schindler，1907 年 6 月起在德文醫學堂教授德文	ZJH-073 原書頁 300、301；gloss 見 names-gloss.tsv	verified_external
+貝倫子	貝倫子			person	德國人，原任科隆機械學校教員，經普魯士工商部機械學校司司長介紹來華，民國元年春到校籌辦機械學校，民國十六年冬病逝於寶隆醫院。胡頌平《年譜簡編》1912 年目的辨讀稿作「Dipl. Ing. B. Berreus」，未對原頁圖	ZJH-073	貝倫子	Bernhard Berrens，?–1927，德國工程師，1912 年起主持籌建上海德國工程學校（同濟工科前身）	ZJH-073 原書頁 300、301、302；gloss 見 names-gloss.tsv	verified_external
+江逢治	江逢治			person	同濟醫預科頭班畢業三人之一，畢業後在上海開業	ZJH-073	江逢治	1889–1930，醫師，1912 年畢業於同濟德文醫學堂，柏林大學醫學博士，上海同德醫學專門學校校長	ZJH-073 原書頁 301；gloss 見 names-gloss.tsv	verified_external
+張近樞	張近樞			person	同濟醫預科頭班畢業三人之一，畢業後在上海開業	ZJH-073	張近樞		ZJH-073 原書頁 301	project_attested
+吳禮宗	吳禮宗			person	同濟醫預科頭班畢業三人之一，畢業後在上海開業	ZJH-073	吳禮宗		ZJH-073 原書頁 301	project_attested
+兪恩瀾	兪恩瀾			person	作者正蒙學校同學，民國二年在南洋公學上院一年級，學機械	ZJH-073	兪恩瀾		ZJH-073 原書頁 302	project_attested
+杜殿英	杜殿英			person	機械學校第一班機械電機生，民國五年畢業	ZJH-073	杜殿英		ZJH-073 原書頁 302	project_attested
+阮尙介	阮尙介			person	民國六年由江蘇教育總會派任校長，把學校遷到吳淞；民國九年赴德募捐	ZJH-073	阮尙介	1917 年 3 月至 1927 年 3 月任同濟校長	ZJH-073 原書頁 302；gloss 見 names-gloss.tsv	verified_external
+翁子龍	翁子龍			person	民國二十一年作者在教育部任內請其任同濟校長。原書作「翁子龍」，照錄；胡頌平《年譜簡編》1927 年目有「翁之龍（叔泉）為醫科主任」，任期與同濟大學〈歷任校長〉相合，認定為同一人	ZJH-073	翁子龍	即翁之龍，1932 年 9 月至 1939 年 4 月任同濟大學校長	ZJH-073 原書頁 303；gloss 見 names-gloss.tsv	verified_external
+丁文淵	丁文淵			person	民國三十六年作者再任教育部職時請其任同濟校長	ZJH-073	丁文淵	同濟大學校長，1942 年 2 月至 1944 年 7 月、1947 年 9 月至 1948 年 12 月	ZJH-073 原書頁 303；gloss 見 names-gloss.tsv	verified_external

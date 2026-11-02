@@ -1,5 +1,15 @@
 # 工程紀錄
 
+## 2026-11-02｜索引試作篇 ZJH-073 的人名表與出現處判定表
+
+| 項目 | 產物 | 結果 |
+|---|---|---|
+| 人名表 | `data/materials/register/names.tsv` | 17 條，works 均為 ZJH-073；建表時身分待核兩條（沈仲禮、翁子龍） |
+| 判定表 | `data/materials/register/name-occurrences.tsv` | 全站命中 64 處、10 篇；「寶隆醫院」4 處判否，其餘 60 處判是；年表 13 處（範圍裁定見下） |
+| 比對與核對 | `engineering/scripts/lib/register-match.mjs`、`engineering/scripts/build-register-occurrences.mjs` | `--check` 接進 `npm run validate`；負向測試四項均報錯 |
+| gloss 出處層 | `data/materials/register/names-gloss.tsv`；原頁 `data/raw/web/register-gloss/`（index.md 兩批） | A、B 級 8 人寫進 names.tsv 並改 `verified_external`：寶隆（HKT 1909-03-13 訃聞，A）、貝倫子、江逢治、黃伯樵、沈德萊、阮尙介、丁文淵、翁子龍（B）。翁子龍據同濟〈歷任校長〉任期 1932.9 起認定即翁之龍。福醫生、克利醫生、沈仲禮仍在 C、D 級 |
+| 範圍裁定 | 站主 11-02 | 年表文字的人名一併收；實體表留本倉 |
+
 ## 2026-11-01｜教師節篇界與第350頁誤標修正（長圖功能查核）
 
 使用者追問後對原頁圖 PDF388（印頁349）、PDF389（印頁351）：〈孔子教育哲學的基本原則〉在349以「作一簡單的說明來紀念孔子。」收束；351開下一節「六、青年修養與國家民族」及〈個人修養與民族復興〉。350原頁影像未見，空白背頁僅為推定，不能稱原書確定空白或缺正文。
