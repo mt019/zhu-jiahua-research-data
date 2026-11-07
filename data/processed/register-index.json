@@ -1,0 +1,442 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "persons",
+  "stats": {
+    "entries": 18,
+    "mainEntries": 17,
+    "occurrences": 60
+  },
+  "entries": [
+    {
+      "sort": "丁文淵",
+      "display": "丁文淵",
+      "role": "person",
+      "gloss": "同濟大學校長，1942 年 2 月至 1944 年 7 月、1947 年 9 月至 1948 年 12 月",
+      "occurrences": 3,
+      "body": [
+        {
+          "id": "ZJH-073",
+          "title": "我回憶中的同濟大學",
+          "count": 1,
+          "locators": [
+            {
+              "page": 303
+            }
+          ]
+        }
+      ],
+      "chronology": [
+        {
+          "ce": 1946,
+          "label": "1946 年（民國 35 年）",
+          "count": 1
+        },
+        {
+          "ce": 1949,
+          "label": "1949 年（民國 38 年）",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "sort": "江逢治",
+      "display": "江逢治",
+      "role": "person",
+      "gloss": "1889–1930，醫師，1912 年畢業於同濟德文醫學堂，柏林大學醫學博士，上海同德醫學專門學校校長",
+      "occurrences": 4,
+      "body": [
+        {
+          "id": "ZJH-073",
+          "title": "我回憶中的同濟大學",
+          "count": 1,
+          "locators": [
+            {
+              "page": 301
+            }
+          ]
+        }
+      ],
+      "chronology": [
+        {
+          "ce": 1914,
+          "label": "1914 年（民國 3 年）",
+          "count": 1
+        },
+        {
+          "ce": 1916,
+          "label": "1916 年（民國 5 年）",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "sort": "克利醫生",
+      "display": "克利醫生",
+      "role": "person",
+      "occurrences": 1,
+      "body": [
+        {
+          "id": "ZJH-073",
+          "title": "我回憶中的同濟大學",
+          "count": 1,
+          "locators": [
+            {
+              "page": 299
+            }
+          ]
+        }
+      ],
+      "chronology": []
+    },
+    {
+      "sort": "吳禮宗",
+      "display": "吳禮宗",
+      "role": "person",
+      "occurrences": 1,
+      "body": [
+        {
+          "id": "ZJH-073",
+          "title": "我回憶中的同濟大學",
+          "count": 1,
+          "locators": [
+            {
+              "page": 301
+            }
+          ]
+        }
+      ],
+      "chronology": []
+    },
+    {
+      "sort": "杜殿英",
+      "display": "杜殿英",
+      "role": "person",
+      "occurrences": 1,
+      "body": [
+        {
+          "id": "ZJH-073",
+          "title": "我回憶中的同濟大學",
+          "count": 1,
+          "locators": [
+            {
+              "page": 302
+            }
+          ]
+        }
+      ],
+      "chronology": []
+    },
+    {
+      "sort": "沈仲禮",
+      "display": "沈仲禮",
+      "role": "person",
+      "occurrences": 1,
+      "body": [
+        {
+          "id": "ZJH-073",
+          "title": "我回憶中的同濟大學",
+          "count": 1,
+          "locators": [
+            {
+              "page": 299
+            }
+          ]
+        }
+      ],
+      "chronology": []
+    },
+    {
+      "sort": "沈校長",
+      "display": "沈校長",
+      "see": "沈德萊"
+    },
+    {
+      "sort": "沈德萊",
+      "display": "沈德萊",
+      "role": "person",
+      "gloss": "Schindler，1907 年 6 月起在德文醫學堂教授德文",
+      "occurrences": 4,
+      "body": [
+        {
+          "id": "ZJH-073",
+          "title": "我回憶中的同濟大學",
+          "count": 3,
+          "locators": [
+            {
+              "page": 300
+            },
+            {
+              "page": 301
+            }
+          ]
+        }
+      ],
+      "chronology": [
+        {
+          "ce": 1909,
+          "label": "1909 年（民前 3 年）",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "sort": "貝倫子",
+      "display": "貝倫子",
+      "role": "person",
+      "gloss": "Bernhard Berrens，?–1927，德國工程師，1912 年起主持籌建上海德國工程學校（同濟工科前身）",
+      "occurrences": 18,
+      "body": [
+        {
+          "id": "ZJH-073",
+          "title": "我回憶中的同濟大學",
+          "count": 15,
+          "locators": [
+            {
+              "page": 300
+            },
+            {
+              "page": 301
+            },
+            {
+              "page": 302
+            }
+          ]
+        }
+      ],
+      "chronology": [
+        {
+          "ce": 1912,
+          "label": "1912 年（民國元年）",
+          "count": 1
+        },
+        {
+          "ce": 1913,
+          "label": "1913 年（民國 2 年）",
+          "count": 1
+        },
+        {
+          "ce": 1916,
+          "label": "1916 年（民國 5 年）",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "sort": "阮尙介",
+      "display": "阮尙介",
+      "role": "person",
+      "gloss": "1917 年 3 月至 1927 年 3 月任同濟校長",
+      "occurrences": 3,
+      "body": [
+        {
+          "id": "ZJH-073",
+          "title": "我回憶中的同濟大學",
+          "count": 3,
+          "locators": [
+            {
+              "page": 302
+            }
+          ]
+        }
+      ],
+      "chronology": []
+    },
+    {
+      "sort": "兪恩瀾",
+      "display": "兪恩瀾",
+      "role": "person",
+      "occurrences": 2,
+      "body": [
+        {
+          "id": "ZJH-073",
+          "title": "我回憶中的同濟大學",
+          "count": 2,
+          "locators": [
+            {
+              "page": 302
+            }
+          ]
+        }
+      ],
+      "chronology": []
+    },
+    {
+      "sort": "翁子龍",
+      "display": "翁子龍",
+      "role": "person",
+      "gloss": "即翁之龍，1932 年 9 月至 1939 年 4 月任同濟大學校長",
+      "occurrences": 1,
+      "body": [
+        {
+          "id": "ZJH-073",
+          "title": "我回憶中的同濟大學",
+          "count": 1,
+          "locators": [
+            {
+              "page": 303
+            }
+          ]
+        }
+      ],
+      "chronology": []
+    },
+    {
+      "sort": "張近樞",
+      "display": "張近樞",
+      "role": "person",
+      "occurrences": 1,
+      "body": [
+        {
+          "id": "ZJH-073",
+          "title": "我回憶中的同濟大學",
+          "count": 1,
+          "locators": [
+            {
+              "page": 301
+            }
+          ]
+        }
+      ],
+      "chronology": []
+    },
+    {
+      "sort": "黃伯樵",
+      "display": "黃伯樵",
+      "role": "person",
+      "gloss": "1891 年生，江蘇太倉人，1916 年同濟機械科，上海市公用局局長、京滬滬杭甬鐵路管理局局長",
+      "occurrences": 7,
+      "body": [
+        {
+          "id": "ZJH-073",
+          "title": "我回憶中的同濟大學",
+          "count": 3,
+          "locators": [
+            {
+              "page": 300
+            },
+            {
+              "page": 301
+            },
+            {
+              "page": 302
+            }
+          ]
+        }
+      ],
+      "chronology": [
+        {
+          "ce": 1908,
+          "label": "1908 年（民前 4 年）",
+          "count": 1
+        },
+        {
+          "ce": 1911,
+          "label": "1911 年（民前 1 年）",
+          "count": 1
+        },
+        {
+          "ce": 1912,
+          "label": "1912 年（民國元年）",
+          "count": 1
+        },
+        {
+          "ce": 1913,
+          "label": "1913 年（民國 2 年）",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "sort": "黃鐘",
+      "display": "黃鐘",
+      "role": "person",
+      "occurrences": 1,
+      "body": [
+        {
+          "id": "ZJH-073",
+          "title": "我回憶中的同濟大學",
+          "count": 1,
+          "locators": [
+            {
+              "page": 300
+            }
+          ]
+        }
+      ],
+      "chronology": []
+    },
+    {
+      "sort": "福醫生",
+      "display": "福醫生",
+      "role": "person",
+      "occurrences": 3,
+      "body": [
+        {
+          "id": "ZJH-073",
+          "title": "我回憶中的同濟大學",
+          "count": 3,
+          "locators": [
+            {
+              "page": 299
+            },
+            {
+              "page": 301
+            }
+          ]
+        }
+      ],
+      "chronology": []
+    },
+    {
+      "sort": "端方",
+      "display": "端方",
+      "role": "person",
+      "occurrences": 5,
+      "body": [
+        {
+          "id": "ZJH-073",
+          "title": "我回憶中的同濟大學",
+          "count": 4,
+          "locators": [
+            {
+              "page": 299
+            },
+            {
+              "page": 300
+            }
+          ]
+        }
+      ],
+      "chronology": [
+        {
+          "ce": 1908,
+          "label": "1908 年（民前 4 年）",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "sort": "寶隆",
+      "display": "寶隆",
+      "role": "person",
+      "gloss": "Erich Paulun，1862–1909，德國醫生，生於 Pasewalk",
+      "occurrences": 4,
+      "body": [
+        {
+          "id": "ZJH-073",
+          "title": "我回憶中的同濟大學",
+          "count": 4,
+          "locators": [
+            {
+              "page": 299
+            },
+            {
+              "page": 300
+            }
+          ]
+        }
+      ],
+      "chronology": []
+    }
+  ]
+}

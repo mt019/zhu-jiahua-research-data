@@ -280,6 +280,7 @@ const FRONT_ID = /(?:ZJ[HRC]|SRC|LEAD)-[\w-]+/
 const FRONT_WORDS = ['本倉', '快照', '資料層', '前端']
 const HAN = /[一-鿿]/
 const frontFiles = ['data/processed/related-documents.json', 'data/processed/chronology.json',
+  'data/processed/register-index.json',
   ...draftFiles.map((f) => `data/processed/external-drafts/${f}`)]
 const frontHits = []
 const scanFront = (v, file, path) => {

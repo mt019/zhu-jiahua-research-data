@@ -4,11 +4,12 @@
   "type": "module",
   "scripts": {
     "test": "npm run validate",
-    "validate": "node engineering/scripts/build-external-drafts.mjs --check && node engineering/scripts/validate-processed.mjs && node engineering/scripts/validate-related.mjs && node engineering/scripts/check-materials.mjs && /usr/bin/python3 engineering/scripts/build-archive-usage.py --check && /usr/bin/python3 engineering/scripts/test-archive-usage.py && node engineering/scripts/build-register-occurrences.mjs --check",
+    "validate": "node engineering/scripts/build-external-drafts.mjs --check && node engineering/scripts/validate-processed.mjs && node engineering/scripts/validate-related.mjs && node engineering/scripts/check-materials.mjs && /usr/bin/python3 engineering/scripts/build-archive-usage.py --check && /usr/bin/python3 engineering/scripts/test-archive-usage.py && node engineering/scripts/build-register-occurrences.mjs --check && node engineering/scripts/build-register-index.mjs --check && node engineering/scripts/test-register-index.mjs",
     "sync": "npm run validate && node engineering/scripts/sync-to-frontend.mjs",
     "check:materials": "node engineering/scripts/check-materials.mjs",
     "audit": "node engineering/scripts/audit-drafts.mjs",
     "build:editorial-notes": "node engineering/scripts/build-editorial-notes.mjs",
+    "build:register-index": "node engineering/scripts/build-register-index.mjs",
     "build:search-corpus": "node engineering/scripts/build-search-corpus.mjs",
     "build:archive-usage": "/usr/bin/python3 engineering/scripts/build-archive-usage.py",
     "fetch:imh-catalog": "/usr/bin/python3 engineering/scripts/fetch-imh-catalog.py"

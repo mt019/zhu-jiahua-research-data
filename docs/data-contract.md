@@ -87,3 +87,20 @@
 第 4 件材料第二輪加了節標層。`segmentation.json` 的 `inserts[]` 補回辨讀整條漏掉的節標（`text`、`before`、`page`；`before` 須落在段首，插在那一段之前），`headings[]` 逐條宣告節標的字串與層級（1 至 4）。`build-external-drafts.mjs` 在切件之後找與宣告整段相符的段落，剛好一段才收，寫進讀稿的 `headings[]`（`para`、`level`、`text`、`sourcePage`、`anchor`、`tree`；原刊頁由建置從頁界算好，`anchor` 是正文標題與左欄樹共用的元素 id，`tree` 是左欄樹的一列，前端只加 href），第一條須是 1 級、之後每條最多比前一條深一級。`validate-related.mjs` 驗 `para` 指得到、字串與那一段相同、層級在封閉集合內；宣告過的節標段不列「段末無句讀」待核，別的規則照列。前端 `DraftBody` 把這些段渲染成各級標題，補編左欄樹在該件底下列章節；錨點自 2026-09-29 起是 `<該件錨點>-h<段>`。
 
 年表快照 `years[].groups` 的每一種分組自同日起是 `{ lead?, name }`：人生階段的 `lead` 是起訖年、`name` 是階段名，十年只有 `name`。左欄樹把 `lead` 與 `name` 排成兩行、各自不折。
+
+## `data/processed/register-index.json`（2026-11-06）
+
+人名索引，由 `engineering/scripts/build-register-index.mjs` 自 `names.tsv` 與 `name-occurrences.tsv` 產生，不手改。只收判定為「是」的出現處，判定表上的待判與否不進此檔。頂層為 `schemaVersion`、`kind`（`persons`）、`stats` 與 `entries`，條目依筆畫排序。
+
+| 條目 | 欄位 | 內容 |
+|---|---|---|
+| 本名條目 | `sort`、`display`、`role` | 排序鍵、顯示名、身分類別 |
+| | `gloss` | 只有 `names.tsv` 中 A、B 級來源寫入者；無則不出此欄 |
+| | `occurrences` | 判定為「是」的出現處數，等於 `body` 與 `chronology` 各組 `count` 之和 |
+| | `body` | 正文出現處，依篇分組：`id`、`title`、`count`、`locators` |
+| | `chronology` | 年表出現處，依年目分組：`ce`、`label`、`count` |
+| 互見條目 | `sort`、`display`、`see` | 比對式中本名以外的稱呼；`see` 為本名條目的 `sort` |
+
+正文的 `locators` 以原書頁碼定位（`{page}`），同頁只列一次；同篇逾五個頁碼時併成一個 `{from, to}`。頁碼取自讀稿 `pageBreaks`，讀稿與檢索語料的正文逐字相同才採用；對不上或沒有頁界的篇，改以段序（`{para}`，1 起算）定位。年表以年目定位，同年只列一次。
+
+`build-register-index.mjs --check` 與 `test-register-index.mjs` 已接進 `npm run validate`。`validate-related.mjs` 將此檔納入公開面字串掃描，用的詞表與 `related-documents.json` 相同。
