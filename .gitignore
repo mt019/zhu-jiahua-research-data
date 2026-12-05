@@ -86,3 +86,8 @@ engineering/gap-batch/batch-*/
 
 # 著作權標示的母本，build-app-toc.mjs 合進公開快照
 !data/materials/rights.json
+
+# 《傅斯年遺札》函目：母本 letters.tsv、校訂表、書頁對照表是投票結果與人工判定，進版控；
+# 目次頁圖與 GCV 辨讀由 build-fu-yizha-toc.py --gcv 從原 PDF 再生，不進。
+!data/materials/fu-sinian-yizha/
+data/materials/fu-sinian-yizha/toc-gcv/
