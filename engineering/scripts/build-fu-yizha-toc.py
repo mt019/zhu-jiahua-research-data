@@ -69,7 +69,7 @@ def norm_page(raw):
 
 def strip_leader(s):
     s = PAGE_RE.sub('', s)
-    s = re.sub(r'[.．…·•‧]{2,}.*$', '', s)
+    s = re.sub(r'(?:[.．…·•‧]{2,}|…).*$', '', s)
     return re.sub(r'[\s.．…·•‧]+$', '', s).strip()
 
 
@@ -179,6 +179,7 @@ def clean(t):
     for pat, rep in DATE_FIX:
         t = re.sub(pat, rep, t)
     t = re.sub(r'(?<=月)\s*[問闇誾](?=）)', '間', t)
+    t = re.sub(r'(?<=[）\u4e00-\u9fff])\s*口\s*(?=[0-9]\s*月)', '（1', t)   # 文字層把「（1」兩字讀成一個「口」：口1月＝（11月
     t = re.sub(r'\s+', ' ', t).strip()
     t = re.sub(r'(?<=[^\x00-\x7f])\s+|\s+(?=[^\x00-\x7f])', '', t)
     t = re.sub(r'(?<=[0-9])\s+(?=[0-9])', '', t)
@@ -282,7 +283,7 @@ def load_tsv(path):
 
 
 def page_map():
-    return [{k: (int(v) if v.isdigit() else v) for k, v in r.items()} for r in load_tsv(PAGEMAP)]
+    return [{k: (int(v) if re.fullmatch(r'-?\d+', v) else v) for k, v in r.items()} for r in load_tsv(PAGEMAP)]
 
 
 def locate(book_page, pm):
@@ -363,7 +364,11 @@ def check(rows=None):
     if CORR.exists():
         for c in load_tsv(CORR):
             r = by_id.get(c['id'])
-            if r is None or str(r[c['field']]) != c['value']:
+            if c['field'] == 'attach_count':    # 母本無此欄：數該號的附件列
+                got = sum(1 for x in rows if x['id'].startswith(c['id'] + '-'))
+                if r is None or str(got) != c['value']:
+                    errs.append(f'校訂 {c["id"]} attach_count={c["value"]}，母本附件 {got} 列')
+            elif r is None or str(r[c['field']]) != c['value']:
                 errs.append(f'校訂 {c["id"]} {c["field"]}={c["value"]} 未反映在母本')
             if not c.get('basis'):
                 errs.append(f'校訂 {c["id"]} {c["field"]} 未寫依據')
