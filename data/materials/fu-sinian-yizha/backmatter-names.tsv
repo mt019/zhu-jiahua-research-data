@@ -1,0 +1,1116 @@
+# 《傅斯年遺札》第 3 卷書末兩表，一款目一列。由 engineering/scripts/build-fu-yizha-backmatter.py 產生，不手改；看圖裁定改 backmatter-decisions.tsv。
+table	seq	pdf_page	book_page	group	entry	forms	see	star	letters	support	basis
+對照表	1	770	1877	一畫	一樵見顧毓琇*	一樵	顧毓琇	1		VT	
+對照表	2	770	1877	一畫	乙藜見錢昌照*	乙藜	錢昌照	1		VT	
+對照表	3	770	1877	二畫	二雲居士見劉文典	二雲居士	劉文典	0		VT	
+對照表	4	770	1877	二畫	卜五見徐世昌	卜五	徐世昌	0		VT	
+對照表	5	770	1877	二畫	又之見任繼愈	又之	任繼愈	0		C	PDF 770 頁圖核讀：Vision 作「叉之見任繼愈」，文字層作「又之見任繼愈」
+對照表	6	770	1877	二畫	又陵見嚴復	又陵	嚴復	0		C	PDF 770 頁圖核讀：Vision 作「义陵嚴復」，文字層作「又陵見嚴復」
+對照表	7	770	1877	三畫	士能見劉敦楨	士能	劉敦楨	0		VT	
+對照表	8	770	1877	三畫	士駿見魏烈丞*	士駿	魏烈丞	1		VT	
+對照表	9	770	1877	三畫	子元見朱森	子元	朱森	0		VT	
+對照表	10	770	1877	三畫	子元見裘善元*	子元	裘善元	1		VT	
+對照表	11	770	1877	三畫	子文見尹煥章	子文	尹煥章	0		VT	
+對照表	12	770	1877	三畫	子安見陸崇仁	子安	陸崇仁	0		VT	
+對照表	13	770	1877	三畫	子君見嚴學宭	子君	嚴學宭	0		C	PDF 770 頁圖核讀：同 Vision，文字層作「子君見嚴學窘」
+對照表	14	770	1877	三畫	子良見薛篤弼	子良	薛篤弼	0		VT	
+對照表	15	770	1877	三畫	子杰見郭有守*	子杰	郭有守	1		VT	
+對照表	16	770	1877	三畫	子星見何聯奎*	子星	何聯奎	1		VT	
+對照表	17	770	1877	三畫	子英、子纓見張忠紱*	子英、子纓	張忠紱	1		VT	
+對照表	18	770	1877	三畫	子書見孫楷第	子書	孫楷第	0		VT	
+對照表	19	770	1877	三畫	子堅見黃鈺生*	子堅	黃鈺生	1		VT	
+對照表	20	770	1877	三畫	子培見沈曾植	子培	沈曾植	0		C	PDF 770 頁圖核讀：Vision 作「子培見沈會植」，文字層作「子培見沈曾植」
+對照表	21	770	1877	三畫	子植見劉節	子植	劉節	0		VT	
+對照表	22	771	1878	三畫	子湘見王湘	子湘	王湘	0		VT	
+對照表	23	771	1878	三畫	子愚見王近信*	子愚	王近信	1		VT	
+對照表	24	771	1878	三畫	子餘見蔡元培*	子餘	蔡元培	1		VT	
+對照表	25	771	1878	三畫	子衡見郭寶鈞*	子衡	郭寶鈞	1		VT	
+對照表	26	771	1878	三畫	子競見周仁*	子競	周仁	1		VT	
+對照表	27	771	1878	三畫	子馨見吳其昌	子馨	吳其昌	0		VT	
+對照表	28	771	1878	三畫	子公、子民、子師見蔡元培*	子公、子民、子師	蔡元培	1		C	PDF 771 頁圖核讀：Vision 作「子公、于民、子師見蔡元培*」，文字層作「孑公、孑民、孑師見蔡元培*」
+對照表	29	771	1878	三畫	小渠見羅筱渠	小渠	羅筱渠	0		VT	
+對照表	30	771	1878	四畫	不厂、不庵、不菴見單不广	不厂、不庵、不菴	單不广	0		C	PDF 771 頁圖核讀：同 Vision，文字層作「不「、不庵、不罨見單不「」
+對照表	31	771	1878	四畫	中凡見陳鐘凡	中凡	陳鐘凡	0		VT	
+對照表	32	771	1878	四畫	中夫、中孚見張嘉謀*	中夫、中孚	張嘉謀	1		C	PDF 771 頁圖核讀：Vision 作「中夫、中孕見張嘉謀*」，文字層作「中夫、中孚見張嘉謀*」
+對照表	33	771	1878	四畫	之屏見王崇武*	之屏	王崇武	1		VT	
+對照表	34	771	1878	四畫	仁輝見楊廷寶	仁輝	楊廷寶	0		C	PDF 771 頁圖核讀：Vision 作「仁輝見楊延寶」，文字層作「仁輝見楊廷寶」
+對照表	35	771	1878	四畫	今甫見楊振聲*	今甫	楊振聲	1		VT	
+對照表	36	771	1878	四畫	介忱、介塵見許心武	介忱、介塵	許心武	0		C	PDF 771 頁圖核讀：同 Vision，文字層作「介忱、介麈見許心武」
+對照表	37	771	1878	四畫	介清見高惜冰*	介清	高惜冰	1		VT	
+對照表	38	771	1878	四畫	元胎見容肇祖*	元胎	容肇祖	1		VT	
+對照表	39	771	1878	四畫	元謨見徐謨	元謨	徐謨	0		VT	
+對照表	40	771	1878	四畫	化予見吳學周*	化予	吳學周	1		VT	
+對照表	41	771	1878	四畫	公俠、公洽見陳儀	公俠、公洽	陳儀	0		C	PDF 771 頁圖核讀：同 Vision，文字層作「公亻夾、公｀洽見陳儀」
+對照表	42	771	1878	四畫	公起見徐可熛	公起	徐可熛	0		C	PDF 771 頁圖核讀：同 Vision，文字層作「公起見徐可燝」
+對照表	43	771	1878	四畫	公鐸見林損	公鐸	林損	0		VT	
+對照表	44	771	1878	四畫	公權見張嘉璈	公權	張嘉璈	0		VT	
+對照表	45	771	1878	四畫	天木見王振鐸	天木	王振鐸	0		VT	
+對照表	46	771	1878	四畫	天翼見熊式輝	天翼	熊式輝	0		VT	
+對照表	47	771	1878	四畫	太玄見馬淮	太玄	馬淮	0		VT	
+對照表	48	771	1878	四畫	少川見顧維鈞*	少川	顧維鈞	1		C	PDF 771 頁圖核讀：Vision 作「少川見顧維鉤*」，文字層作「少川見顧維鈞*」
+對照表	49	771	1878	四畫	少武見張厲生*	少武	張厲生	1		VT	
+對照表	50	771	1878	四畫	少微見李滂*	少微	李滂	1		C	PDF 771 頁圖核讀：Vision 作「少微見李滂*孟森*」，文字層作「少微見李滂*心史見孟森*」
+對照表	51	771	1878	四畫	心史見孟森*	心史	孟森	1		C	PDF 771 頁圖核讀：Vision 作「少微見李滂*孟森*」，文字層作「少微見李滂*心史見孟森*」
+對照表	52	771	1878	四畫	心田見羅常培*	心田	羅常培	1		VT	
+對照表	53	771	1878	四畫	心杏老人見曾廣珊*	心杏老人	曾廣珊	1		C	PDF 771 頁圖核讀：Vision 作「心杏老人見會廣珊*」，文字層作「心杏老人見曾廣珊*」
+對照表	54	771	1878	四畫	心恒見邵循正	心恒	邵循正	0		VT	
+對照表	55	771	1878	四畫	戈林見 Hermann Wilhelm Göring	戈林	Hermann Wilhelm Göring	0		C	PDF 771 頁圖核讀：Vision 作「戈林見 Hermann Wilhelm Goring」，文字層作「戈林見HermannWilhelmGoring」
+對照表	56	771	1878	四畫	文伯見王徵*	文伯	王徵	1		VT	
+對照表	57	771	1878	四畫	文伯見張治中	文伯	張治中	0		VT	
+對照表	58	771	1878	四畫	文濤見張清漣	文濤	張清漣	0		VT	
+對照表	59	771	1878	四畫	方回見向達*	方回	向達	1		VT	
+對照表	60	771	1878	四畫	月如見劉瑞恆	月如	劉瑞恆	0		VT	
+對照表	61	771	1878	四畫	月波見丁文淵*	月波	丁文淵	1		VT	
+對照表	62	771	1878	四畫	月涵見梅貽琦*	月涵	梅貽琦	1		VT	
+對照表	63	771	1878	四畫	木齋見李盛鐸	木齋	李盛鐸	0		VT	
+對照表	64	771	1878	四畫	牛蘭見 Hilaire Noulens	牛蘭	Hilaire Noulens	0		VT	
+對照表	65	771	1878	五畫	世清見胡汝麟*	世清	胡汝麟	1		VT	
+對照表	66	771	1878	五畫	丕可見莊長恭*	丕可	莊長恭	1		VT	
+對照表	67	772	1879	五畫	仙槎見何思源*	仙槎	何思源	1		VT	
+對照表	68	772	1879	五畫	半谷見張厚載	半谷	張厚載	0		VT	
+對照表	69	772	1879	五畫	半農見劉復*	半農	劉復	1		VT	
+對照表	70	772	1879	五畫	卡爾見 Archibald Clark Kerr	卡爾	Archibald Clark Kerr	0		VT	
+對照表	71	772	1879	五畫	右陵見嚴復	右陵	嚴復	0		VT	
+對照表	72	772	1879	五畫	司徒雷登見 John Leighton Stuart	司徒雷登	John Leighton Stuart	0		VT	
+對照表	73	772	1879	五畫	史祿國見 Sergei Mikhailovich Shirokogoroff	史祿國	Sergei Mikhailovich Shirokogoroff	0		VT	
+對照表	74	772	1879	五畫	史達林見 Joseph Vissarionovich Stalin	史達林	Joseph Vissarionovich Stalin	0		VT	
+對照表	75	772	1879	五畫	四穆見楊廉*	四穆	楊廉	1		VT	
+對照表	76	772	1879	五畫	尼赫魯見 Jawaharlal Nehru	尼赫魯	Jawaharlal Nehru	0		C	PDF 772 頁圖核讀：Vision 作「尼赫魯 Jawaharlal Nehru」，文字層作「尼赫魯見JawaharlalNehru」
+對照表	77	772	1879	五畫	尼德漢見 Joseph Terence Montgomery Needham*	尼德漢	Joseph Terence Montgomery Needham	1		VT	
+對照表	78	772	1879	五畫	左之見葉良輔	左之	葉良輔	0		VT	
+對照表	79	772	1879	五畫	幼山見張鴻烈*	幼山	張鴻烈	1		VT	
+對照表	80	772	1879	五畫	幼漁見馬裕藻	幼漁	馬裕藻	0		VT	
+對照表	81	772	1879	五畫	正之見吳有訓	正之	吳有訓	0		VT	
+對照表	82	772	1879	五畫	玄伯見李宗侗*	玄伯	李宗侗	1		VT	
+對照表	83	772	1879	五畫	玉甫、玉虎見葉恭綽*	玉甫、玉虎	葉恭綽	1		VT	
+對照表	84	772	1879	五畫	玉里安見 Stanislas Aignan Julien	玉里安	Stanislas Aignan Julien	0		VT	
+對照表	85	772	1879	五畫	玉哲見張鈺哲*	玉哲	張鈺哲	1		VT	
+對照表	86	772	1879	五畫	玉書見陳述*	玉書	陳述	1		VT	
+對照表	87	772	1879	五畫	玉堂見林語堂	玉堂	林語堂	0		VT	
+對照表	88	772	1879	五畫	玉麟見鮑毓麟	玉麟	鮑毓麟	0		VT	
+對照表	89	772	1879	五畫	甘恩見 Selskar Michael Gunn	甘恩	Selskar Michael Gunn	0		VT	
+對照表	90	772	1879	五畫	皮爾遜見 Karl Pearson	皮爾遜	Karl Pearson	0		VT	
+對照表	91	772	1879	五畫	石青見胡汝麟*	石青	胡汝麟	1		VT	
+對照表	92	772	1879	五畫	石曾見李煜瀛*	石曾	李煜瀛	1		C	PDF 772 頁圖核讀：同 Vision，文字層作「石曾見李煬瀛*」
+對照表	93	772	1879	五畫	立厂見唐蘭	立厂	唐蘭	0		VR	文字層固定誤讀換算後與 Vision 同
+對照表	94	772	1879	五畫	立孫、立蓀見沈昌	立孫、立蓀	沈昌	0		VT	
+對照表	95	772	1879	六畫	仿魯見孫連仲	仿魯	孫連仲	0		VT	
+對照表	96	772	1879	六畫	休士見 Ernest Richard Hughes*	休士	Ernest Richard Hughes	1		VT	
+對照表	97	772	1879	六畫	伏盧見陳漢第	伏盧	陳漢第	0		VT	
+對照表	98	772	1879	六畫	仲三見徐祿	仲三	徐祿	0		VT	
+對照表	99	772	1879	六畫	仲仁見張一麐*	仲仁	張一麐	1		C	PDF 772 頁圖核讀：Vision 作「仲仁見張一*」，文字層作「仲仁見張一麐*」
+對照表	100	772	1879	六畫	仲孚、仲考見張嘉謀*	仲孚、仲考	張嘉謀	1		C	PDF 772 頁圖核讀：Vision 作「仲孕、仲考見張嘉謀*」，文字層作「仲孚、仲考見張嘉謀*」
+對照表	101	772	1879	六畫	仲甫見陳獨秀	仲甫	陳獨秀	0		VT	
+對照表	102	772	1879	六畫	仲良見黃文弼*	仲良	黃文弼	1		C	PDF 772 頁圖核讀：Vision 作「仲良見黄文弼*」，文字層作「仲良見黃文弼*」
+對照表	103	772	1879	六畫	仲和見章宗祥	仲和	章宗祥	0		VT	
+對照表	104	772	1879	六畫	仲容、仲頌見孫詒讓	仲容、仲頌	孫詒讓	0		VT	
+對照表	105	772	1879	六畫	仲栗見梁穎文*	仲栗	梁穎文	1		VT	
+對照表	106	772	1879	六畫	仲揆見李四光*	仲揆	李四光	1		VT	
+對照表	107	772	1879	六畫	仲舒見徐中舒*	仲舒	徐中舒	1		VT	
+對照表	108	772	1879	六畫	仲鈞見龔自知	仲鈞	龔自知	0		VT	
+對照表	109	772	1879	六畫	仲楫、仲濟見王家楫	仲楫、仲濟	王家楫	0		VT	
+對照表	110	773	1880	六畫	任之見黃炎培	任之	黃炎培	0		C	PDF 773 頁圖核讀：Vision 作「任之見黄炎培」，文字層作「任之見黃炎培」
+對照表	111	773	1880	六畫	任公見梁啟超	任公	梁啟超	0		VT	
+對照表	112	773	1880	六畫	任初見黃際遇*	任初	黃際遇	1		VT	
+對照表	113	773	1880	六畫	任潮見李濟琛	任潮	李濟琛	0		VT	
+對照表	114	773	1880	六畫	企蓀見葉企孫*	企蓀	葉企孫	1		C	PDF 773 頁圖核讀：Vision 作「企務見葉企孫*」，文字層作「企蓀見葉企孫*」
+對照表	115	773	1880	六畫	兆銘見汪精衛*	兆銘	汪精衛	1		VT	
+對照表	116	773	1880	六畫	先槎見何思源*	先槎	何思源	1		VT	
+對照表	117	773	1880	六畫	先濟見辛樹幟*	先濟	辛樹幟	1		VT	
+對照表	118	773	1880	六畫	印林見許瀚	印林	許瀚	0		VT	
+對照表	119	773	1880	六畫	吉忱見盧逮曾*	吉忱	盧逮曾	1		C	PDF 773 頁圖核讀：Vision 作「吉忱：見盧逮會*」，文字層作「吉忱見盧逮曾*」
+對照表	120	773	1880	六畫	向方見韓復榘	向方	韓復榘	0		VT	
+對照表	121	773	1880	六畫	回波見王卓然*	回波	王卓然	1		VT	
+對照表	122	773	1880	六畫	在君見丁文江*	在君	丁文江	1		VT	
+對照表	123	773	1880	六畫	在宥見聞宥	在宥	聞宥	0		VT	
+對照表	124	773	1880	六畫	守和見袁同禮*	守和	袁同禮	1		VT	
+對照表	125	773	1880	六畫	守常見李大釗	守常	李大釗	0		C	PDF 773 頁圖核讀：Vision 作「守常：見李大釘」，文字層作「守常見李大釗」
+對照表	126	773	1880	六畫	安特生見 Johan Gunnar Andersson	安特生	Johan Gunnar Andersson	0		VT	
+對照表	127	773	1880	六畫	安濤見錢天鶴*	安濤	錢天鶴	1		VT	
+對照表	128	773	1880	六畫	式能見劉敦楨	式能	劉敦楨	0		VT	
+對照表	129	773	1880	六畫	旭生見徐炳昶*	旭生	徐炳昶	1		VT	
+對照表	130	773	1880	六畫	旭東見范銳*	旭東	范銳	1		VT	
+對照表	131	773	1880	六畫	朱鬍子見朱希祖*	朱鬍子	朱希祖	1		VT	
+對照表	132	773	1880	六畫	次瑤見張琨*	次瑤	張琨	1		VT	
+對照表	133	773	1880	六畫	江裕記見江長霖	江裕記	江長霖	0		VT	
+對照表	134	773	1880	六畫	百川見閻錫山	百川	閻錫山	0		VT	
+對照表	135	773	1880	六畫	百年見陳大齊*	百年	陳大齊	1		VT	
+對照表	136	773	1880	六畫	竹筠見鄧衍林	竹筠	鄧衍林	0		VT	
+對照表	137	773	1880	六畫	竹銘見凌鴻勛*	竹銘	凌鴻勛	1		VT	
+對照表	138	773	1880	六畫	米勒見 Friedrich W. K. Müller	米勒	Friedrich W. K. Müller	0		C	PDF 773 頁圖核讀：Vision 作「米勒見 Friedrich W. K.Miiller」，文字層作「米勒見FriedrichW.K.Muller」
+對照表	139	773	1880	六畫	自明見甘乃光	自明	甘乃光	0		VT	
+對照表	140	773	1880	六畫	自芳見黃佩蘭	自芳	黃佩蘭	0		C	PDF 773 頁圖核讀：Vision 作「自芳見黄佩蘭」，文字層作「自芳見黃佩蘭」
+對照表	141	773	1880	六畫	自昭見賀麟	自昭	賀麟	0		VT	
+對照表	142	773	1880	六畫	艾登見 Robert Anthony Eden	艾登	Robert Anthony Eden	0		VT	
+對照表	143	773	1880	六畫	行嚴見章士釗	行嚴	章士釗	0		VT	
+對照表	144	773	1880	六畫	西林見丁燮林*	西林	丁燮林	1		VT	
+對照表	145	773	1880	六畫	西林見張邦翰	西林	張邦翰	0		VT	
+對照表	146	773	1880	六畫	西門見 John Allsebrook Simon	西門	John Allsebrook Simon	0		VT	
+對照表	147	773	1880	七畫	何宜文見 Mlle Jemmes	何宜文	Mlle Jemmes	0		C	PDF 773 頁圖核讀：Vision 作「何宜見 Mille Jemmes」，文字層作「何宜文見M販Jemmes」
+對照表	148	773	1880	七畫	作民、作銘見夏鼐*	作民、作銘	夏鼐	1		VT	
+對照表	149	773	1880	七畫	伯川見黃浚	伯川	黃浚	0		VT	
+對照表	150	773	1880	七畫	伯年見陳大齊*	伯年	陳大齊	1		VT	
+對照表	151	773	1880	七畫	伯希和見 Paul Pelliot*	伯希和	Paul Pelliot	1		VT	
+對照表	152	773	1880	七畫	伯恒見孫壯	伯恒	孫壯	0		VT	
+對照表	153	773	1880	七畫	伯英見張鈁*	伯英	張鈁	1		VT	
+對照表	154	773	1880	七畫	伯原、伯源見于道泉*	伯原、伯源	于道泉	1		VT	
+對照表	155	773	1880	七畫	伯益見關百益	伯益	關百益	0		VT	
+對照表	156	773	1880	七畫	伯商見朱偰*	伯商	朱偰	1		C	PDF 773 頁圖核讀：同 Vision，文字層作「伯商見朱僕*」
+對照表	157	774	1881	七畫	伯循見于右任*	伯循	于右任	1		VT	
+對照表	158	774	1881	七畫	伯嘉見李澤彰*	伯嘉	李澤彰	1		VT	
+對照表	159	774	1881	七畫	伯聰見魏道明*	伯聰	魏道明	1		VT	
+對照表	160	774	1881	七畫	克強見楊鍾健*	克強	楊鍾健	1		VT	
+對照表	161	774	1881	七畫	努生見羅隆基*	努生	羅隆基	1		VT	
+對照表	162	774	1881	七畫	君武見狄膺	君武	狄膺	0		VT	
+對照表	163	774	1881	七畫	君直見曹元忠	君直	曹元忠	0		VT	
+對照表	164	774	1881	七畫	君誼見沈怡	君誼	沈怡	0		VT	
+對照表	165	774	1881	七畫	君適見周均時	君適	周均時	0		VT	
+對照表	166	774	1881	七畫	君默見沈尹默	君默	沈尹默	0		C	PDF 774 頁圖核讀：Vision 作「君默沈尹默」，文字層作「君默見沈尹默」
+對照表	167	774	1881	七畫	均一見吳定良*	均一	吳定良	1		VT	
+對照表	168	774	1881	七畫	均默見梁實秋*	均默	梁實秋	1		VT	
+對照表	169	774	1881	七畫	孝孟見趙錄綽	孝孟	趙錄綽	0		VT	
+對照表	170	774	1881	七畫	希白見容庚*	希白	容庚	1		C	PDF 774 頁圖核讀：Vision 作「希白」容*」，文字層作「希白見容庚*」
+對照表	171	774	1881	七畫	希淵見袁復禮*	希淵	袁復禮	1		VT	
+對照表	172	774	1881	七畫	志舟見龍雲	志舟	龍雲	0		VT	
+對照表	173	774	1881	七畫	志希見羅家倫*	志希	羅家倫	1		C	PDF 774 頁圖核讀：Vision 作「志希見羅家侖*」，文字層作「志希見羅家倫*」
+對照表	174	774	1881	七畫	戒微見游壽	戒微	游壽	0		VT	
+對照表	175	774	1881	七畫	抗父見樊炳清	抗父	樊炳清	0		C	PDF 774 頁圖核讀：Vision 作「抗父見樊清」，文字層作「抗父見樊炳清」
+對照表	176	774	1881	七畫	李大斐見 Dorothy Mary Moyle Needham*	李大斐	Dorothy Mary Moyle Needham	1		VT	
+對照表	177	774	1881	七畫	李弘見李鴻	李弘	李鴻	0		VT	
+對照表	178	774	1881	七畫	李約瑟見 Joseph Terence Montgomery Needham*	李約瑟	Joseph Terence Montgomery Needham	1		VT	
+對照表	179	774	1881	七畫	李滋羅斯見 Frederick William Leith-Ross	李滋羅斯	Frederick William Leith-Ross	0		VT	
+對照表	180	774	1881	七畫	李維諾夫見 Maxim Maximovich Litvinoff	李維諾夫	Maxim Maximovich Litvinoff	0		VT	
+對照表	181	774	1881	七畫	李鶴見李敬齋*	李鶴	李敬齋	1		VT	
+對照表	182	774	1881	七畫	杏佛見楊銓*	杏佛	楊銓	1		VT	
+對照表	183	774	1881	七畫	步日耶見 Henri Edouard Prosper Breuil	步日耶	Henri Edouard Prosper Breuil	0		VT	
+對照表	184	774	1881	七畫	步曾見胡先驌	步曾	胡先驌	0		VT	
+對照表	185	774	1881	七畫	步達生見 Davidson Black*	步達生	Davidson Black	1		VT	
+對照表	186	774	1881	七畫	沐波見傅汝霖	沐波	傅汝霖	0		VT	
+對照表	187	774	1881	七畫	沛蒼見祁延霈	沛蒼	祁延霈	0		C	PDF 774 頁圖核讀：Vision 作「沛蒼見郗延霈」，文字層作「沛蒼見祁延霈」
+對照表	188	774	1881	七畫	沅老、沅叔見傅增湘	沅老、沅叔	傅增湘	0		C	PDF 774 頁圖核讀：Vision 作「沅老、沅叔見傅湘」，文字層作「沅老、沅叔見傅增湘」
+對照表	189	774	1881	七畫	肖堂見胡煥庸	肖堂	胡煥庸	0		VT	
+對照表	190	774	1881	七畫	良輔、良翰見趙邦彥	良輔、良翰	趙邦彥	0		VT	
+對照表	191	774	1881	七畫	芃生見王大楨	芃生	王大楨	0		C	PDF 774 頁圖核讀：同 Vision，文字層作「亢生見王大楨」
+對照表	192	774	1881	七畫	貝克見 Newton Diehl Baker, Jr.	貝克	Newton Diehl Baker, Jr.	0		C	PDF 774 頁圖核讀：Vision 作「貝克： 見 Newton Diehl Baker,J.」，文字層作「貝克見NewtonDiehlBaker,Jr.」
+對照表	193	774	1881	七畫	貝格曼見 Folke Bergman	貝格曼	Folke Bergman	0		VT	
+對照表	194	774	1881	七畫	辛階見勞崇光	辛階	勞崇光	0		VT	
+對照表	195	774	1881	七畫	辰伯見吳晗*	辰伯	吳晗	1		VT	
+對照表	196	774	1881	八畫	亞棟見薩本棟*	亞棟	薩本棟	1		VT	
+對照表	197	774	1881	八畫	亞農見吳巍*	亞農	吳巍	1		VT	
+對照表	198	774	1881	八畫	侍峰見徐金湶*	侍峰	徐金湶	1		C	PDF 774 頁圖核讀：同 Vision，文字層作「侍峰見徐金涑*」
+對照表	199	774	1881	八畫	來卜尼茲見 Gottfried Wilhelm Leibniz	來卜尼茲	Gottfried Wilhelm Leibniz	0		VT	
+對照表	200	775	1882	八畫	佩青見傅銅	佩青	傅銅	0		VT	
+對照表	201	775	1882	八畫	叔永見任鴻雋*	叔永	任鴻雋	1		VT	
+對照表	202	775	1882	八畫	叔平見馬衡*	叔平	馬衡	1		VT	
+對照表	203	775	1882	八畫	叔玉見蕭蘧	叔玉	蕭蘧	0		C	PDF 775 頁圖核讀：同 Vision，文字層作「叔玉見蕭薳」
+對照表	204	775	1882	八畫	叔存見鄧以蟄	叔存	鄧以蟄	0		VT	
+對照表	205	775	1882	八畫	叔言見羅振玉	叔言	羅振玉	0		VT	
+對照表	206	775	1882	八畫	叔謨見徐謨	叔謨	徐謨	0		VT	
+對照表	207	775	1882	八畫	受慶見王賡*	受慶	王賡	1		VT	
+對照表	208	775	1882	八畫	味蘇見巫寶三	味蘇	巫寶三	0		VT	
+對照表	209	775	1882	八畫	周炅見周達夫	周炅	周達夫	0		VT	
+對照表	210	775	1882	八畫	周峻見蔡周峻*	周峻	蔡周峻	1		VT	
+對照表	211	775	1882	八畫	孟博見傅斯巖*	孟博	傅斯巖	1		VT	
+對照表	212	775	1882	八畫	孟祿見 Paul Monroe	孟祿	Paul Monroe	0		C	PDF 775 頁圖核讀：同 Vision，文字層作「孟祿見PaulMomoe」
+對照表	213	775	1882	八畫	孟鄰、孟麐、孟麟見蔣夢麟*	孟鄰、孟麐、孟麟	蔣夢麟	1		C	PDF 775 頁圖核讀：Vision 作「孟、孟麟見蔣夢麟*」，文字層作「孟鄰、孟麐、孟麟見蔣夢麟*」
+對照表	214	775	1882	八畫	孟實見朱光潛	孟實	朱光潛	0		VT	
+對照表	215	775	1882	八畫	季弗、季茀、季黻見許壽裳*	季弗、季茀、季黻	許壽裳	1		C	PDF 775 頁圖核讀：同 Vision，文字層作「季弗、季弗、季黻見許壽裳*」
+對照表	216	775	1882	八畫	季明見馬鑑	季明	馬鑑	0		VT	
+對照表	217	775	1882	八畫	季珊見簡樸蕡	季珊	簡樸蕡	0		VT	
+對照表	218	775	1882	八畫	季剛見黃侃	季剛	黃侃	0		VT	
+對照表	219	775	1882	八畫	季翁見戴季陶*	季翁	戴季陶	1		VT	
+對照表	220	775	1882	八畫	季梁見王璡*	季梁	王璡	1		VT	
+對照表	221	775	1882	八畫	季璠見楊肇熑	季璠	楊肇熑	0		C	PDF 775 頁圖核讀：Vision 作「季璠見, 7楊𦘦燫」，文字層作「季璠見楊肇煉」
+對照表	222	775	1882	八畫	季豫見余嘉錫	季豫	余嘉錫	0		VT	
+對照表	223	775	1882	八畫	宗岳見周鍾嶽	宗岳	周鍾嶽	0		VT	
+對照表	224	775	1882	八畫	宗源見葉楚傖	宗源	葉楚傖	0		C	PDF 775 頁圖核讀：同 Vision，文字層作「宗源見葉楚儈」
+對照表	225	775	1882	八畫	定中見方策*	定中	方策	1		VT	
+對照表	226	775	1882	八畫	宜生見傅作義	宜生	傅作義	0		VT	
+對照表	227	775	1882	八畫	宜樵見顧毓琇*	宜樵	顧毓琇	1		VT	
+對照表	228	775	1882	八畫	居里見 Lauchlin Bernard Currie	居里	Lauchlin Bernard Currie	0		VT	
+對照表	229	775	1882	八畫	岳軍見張群*	岳軍	張群	1		VT	
+對照表	230	775	1882	八畫	忠夫見張嘉謀*	忠夫	張嘉謀	1		VT	
+對照表	231	775	1882	八畫	明州見于明洲*	明州	于明洲	1		VT	
+對照表	232	775	1882	八畫	明訓見潘宗周	明訓	潘宗周	0		VT	
+對照表	233	775	1882	八畫	明義士見 James Mellon Menzies	明義士	James Mellon Menzies	0		VT	
+對照表	234	775	1882	八畫	松齡見馬長壽	松齡	馬長壽	0		VT	
+對照表	235	775	1882	八畫	枚蓀見周炳琳*	枚蓀	周炳琳	1		C	PDF 775 頁圖核讀：Vision 作「枚藤見周炳琳*」，文字層作「枚蓀見周炳琳*」
+對照表	236	775	1882	八畫	波威爾見 C. Sidney Burwell*	波威爾	C. Sidney Burwell	1		VT	
+對照表	237	775	1882	八畫	知堂見周作人*	知堂	周作人	1		VT	
+對照表	238	775	1882	八畫	秉璧見鄭昕	秉璧	鄭昕	0		VT	
+對照表	239	775	1882	八畫	芝生見馮友蘭*	芝生	馮友蘭	1		VT	
+對照表	240	775	1882	八畫	表方見張瀾*	表方	張瀾	1		VT	
+對照表	241	775	1882	八畫	金甫見楊振聲*	金甫	楊振聲	1		VT	
+對照表	242	775	1882	八畫	阿道夫見 Gustaf VI Adolf of Sweden*	阿道夫	Gustaf VI Adolf of Sweden	1		VT	
+對照表	243	775	1882	八畫	雨東見關麟徵*	雨東	關麟徵	1		VT	
+對照表	244	775	1882	八畫	雨庵見邱清泉	雨庵	邱清泉	0		VT	
+對照表	245	775	1882	八畫	雨蒼見程霖*	雨蒼	程霖	1		C	PDF 775 頁圖核讀：Vision 作「雨蒼見程髹*」，文字層作「雨蒼見程霖*」
+對照表	246	775	1882	八畫	青萍見蕭錚*	青萍	蕭錚	1		VT	
+對照表	247	776	1883	九畫	亮忱見張自明	亮忱	張自明	0		VT	
+對照表	248	776	1883	九畫	亮疇見王寵惠	亮疇	王寵惠	0		C	PDF 776 頁圖核讀：Vision 作「亮疇：見王籠惠」，文字層作「亮疇見王寵惠」
+對照表	249	776	1883	九畫	則誠見王明	則誠	王明	0		VT	
+對照表	250	776	1883	九畫	勉仲見查良釗	勉仲	查良釗	0		VT	
+對照表	251	776	1883	九畫	厚甫見徐淵摩	厚甫	徐淵摩	0		VT	
+對照表	252	776	1883	九畫	威爾基見 Wendell Lewis Willkie	威爾基	Wendell Lewis Willkie	0		VT	
+對照表	253	776	1883	九畫	威爾遜見 Thomas Woodrow Wilson	威爾遜	Thomas Woodrow Wilson	0		VT	
+對照表	254	776	1883	九畫	宣仲見趙元任*	宣仲	趙元任	1		VT	
+對照表	255	776	1883	九畫	建豐見蔣經國	建豐	蔣經國	0		VT	
+對照表	256	776	1883	九畫	彥堂見董作賓*	彥堂	董作賓	1		VT	
+對照表	257	776	1883	九畫	拱辰見楊向奎*	拱辰	楊向奎	1		VT	
+對照表	258	776	1883	九畫	政之見吳有訓	政之	吳有訓	0		VT	
+對照表	259	776	1883	九畫	政之見胡霖	政之	胡霖	0		VT	
+對照表	260	776	1883	九畫	既星見保君建	既星	保君建	0		VT	
+對照表	261	776	1883	九畫	星五見李景樅	星五	李景樅	0		VT	
+對照表	262	776	1883	九畫	星吾見楊守敬	星吾	楊守敬	0		VT	
+對照表	263	776	1883	九畫	星煥見周新煥	星煥	周新煥	0		VT	
+對照表	264	776	1883	九畫	星巖見陳景陽	星巖	陳景陽	0		VT	
+對照表	265	776	1883	九畫	柱中見張庭濟	柱中	張庭濟	0		VT	
+對照表	266	776	1883	九畫	柳猗、柳漪見馮文潛*	柳猗、柳漪	馮文潛	1		VT	
+對照表	267	776	1883	九畫	炳權見霍秉權	炳權	霍秉權	0		VT	
+對照表	268	776	1883	九畫	珂羅倔倫見 Klas Bernhard Johannes Karlgren*	珂羅倔倫	Klas Bernhard Johannes Karlgren	1		C	PDF 776 頁圖核讀：Vision 作「珂羅倔侖見 Klas Berhard Johannes Karigren*」，文字層作「珂羅倔倫見KlasBernhardJohannesKarlgren*」
+對照表	269	776	1883	九畫	祖模見周祖謨	祖模	周祖謨	0		VT	
+對照表	270	776	1883	九畫	禹銘見吳金鼎*	禹銘	吳金鼎	1		VT	
+對照表	271	776	1883	九畫	籽原見裘善元*	籽原	裘善元	1		VT	
+對照表	272	776	1883	九畫	范銑見范銳*	范銑	范銳	1		VT	
+對照表	273	776	1883	九畫	若渠見滕固*	若渠	滕固	1		VT	
+對照表	274	776	1883	九畫	英士見陳其美	英士	陳其美	0		VT	
+對照表	275	776	1883	九畫	苑峰見張政烺*	苑峰	張政烺	1		C	PDF 776 頁圖核讀：同 Vision，文字層作「苑峰見張政娘*」
+對照表	276	776	1883	九畫	茀齋見沈履	茀齋	沈履	0		C	PDF 776 頁圖核讀：同 Vision，文字層作「菲齋見沈履」
+對照表	277	776	1883	九畫	貞一見勞榦	貞一	勞榦	0		VT	
+對照表	278	776	1883	九畫	貞午見張元奇	貞午	張元奇	0		VT	
+對照表	279	776	1883	九畫	迪之見熊慶來	迪之	熊慶來	0		VT	
+對照表	280	776	1883	九畫	迪生見梅光迪*	迪生	梅光迪	1		VT	
+對照表	281	776	1883	九畫	重光見勞崇光	重光	勞崇光	0		VT	
+對照表	282	776	1883	九畫	重衡見霍秉權	重衡	霍秉權	0		VT	
+對照表	283	776	1883	十畫	修中誠見 Ernest Richard Hughes*	修中誠	Ernest Richard Hughes	1		VT	
+對照表	284	776	1883	十畫	剛百見沈剛伯*	剛百	沈剛伯	1		VT	
+對照表	285	776	1883	十畫	剛和泰見 Alexander von Staël-Holstein	剛和泰	Alexander von Staël-Holstein	0		C	PDF 776 頁圖核讀：Vision 作「剛和泰見 Alexander von Stael-Holstein」，文字層作「剛和泰見AlexandervonStael-Holstein」
+對照表	286	776	1883	十畫	哲生見孫科*	哲生	孫科	1		VT	
+對照表	287	776	1883	十畫	哲先見臧啟芳	哲先	臧啟芳	0		VT	
+對照表	288	776	1883	十畫	孫逸仙夫人見宋慶齡*	孫逸仙夫人	宋慶齡	1		C	PDF 776 頁圖核讀：Vision 作「孫逸仙夫人見宋慶菌*」，文字層作「孫逸仙夫人見宋慶齡*」
+對照表	289	776	1883	十畫	展堂見胡漢民*	展堂	胡漢民	1		VT	
+對照表	290	776	1883	十畫	時先見楊石先	時先	楊石先	0		VT	
+對照表	291	777	1884	十畫	晉侯見盧錫榮*	晉侯	盧錫榮	1		VT	
+對照表	292	777	1884	十畫	書詒、書貽見段錫朋*	書詒、書貽	段錫朋	1		VT	
+對照表	293	777	1884	十畫	書徵見鮑毓麟	書徵	鮑毓麟	0		VT	
+對照表	294	777	1884	十畫	朗西曼見 Walter Runciman	朗西曼	Walter Runciman	0		VT	
+對照表	295	777	1884	十畫	桂翁見朱啟鈐	桂翁	朱啟鈐	0		C	PDF 777 頁圖核讀：Vision 作「桂翁見朱啟鈴」，文字層作「桂翁見朱啟鈐」
+對照表	296	777	1884	十畫	桂森見蕭一山	桂森	蕭一山	0		C	PDF 777 頁圖核讀：Vision 作「桂森見蕭山」，文字層作「桂森見蕭一山」
+對照表	297	777	1884	十畫	浩徐見彭學沛*	浩徐	彭學沛	1		VT	
+對照表	298	777	1884	十畫	烈承見魏烈丞*	烈承	魏烈丞	1		VT	
+對照表	299	777	1884	十畫	真如見張頤*	真如	張頤	1		VT	
+對照表	300	777	1884	十畫	真如見陳銘樞	真如	陳銘樞	0		VT	
+對照表	301	777	1884	十畫	純一見李景聃	純一	李景聃	0		C	PDF 777 頁圖核讀：Vision 作「純一見李景聘」，文字層作「純一見李景聃」
+對照表	302	777	1884	十畫	迴波見王卓然*	迴波	王卓然	1		VT	
+對照表	303	777	1884	十畫	馬古烈見 George Margoulies	馬古烈	George Margoulies	0		C	PDF 777 頁圖核讀：Vision 作「馬古烈 George Margoulies」，文字層作「馬古烈見GeorgeMargoulies」
+對照表	304	777	1884	十畫	馬伯樂見 Henri Maspéro	馬伯樂	Henri Maspéro	0		C	PDF 777 頁圖核讀：Vision 作「馬伯樂見 Henri Maspero」，文字層作「馬伯樂見HenriMaspero」
+對照表	305	777	1884	十畫	高本漢見 Klas Bernhard Johannes Karlgren*	高本漢	Klas Bernhard Johannes Karlgren	1		VT	
+對照表	306	777	1884	十畫	高爾頓見 Francis Galton	高爾頓	Francis Galton	0		VT	
+對照表	307	777	1884	十一畫	偉存見劉佐宸	偉存	劉佐宸	0		VT	
+對照表	308	777	1884	十一畫	健生見白崇禧	健生	白崇禧	0		VT	
+對照表	309	777	1884	十一畫	健飛見李鴻	健飛	李鴻	0		VT	
+對照表	310	777	1884	十一畫	國璋見何日章	國璋	何日章	0		VT	
+對照表	311	777	1884	十一畫	培松見湯佩松	培松	湯佩松	0		VT	
+對照表	312	777	1884	十一畫	婁克思見 Harold H. Loucks	婁克思	Harold H. Loucks	0		VT	
+對照表	313	777	1884	十一畫	寅村見易培基	寅村	易培基	0		VT	
+對照表	314	777	1884	十一畫	寄梅見周詒春	寄梅	周詒春	0		VT	
+對照表	315	777	1884	十一畫	寄塵見陳鈍*	寄塵	陳鈍	1		VT	
+對照表	316	777	1884	十一畫	崧年見張申府*	崧年	張申府	1		VT	
+對照表	317	777	1884	十一畫	庸之見孔祥熙	庸之	孔祥熙	0		VT	
+對照表	318	777	1884	十一畫	庸莘見李晉華*	庸莘	李晉華	1		VT	
+對照表	319	777	1884	十一畫	庾樓見張允亮	庾樓	張允亮	0		VT	
+對照表	320	777	1884	十一畫	張伯倫見 Arthur Neville Chamberlain	張伯倫	Arthur Neville Chamberlain	0		VT	
+對照表	321	777	1884	十一畫	惜白見歐陽駒	惜白	歐陽駒	0		C	PDF 777 頁圖核讀：Vision 作「唶白見歐陽駒」，文字層作「惜白見歐陽駒」
+對照表	322	777	1884	十一畫	授經見董康	授經	董康	0		VT	
+對照表	323	777	1884	十一畫	探謙見關百益	探謙	關百益	0		VT	
+對照表	324	777	1884	十一畫	啟生見李光宇	啟生	李光宇	0		VT	
+對照表	325	777	1884	十一畫	啟明見周作人*	啟明	周作人	1		VT	
+對照表	326	777	1884	十一畫	啟顏見童冠賢	啟顏	童冠賢	0		VT	
+對照表	327	777	1884	十一畫	敏修見李時燦	敏修	李時燦	0		VT	
+對照表	328	777	1884	十一畫	敘甫見何遂	敘甫	何遂	0		VT	
+對照表	329	777	1884	十一畫	晦之見劉體智*	晦之	劉體智	1		VT	
+對照表	330	777	1884	十一畫	梁C.C. 見梁慶椿	梁C.C.	梁慶椿	0		VT	
+對照表	331	777	1884	十一畫	梧梓見丁聲樹	梧梓	丁聲樹	0		VT	
+對照表	332	777	1884	十一畫	淬廉見何廉*	淬廉	何廉	1		VT	
+對照表	333	777	1884	十一畫	畢士博見 Carl Whiting Bishop*	畢士博	Carl Whiting Bishop	1		C	PDF 777 頁圖核讀：Vision 作「畢上博見 Carl Whiting Bishop*」，文字層作「畢士博見CarlWhitingBishop*」
+對照表	334	777	1884	十一畫	盛老七見盛昇頤	盛老七	盛昇頤	0		VT	
+對照表	335	777	1884	十一畫	盛老四見盛恩頤	盛老四	盛恩頤	0		VT	
+對照表	336	777	1884	十一畫	紹文見秦德純*	紹文	秦德純	1		VT	
+對照表	337	778	1885	十一畫	紹孟見余永梁*	紹孟	余永梁	1		VT	
+對照表	338	778	1885	十一畫	紹曾見楊石先	紹曾	楊石先	0		C	PDF 778 頁圖核讀：Vision 作「紹會見楊石先」，文字層作「紹曾見楊石先」
+對照表	339	778	1885	十一畫	組老、組安、組菴見譚延闓	組老、組安、組菴	譚延闓	0		C	PDF 778 頁圖核讀：Vision 作「組老、組安、組菴譚処闓」，文字層作「組老、組安、組罨見譚延閾」
+對照表	340	778	1885	十一畫	莫里循、莫理遜見 George Ernest Morrison	莫里循、莫理遜	George Ernest Morrison	0		C	PDF 778 頁圖核讀：同 Vision，文字層作「莫里循、莫理遜見GeorgeI【十二畫】ErnestMorrison」
+對照表	341	778	1885	十一畫	莫索爾尼見 Benito Amilcare Andrea Mussolini	莫索爾尼	Benito Amilcare Andrea Mussolini	0		VT	
+對照表	342	778	1885	十一畫	莫提耶（父） 見 Louis Laurent Gabriel de Mortillet	莫提耶（父）	Louis Laurent Gabriel de Mortillet	0		VT	
+對照表	343	778	1885	十一畫	莫提耶（子） 見 Adrien de Mortillet	莫提耶（子）	Adrien de Mortillet	0		VT	
+對照表	344	778	1885	十一畫	莫藍特見 Geoffrey Mackay Morant	莫藍特	Geoffrey Mackay Morant	0		VT	
+對照表	345	778	1885	十一畫	莘田見羅常培*	莘田	羅常培	1		VT	
+對照表	346	778	1885	十一畫	許文生見 Paul Huston Stevenson	許文生	Paul Huston Stevenson	0		VT	
+對照表	347	778	1885	十一畫	許禮曼見 Heinrich Schliemann	許禮曼	Heinrich Schliemann	0		VT	
+對照表	348	778	1885	十一畫	通伯見陳源	通伯	陳源	0		VT	
+對照表	349	778	1885	十一畫	逖生見浦薛鳳	逖生	浦薛鳳	0		VT	
+對照表	350	778	1885	十一畫	逖先見朱希祖*	逖先	朱希祖	1		VT	
+對照表	351	778	1885	十一畫	陳樞見陳翰笙*	陳樞	陳翰笙	1		VT	
+對照表	352	778	1885	十一畫	陳盤見陳槃*	陳盤	陳槃	1		VT	
+對照表	353	778	1885	十一畫	陶德曼見 Oskar Paul Trautmann	陶德曼	Oskar Paul Trautmann	0		VT	
+對照表	354	778	1885	十一畫	雪亞見劉鎮華	雪亞	劉鎮華	0		VT	
+對照表	355	778	1885	十一畫	雪舫見侯延塽	雪舫	侯延塽	0		C	PDF 778 頁圖核讀：Vision 作「雪舫見侯延」，文字層作「雪舫見侯延」
+對照表	356	778	1885	十一畫	雪艇見王世杰*	雪艇	王世杰	1		VT	
+對照表	357	778	1885	十二畫	傅路德見 Luther Carrington Goodrich	傅路德	Luther Carrington Goodrich	0		VT	
+對照表	358	778	1885	十二畫	勞佛見 Berthold Laufer	勞佛	Berthold Laufer	0		VT	
+對照表	359	778	1885	十二畫	勞幹見勞榦	勞幹	勞榦	0		VT	
+對照表	360	778	1885	十二畫	博父、博翁見李權	博父、博翁	李權	0		VT	
+對照表	361	778	1885	十二畫	巽甫見丁燮林*	巽甫	丁燮林	1		VT	
+對照表	362	778	1885	十二畫	幄奇見余漢謀	幄奇	余漢謀	0		VT	
+對照表	363	778	1885	十二畫	復初見郭泰祺	復初	郭泰祺	0		VT	
+對照表	364	778	1885	十二畫	復渠見韓復榘	復渠	韓復榘	0		VT	
+對照表	365	778	1885	十二畫	惺吾見楊守敬	惺吾	楊守敬	0		VT	
+對照表	366	778	1885	十二畫	援厂、援菴見陳垣*	援厂、援菴	陳垣	1		VR	文字層固定誤讀換算後與 Vision 同
+對照表	367	778	1885	十二畫	斐雲見趙萬里*	斐雲	趙萬里	1		VT	
+對照表	368	778	1885	十二畫	斯大林、斯太林見 Joseph Vissarionovich Stalin	斯大林、斯太林	Joseph Vissarionovich Stalin	0		VT	
+對照表	369	778	1885	十二畫	斯文赫定見 Sven Anders Hedin*	斯文赫定	Sven Anders Hedin	1		VT	
+對照表	370	778	1885	十二畫	斯坦因見 Marc Aurel Stein	斯坦因	Marc Aurel Stein	0		VT	
+對照表	371	778	1885	十二畫	斯洛斯見 Duncan Sloss	斯洛斯	Duncan Sloss	0		VT	
+對照表	372	778	1885	十二畫	景崑見郭錦坤	景崑	郭錦坤	0		VT	
+對照表	373	778	1885	十二畫	森玉見徐鴻寶*	森玉	徐鴻寶	1		VT	
+對照表	374	778	1885	十二畫	琢如見錢寶琮*	琢如	錢寶琮	1		VT	
+對照表	375	779	1886	十二畫	舜若見施汝爲*	舜若	施汝爲	1		C	PDF 779 頁圖核讀：同 Vision，文字層作「舜若見施汝為*」
+對照表	376	779	1886	十二畫	華章見周大文*	華章	周大文	1		VT	
+對照表	377	779	1886	十二畫	華萊士見 Henry Agard Wallace	華萊士	Henry Agard Wallace	0		VT	
+對照表	378	779	1886	十二畫	華爾訥見 Langdon Warner	華爾訥	Langdon Warner	0		C	PDF 779 頁圖核讀：Vision 作「華爾訥見 Langdon Warer」，文字層作「華爾訥見LangdonWarner」
+對照表	379	779	1886	十二畫	菊生見張元濟*	菊生	張元濟	1		VT	
+對照表	380	779	1886	十二畫	虛心見樊象離*	虛心	樊象離	1		VT	
+對照表	381	779	1886	十二畫	虛生見徐炳昶*	虛生	徐炳昶	1		VT	
+對照表	382	779	1886	十二畫	詠霓見翁文灝*	詠霓	翁文灝	1		C	PDF 779 頁圖核讀：Vision 作「詠霓翁文灝*」，文字層作「詠霓見翁文灝*」
+對照表	383	779	1886	十二畫	費正清見 John King Fairbank	費正清	John King Fairbank	0		VT	
+對照表	384	779	1886	十二畫	費慰梅見 Wilma Cannon Fairbank	費慰梅	Wilma Cannon Fairbank	0		VT	
+對照表	385	779	1886	十二畫	貴岩、貴巖見賀耀組	貴岩、貴巖	賀耀組	0		VT	
+對照表	386	779	1886	十二畫	逵羽見樊際昌	逵羽	樊際昌	0		VT	
+對照表	387	779	1886	十二畫	逸之見姚子謙*	逸之	姚子謙	1		VT	
+對照表	388	779	1886	十二畫	逸菴見蔣炤祖*	逸菴	蔣炤祖	1		VR	文字層固定誤讀換算後與 Vision 同
+對照表	389	779	1886	十二畫	逷先見朱希祖*	逷先	朱希祖	1		C	PDF 779 頁圖核讀：同 Vision，文字層作「遏先見朱希祖*」
+對照表	390	779	1886	十二畫	鈞任見羅文榦*	鈞任	羅文榦	1		VT	
+對照表	391	779	1886	十二畫	階三見楊兆泰	階三	楊兆泰	0		VT	
+對照表	392	779	1886	十二畫	隅卿見馬廉	隅卿	馬廉	0		VT	
+對照表	393	779	1886	十二畫	雄生見王造時*	雄生	王造時	1		VT	
+對照表	394	779	1886	十二畫	雄伯見王夢熊	雄伯	王夢熊	0		VT	
+對照表	395	779	1886	十二畫	雲揆見陶雲逵*	雲揆	陶雲逵	1		VT	
+對照表	396	779	1886	十二畫	雲程見沈鵬飛*	雲程	沈鵬飛	1		VT	
+對照表	397	779	1886	十三畫	傳賢見戴季陶*	傳賢	戴季陶	1		VT	
+對照表	398	779	1886	十三畫	慎修見俞大純	慎修	俞大純	0		VT	
+對照表	399	779	1886	十三畫	敬之見何應欽	敬之	何應欽	0		VT	
+對照表	400	779	1886	十三畫	敬修見李時燦	敬修	李時燦	0		VT	
+對照表	401	779	1886	十三畫	敬軒見吳康	敬軒	吳康	0		VT	
+對照表	402	779	1886	十三畫	楚珍見金寶善*	楚珍	金寶善	1		VT	
+對照表	403	779	1886	十三畫	楚蓀見許德珩*	楚蓀	許德珩	1		VT	
+對照表	404	779	1886	十三畫	溥泉見張繼*	溥泉	張繼	1		VT	
+對照表	405	779	1886	十三畫	滄伯、滄波見程中行	滄伯、滄波	程中行	0		VT	
+對照表	406	779	1886	十三畫	照林見尹達	照林	尹達	0		VT	
+對照表	407	779	1886	十三畫	煥章見馮玉祥	煥章	馮玉祥	0		VT	
+對照表	408	779	1886	十三畫	煥鼎見梁漱溟*	煥鼎	梁漱溟	1		VT	
+對照表	409	779	1886	十三畫	稚老、稚暉見吳敬恆*	稚老、稚暉	吳敬恆	1		C	PDF 779 頁圖核讀：同 Vision，文字層作「稚老、稚暉見吳敬亙*」
+對照表	410	779	1886	十三畫	節之見尙秉和	節之	尙秉和	0		C	PDF 779 頁圖核讀：Vision 作「節之見秉和」，文字層作「節之見尙秉和」
+對照表	411	779	1886	十三畫	經扶見劉峙	經扶	劉峙	0		VT	
+對照表	412	779	1886	十三畫	聖章見李麟玉	聖章	李麟玉	0		VT	
+對照表	413	779	1886	十三畫	葉理綏見 Sergei Grigorievich Elisséeff*	葉理綏	Sergei Grigorievich Elisséeff	1		C	PDF 779 頁圖核讀：Vision 作「葉理綏見 Sergei Grigorievich Elisseeff*」，文字層作「葉理綏見SergeiGrigorievichElisseeff*」
+對照表	414	779	1886	十三畫	葆賢見狄平子	葆賢	狄平子	0		VT	
+對照表	415	779	1886	十三畫	虞鉉見龐薰琹	虞鉉	龐薰琹	0		VT	
+對照表	416	779	1886	十三畫	虞銘見吳金鼎*	虞銘	吳金鼎	1		VT	
+對照表	417	779	1886	十三畫	蜀原見馬學良*	蜀原	馬學良	1		VT	
+對照表	418	779	1886	十三畫	詹森見 Nelson Trusler Johnson	詹森	Nelson Trusler Johnson	0		VT	
+對照表	419	779	1886	十三畫	達泉、達詮見吳鼎昌	達泉、達詮	吳鼎昌	0		C	PDF 779 頁圖核讀：Vision 作「達泉、達詮見吳鼎具」，文字層作「達泉、達詮見吳鼎昌」
+對照表	420	780	1887	十三畫	雷興見 Ferdinand Diederich Lessing	雷興	Ferdinand Diederich Lessing	0		VT	
+對照表	421	780	1887	十三畫	韵秋見施維蕃*	韵秋	施維蕃	1		C	PDF 780 頁圖核讀：同 Vision，文字層作「約秋見施維蕃*」
+對照表	422	780	1887	十三畫	韵卿見楊步偉*	韵卿	楊步偉	1		C	PDF 780 頁圖核讀：同 Vision，文字層作「約卿見楊步偉*」
+對照表	423	780	1887	十三畫	鼎丞見丁惟汾	鼎丞	丁惟汾	0		VT	
+對照表	424	780	1887	十三畫	鼎青見朱兆莘	鼎青	朱兆莘	0		C	PDF 780 頁圖核讀：同 Vision，文字層作「鼎靑見朱兆莘」
+對照表	425	780	1887	十四畫	嘉森見張君勱*	嘉森	張君勱	1		VT	
+對照表	426	780	1887	十四畫	嘉寶見傅仁軌*	嘉寶	傅仁軌	1		VT	
+對照表	427	780	1887	十四畫	夢麐見蔣夢麟*	夢麐	蔣夢麟	1		C	PDF 780 頁圖核讀：Vision 作「夢麘見蔣夢麟*」，文字層作「夢麐見蔣夢麟*」
+對照表	428	780	1887	十四畫	實君見潘愨	實君	潘愨	0		VT	
+對照表	429	780	1887	十四畫	槃厂見陳槃*	槃厂	陳槃	1		VR	文字層固定誤讀換算後與 Vision 同
+對照表	430	780	1887	十四畫	毓騏見孫越崎	毓騏	孫越崎	0		VT	
+對照表	431	780	1887	十四畫	漢章見石友三	漢章	石友三	0		VT	
+對照表	432	780	1887	十四畫	漢卿見張學良	漢卿	張學良	0		VT	
+對照表	433	780	1887	十四畫	福林見胡厚宣*	福林	胡厚宣	1		VT	
+對照表	434	780	1887	十四畫	福鼎見狄膺	福鼎	狄膺	0		VT	
+對照表	435	780	1887	十四畫	福蘭閣見 Otto Franke	福蘭閣	Otto Franke	0		VT	
+對照表	436	780	1887	十四畫	端納見 William Henry Donald	端納	William Henry Donald	0		VT	
+對照表	437	780	1887	十四畫	綸三見李錫恩	綸三	李錫恩	0		C	PDF 780 頁圖核讀：Vision 作「綸三見李鍚恩」，文字層作「綸三見李錫恩」
+對照表	438	780	1887	十四畫	綸閣見周鴻經	綸閣	周鴻經	0		VT	
+對照表	439	780	1887	十四畫	維本見傅振倫	維本	傅振倫	0		VT	
+對照表	440	780	1887	十四畫	維根斯坦見 Ludwig Josef Johann Wittgenstein	維根斯坦	Ludwig Josef Johann Wittgenstein	0		VT	
+對照表	441	780	1887	十四畫	綬章見蔣廷黻*	綬章	蔣廷黻	1		C	PDF 780 頁圖核讀：Vision 作「綬章見蔣延黻*」，文字層作「綬章見蔣廷黻*」
+對照表	442	780	1887	十四畫	綬經見董康	綬經	董康	0		VT	
+對照表	443	780	1887	十四畫	肇庚見容庚*	肇庚	容庚	1		VT	
+對照表	444	780	1887	十四畫	蓋理律見 Galileo Galilei	蓋理律	Galileo Galilei	0		C	PDF 780 頁圖核讀：Vision 作「蓋理律見 Galieo Galilei」，文字層作「蓋理律見GalileoGalilei」
+對照表	445	780	1887	十四畫	蒓蓀見孟森*	蒓蓀	孟森	1		C	PDF 780 頁圖核讀：同 Vision，文字層作「蔬蓀見孟森*」
+對照表	446	780	1887	十四畫	裴克見 Willys Ruggles Peck*	裴克	Willys Ruggles Peck	1		VT	
+對照表	447	780	1887	十四畫	賓四見錢穆*	賓四	錢穆	1		VT	
+對照表	448	780	1887	十四畫	赫定見 Sven Anders Hedin*	赫定	Sven Anders Hedin	1		VT	
+對照表	449	780	1887	十四畫	赫爾見 Cordell Hull	赫爾	Cordell Hull	0		C	PDF 780 頁圖核讀：同 Vision，文字層作「崩爾見CordellHull」
+對照表	450	780	1887	十四畫	銘恩見孫海波	銘恩	孫海波	0		VT	
+對照表	451	780	1887	十四畫	閣臣見湯玉麟	閣臣	湯玉麟	0		VT	
+對照表	452	780	1887	十四畫	鳳楷見王鳳喈	鳳楷	王鳳喈	0		VT	
+對照表	453	780	1887	十四畫	齊亞諾見 Gian Galeazzo Ciano	齊亞諾	Gian Galeazzo Ciano	0		VT	
+對照表	454	780	1887	十五畫	儆寰見雷震	儆寰	雷震	0		VT	
+對照表	455	780	1887	十五畫	劉燿見尹達	劉燿	尹達	0		VT	
+對照表	456	780	1887	十五畫	劍翛見陳劍脩*	劍翛	陳劍脩	1		C	PDF 780 頁圖核讀：同 Vision，文字層作「劍脩見陳劍脩*」
+對照表	457	780	1887	十五畫	嘯谷見葉風虎	嘯谷	葉風虎	0		VT	
+對照表	458	780	1887	十五畫	寬夫、寬甫見徐韋曼*	寬夫、寬甫	徐韋曼	1		VT	
+對照表	459	780	1887	十五畫	履恭見陶孟和*	履恭	陶孟和	1		C	PDF 780 頁圖核讀：同 Vision，文字層作「暖恭見陶孟和*」
+對照表	460	780	1887	十五畫	德日晉、德日進見 Pierre Teilhard de Chardin	德日晉、德日進	Pierre Teilhard de Chardin	0		VT	
+對照表	461	780	1887	十五畫	德鄰見李宗仁*	德鄰	李宗仁	1		VT	
+對照表	462	780	1887	十五畫	慧僧見褚輔成*	慧僧	褚輔成	1		VT	
+對照表	463	781	1888	十五畫	慰堂見蔣復璁	慰堂	蔣復璁	0		C	PDF 781 頁圖核讀：Vision 作「慰堂見將復璁」，文字層作「慰堂見蔣復瓌」
+對照表	464	781	1888	十五畫	撫五見王星拱*	撫五	王星拱	1		VT	
+對照表	465	781	1888	十五畫	毅生見鄭天挺*	毅生	鄭天挺	1		VT	
+對照表	466	781	1888	十五畫	毅侯見王敬禮*	毅侯	王敬禮	1		VT	
+對照表	467	781	1888	十五畫	潛厂見金開藩	潛厂	金開藩	0		VR	文字層固定誤讀換算後與 Vision 同
+對照表	468	781	1888	十五畫	潤田見曹汝霖	潤田	曹汝霖	0		VT	
+對照表	469	781	1888	十五畫	潤生見陸宗輿	潤生	陸宗輿	0		VT	
+對照表	470	781	1888	十五畫	潤章見李書華*	潤章	李書華	1		VT	
+對照表	471	781	1888	十五畫	緝齋見汪敬熙*	緝齋	汪敬熙	1		VT	
+對照表	472	781	1888	十五畫	賡陽見李春昱*	賡陽	李春昱	1		VT	
+對照表	473	781	1888	十五畫	適之見胡適*	適之	胡適	1		VT	
+對照表	474	781	1888	十五畫	鄰蘇老人見楊守敬	鄰蘇老人	楊守敬	0		VT	
+對照表	475	781	1888	十五畫	養初見劉仁靜	養初	劉仁靜	0		VT	
+對照表	476	781	1888	十五畫	養庵見周肇祥	養庵	周肇祥	0		C	PDF 781 頁圖核讀：Vision 作「餈庵見周肇祥」，文字層作「養庵見周肇祥」
+對照表	477	781	1888	十五畫	魯迅見周樹人	魯迅	周樹人	0		VT	
+對照表	478	781	1888	十五畫	魯斯見 Henry Robinson Luce	魯斯	Henry Robinson Luce	0		C	PDF 781 頁圖核讀：Vision 作「魯斯 Henry Robinson Luce」，文字層作「魯斯見HenryRobinsonLuce」
+對照表	479	781	1888	十五畫	墨三見顧祝同	墨三	顧祝同	0		VT	
+對照表	480	781	1888	十五畫	墨索里尼見 Benito Amilcare Andrea Mussolini	墨索里尼	Benito Amilcare Andrea Mussolini	0		VT	
+對照表	481	781	1888	十六畫	儒堂見王正廷	儒堂	王正廷	0		VT	
+對照表	482	781	1888	十六畫	儒蓮見 Stanislas Aignan Julien	儒蓮	Stanislas Aignan Julien	0		VT	
+對照表	483	781	1888	十六畫	曉梅見高去尋	曉梅	高去尋	0		VT	
+對照表	484	781	1888	十六畫	曉通見費孝通	曉通	費孝通	0		VT	
+對照表	485	781	1888	十六畫	曉雲見鄭烈*	曉雲	鄭烈	1		VT	
+對照表	486	781	1888	十六畫	樹人見饒毓泰	樹人	饒毓泰	0		C	PDF 781 頁圖核讀：同 Vision，文字層作「櫚人見饒毓泰」
+對照表	487	781	1888	十六畫	樵峰見俞飛鵬	樵峰	俞飛鵬	0		VT	
+對照表	488	781	1888	十六畫	燕孫見周祖謨	燕孫	周祖謨	0		VT	
+對照表	489	781	1888	十六畫	燕舲見柯昌泗	燕舲	柯昌泗	0		C	PDF 781 頁圖核讀：同 Vision，文字層作「燕鈴見柯昌泗」
+對照表	490	781	1888	十六畫	穆提葉見 de Mortillet	穆提葉	de Mortillet	0		VT	
+對照表	491	781	1888	十六畫	翰怡見劉承幹	翰怡	劉承幹	0		VT	
+對照表	492	781	1888	十六畫	蕓樵見何鍵	蕓樵	何鍵	0		VT	
+對照表	493	781	1888	十六畫	鋼和泰見 Alexander von Staël-Holstein*	鋼和泰	Alexander von Staël-Holstein	1		C	PDF 781 頁圖核讀：Vision 作「鋼和泰見 Alexander von Stael-Holstein*」，文字層作「鋼和泰見AlexandervonStael-Holstein*」
+對照表	494	781	1888	十六畫	錫予見湯用彤*	錫予	湯用彤	1		VT	
+對照表	495	781	1888	十六畫	靜厂、靜安、靜菴見王國維	靜厂、靜安、靜菴	王國維	0		VR	文字層固定誤讀換算後與 Vision 同
+對照表	496	781	1888	十六畫	靜生見范源濂	靜生	范源濂	0		VT	
+對照表	497	781	1888	十六畫	靜修見黎光明*	靜修	黎光明	1		VT	
+對照表	498	781	1888	十七畫	徽音見林徽因	徽音	林徽因	0		VT	
+對照表	499	781	1888	十七畫	戴之見呂公望	戴之	呂公望	0		VT	
+對照表	500	781	1888	十七畫	戴家呼圖克圖見戴季陶*	戴家呼圖克圖	戴季陶	1		VT	
+對照表	501	781	1888	十七畫	戴嘉見 René Descartes	戴嘉	René Descartes	0		C	PDF 781 頁圖核讀：Vision 作「戴嘉見 Rene Descartes」，文字層作「戴嘉見ReneDescartes」
+對照表	502	781	1888	十七畫	擘黃見唐鉞*	擘黃	唐鉞	1		VT	
+對照表	503	781	1888	十七畫	曙青見高魯*	曙青	高魯	1		VT	
+對照表	504	781	1888	十七畫	濟之見李濟*	濟之	李濟	1		VT	
+對照表	505	781	1888	十七畫	濟深見李濟琛	濟深	李濟琛	0		VT	
+對照表	506	782	1889	十七畫	翼鵬見屈萬里	翼鵬	屈萬里	0		VT	
+對照表	507	782	1889	十七畫	膺中見羅庸*	膺中	羅庸	1		VT	
+對照表	508	782	1889	十七畫	膺白見黃郛	膺白	黃郛	0		VT	
+對照表	509	782	1889	十七畫	駿一見吳定良*	駿一	吳定良	1		C	PDF 782 頁圖核讀：Vision 作「駿見吳定良*」，文字層作「駿一見吳定良*」
+對照表	510	782	1889	十七畫	駿人見顏惠慶	駿人	顏惠慶	0		VT	
+對照表	511	782	1889	十七畫	鴻眷見葉企孫*	鴻眷	葉企孫	1		C	PDF 782 頁圖核讀：Vision 作「鴻見葉企孫*」，文字層作「鴻眷見葉企孫*」
+對照表	512	782	1889	十七畫	鴻聲見郭秉文	鴻聲	郭秉文	0		C	PDF 782 頁圖核讀：Vision 作「鴻聲見郭兼文」，文字層作「鴻聲見郭秉文」
+對照表	513	782	1889	十八畫	簡叔見那廉君*	簡叔	那廉君	1		C	PDF 782 頁圖核讀：Vision 作「簡叔那廉君*」，文字層作「簡叔見那廉君*」
+對照表	514	782	1889	十八畫	藏暉見胡適*	藏暉	胡適	1		VT	
+對照表	515	782	1889	十八畫	鎭瀛見白滌洲	鎭瀛	白滌洲	0		C	PDF 782 頁圖核讀：同 Vision，文字層作「鎮瀛見白滌洲」
+對照表	516	782	1889	十八畫	魏特夫見 Karl August Wittfogel	魏特夫	Karl August Wittfogel	0		VT	
+對照表	517	782	1889	十九畫	勷勤見古應芬	勷勤	古應芬	0		C	PDF 782 頁圖核讀：同 Vision，文字層作「【十九畫】勵勤見古應芬」
+對照表	518	782	1889	十九畫	龐萊見 Georges-Étienne Bonnet	龐萊	Georges-Étienne Bonnet	0		C	PDF 782 頁圖核讀：Vision 作「龐萊見 Georges-Etienne Bonnet」，文字層作「龐萊見Georges-EtienneBonnet」
+對照表	519	782	1889	十九畫	羅真人見羅家倫*	羅真人	羅家倫	1		VT	
+對照表	520	782	1889	十九畫	羅素見 Bertrand Arthur William Russell	羅素	Bertrand Arthur William Russell	0		VT	
+對照表	521	782	1889	十九畫	羅傑士見 Cyril Rogers	羅傑士	Cyril Rogers	0		VT	
+對照表	522	782	1889	十九畫	羅斯福、羅總統見 Franklin Delano Roosevelt	羅斯福、羅總統	Franklin Delano Roosevelt	0		C	PDF 782 頁圖核讀：同 Vision，文字層作「羅斯福、羅總統見DelanoRoosevelt」
+對照表	523	782	1889	十九畫	藕舫見竺可楨*	藕舫	竺可楨	1		VT	
+對照表	524	782	1889	十九畫	譚伯萊見 Harold William Vazeille Temperley	譚伯萊	Harold William Vazeille Temperley	0		VT	
+對照表	525	782	1889	十九畫	辭修見陳誠*	辭修	陳誠	1		VT	
+對照表	526	782	1889	二十畫	寶鍔見陳劍脩*	寶鍔	陳劍脩	1		VT	
+對照表	527	782	1889	二十畫	獻廷、獻庭見王顯廷*	獻廷、獻庭	王顯廷	1		C	PDF 782 頁圖核讀：Vision 作「獻廷、獻庭見王顯延*」，文字層作「獻廷、獻庭見王顯廷*」
+對照表	528	782	1889	二十畫	耀祖見賀耀組	耀祖	賀耀組	0		VT	
+對照表	529	782	1889	二十畫	蘅青見石瑛	蘅青	石瑛	0		VT	
+對照表	530	782	1889	二十畫	覺生見居正	覺生	居正	0		VT	
+對照表	531	782	1889	二十畫	覺明見向達*	覺明	向達	1		VT	
+對照表	532	782	1889	二十畫	騮先、騮仙見朱家驊*	騮先、騮仙	朱家驊	1		VT	
+對照表	533	782	1889	一畫	譽虎見葉恭綽*	譽虎	葉恭綽	1		VT	
+對照表	534	782	1889	一畫	鐵翹見歐陽翥	鐵翹	歐陽翥	0		VT	
+對照表	535	782	1889	一畫	顧仁（湘雅醫院外科主任） 見 Phillips Foster Greene	顧仁（湘雅醫院外科主任）	Phillips Foster Greene	0		VT	
+對照表	536	782	1889	一畫	顧臨（中基會董事） 見 Roger Sherman Greene	顧臨（中基會董事）	Roger Sherman Greene	0		VT	
+對照表	537	782	1889	一畫	饒培德見 Charles A. Roberts	饒培德	Charles A. Roberts	0		VT	
+對照表	538	782	1889	一畫	鶴齡見袁希濤	鶴齡	袁希濤	0		VT	
+對照表	539	782	1889	二十二畫	鑄秋見端木愷*	鑄秋	端木愷	1		VT	
+對照表	540	783	1890	十三畫	囒西曼見 Walter Runciman	囒西曼	Walter Runciman	0		C	PDF 783 頁圖核讀：Vision 作「㘚西曼見 Walter Runciman」，文字層作「【二十三畫】曠西曼見WalterRunciman」
+對照表	541	783	1890	二十四畫	讓之見余遜*	讓之	余遜	1		VT	
+對照表	542	783	1890	二十五畫	觀化見劉咸	觀化	劉咸	0		VT	
+對照表	543	783	1890	二十五畫	觀瀾見袁希濤	觀瀾	袁希濤	0		VT	
+對照表	544	783	1890	二十六畫	驥塵見陳鈍*	驥塵	陳鈍	1		C	PDF 783 頁圖核讀：Vision 作「驥麈見陳鈍*」，文字層作「驥塵見陳鈍*」
+對照表	545	783	1890	外文名稱	Andersson 見 Johan Gunnar Andersson	Andersson	Johan Gunnar Andersson	0		VT	
+對照表	546	783	1890	外文名稱	Andrews 見 Roy Chapman Andrews	Andrews	Roy Chapman Andrews	0		VT	
+對照表	547	783	1890	外文名稱	Bergman 見 Folke Bergman	Bergman	Folke Bergman	0		C	PDF 783 頁圖核讀：同 Vision，文字層作「Bergman見FalkeBergman」
+對照表	548	783	1890	外文名稱	Bishop 見 Carl Whiting Bishop*	Bishop	Carl Whiting Bishop	1		VT	
+對照表	549	783	1890	外文名稱	Bob Lim 見林可勝	Bob Lim	林可勝	0		VT	
+對照表	550	783	1890	外文名稱	Buckle 見 Henry Thomas Buckle	Buckle	Henry Thomas Buckle	0		VT	
+對照表	551	783	1890	外文名稱	Bullitt 見 William Christian Bullitt, Jr.	Bullitt	William Christian Bullitt, Jr.	0		C	PDF 783 頁圖核讀：Vision 作「Bullitt 見 William Christian Bullitt,J.」，文字層作「Bullitt見WilliamChristianBullitt,Jr.」
+對照表	552	783	1890	外文名稱	Burwell 見 C.Sidney Burwell*	Burwell	C.Sidney Burwell	1		VT	
+對照表	553	783	1890	外文名稱	C.T. 王見王正廷	C.T. 王	王正廷	0		VT	
+對照表	554	783	1890	外文名稱	Carnap 見 Rudolf Carnap	Carnap	Rudolf Carnap	0		VT	
+對照表	555	783	1890	外文名稱	Carter 見 William Draper Carter*	Carter	William Draper Carter	1		VT	
+對照表	556	783	1890	外文名稱	Chang, Yuin 見張雲	Chang, Yuin	張雲	0		VT	
+對照表	557	783	1890	外文名稱	Cantor 見 Moritz Benedikt Cantor	Cantor	Moritz Benedikt Cantor	0		VT	
+對照表	558	783	1890	外文名稱	Chao,Wan-li 見趙萬里*	Chao,Wan-li	趙萬里	1		VT	
+對照表	559	783	1890	外文名稱	Chao, Y. R.、Chao, Yüan-jên 見趙元任*	Chao, Y. R.、Chao, Yüan-jên	趙元任	1		C	PDF 783 頁圖核讀：Vision 作「Chao, Y.R.、Chao, Yian-jen 見趙元任*」，文字層作「Chao,Y.R.、Chao,Yiian-j鈕見趙元任*」
+對照表	560	783	1890	外文名稱	Cheer, S. N. 見戚壽南*	Cheer, S. N.	戚壽南	1		VT	
+對照表	561	783	1890	外文名稱	Chen, Tung-po 見陳源	Chen, Tung-po	陳源	0		VT	
+對照表	562	783	1890	外文名稱	Chiang, Fu-tsung 見蔣復璁	Chiang, Fu-tsung	蔣復璁	0		C	PDF 783 頁圖核讀：同 Vision，文字層作「Chiang,Fu-tsung見蔣復瓌」
+對照表	563	783	1890	外文名稱	Chiang, Kai-shek 見蔣介石*	Chiang, Kai-shek	蔣介石	1		VT	
+對照表	564	783	1890	外文名稱	Chou,En-lai 見周恩來	Chou,En-lai	周恩來	0		VT	
+對照表	565	783	1890	外文名稱	Chou, Yi Liang 見周一良	Chou, Yi Liang	周一良	0		VT	
+對照表	566	783	1890	外文名稱	Chu,Chia-Hua 見朱家驊*	Chu,Chia-Hua	朱家驊	1		VT	
+對照表	567	783	1890	外文名稱	Chu, Ching-nung 見朱經農*	Chu, Ching-nung	朱經農	1		VT	
+對照表	568	783	1890	外文名稱	David 見 Percival Victor David Ezekiel David	David	Percival Victor David Ezekiel David	0		VT	
+對照表	569	783	1890	外文名稱	David Yule 見俞大維*	David Yule	俞大維	1		VT	
+對照表	570	783	1890	外文名稱	Des.、Desc. 見 René Descartes	Des.、Desc.	René Descartes	0		C	PDF 783 頁圖核讀：Vision 作「Des.、Desc. 見 Rene Descartes」，文字層作「Des.、Desc.見ReneDescartes」
+對照表	571	783	1890	外文名稱	Devaux 見 Jean G.Devaux*	Devaux	Jean G.Devaux	1		VT	
+對照表	572	784	1891	外文名稱	Donald 見 William Henry Donald	Donald	William Henry Donald	0		VT	
+對照表	573	784	1891	外文名稱	Dora 見俞大綵*	Dora	俞大綵	1		VT	
+對照表	574	784	1891	外文名稱	Dr. Chen 見陳維城	Dr. Chen	陳維城	0		VT	
+對照表	575	784	1891	外文名稱	Eumorfopoulos 見 George Aristides Eumorfopoulos	Eumorfopoulos	George Aristides Eumorfopoulos	0		VT	
+對照表	576	784	1891	外文名稱	Fairbank 見 John King Fairbank	Fairbank	John King Fairbank	0		VT	
+對照表	577	784	1891	外文名稱	Freud 見 Sigmund Freud	Freud	Sigmund Freud	0		VT	
+對照表	578	784	1891	外文名稱	General、Generalissimo 見蔣介石*	General、Generalissimo	蔣介石	1		C	PDF 784 頁圖核讀：同 Vision，文字層作「General、Generahss1mo蔣介石*」
+對照表	579	784	1891	外文名稱	Goodrich 見 Luther Carrington Goodrich	Goodrich	Luther Carrington Goodrich	0		VT	
+對照表	580	784	1891	外文名稱	Greene（中基會董事） 見 Roger Sherman Greene	Greene（中基會董事）	Roger Sherman Greene	0		C	PDF 784 頁圖核讀：同 Vision，文字層作「Greene(中基會董事）RogerShermanGreene」
+對照表	581	784	1891	外文名稱	Greene（湘雅醫院外科主任） 見 Phillips Foster Greene	Greene（湘雅醫院外科主任）	Phillips Foster Greene	0		C	PDF 784 頁圖核讀：同 Vision，文字層作「Greene(湘雅醫院外科主任）見PhillipsFosterGreene」
+對照表	582	784	1891	外文名稱	Gunn 見 Selskar Michael Gunn	Gunn	Selskar Michael Gunn	0		C	PDF 784 頁圖核讀：Vision 作「Gun 見 Selskar Michael Gunn」，文字層作「Gunn見SelskarMichaelGunn」
+對照表	583	784	1891	外文名稱	Hackin 見 Joseph Hackin	Hackin	Joseph Hackin	0		VT	
+對照表	584	784	1891	外文名稱	Han, Li Wu 見杭立武*	Han, Li Wu	杭立武	1		VT	
+對照表	585	784	1891	外文名稱	Harkness 見 Ruth Elizabeth Harkness	Harkness	Ruth Elizabeth Harkness	0		VT	
+對照表	586	784	1891	外文名稱	Harris 見 Zellig Sabbetai Harris*	Harris	Zellig Sabbetai Harris	1		VT	
+對照表	587	784	1891	外文名稱	Hashikawa, Tokio 見橋川時雄	Hashikawa, Tokio	橋川時雄	0		VT	
+對照表	588	784	1891	外文名稱	Hayden 見 Philip M.Hayden*	Hayden	Philip M.Hayden	1		VT	
+對照表	589	784	1891	外文名稱	Hedin 見 Sven Anders Hedin*	Hedin	Sven Anders Hedin	1		VT	
+對照表	590	784	1891	外文名稱	Hicks 見 George Dawes Hicks	Hicks	George Dawes Hicks	0		VT	
+對照表	591	784	1891	外文名稱	His Royal Highness Crown Prince of Sweden 見 Gustaf VIAdolf of Sweden*	His Royal Highness Crown Prince of Sweden	Gustaf VIAdolf of Sweden	1		VT	
+對照表	592	784	1891	外文名稱	Ho, S.Y. 見何思源*	Ho, S.Y.	何思源	1		VT	
+對照表	593	784	1891	外文名稱	Hobhouse 見 Leonard Trelawny Hobhouse	Hobhouse	Leonard Trelawny Hobhouse	0		VT	
+對照表	594	784	1891	外文名稱	Hsiao, Lun Hui 見蕭綸徽*	Hsiao, Lun Hui	蕭綸徽	1		VT	
+對照表	595	784	1891	外文名稱	Hsü, Shen-yü 見徐鴻寶*	Hsü, Shen-yü	徐鴻寶	1		C	PDF 784 頁圖核讀：Vision 作「Hsii,Shen-yti 見徐鴻寶*」，文字層作「Hsu,Shen-yil見徐鴻寶*」
+對照表	596	784	1891	外文名稱	Huang, Ts’ui-po 見黃淬伯*	Huang, Ts’ui-po	黃淬伯	1		C	PDF 784 頁圖核讀：Vision 作「Huang, Ts'ui-po 見黃淬伯*」，文字層作「Huang,Ts'ui-po見黃淬伯*」
+對照表	597	784	1891	外文名稱	Hughes 見 Ernest Richard Hughes*	Hughes	Ernest Richard Hughes	1		VT	
+對照表	598	784	1891	外文名稱	Hull 見 Cordell Hull	Hull	Cordell Hull	0		VT	
+對照表	599	784	1891	外文名稱	Iris 見趙如蘭	Iris	趙如蘭	0		VT	
+對照表	600	784	1891	外文名稱	Jackie、Jacky 見傅仁軌*	Jackie、Jacky	傅仁軌	1		VT	
+對照表	601	784	1891	外文名稱	Johnson 見 Nelson Trusler Johnson	Johnson	Nelson Trusler Johnson	0		VT	
+對照表	602	784	1891	外文名稱	Katre 見 Sumitra Mangesh Katre	Katre	Sumitra Mangesh Katre	0		VT	
+對照表	603	784	1891	外文名稱	Konow 見 Sten Konow	Konow	Sten Konow	0		VT	
+對照表	604	784	1891	外文名稱	Kwok, K.K. 見郭錦坤	Kwok, K.K.	郭錦坤	0		VT	
+對照表	605	784	1891	外文名稱	Laufer 見 Berthold Laufer	Laufer	Berthold Laufer	0		VT	
+對照表	606	785	1892	外文名稱	Leib.、Leibn.、Leibnitz 見 Gottfried Wilhelm Leibniz	Leib.、Leibn.、Leibnitz	Gottfried Wilhelm Leibniz	0		C	PDF 785 頁圖核讀：同 Vision，文字層作「Leib.、Leibn.、LeibnitzGottfriedWilhelmLeibniz」
+對照表	607	785	1892	外文名稱	Lensay、Lensey 見趙來思	Lensay、Lensey	趙來思	0		VT	
+對照表	608	785	1892	外文名稱	Lessing 見 Ferdinand Diederich Lessing	Lessing	Ferdinand Diederich Lessing	0		VT	
+對照表	609	785	1892	外文名稱	Li, Chi 見李濟*	Li, Chi	李濟	1		VT	
+對照表	610	785	1892	外文名稱	Li, K.C. 見李國欽	Li, K.C.	李國欽	0		VT	
+對照表	611	785	1892	外文名稱	Li, Shu-Hua 見李書華*	Li, Shu-Hua	李書華	1		VT	
+對照表	612	785	1892	外文名稱	Li,Tien-yi 見李田意*	Li,Tien-yi	李田意	1		VT	
+對照表	613	785	1892	外文名稱	Li,Wei-han 見李維漢	Li,Wei-han	李維漢	0		VT	
+對照表	614	785	1892	外文名稱	Liang, Ingwen 見梁穎文*	Liang, Ingwen	梁穎文	1		C	PDF 785 頁圖核讀：Vision 作「Liang, Ingwen 見梁穎女*」，文字層作「Liang,Ingwen見梁穎文*」
+對照表	615	785	1892	外文名稱	Lim, Robert Kho-Seng 見林可勝	Lim, Robert Kho-Seng	林可勝	0		C	PDF 785 頁圖核讀：同 Vision，文字層作「Lim,RobertKho-Seng可勝」
+對照表	616	785	1892	外文名稱	Lin, Yutang 見林語堂	Lin, Yutang	林語堂	0		VT	
+對照表	617	785	1892	外文名稱	Litvinoff 見 Maxim Maximovich Litvinoff	Litvinoff	Maxim Maximovich Litvinoff	0		VT	
+對照表	618	785	1892	外文名稱	Liu,Fu 見劉復*	Liu,Fu	劉復	1		VT	
+對照表	619	785	1892	外文名稱	Liu,J. Heng 見劉瑞恆	Liu,J. Heng	劉瑞恆	0		VT	
+對照表	620	785	1892	外文名稱	Liu, Tsi-hsiao、Liu, Tsih-hsiao 見劉次簫*	Liu, Tsi-hsiao、Liu, Tsih-hsiao	劉次簫	1		VT	
+對照表	621	785	1892	外文名稱	Lo, Ch’ang-p’ei 見羅常培*	Lo, Ch’ang-p’ei	羅常培	1		C	PDF 785 頁圖核讀：Vision 作「Lo, Ch'ang-p'ei 見羅常培*」，文字層作「Lo,Ch'ang-p'ei見羅常培*」
+對照表	622	785	1892	外文名稱	Lo, Roosevelt K.L. 見羅家倫*	Lo, Roosevelt K.L.	羅家倫	1		VT	
+對照表	623	785	1892	外文名稱	Loucks 見 Harold H. Loucks	Loucks	Harold H. Loucks	0		VT	
+對照表	624	785	1892	外文名稱	Luce 見 Henry Robinson Luce	Luce	Henry Robinson Luce	0		VT	
+對照表	625	785	1892	外文名稱	Ma, Heng 見馬衡*	Ma, Heng	馬衡	1		VT	
+對照表	626	785	1892	外文名稱	Madame Chiang Kai-shek 見蔣宋美齡	Madame Chiang Kai-shek	蔣宋美齡	0		VT	
+對照表	627	785	1892	外文名稱	Madame Sun Yat-sen 見宋慶齡*	Madame Sun Yat-sen	宋慶齡	1		C	PDF 785 頁圖核讀：Vision 作「Madame Sun Yat-sen 見宋慶」，文字層作「MadameSunYat-sen見宋慶」
+對照表	628	785	1892	外文名稱	Malinowski 見 Bronisław Kasper Malinowski	Malinowski	Bronisław Kasper Malinowski	0		C	PDF 785 頁圖核讀：Vision 作「Malinowski 見 Bronistaw Kasper Malinowski」，文字層作「Malinowski見BronislawKasperMalinowski」
+對照表	629	785	1892	外文名稱	Mao, Tse-tung 見毛澤東	Mao, Tse-tung	毛澤東	0		VT	
+對照表	630	785	1892	外文名稱	Margoulies 見 George Margoulies	Margoulies	George Margoulies	0		VT	
+對照表	631	785	1892	外文名稱	Maurer 見 Herrymon Maurer*	Maurer	Herrymon Maurer	1		VT	
+對照表	632	785	1892	外文名稱	McDougall 見 William McDougall	McDougall	William McDougall	0		VT	
+對照表	633	785	1892	外文名稱	Mikami, Yoshio 見三上義夫	Mikami, Yoshio	三上義夫	0		VT	
+對照表	634	785	1892	外文名稱	Morant 見 Geoffrey Mackay Morant	Morant	Geoffrey Mackay Morant	0		VT	
+對照表	635	785	1892	外文名稱	Mr. Fyre 見陳布雷*	Mr. Fyre	陳布雷	1		VT	
+對照表	636	785	1892	外文名稱	Müller 見 Friedrich W. K. Müller	Müller	Friedrich W. K. Müller	0		C	PDF 785 頁圖核讀：Vision 作「Miller 見 Friedrich W.K.Miiller」，文字層作「Muller見FriedrichW.K.Muller」
+對照表	637	785	1892	外文名稱	Needham 見 Joseph Terence Montgomery Needham*	Needham	Joseph Terence Montgomery Needham	1		VT	
+對照表	638	785	1892	外文名稱	Noulens 見 Hilaire Noulens	Noulens	Hilaire Noulens	0		VT	
+對照表	639	785	1892	外文名稱	Nova 見趙新那	Nova	趙新那	0		C	PDF 785 頁圖核讀：Vision 作「Nova 見趙新邢」，文字層作「Nova見趙新那」
+對照表	640	785	1892	外文名稱	Peck 見 Willys Ruggles Peck*	Peck	Willys Ruggles Peck	1		VT	
+對照表	641	785	1892	外文名稱	Pelliot 見 Paul Pelliot*	Pelliot	Paul Pelliot	1		VT	
+對照表	642	785	1892	外文名稱	Plum No. 5 見李煜瀛*	Plum No. 5	李煜瀛	1		VT	
+對照表	643	786	1893	外文名稱	Quetelete 見 Lambert Adolphe Jacques Quetelet	Quetelete	Lambert Adolphe Jacques Quetelet	0		C	PDF 786 頁圖核讀：Vision 作「Quetelete 見 Lambert Adolphe Jacques Quctelet」，文字層作「Quetelete見LambertAdolpheJacquesQuetelet」
+對照表	644	786	1893	外文名稱	Robertson 見 Charles A.Roberts	Robertson	Charles A.Roberts	0		VT	
+對照表	645	786	1893	外文名稱	Roosevelt 見羅家倫*	Roosevelt	羅家倫	1		VT	
+對照表	646	786	1893	外文名稱	Roosevelt 見 Franklin Delano Roosevelt	Roosevelt	Franklin Delano Roosevelt	0		C	PDF 786 頁圖核讀：同 Vision，文字層作「Roosevelt見,FranklinDelanoRoosevelt」
+對照表	647	786	1893	外文名稱	Rosenberg 見 Mary S.Rosenberg*	Rosenberg	Mary S.Rosenberg	1		VT	
+對照表	648	786	1893	外文名稱	Russell 見 Bertrand Arthur William Russell	Russell	Bertrand Arthur William Russell	0		VT	
+對照表	649	786	1893	外文名稱	Shen, Chung-Chang 見沈仲章	Shen, Chung-Chang	沈仲章	0		VT	
+對照表	650	786	1893	外文名稱	Shirokogoroff 見 Sergei Mikhailovich Shirokogoroff*	Shirokogoroff	Sergei Mikhailovich Shirokogoroff	1		VT	
+對照表	651	786	1893	外文名稱	Sloss 見 Duncan Sloss	Sloss	Duncan Sloss	0		VT	
+對照表	652	786	1893	外文名稱	Spearman 見 Charles Edward Spearman	Spearman	Charles Edward Spearman	0		VT	
+對照表	653	786	1893	外文名稱	Staël-Holstein 見 Alexander von Staël-Holstein*	Staël-Holstein	Alexander von Staël-Holstein	1		C	PDF 786 頁圖核讀：Vision 作「Stael-Holstein 見 Alexander von Stael-Holstein*」，文字層作「Stael-Holstein見AlexandervonStael-Holstein*」
+對照表	654	786	1893	外文名稱	Stalin 見 Joseph Vissarionovich Stalin	Stalin	Joseph Vissarionovich Stalin	0		VT	
+對照表	655	786	1893	外文名稱	Stevenson 見 Paul Huston Stevenson	Stevenson	Paul Huston Stevenson	0		VT	
+對照表	656	786	1893	外文名稱	T. F. 見蔣廷黻*	T. F.	蔣廷黻	1		C	PDF 786 頁圖核讀：Vision 作「T. F. 見蔣延黻*」，文字層作「T.F.見蔣廷黻*」
+對照表	657	786	1893	外文名稱	Ting,Shan 見丁山*	Ting,Shan	丁山	1		VT	
+對照表	658	786	1893	外文名稱	Ting, V. K. 見丁文江*	Ting, V. K.	丁文江	1		C	PDF 786 頁圖核讀：Vision 作「Ting,V. K. 見丁女江*」，文字層作「Ting,VK.見丁文江*」
+對照表	659	786	1893	外文名稱	Trautmann 見 Oskar Paul Trautmann	Trautmann	Oskar Paul Trautmann	0		VT	
+對照表	660	786	1893	外文名稱	Tsai, Yuan-Pei 見蔡元培*	Tsai, Yuan-Pei	蔡元培	1		VT	
+對照表	661	786	1893	外文名稱	Tsiang, T. F. 見蔣廷黻*	Tsiang, T. F.	蔣廷黻	1		C	PDF 786 頁圖核讀：Vision 作「Tsiang, T. F. 見蔣延黻*」，文字層作「Tsiang,T.F.見蔣廷黻*」
+對照表	662	786	1893	外文名稱	Verry 見 Lawrence I.Verry*	Verry	Lawrence I.Verry	1		VT	
+對照表	663	786	1893	外文名稱	Wang,Chen-tao 見王振鐸	Wang,Chen-tao	王振鐸	0		VT	
+對照表	664	786	1893	外文名稱	Wang, Ching-ju 見王靜如*	Wang, Ching-ju	王靜如	1		C	PDF 786 頁圖核讀：Vision 作「Wang, Ching-ju. 見王静如*」，文字層作「Wang,Ching-ju見王靜如*」
+對照表	665	786	1893	外文名稱	Wang, Shih Chieh 見王世杰*	Wang, Shih Chieh	王世杰	1		VT	
+對照表	666	786	1893	外文名稱	Wang, Wei-Chêng 見王維誠	Wang, Wei-Chêng	王維誠	0		C	PDF 786 頁圖核讀：Vision 作「Wang, Wei-Cheng 見王維誠」，文字層作「Wang,Wei-Cheng見王維誠」
+對照表	667	786	1893	外文名稱	Wang,Zo-fei 見王若飛	Wang,Zo-fei	王若飛	0		VT	
+對照表	668	786	1893	外文名稱	Wittfogel 見 Karl August Wittfogel	Wittfogel	Karl August Wittfogel	0		VT	
+對照表	669	786	1893	外文名稱	Wittgenstein 見 Ludwig Josef Johann Wittgenstein	Wittgenstein	Ludwig Josef Johann Wittgenstein	0		VT	
+對照表	670	786	1893	外文名稱	Wong, Yue Kei 見黃汝琪*	Wong, Yue Kei	黃汝琪	1		C	PDF 786 頁圖核讀：Vision 作「Wong, Yue Kei 見黄汝琪*」，文字層作「Wong,YueKei見黃汝琪*」
+對照表	671	786	1893	外文名稱	Woo, T.L. 見吳定良*	Woo, T.L.	吳定良	1		VT	
+對照表	672	786	1893	外文名稱	Woolley 見 Charles Leonard Woolley	Woolley	Charles Leonard Woolley	0		C	PDF 786 頁圖核讀：Vision 作「Woolley 見 Charles Lconard Woolley」，文字層作「Woolley見CharlesLeonardWoolley」
+對照表	673	786	1893	外文名稱	Wu,Ginding 、Wu, Ging-ding 見吳金鼎*	Wu,Ginding、Wu, Ging-ding	吳金鼎	1		VT	
+對照表	674	786	1893	外文名稱	Wu, T.L. 見吳定良*	Wu, T.L.	吳定良	1		VT	
+對照表	675	786	1893	外文名稱	Yang,C. 見楊銓*	Yang,C.	楊銓	1		VT	
+對照表	676	786	1893	外文名稱	Yang, H. K. 見楊西崑	Yang, H. K.	楊西崑	0		VT	
+對照表	677	786	1893	外文名稱	Yao, Chia-chi 見姚家積	Yao, Chia-chi	姚家積	0		VT	
+對照表	678	787	1894	外文名稱	Yu, Daw-chyuan、Yü, Tao-chüan 見于道泉*	Yu, Daw-chyuan、Yü, Tao-chüan	于道泉	1		C	PDF 787 頁圖核讀：Vision 作「Yu,Daw-chyuan、Yii, Tao-chian 見于道泉*」，文字層作「Yu,Daw-chyuan、Yu,Tao-chuan」
+對照表	679	787	1894	外文名稱	Yu, Ta-kang 見俞大綱*	Yu, Ta-kang	俞大綱	1		C	PDF 787 頁圖核讀：同 Vision，文字層作「Yu,Ta-kang」
+對照表	680	787	1894	外文名稱	Yuan, Fu-li 見袁復禮*	Yuan, Fu-li	袁復禮	1		C	PDF 787 頁圖核讀：同 Vision，文字層作「Yuan,Fu-li」
+對照表	681	787	1894	外文名稱	Yuan, T. L. 見袁同禮*	Yuan, T. L.	袁同禮	1		C	PDF 787 頁圖核讀：同 Vision，文字層作「Yuan,T.L.」
+對照表	682	787	1894	外文名稱	Yung, K.、Yung, Keng 見容庚*	Yung, K.、Yung, Keng	容庚	1		C	PDF 787 頁圖核讀：同 Vision，文字層作「Yung,K.、Yung,Keng」
+對照表	683	787	1894	外文名稱	Yung, Y. 見容媛	Yung, Y.	容媛	0		C	PDF 787 頁圖核讀：同 Vision，文字層作「Yung,Y見于道泉*見俞大綱*見袁復禮*見袁同禮*見容庚*見容媛」
+索引	1	788	1895	二畫	丁山				74,95,209,225,226,233,683	VT	
+索引	2	788	1895	二畫	丁文江				347,418,422,435,452,459,479,481,485	VT	
+索引	3	788	1895	二畫	丁文淵				1048	VT	
+索引	4	788	1895	二畫	丁燮林				291,347,505,612,614,626	C	PDF 788 頁圖核讀：同 Vision，文字層作「丁燮林291,347,505,612,614626」
+索引	5	788	1895	三畫	于右任				877,972	VT	
+索引	6	788	1895	三畫	于明洲				674	VT	
+索引	7	788	1895	三畫	于道泉				318,515,527,567,570,573,582,1062	C	PDF 788 頁圖核讀：同 Vision，文字層作「于道泉31s,515,521,567,570,573,582,1062」
+索引	8	788	1895	三畫	于道原				566	C	PDF 788 頁圖核讀：Vision 作「于道原 1566」，文字層作「于道原566」
+索引	9	788	1895	三畫	《大公報》記者				115	VT	
+索引	10	788	1895	三畫	大學院				30,31,33	VT	
+索引	11	788	1895	四畫	中山大學文史科同學				26	VT	
+索引	12	788	1895	四畫	《中央日報》編輯				1174	VT	
+索引	13	788	1895	四畫	中央研究院				35,655,1025	C	PDF 788 頁圖核讀：同 Vision，文字層作「中央硏究院35,655,1025」
+索引	14	788	1895	四畫	中央研究院社會科學研究所				332	C	PDF 788 頁圖核讀：同 Vision，文字層作「中央研究院社會科學硏究所332」
+索引	15	788	1895	四畫	中央研究院評議會				965	C	PDF 788 頁圖核讀：同 Vision，文字層作「中央硏究院評議會965」
+索引	16	788	1895	四畫	中央研究院總辦事處				468,937,1040,1170,1281	C	PDF 788 頁圖核讀：同 Vision，文字層作「中央硏究院總辦事處468,937,1040,1170,1281」
+索引	17	788	1895	四畫	中央研究院總辦事處文書處				289,691	C	PDF 788 頁圖核讀：同 Vision，文字層作「中央硏究院總辦事處文書處289,691」
+索引	18	788	1895	四畫	中央研究院總辦事處會計處				268	VT	
+索引	19	788	1895	四畫	中央博物院				502,539,1003,1005,1242,1255,1256	VT	
+索引	20	788	1895	四畫	中英庚款董事會				642,655,732,775,828,848,854	VT	
+索引	21	788	1895	四畫	中國國貨銀行（南京）				521	VT	
+索引	22	788	1895	四畫	中國銀行駐紐辦事處				1273	VT	
+索引	23	788	1895	四畫	中華教育文化基金董事會				823,927,928	VT	
+索引	24	788	1895	四畫	孔令燦				991	VT	
+索引	25	788	1895	四畫	方石珊				437	VT	
+索引	26	788	1895	四畫	方策				324	VT	
+索引	27	788	1895	四畫	王文俊				1192	VT	
+索引	28	788	1895	四畫	王世杰				395,405,443,494,498,581,671,998,1006,1007,1013,1015,1237	VT	
+索引	29	789	1896	四畫	王玉璋				867	VT	
+索引	30	789	1896	四畫	王卓然				211,674	VT	
+索引	31	789	1896	四畫	王育伊				808	VT	
+索引	32	789	1896	四畫	王近信				220,674	VT	
+索引	33	789	1896	四畫	王星拱				508	VT	
+索引	34	789	1896	四畫	王重民				590	VT	
+索引	35	789	1896	四畫	王家楨				674	VT	
+索引	36	789	1896	四畫	王紘先				118	VT	
+索引	37	789	1896	四畫	王崇武				1044	VT	
+索引	38	789	1896	四畫	王造時				674	VT	
+索引	39	789	1896	四畫	王雲五				204,453,486,522,535,557,598,633,657,658,686,687,763,782,786,861,886,931,952,978,980	VT	
+索引	40	789	1896	四畫	王敬禮				94,139,194,248,258,260,269,324,489,490,523,667,668,864,869,872,879,907,916,939,964,1012,1014,1019	C	PDF 789 頁圖核讀：同 Vision，文字層作「王敬禮94,139,194,248,258,260,269,324,489,490,523,667,668,864,869,872,879,907,916,939,964,1014,1019」
+索引	41	789	1896	四畫	王葆真				674	VT	
+索引	42	789	1896	四畫	王德芳				1236	VT	
+索引	43	789	1896	四畫	王徵				621	VT	
+索引	44	789	1896	四畫	王賡				819,820	VT	
+索引	45	789	1896	四畫	王璡				291	VT	
+索引	46	789	1896	四畫	王靜如				180,308,440,532	VT	
+索引	47	789	1896	四畫	王獻唐				617	VT	
+索引	48	789	1896	四畫	王顯廷				489,523	C	PDF 789 頁圖核讀：Vision 作「王顯延 489, 523」，文字層作「王顯廷489,523」
+索引	49	789	1896	五畫	北平圖書館				295,1076	VT	
+索引	50	789	1896	五畫	北平圖書館委員會				823	VT	
+索引	51	789	1896	五畫	北京大學				132	VT	
+索引	52	789	1896	五畫	史久莊				1161	VT	
+索引	53	789	1896	五畫	史語所同仁				189,1212	VT	
+索引	54	789	1896	五畫	《史學雜志》編輯				134	VT	
+索引	55	789	1896	五畫	左舜生				674	VT	
+索引	56	789	1896	五畫	石璋如				809,810,811,812,813,814,815,817,818	VT	
+索引	57	789	1896	五畫	立法院法制委員會				1025	VT	
+索引	58	789	1896	六畫	任嗣達				1245	VT	
+索引	59	789	1896	六畫	任鴻雋				509,689,692,699,700,701,702,706,707,708,709,715,717,721,725,731,753,822	C	PDF 789 頁圖核讀：同 Vision，文字層作「任鴻雋509,689,692,699,1012,700,701,702,706,707,708,709,715,717,721,725,731,753,822」
+索引	60	789	1896	六畫	向達				690,839,865,972,1055,1056	VT	
+索引	61	789	1896	六畫	朱之洪				674	VT	
+索引	62	789	1896	六畫	朱希祖				173,175,176,177,452,504	VT	
+索引	63	789	1896	六畫	朱恆璧				913,921	VT	
+索引	64	790	1897	六畫	朱家驊				27,95,277,342,452,494,511,524,551,564,577,608,622,624,634,635,639,644,652,655,656,661,662,665,666,681,718,748,754,759,760,766,768,770,772,776,780,787,789,792,793,795,796,797,798,801,802,805,811,821,824,836,840,841,843,844,845,849,851,853,855,856,858,863,876,878,879,881,883,890,894,895,897,898,900,912,915,916,917,924,925,926,932,940,943,944,949,951,954,966,969,982,983,988,997,1003,1005,1010,1018,1021,1023,1024,1033,1040,1043,1092,1095,1097,1114,1129,1138,1140,1141,1143,1144,1146,1149,1159,1160,1214,1223,1225,1238,1267,1275,1282,1286	C	PDF 790 頁圖核讀：同 Vision，文字層作「朱家驊27,95,277,342,452,494,511,524,551,564,577,608,622,624,634,635,639,644,652,655,656,661,662,665,666,681,718,748,754,759,760,766,768,770,772,776,780,787,789,792,793,795,796,797,798,801,802,805,811,821,824,836,840,841,843,844,845,849,851,853,855,856,858,863,876,878,879,881,883,890,894,895,897,898,900,912,915,916,917,924,925,926,932,940,943,944,949,951,954,966,969,982,983,988,997,1003,1005,1010,1018,1021,1023,1024,1033,1040,1043,1092,1095,1097,1114,1129,1138,1140,1141,1143,1144,1146,1149,1159,1160,1214,1223,1225,1238,1267,127'5,1282,1286」
+索引	65	790	1897	六畫	朱偰				1068	C	PDF 790 頁圖核讀：同 Vision，文字層作「朱楔1068」
+索引	66	790	1897	六畫	朱經農				1114	VT	
+索引	67	790	1897	六畫	朱蕙				574	VT	
+索引	68	790	1897	六畫	竹垚生				888	C	PDF 790 頁圖核讀：同 Vision，文字層作「竹茸生888」
+索引	69	790	1897	六畫	西北科學考察團理事				781	VT	
+索引	70	790	1897	七畫	何思源				11,15,17,18,220,250,587,1090	C	PDF 790 頁圖核讀：同 Vision，文字層作「何思源几15,17,18,220,250,587,1090」
+索引	71	790	1897	七畫	何廉				791	VT	
+索引	72	790	1897	七畫	何聯奎				746	VT	
+索引	73	790	1897	七畫	余又蓀				1091,1171,1175,1176,1179,1181,1183,1185,1191,1195,1281	C	PDF 790 頁圖核讀：Vision 作「余叉蓀 1091, 1171, 1175, 1176, 1179, 1181, 1183, 1185, 1191, 1195, 1281」，文字層作「余又蓀1091,1171,1175,1176,1179,1181,1183,1185,1191,1195,1281」
+索引	74	790	1897	七畫	余井塘				806	VT	
+索引	75	790	1897	七畫	余永梁				73,576	VT	
+索引	76	790	1897	七畫	余青松				822	VT	
+索引	77	790	1897	七畫	余家菊				674	VT	
+索引	78	790	1897	七畫	余遜				526,685,1157,1215,1263	VT	
+索引	79	790	1897	七畫	吳文藻				492	VT	
+索引	80	790	1897	七畫	吳定良				282,332,348,452,630,1033	VT	
+索引	81	790	1897	七畫	吳金鼎				450,1042	VT	
+索引	82	790	1897	七畫	吳晗				774,990	VT	
+索引	83	790	1897	七畫	吳景超				436,920,923,961,1123	VT	
+索引	84	790	1897	七畫	吳敬恆				272	VT	
+索引	85	790	1897	七畫	吳緒華				674	VT	
+索引	86	791	1898	七畫	吳學周				822	VT	
+索引	87	791	1898	七畫	吳豐培				396,397,398	VT	
+索引	88	791	1898	七畫	吳巍				301,720	VT	
+索引	89	791	1898	七畫	吳鐵城				1188	VT	
+索引	90	791	1898	七畫	宋子良				679	VT	
+索引	91	791	1898	七畫	宋景蒸				1080	VT	
+索引	92	791	1898	七畫	宋慶齡				246,247	VT	
+索引	93	791	1898	七畫	岑仲勉				588,589,591,604,609,688,1098,1110,1111,1248	VT	
+索引	94	791	1898	七畫	岑有常				1265	VT	
+索引	95	791	1898	七畫	李方桂				136,172,189,227,289,305,373,434,452,811,822,977,1026,1028,1040,1050	C	PDF 791 頁圖核讀：同 Vision，文字層作「李方桂136,172,189,227,289,305,373,434,811,822,977,1026,1040,1050」
+索引	96	791	1898	七畫	李四光				347,386,749,884	VT	
+索引	97	791	1898	七畫	李永年				607	VT	
+索引	98	791	1898	七畫	李田意				1270,1271	VT	
+索引	99	791	1898	七畫	李光濤				517,529	VT	
+索引	100	791	1898	七畫	李安宅				1063	VT	
+索引	101	791	1898	七畫	李西平				831	VT	
+索引	102	791	1898	七畫	李孝定				1171	VT	
+索引	103	791	1898	七畫	李宗仁				1280	VT	
+索引	104	791	1898	七畫	李宗侗				1276	VT	
+索引	105	791	1898	七畫	李春昱				967	VT	
+索引	106	791	1898	七畫	李晉華				605	C	PDF 791 頁圖核讀：同 Vision，文字層作「不子字曰一華605」
+索引	107	791	1898	七畫	李書華				1112	VT	
+索引	108	791	1898	七畫	李惟果				1223,1257	VT	
+索引	109	791	1898	七畫	李敬齋				478	VT	
+索引	110	791	1898	七畫	李滂				114	C	PDF 791 頁圖核讀：同 Vision，文字層作「李滂m」
+索引	111	791	1898	七畫	李煜瀛				27	VT	
+索引	112	791	1898	七畫	李蔭光				193	VT	
+索引	113	791	1898	七畫	李澤彰				445,506,633,657,658,686,687,765,777,861	VT	
+索引	114	791	1898	七畫	李濟				101,103,104,105,131,134,156,166,168,174,179,187,220,222,223,224,227,228,231,239,243,246,247,270,275,289,294,298,300,302,303,304,305,307,309,310,311,313,314,315,316,317,320,321,325,326,327,335,336,337,338,339,340,341,342,343,344,345,346,347,349,350,351,352,353,354,355,356,357,358,359,360,361,363,364,365,366,367,368,369,370,371,372,373,374,375,376,377,378,379,380,381,382,383,384,385,387,388,389,390,391,392,393,394,399,402,404,409,412,413,415,417,418,422,433,435,441,442,443,444,446,447,448,449,451,452,455,456,458,460,461,462,463,464,465,466,467,469,470,471,472,473,474,475,476,477,479,481,482,483,484,488,489,490,501,536,542,585,628,629,630,631,632,643,648,653,663,664,673,676,677,696,699,703,705,706,710,712,713,714,716,719,722,724,725,728,816,860,877,887,892,909,925,929,934,935,972,1001,1002,1004,1030,1091,1166,1191,1225	C	PDF 791 頁圖核讀：Vision 作「李濟 101, 103, 104, 105, 131, 134, 156, 166, 168, 174, 179, 187, 220, 222, 223, 224, 227, 228, 231, 239, 243, 246, 247, 270, 275, 289, 294, 298, 300, 302, 303, 304, 305, 307, 309, 310, 311, 313, 314, 315, 316, 317, 320, 321, 325, 326, 327, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 349, 350, 351, 352, 353, 354, 355, 356, 357;358, 359, 360, 361, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 387, 388, 389, 390, 391, 392, 393, 394, 399, 402, 404, , 409, 412, 413, 415, 417, 418, 422, 433, 435, 441, 442, 443, 444, 446, 447, 448, 449, 451, 452, 455, 456, 458, 460, 461, 462, 463, 464, 465, 466, 467, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 481, 482, 483, 484, 488, 489, 490, 501, 536, 542, 585, 628, 629, 630, 631, 632, 643, 648, 653, 663, 664, 673, 676, 677, 696, 699, 703, 705, 706, 710, 712, 713, 714, 716, 719, 722, 724, 725, 728, 816, 860, 877, 887, 892, 909, 925, 929, 934, 935, 972, 1001, 1002, 1004, 1030, 1091, 1166, 1191, 1225」，文字層作「李濟101,103,104,105,131,134,156,166,168,174,179,187,220,222,223,224,227,228,231,239,243,246,247,452,270,275,289,294,298,300,1028,302,303,304,305,307,309,310,311,313,314,315,316,317,320,321,325,326,327,335,336,337,338,339,340,341,342,343,344,345,346,347,349,350,351,352,353,354,355,356,357;358,359,360,361,363,364,365,366,367,368,369,370,371,372,373,374,375,376,377,378,379,380,381,382,383,384,385,387,388,389,390,391,392,393,394,399,402,404,」
+索引	115	792	1899	七畫	李權				1016,1017	VT	
+索引	116	792	1899	七畫	杜秀升				674	VT	
+索引	117	792	1899	七畫	杜聰明				1277	VT	
+索引	118	792	1899	七畫	沈兼士				99	VT	
+索引	119	792	1899	七畫	沈剛伯				1276	VT	
+索引	120	792	1899	七畫	沈鵬飛				91,92,95,135	VT	
+索引	121	792	1899	七畫	汪彥斌				193	VT	
+索引	122	792	1899	七畫	汪詒蓀				508	VT	
+索引	123	792	1899	七畫	汪敬熙				489,749	VT	
+索引	124	792	1899	七畫	汪精衛				191,405,613,615,641,729	C	PDF 792 頁圖核讀：同 Vision，文字層作「汪精衛191,405,613,615,441,641,729」
+索引	125	792	1899	七畫	谷霽光				830	VT	
+索引	126	792	1899	七畫	辛樹幟				93,95,96,342,452,909	VT	
+索引	127	792	1899	七畫	那廉君				785,800,1104,1113,1247,1262	VT	
+索引	128	792	1899	八畫	周大文				236	VT	
+索引	129	792	1899	八畫	周大訓				930	VT	
+索引	130	792	1899	八畫	周士觀				674	VT	
+索引	131	792	1899	八畫	周仁				291,347,626,822	VT	
+索引	132	792	1899	八畫	周作人				1178	VT	
+索引	133	792	1899	八畫	周炳琳				186,244,496,554,555,1123,1217	C	PDF 792 頁圖核讀：Vision 作「周琳 186, 244, 496, 554,」，文字層作「周炳琳186,244,496,554,」
+索引	134	792	1899	八畫	周詒春				826	VT	
+索引	135	792	1899	八畫	孟森				400,560	VT	
+索引	136	792	1899	八畫	屈萬里				899,958	VT	
+索引	137	792	1899	八畫	居勵今				674	VT	
+索引	138	792	1899	八畫	東亞考古協會				133	VT	
+索引	139	792	1899	八畫	杭立武				390,600,669,670,674,693,718,726,764,767,769,776,798,870,893,908,924,925,971,1114,1249	C	PDF 792 頁圖核讀：Vision 作「杭立武 390, 600, 669, 670, 674, 693, 718, 726, 764, 767, 769, 776, 798, 870, 893, 908 924, 925, 971, 1114, 1249」，文字層作「杭立武390,600,669,670,674,693,718,726,764,767,769,776,798,870,893,908,924,925,971,1114,1249」
+索引	140	792	1899	八畫	林伯遵				1091	VT	
+索引	141	793	1900	八畫	林虎				674	VT	
+索引	142	793	1900	八畫	林語堂				70,85,167	VT	
+索引	143	793	1900	八畫	林徽因				428	VT	
+索引	144	793	1900	八畫	林濟青				599	VT	
+索引	145	793	1900	八畫	河南省政府				123	VT	
+索引	146	793	1900	八畫	竺可楨				452,852	VT	
+索引	147	793	1900	八畫	芮逸夫				790,799,807,808,811,1195	VT	
+索引	148	793	1900	八畫	邵力子				1103	C	PDF 793 頁圖核讀：同 Vision，文字層作「邵力子血3」
+索引	149	793	1900	八畫	邵從恩				674	VT	
+索引	150	793	1900	八畫	金寶善				874,902,922	VT	
+索引	151	793	1900	九畫	俞大綱				438,576,833,1205	VT	
+索引	152	793	1900	九畫	俞大綵				430,454,1117,1121,1128,1130,1132,1133,1134,1136,1137,1147,1148,1151,1152,1165	VT	
+索引	153	793	1900	九畫	俞大維				229,240,452,645,680,794,1187	VT	
+索引	154	793	1900	九畫	姜立夫				1281	VT	
+索引	155	793	1900	九畫	姚子謙				106	VT	
+索引	156	793	1900	九畫	姚從吾				660,1076,1167	VT	
+索引	157	793	1900	九畫	故宮博物院				78,892	VT	
+索引	158	793	1900	九畫	施汝爲				822	C	PDF 793 頁圖核讀：Vision 作「施汝為 822」，文字層作「施汝為822」
+索引	159	793	1900	九畫	施維蕃				595,603	VT	
+索引	160	793	1900	九畫	段錫朋				3,108,109,111,262,452,494,1123	VT	
+索引	161	793	1900	九畫	胡元倓				674	VT	
+索引	162	793	1900	九畫	胡次威				989	VT	
+索引	163	793	1900	九畫	胡汝麟				674	VT	
+索引	164	793	1900	九畫	胡厚宣				1071	VT	
+索引	165	793	1900	九畫	胡紀常				290	VT	
+索引	166	793	1900	九畫	胡景伊				674	VT	
+索引	167	793	1900	九畫	胡漢民				191	VT	
+索引	168	793	1900	九畫	胡適				2,4,19,28,29,34,37,38,151,164,198,211,230,325,328,403,410,429,496,549,554,555,556,583,616,619,649,729,756,779,889,1122,1123,1124,1131,1166,1177,1178,1189,1190,1194,1196,1197,1198,1200,1203,1207,1208,1209,1210,1216,1217,1218,1225	C	PDF 793 頁圖核讀：同 Vision，文字層作「胡適2,4,19,28,29,34,37,38,151,164,198,211,230,325,328,403,410,429496,549,554,555,556,583,616,619,649,729,756,779,889,1122,1123,1124,1131,1166,1177,1178,1189,1190,1194,1196,1197,1198,1200,1203,1207,1208,1209,1210,1216,1217,1218,1225」
+索引	169	793	1900	九畫	范銳				674	VT	
+索引	170	793	1900	九畫	范築先				594	VT	
+索引	171	793	1900	九畫	韋卓民				674	VT	
+索引	172	793	1900	十畫	凌純聲				290,807,808,1020,1064,1078,1204	VT	
+索引	173	794	1901	十畫	凌鴻勛				856	VT	
+索引	174	794	1901	十畫	唐有壬				238	VT	
+索引	175	794	1901	十畫	唐鉞				347,489	VT	
+索引	176	794	1901	十畫	夏鼐				1057,1061,1073,1079,1081,1094,1099,1100,1107	VT	
+索引	177	794	1901	十畫	奚倫				674	VT	
+索引	178	794	1901	十畫	孫次舟				602,752,918,948,976	VT	
+索引	179	794	1901	十畫	孫佩蒼				674	VT	
+索引	180	794	1901	十畫	孫洪芬				745,827	VT	
+索引	181	794	1901	十畫	孫科				191,1199	VT	
+索引	182	794	1901	十畫	容庚				77,214,232,285,512,553,575,578	VT	
+索引	183	794	1901	十畫	容肇祖				329,333	VT	
+索引	184	794	1901	十畫	島村孝三郎				100	VT	
+索引	185	794	1901	十畫	徐中舒				227,289,312,331,427,540,544,545,546,547,618,1000	C	PDF 794 頁圖核讀：同 Vision，文字層作「徐中舒227,289,312,331,427,540,544,545,546,547,6181000」
+索引	186	794	1901	十畫	徐金湶				122	C	PDF 794 頁圖核讀：同 Vision，文字層作「徐金浪122」
+索引	187	794	1901	十畫	徐炳昶				783	VT	
+索引	188	794	1901	十畫	徐韋曼				215,291	VT	
+索引	189	794	1901	十畫	徐學禹				1186	VT	
+索引	190	794	1901	十畫	徐鴻寶				533,762,783	C	PDF 794 頁圖核讀：Vision 作「徐鴻寳 533, 762, 783」，文字層作「徐鴻寶533,762,783」
+索引	191	794	1901	十畫	秦德純				999	VT	
+索引	192	794	1901	十畫	翁文灝				586,689,695,733,734,735,739,740,742,743,758,891,917,926,996,1225	C	PDF 794 頁圖核讀：同 Vision，文字層作「翁文灝586,689,695,733,734,735,739,740,742,743,758,891,917,926,996,」
+索引	193	794	1901	十畫	茹欲立				674	VT	
+索引	194	794	1901	十畫	袁同禮				36,162,181,518,522,533,536,542,543,558,744,771,825,1053,1054	VT	
+索引	195	794	1901	十畫	袁復禮				781	VT	
+索引	196	794	1901	十畫	袁翰青				1099	VT	
+索引	197	794	1901	十畫	馬旭樓				605	VT	
+索引	198	794	1901	十畫	馬君武				674	VT	
+索引	199	794	1901	十畫	馬軼群				800	VT	
+索引	200	794	1901	十畫	馬學良				985,1047,1051,1058,1067	VT	
+索引	201	794	1901	十畫	馬衡				97,99	VT	
+索引	202	794	1901	十畫	馬輯武				122	VT	
+索引	203	794	1901	十畫	高玉華				875	VT	
+索引	204	794	1901	十畫	高孝貞				1166	VT	
+索引	205	794	1901	十畫	高惜冰				674	VT	
+索引	206	794	1901	十畫	高魯				637	VT	
+索引	207	794	1901	十一畫	商務印書館				655,738	VT	
+索引	208	794	1901	十一畫	國民參政會主席團				1118	VT	
+索引	209	794	1901	十一畫	國民參政會祕書處				953,1127	C	PDF 794 頁圖核讀：Vision 作「國民參政會秘書處 953, 1127」，文字層作「國民參政會秘書處953,1127」
+索引	210	794	1901	十一畫	國民黨黨史編纂委員會				684	VT	
+索引	211	794	1901	十一畫	常書鴻				995,1112,1115	VT	
+索引	212	794	1901	十一畫	崔紉秋				992	VT	
+索引	213	794	1901	十一畫	張一麐				674	VT	
+索引	214	795	1902	十一畫	張元濟				497,552,571,584,596	VT	
+索引	215	795	1902	十一畫	張申府				674	VT	
+索引	216	795	1902	十一畫	張君勱				674	VT	
+索引	217	795	1902	十一畫	張官周				1046	VT	
+索引	218	795	1902	十一畫	張忠紱				674	VT	
+索引	219	795	1902	十一畫	張政烺				1106	C	PDF 795 頁圖核讀：同 Vision，文字層作「張政娘1106」
+索引	220	795	1902	十一畫	張琨				1072	VT	
+索引	221	795	1902	十一畫	張鈁				116,126,127,129,159	VT	
+索引	222	795	1902	十一畫	張群				1101,1108,1149	VT	
+索引	223	795	1902	十一畫	張道藩				108,109,111,342,647	C	PDF 795 頁圖核讀：同 Vision，文字層作「張道藩108,109,lll,342,647」
+索引	224	795	1902	十一畫	張鈺哲				846,850	VT	
+索引	225	795	1902	十一畫	張嘉謀				120	VT	
+索引	226	795	1902	十一畫	張厲生				1102,1109	VT	
+索引	227	795	1902	十一畫	張毅夫				987	VT	
+索引	228	795	1902	十一畫	張蔭麟				563	VT	
+索引	229	795	1902	十一畫	張頤				947	VT	
+索引	230	795	1902	十一畫	張鴻烈				119,126,127,129,220,251	VT	
+索引	231	795	1902	十一畫	張瀾				674	VT	
+索引	232	795	1902	十一畫	張繼				160	VT	
+索引	233	795	1902	十一畫	戚壽南				842,1008,1015	VT	
+索引	234	795	1902	十一畫	教育部				655,1126	VT	
+索引	235	795	1902	十一畫	教育部學術審議會				962	VT	
+索引	236	795	1902	十一畫	曹樹銘				1009,1015,1029,1031	VT	
+索引	237	795	1902	十一畫	梁思永				189,305,676,677,705,706,711,862	VT	
+索引	238	795	1902	十一畫	梁思成				310,580,1166	VT	
+索引	239	795	1902	十一畫	梁漱溟				674	C	PDF 795 頁圖核讀：Vision 作「粱漱溟 674」，文字層作「梁漱溟674」
+索引	240	795	1902	十一畫	梁實秋				674	VT	
+索引	241	795	1902	十一畫	梁穎文				1257	C	PDF 795 頁圖核讀：Vision 作「梁穎交 1257」，文字層作「梁穎文1257」
+索引	242	795	1902	十一畫	梅光迪				674	VT	
+索引	243	795	1902	十一畫	梅原末治				572	VT	
+索引	244	795	1902	十一畫	梅貽琦				648,694,736,737,858,1125,1213	VT	
+索引	245	795	1902	十一畫	梅貽寶				1027,1041	VT	
+索引	246	795	1902	十一畫	莊長恭				626	VT	
+索引	247	795	1902	十一畫	莊澤宣				66,138	VT	
+索引	248	795	1902	十一畫	許彥魯				117	VT	
+索引	249	795	1902	十一畫	許壽裳				75,260,293,324,405	VT	
+索引	250	795	1902	十一畫	許德珩				3,674	VT	
+索引	251	795	1902	十一畫	郭有守				778,803,989	VT	
+索引	252	795	1902	十一畫	郭寶鈞				510,704,1283	VT	
+索引	253	795	1902	十一畫	陳大齊				98	VT	
+索引	254	795	1902	十一畫	陳之邁				866	VT	
+索引	255	795	1902	十一畫	陳布雷				675,1138	VT	
+索引	256	795	1902	十一畫	陳立夫				647,655,784,806,978,1035	VT	
+索引	257	795	1902	十一畫	陳伯莊				1206	VT	
+索引	258	795	1902	十一畫	陳克文				847	VT	
+索引	259	795	1902	十一畫	陳其業				674	VT	
+索引	260	795	1902	十一畫	陳叔陶				561	VT	
+索引	261	795	1902	十一畫	陳果夫				108	VT	
+索引	262	796	1903	十一畫	陳垣				65,184,421,424,426	VT	
+索引	263	796	1903	十一畫	陳述				974	VT	
+索引	264	796	1903	十一畫	陳時				674	VT	
+索引	265	796	1903	十一畫	陳啟天				674	VT	
+索引	266	796	1903	十一畫	陳寅恪				43,54,58,89,157,161,168,178,179,184,189,192,227,281,289,319,501,576,868,942,946,1059,1213	C	PDF 796 頁圖核讀：同 Vision，文字層作「陳責恪43,54,58,89,157,161,168,178,179,184,189,192,227,281,289,319,501,576,868,942,946,1059,1213」
+索引	267	796	1903	十一畫	陳登原				767	VT	
+索引	268	796	1903	十一畫	陳鈍				414,416	VT	
+索引	269	796	1903	十一畫	陳雪屏				1223	VT	
+索引	270	796	1903	十一畫	陳經畬				674	C	PDF 796 頁圖核讀：同 Vision，文字層作「陳經會674」
+索引	271	796	1903	十一畫	陳誠				1284	VT	
+索引	272	796	1903	十一畫	陳達夫				1276	VT	
+索引	273	796	1903	十一畫	陳槃				163,1105	VT	
+索引	274	796	1903	十一畫	陳劍脩				3,111,237	VT	
+索引	275	796	1903	十一畫	陳翰笙				290	VT	
+索引	276	796	1903	十一畫	陸鼎揆				674	VT	
+索引	277	796	1903	十一畫	陶百川				901	VT	
+索引	278	796	1903	十一畫	陶孟和				489,495,822,882,979,981,984,1033,1101	VT	
+索引	279	796	1903	十一畫	陶雲逵				503	VT	
+索引	280	796	1903	十二畫	傅仁軌				1151,1285	VT	
+索引	281	796	1903	十二畫	傅晉生				1211	VT	
+索引	282	796	1903	十二畫	傅斯巖				911	VT	
+索引	283	796	1903	十二畫	傅樂煥				627,727	VT	
+索引	284	796	1903	十二畫	傅樂德				994	VT	
+索引	285	796	1903	十二畫	最高法院				1163,1168	VT	
+索引	286	796	1903	十二畫	最高法院檢察署				1118	VT	
+索引	287	796	1903	十二畫	喻誠正				873	VT	
+索引	288	796	1903	十二畫	彭百川				1193	VT	
+索引	289	796	1903	十二畫	彭學沛				646,804	VT	
+索引	290	796	1903	十二畫	曾昭燏				1173	C	PDF 796 頁圖核讀：同 Vision，文字層作「曾昭矯1173」
+索引	291	796	1903	十二畫	曾養甫				996	C	PDF 796 頁圖核讀：Vision 作「會養甫 996」，文字層作「曾養甫996」
+索引	292	796	1903	十二畫	湯用彤				970,1011,1049,1155,1274	VT	
+索引	293	796	1903	十二畫	焦承志				210	VT	
+索引	294	796	1903	十二畫	程希孟				674	VT	
+索引	295	796	1903	十二畫	程枕霞				499	VT	
+索引	296	796	1903	十二畫	程霖				423,425	VT	
+索引	297	796	1903	十二畫	童冠賢				494	VT	
+索引	298	796	1903	十二畫	賀師俊				655,904,910,941,956	VT	
+索引	299	796	1903	十二畫	雲南全省衛生實驗處				747	VT	
+索引	300	796	1903	十二畫	馮友蘭				47	VT	
+索引	301	796	1903	十二畫	馮文潛				1037	VT	
+索引	302	796	1903	十二畫	馮漢驥				972	VT	
+索引	303	796	1903	十二畫	黃元彬				674	VT	
+索引	304	796	1903	十二畫	黃文弼				1066	VT	
+索引	305	796	1903	十二畫	黃日葵				3	VT	
+索引	306	796	1903	十二畫	黃汝琪				296	VT	
+索引	307	797	1904	十二畫	黃自芳				120	VT	
+索引	308	797	1904	十二畫	黃建中				674	VT	
+索引	309	797	1904	十二畫	黃淑慎				1278	VT	
+索引	310	797	1904	十二畫	黃淬伯				86,88	VT	
+索引	311	797	1904	十二畫	黃鈺生				694,736,737	VT	
+索引	312	797	1904	十二畫	黃彰健				1038	VT	
+索引	313	797	1904	十二畫	黃際遇				121	VT	
+索引	314	797	1904	十三畫	楊向奎				1070	VT	
+索引	315	797	1904	十三畫	楊成志				136,252,259	VT	
+索引	316	797	1904	十三畫	楊步偉				1229	VT	
+索引	317	797	1904	十三畫	楊時逢				242,905,906	VT	
+索引	318	797	1904	十三畫	楊振聲				30,31,32,33,35,47,648,674,694,698,737,991,1011,1169	VT	
+索引	319	797	1904	十三畫	楊廉				401	VT	
+索引	320	797	1904	十三畫	楊銓				32,44,53,59,61,72,79,84,102,103,112,123,130,131,139,152,154,155,156,157,158,161,169,179,185,188,189,195,196,197,200,201,207,208,218,231,235,239,243,245,246,249,254,255,256,258,262,263,266,267,272,273,274,283,289,291,293,294,297,303,307	C	PDF 797 頁圖核讀：Vision 作「楊銓 32, 44, 53, 59, 61, 72, 79, 84, 102, 103, 112, 123, 130, 131, 139, 152, 154, 155, 156, 157, 158, 161, 169, 179, 185, 188, 189, 195, 196, 197, 200, 201, 207, 208, 218, 231, 235, 239, 243, 245, 246, 249, 254, 255, 256, 258, 262, 263, 266, 267, 272, 273, 274, 283, 289, , 291, 293, 294, 297, 303, 307」，文字層作「楊銓32,44,53,59,61,72,79,84,102,103,112,123,130,131,139,152,154,155,156,157,158,161,169,179,185,I褚輔成188,189,195,196,197,200,201,207,208,218,231,235,239,243,245,246,249,254,255,256,258,262,263,266,267,272,273,274,283,289,楊銓（續）291,293,294,297,303,307」
+索引	321	797	1904	十三畫	楊賡陶				674	VT	
+索引	322	797	1904	十三畫	楊鍾健				968	VT	
+索引	323	797	1904	十三畫	萬國賓				832	VT	
+索引	324	797	1904	十三畫	葉公超				1269	VT	
+索引	325	797	1904	十三畫	葉企孫				739,859,871,878,879,892,895,909,914,916,917,926,936,950,955,959,969,988,1005,1010	C	PDF 797 頁圖核讀：Vision 作「葉企孫 739, 859, 871, 878, 879, 892, 895, 909, 914916 917, 926, 936, 950, 955, 959, 969, 988, 1005, 1010」，文字層作「葉企孫739,859,871,878,879,892,895,909,914,916,917,926,936,950,955,959,969,988,1005,1010」
+索引	326	797	1904	十三畫	葉恭綽				761,783,788	VT	
+索引	327	797	1904	十三畫	葉偉珍				993	VT	
+索引	328	797	1904	十三畫	董作賓				35,51,101,103,104,105,134,187,189,220,228,289,304,305,330,383,491,697,705,706,834,838,857,862,1077,1083,1084,1086,1088,1089,1135,1150,1154,1156,1158,1172	VT	
+索引	329	797	1904	十三畫	裘善元				189,227,289,323,435	VT	
+索引	330	797	1904	十三畫	褚輔成				674	C	PDF 797 頁圖核讀：同 Vision，文字層作「674」
+索引	331	797	1904	十四畫	端木愷				866	C	PDF 797 頁圖核讀：同 Vision，文字層作「端木塏866」
+索引	332	797	1904	十四畫	臺靜農				1276	VT	
+索引	333	797	1904	十四畫	趙元任				66,90,110,161,168,179,203,289,334,373,393,402,418,434,452,489,659,750,1220,1229,1232	C	PDF 797 頁圖核讀：Vision 作「趙元任 66, 90, 110, 161, 168, , 179, 203, 289, 334, 373, 393, 402, 418, 434, 452, 489, 659, 750, 1220, 1229, 1232」，文字層作「趙元任66,90,110,161,168,」
+索引	334	798	1905	十四畫	趙太侔				991,1000	VT	
+索引	335	798	1905	十四畫	趙萬里				183,431,480,513,597,1264	VT	
+索引	336	798	1905	十四畫	齊世英				1093	VT	
+索引	337	798	1905	十五畫	劉大白				149,150	VT	
+索引	338	798	1905	十五畫	劉次簫				879,880,892,896,938,939,960,991	VT	
+索引	339	798	1905	十五畫	劉屺懷				562	C	PDF 798 頁圖核讀：同 Vision，文字層作「劉妃懷562」
+索引	340	798	1905	十五畫	劉復				58,189,227,289	VT	
+索引	341	798	1905	十五畫	劉學濬				234	VT	
+索引	342	798	1905	十五畫	劉嶼霞				593	VT	
+索引	343	798	1905	十五畫	劉體智				540,559,592	VT	
+索引	344	798	1905	十五畫	廣州市公安局				50	VT	
+索引	345	798	1905	十五畫	樊象離				128	VT	
+索引	346	798	1905	十五畫	滕固				452	VT	
+索引	347	798	1905	十五畫	蔣介石				190,654,674,678,730,741,929,991,1022,1045,1085,1087,1119,1139,1142,1153,1182,1201,1202,1268	C	PDF 798 頁圖核讀：同 Vision，文字層作「蔣介石190,654,674,678,730,741,929,991,1022,1045,1085,1087,1119,1139,1142,1153,11s2,1201,1202,1268」
+索引	348	798	1905	十五畫	蔣廷黻				723,957,1222	VT	
+索引	349	798	1905	十五畫	蔣炤祖				507,514	VT	
+索引	350	798	1905	十五畫	蔣夢麟				82,149,164,182,407,496,537,554,555,556,648,694,736,737,773,829,835,1116,1184	VT	
+索引	351	798	1905	十五畫	蔡元培				1,5,32,39,40,41,42,45,52,55,56,57,60,61,62,63,67,76,80,81,83,87,102,113,130,131,156,170,189,205,206,208,219,244,255,261,265,271,274,278,283,297,299,324,362,392,404,406,411,420,432,488,495,538,610,623,625,635,636,638,650,651,672	VT	
+索引	352	798	1905	十五畫	蔡周峻				548,550	VT	
+索引	353	798	1905	十五畫	衛聚賢				1082	VT	
+索引	354	798	1905	十五畫	鄭天挺				908,1011,1123,1167	VT	
+索引	355	798	1905	十五畫	鄭烈				1118	VT	
+索引	356	798	1905	十五畫	鄭細亞				1032	VT	
+索引	357	798	1905	十五畫	鄭華熾				1180	VT	
+索引	358	798	1905	十五畫	鄭德坤				972	VT	
+索引	359	798	1905	十五畫	黎光明				46,64	VT	
+索引	360	798	1905	十五畫	黎東方				919,1052	VT	
+索引	361	799	1906	十六畫	盧作孚				837,1162	C	PDF 799 頁圖核讀：Vision 作「盧作学 837, 1162」，文字層作「盧作孚837,1162」
+索引	362	799	1906	十六畫	盧前				674	VT	
+索引	363	799	1906	十六畫	盧逮曾				1060,1266	C	PDF 799 頁圖核讀：Vision 作「盧逮會 1060, 1266」，文字層作「盧逮曾1060,1266」
+索引	364	799	1906	十六畫	盧錫榮				22	VT	
+索引	365	799	1906	十六畫	蕭同茲				1145	VT	
+索引	366	799	1906	十六畫	蕭綸徽				140,142,143,144,145,146,147,148	C	PDF 799 頁圖核讀：Vision 作「蕭耣徽 140, 142, 143, 144, 145, 146, 147, 148」，文字層作「蕭綸徽140,142,143,144,145,146,147,148」
+索引	367	799	1906	十六畫	蕭質垣				500	VT	
+索引	368	799	1906	十六畫	蕭錚				1093	VT	
+索引	369	799	1906	十六畫	錢天鶴				292	VT	
+索引	370	799	1906	十六畫	錢昌照				107,262,493,568	VT	
+索引	371	799	1906	十六畫	錢端升				619,620,674	VT	
+索引	372	799	1906	十六畫	錢穆				660	VT	
+索引	373	799	1906	十六畫	錢寶琮				241	VT	
+索引	374	799	1906	十七畫	戴季陶				405	VT	
+索引	375	799	1906	十七畫	謝冰心				492	VT	
+索引	376	799	1906	十七畫	謝冠生				1164	VT	
+索引	377	799	1906	十七畫	鍾鳳年				419	VT	
+索引	378	799	1906	十八畫	薩本棟				1159,1166,1195,1225,1267	C	PDF 799 頁圖核讀：同 Vision，文字層作「薩本棟1159,口66,口95,1225,1267」
+索引	379	799	1906	十八畫	魏烈丞				122	VT	
+索引	380	799	1906	十八畫	魏道明				723	VT	
+索引	381	799	1906	十九畫	羅文榦				674	VT	
+索引	382	799	1906	十九畫	羅伯希				1036,1039	VT	
+索引	383	799	1906	十九畫	羅家倫				2,3,6,7,8,9,10,11,12,13,14,15,16,17,18,21,23,24,25,47,264,408,439,452,903	VT	
+索引	384	799	1906	十九畫	羅常培				63,95,189,227,289,305,373,516,519,520,525,528,530,531,576,601,606,607,755,897,963,986,1034,1037	VT	
+索引	385	799	1906	十九畫	羅庸				1123	VT	
+索引	386	799	1906	十九畫	羅隆基				674	VT	
+索引	387	799	1906	十九畫	譚文彬				674	VT	
+索引	388	799	1906	十九畫	關頌聲				306	VT	
+索引	389	799	1906	十九畫	關麟徵				751,757	VT	
+索引	390	799	1906	二十畫	嚴文郁				487	C	PDF 799 頁圖核讀：Vision 作「嚴文郁 S487」，文字層作「嚴文郁487」
+索引	391	799	1906	二十畫	嚴耕望				1120	VT	
+索引	392	799	1906	二十畫	蘇珽				1174	VT	
+索引	393	800	1907	二十畫	顧文波				566	VT	
+索引	394	800	1907	二十畫	顧毓琇				647,806	VT	
+索引	395	800	1907	二十畫	顧維鈞				212,213	VT	
+索引	396	800	1907	二十畫	顧頡剛				20,30,31,32,33,35,60,68,69,71,259,518,576,682,885,945	VT	
+索引	397	800	1907	外文名稱	L’Académie des Inscriptions et Belles-Lettres				372	C	PDF 800 頁圖核讀：Vision 作「L'Academie des Inscriptions et」，文字層作「L'AcademiedesInscriptionset」
+索引	398	800	1907	外文名稱	Adolph, Gustaf VI				165	VT	
+索引	399	800	1907	外文名稱	Barnes & Noble, Inc.				1231,1233,1243,1251	VT	
+索引	400	800	1907	外文名稱	Bishop, Carl Whiting				115,124,125,153,202	VT	
+索引	401	800	1907	外文名稱	Black, Davidson				219,221	VT	
+索引	402	800	1907	外文名稱	Burwell, C. Sidney				1227	VT	
+索引	403	800	1907	外文名稱	Carter, William Draper				1246	VT	
+索引	404	800	1907	外文名稱	Central Hanover Bank				1252	VT	
+索引	405	800	1907	外文名稱	de Chardin, Pierre Teilhard				216	C	PDF 800 頁圖核讀：同 Vision，文字層作「deChardin,PierreTeilhard」
+索引	406	800	1907	外文名稱	Devaux, Jean G.				565,569	VT	
+索引	407	800	1907	外文名稱	L'Ecole française d'Extrême-Orient				171,253	C	PDF 800 頁圖核讀：Vision 作「L'Ecole frangaise d'Extreme-」，文字層作「L'Ecolefranyaised'Extreme-」
+索引	408	800	1907	外文名稱	Elisséeff, Serge				1074	C	PDF 800 頁圖核讀：Vision 作「Elisseeff, Serge 1074」，文字層作「Elisseeff,Serge1074」
+索引	409	800	1907	外文名稱	First Federal Savings Association				1272	C	PDF 800 頁圖核讀：Vision 作「First Federal Savings」，文字層作「FirstFederalSavings」
+索引	410	800	1907	外文名稱	G. S. Doyle Co.				1258,1261	VT	
+索引	411	800	1907	外文名稱	H.W. Wilson Co.				1253	VT	
+索引	412	800	1907	外文名稱	Harris, Zellig Sabbetai				1219	C	PDF 800 頁圖核讀：Vision 作「Hartis, Zellig Sabbetai 1219」，文字層作「Harris,ZelligSabbetai1219」
+索引	413	800	1907	外文名稱	Hayden, Philip M.				1096	VT	
+索引	414	800	1907	外文名稱	Hedin, Sven Anders				640	VT	
+索引	415	800	1907	外文名稱	Hughes, Ernest Richard				541,1065	C	PDF 800 頁圖核讀：Vision 作「Hughes, Ernest Richard 54I, 1065」，文字層作「Hughes,ErnestRichard541,1065」
+索引	416	800	1907	外文名稱	Karlgren, Bernhard				48,198,199,284,286,322,457	VT	
+索引	417	800	1907	外文名稱	Knapp				1244	VT	
+索引	418	800	1907	外文名稱	Maurer, Herrymon				1250	VT	
+索引	419	800	1907	外文名稱	Needham, Dorothy M.				1069	VT	
+索引	420	800	1907	外文名稱	Needham, Joseph Terence Montgomery				1069,1075	C	PDF 800 頁圖核讀：Vision 作「Needham, Joseph Terence」，文字層作「Needham,JosephTerence」
+索引	421	800	1907	外文名稱	Oxford University Press				1241,1259	VT	
+索引	422	800	1907	外文名稱	Peck, Willys Ruggles				611	VT	
+索引	423	800	1907	外文名稱	Pelliot, Paul				49,257,276,279,287,372,452,534,579	VT	
+索引	424	800	1907	外文名稱	Rosenberg, Mary S.				1221	VT	
+索引	425	800	1907	外文名稱	Sachs, A.				1226	VT	
+索引	426	800	1907	外文名稱	Shirokogoroff, Sergei Mikhailovich				137,138,141,280,288	C	PDF 800 頁圖核讀：Vision 作「Shirokogoroff, Sergei」，文字層作「Shirokogoroff,Sergei」
+索引	427	800	1907	外文名稱	Société de linguistique de Paris				372	C	PDF 800 頁圖核讀：Vision 作「Societe de linguistique de Paris 372」，文字層作「SocietedelinguistiquedeParis372」
+索引	428	801	1908	外文名稱	Staël-Holstein, Alexander von				217	C	PDF 801 頁圖核讀：Vision 作「Stael-Holstein, Alexander von 217」，文字層作「Stael-Holstein,Alexandervon217」
+索引	429	801	1908	外文名稱	Stechert-Hafner Inc.				1224	C	PDF 801 頁圖核讀：同 Vision，文字層作「Stechert-HafnerInc.」
+索引	430	801	1908	外文名稱	Verry, Lawrence I.				1228	C	PDF 801 頁圖核讀：同 Vision，文字層作「Verry,LawrenceI.」
+索引	431	801	1908	外文名稱	W. Heffer & Sons Ltd.				1230,1234,1235,1239,1240,1254,1260	C	PDF 801 頁圖核讀：同 Vision，文字層作「W.Heffer&SonsLtd.1234,1235,1239,1240,1254,1260」

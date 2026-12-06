@@ -26,11 +26,13 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fu_yizha_text as T  # noqa: E402
+import fu_yizha_persons as FP  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 MAT = REPO / 'data/materials/fu-sinian-yizha'
 OUT = REPO / 'data/processed/fu-yizha'
-NAMES = REPO / 'data/materials/register/names.tsv'
+SUBJECTS = REPO / 'data/derived/subjects.json'
+TOPICS = MAT / 'letter-topics.tsv'
 VARIANTS = Path(os.environ.get('HOME', '')) / '.claude/skills/cjk-print-ocr/variants.tsv'
 
 BANNED_KEYS = ['support', 'raw_vision', 'raw_text', 'assign', 'confidence', 'basis', 'mention_gist',
@@ -42,7 +44,7 @@ BANNED_WORDS = ['agent', 'sonnet', 'haiku', '本倉', '資料層', '快照', '�
 ANN_TYPES = {
     'pageBreak': {'page': (int, type(None))},          # 零寬；自此字元起為該書頁
     'noteRef': {'note': (int,)},                       # 零寬；註號插在此位置之前；note 為本函 editorNotes 序（0 起）
-    'person': {'id': (str,)},                          # 人名區間；可帶 ambiguous: true
+    'person': {'form': (str,)},                        # 人物稱呼區間；id（人物權威檔 P 號）或 candidates（未判定的候選），可帶 ambiguous: true
     'attachmentHeading': {'id': (str,)},               # 整段為附件題，id 為附件函號（如 624-1）
 }
 
@@ -66,11 +68,15 @@ STATUS = {
 }
 STATUS_LABEL = {'verified': '校訂稿', 'draft': '未校辨讀稿', 'attached': '未校辨讀稿', 'none': '僅列函目'}
 
-# 人名：relations.tsv 收發方與 names.tsv 的 display。非人名與機構不收；同為常用詞者標 ambiguous 不連結
-NOT_PERSON = {'工程', '辦法', '友人', '廣元', '國史辦法', '旅費標準', '北京大學', '代蔡元培'}
-AMBIGUOUS = {'陳述', '方策', '向達'}
-ORG_SUFFIX = re.compile(r'(長|先生|夫婦|同人|同仁|稿|函|單|書|處|會|院|所|局|館|部|社|府|團|報|校|室|界|司|廳|員|會議|批|記者|編輯)$')
-ORG_LATIN = re.compile(r'Inc|Ltd|&|Noble|Ecole|École|Society|University|Museum|Company|Sons|Dept', re.I)
+# 人物：收發方與正文稱呼都對到人物權威檔（data/materials/register/persons.tsv、person-names.tsv）；比對與判定規則在 fu_yizha_persons.py
+# 函電關係網的邊型別（封閉集合）：型別 → (起點種類, 終點種類)
+EDGE_TYPES = {
+    'sender': ('letter', 'person'), 'recipient': ('letter', 'person'), 'mentioned': ('letter', 'person'),
+    'replyTo': ('letter', 'letter'), 'forwards': ('letter', 'letter'), 'encloses': ('letter', 'letter'),
+    'heldAt': ('letter', 'holding'), 'topic': ('letter', 'topic'),
+}
+HOLDING_LABEL = {'fu': '傅斯年檔案', 'ihp': '史語所檔案', 'zhu': '朱家驊檔案', 'other': '其他典藏機構', 'published': '已刊', 'none': '未印典藏號'}
+SEARCH_LAYERS = ['title', 'parties', 'persons', 'body', 'notes', 'holding']
 
 
 def tsv(p, raw=False):
@@ -310,29 +316,96 @@ def split_names(s):
     return out
 
 
-def is_person(n):
-    if n in NOT_PERSON or '函' in n or '稿' in n:
-        return False
-    if re.fullmatch(r'[一-鿿]{2,4}', n):
-        return not ORG_SUFFIX.search(n)
-    if re.search(r'[A-Za-z]', n):
-        return not ORG_LATIN.search(n) and not re.search(r'[一-鿿]', n)
-    return False
+def find_persons(R, paras, letter_id, parties, dates):
+    """逐段比對稱呼，判定所指。結果寫進各段 o['people'] = [(起, 迄, form, 判定)]，判定見 FP.resolve。"""
+    hits = [(o, R.spans(o['t'], letter_id)) for o in paras]
+    named = {e['pid'] for _, hs in hits for _, _, _, es in hs for e in es if e['type'] in ('本名', '異寫')}
+    for o, hs in hits:
+        out = []
+        for a, b, form, es in hs:
+            res = FP.resolve(o['t'], a, b, form, es, parties, dates, named)
+            if res is not None:
+                res['_types'] = sorted({e['type'] + ('（冠姓）' if e.get('derived') else '') for e in es})
+                out.append((a, b, form, res))
+        o['people'] = out
 
 
-def name_inventory(rel_rows):
-    names = set()
-    for r in rel_rows:
-        for f in ('senders', 'recipients'):
-            names.update(n for n in split_names(r[f]) if is_person(n))
-    for line in open(NAMES, encoding='utf-8'):
-        if line.startswith('#') or line.startswith('sort\t'):
+TOPIC_FIELDS = ['letter_id', 'topic_id', 'basis', 'judged_by']
+REPLY_RE = re.compile(r'^([^\d（(「]{2,12}?)(\d{1,2}月\d{1,2}日)?(?:來書|手書|惠書|來電|來函|大函|手示|電|信|書|函)')
+
+
+def subject_slugs():
+    d = json.loads(SUBJECTS.read_text(encoding='utf-8'))
+    return {x['slug'] for x in (d['subjects'] if isinstance(d, dict) else d)}
+
+
+def letter_topics():
+    if not TOPICS.exists():
+        return []
+    return FP.tsv(TOPICS)
+
+
+def match_letter_ref(text, lid, index_by_id, R):
+    """zhu-relations 的 reply_to／forwarded 文字（如「李濟4月7日惠書」）對到函目一函：寫明發信人與月日，
+    且函目中該人致本函發信人、月日相同者恰一函，才成邊。回傳 (函號, 依據) 或 None。"""
+    m = REPLY_RE.match(text.strip())
+    if not m or not m.group(2):
+        return None
+    pid = R.person_of(m.group(1))
+    if not pid:
+        return None
+    me = index_by_id[lid]
+    my_senders = {x['id'] for x in me['people'] if 'sender' in x['roles']}
+    md = m.group(2)
+    hits = [e for e in index_by_id.values() if e['id'] != lid and e['date'] and e['date'].startswith(md)
+            and any(x['id'] == pid and 'sender' in x['roles'] for x in e['people'])
+            and any(x['id'] in my_senders and 'recipient' in x['roles'] for x in e['people'])
+            and (not me['year'] or not e['year'] or int(me['year']) - 1 <= int(e['year']) <= int(me['year']))]
+    if len(hits) != 1:
+        return None
+    return hits[0]['id'], f'本函所覆者寫作「{text.strip()}」；函目 #{hits[0]["id"]} 收發人與月日相合'
+
+
+def build_network(index, letters, rel, zrel, attach_text):
+    R = FP.Registry()
+    by_id = {e['id']: e for e in index}
+    edges = []
+    persons, holdings = {}, {}
+    for e in index:
+        for x in e['people']:
+            if x.get('ambiguous'):
+                continue
+            persons[x['id']] = x['name']
+            for role in x['roles']:
+                edges.append(dict(type=role, source=e['id'], target=x['id'],
+                                  ground='函題' if role in ('sender', 'recipient') else '正文'))
+        h = e['holding']
+        if h['kind'] != 'none':
+            hid = f'{h["kind"]}:{h["id"] or ""}'
+            holdings[hid] = dict(id=hid, kind=h['kind'], institution=HOLDING_LABEL[h['kind']], holding=h['id'], oldId=h['oldId'])
+            edges.append(dict(type='heldAt', source=e['id'], target=hid, ground='《遺札》題下來源註'))
+    for r in letters:
+        if r['seq'] != '0':
+            edges.append(dict(type='encloses', source=r['no'], target=r['id'],
+                              ground=f'函目附件標記「{r["marker"] or "附"}」'))
+    for lid, z in zrel.items():
+        if lid not in by_id:
             continue
-        cols = line.rstrip('\n').split('\t')
-        if len(cols) > 1 and cols[1].strip():
-            names.add(cols[1].strip())
-    mention = sorted((n for n in names if re.fullmatch(r'[一-鿿]{2,4}', n)), key=lambda x: (-len(x), x))
-    return names, mention
+        for col, ty in (('reply_to', 'replyTo'), ('forwarded', 'forwards')):
+            for part in filter(None, re.split(r'[；;、]', z.get(col) or '')):
+                hit = match_letter_ref(part, lid, by_id, R)
+                if hit:
+                    edges.append(dict(type=ty, source=lid, target=hit[0], ground=hit[1]))
+    slugs = subject_slugs()
+    topics = sorted({t['topic_id'] for t in letter_topics()})
+    for t in letter_topics():
+        edges.append(dict(type='topic', source=t['letter_id'], target=t['topic_id'], ground=t['basis']))
+    return dict(schemaVersion=1, edgeTypes={k: list(v) for k, v in EDGE_TYPES.items()},
+                nodes=dict(letter=[e['id'] for e in index],
+                           person=[dict(id=k, name=v) for k, v in sorted(persons.items())],
+                           holding=sorted(holdings.values(), key=lambda x: x['id']),
+                           topic=[t for t in topics if t in slugs]),
+                edges=edges)
 
 
 def load_variants():
@@ -375,10 +448,9 @@ def to_public(paras):
         ann += [dict(type='noteRef', start=u16(t, a), end=u16(t, a), note=b) for a, b in o.get('marks', [])]
         if o.get('attach'):
             ann.append(dict(type='attachmentHeading', start=0, end=u16(t, len(t)), id=o['attach']))
-        for a, b, nm in o.get('people', []):
-            x = dict(type='person', start=u16(t, a), end=u16(t, b), id=nm)
-            if nm in AMBIGUOUS:
-                x['ambiguous'] = True
+        for a, b, form, res in o.get('people', []):
+            x = dict(type='person', start=u16(t, a), end=u16(t, b), form=form)
+            x.update({k: v for k, v in res.items() if not k.startswith('_')})
             ann.append(x)
         ann.sort(key=lambda x: (x['start'], x['end']))
         d = {'t': t}
@@ -421,8 +493,9 @@ def build(seg_cache=None):
     rel_rows = tsv(MAT / 'relations.tsv')
     rel = {r['id']: r for r in rel_rows}
     zrel = {r['id']: r for r in tsv(MAT / 'zhu-relations.tsv')}
-    names, mention_names = name_inventory(rel_rows)
+    R = FP.Registry()
     stats = collections.Counter()
+    audit = []
     notes = collections.defaultdict(list)
     fn_rows = collections.defaultdict(list)   # 函號 → [(卷, pdf 頁, 頁內序, 本函 editorNotes 序)]
     page_ord = collections.Counter()
@@ -466,12 +539,23 @@ def build(seg_cache=None):
                                     replyTo=z['reply_to'] or None, forwarded=z['forwarded'] or None,
                                     encloses=z['encloses'] or None)
             roles = collections.OrderedDict()
+            amb_only = set()
             for f, role in (('senders', 'sender'), ('recipients', 'recipient')):
                 for n in split_names(rl.get(f)):
-                    if is_person(n):
-                        roles.setdefault(n, [])
-                        if role not in roles[n]:
-                            roles[n].append(role)
+                    pid = R.person_of(n)
+                    if pid:
+                        roles.setdefault(pid, [])
+                        if role not in roles[pid]:
+                            roles[pid].append(role)
+            parties = set(roles)
+            if r['seq'] == '0':
+                for a in atts_of.get(r['no'], []):   # 附件的收發人也算本函正文的當事人
+                    for f in ('senders', 'recipients'):
+                        for n in split_names(rel.get(a['id'], {}).get(f)):
+                            if R.person_of(n):
+                                parties.add(R.person_of(n))
+            iso, label = date_fields(r['year'], r['date_printed'])
+            dates = FP.date_range(iso)
             paras, english = [], False
             if r['seq'] == '0':
                 fidx = [i for i, n in enumerate(notes.get(lid, [])) if n['kind'] == 'footnote']
@@ -486,16 +570,27 @@ def build(seg_cache=None):
                     paras, english = draft_body(m, v, s['body'], book_page_of, G, fbp, stats, sample)
                     entry['status'] = 'draft'
                 assign_attachments(paras, atts_of.get(r['no'], []), stats)
-                # 人名
-                for o in paras:
-                    o['people'] = T.find_people(o['t'], mention_names)
-                    for _, _, nm in o['people']:
-                        roles.setdefault(nm, [])
-                        if 'mentioned' not in roles[nm]:
-                            roles[nm].append('mentioned')
+                # 人物
+                find_persons(R, paras, r['no'], parties, dates)
+                for pi, o in enumerate(paras):
+                    for a, b, form, res in o['people']:
                         stats['person_spans'] += 1
-                        if nm in AMBIGUOUS:
-                            stats[f'person_ambiguous_{nm}'] += 1
+                        if 'candidates' in res:
+                            stats['person_unresolved_multi'] += 1
+                        elif res.get('ambiguous'):
+                            stats['person_ambiguous'] += 1
+                        else:
+                            stats['person_linked'] += 1
+                        if 'id' in res and not res.get('ambiguous'):
+                            roles.setdefault(res['id'], [])
+                            if 'mentioned' not in roles[res['id']]:
+                                roles[res['id']].append('mentioned')
+                        elif 'id' in res:
+                            amb_only.add(res['id'])
+                        audit.append(dict(letter=lid, para=pi, form=form, types=res['_types'], id=res.get('id'),
+                                          name=R.name.get(res.get('id'), ''), candidates=res.get('candidates'),
+                                          ambiguous=bool(res.get('ambiguous')),
+                                          context=o['t'][max(0, a - 12):b + 12]))
                 # 正文分節：本函（第一個附件題之前）與各附件
                 cut = [i for i, o in enumerate(paras) if o.get('attach')] + [len(paras)]
                 main = paras[:cut[0]]
@@ -518,10 +613,13 @@ def build(seg_cache=None):
                     head = T.ATTACH_HEAD.sub('', sec[0]['t']).strip()
                     entry['incipit'] = head or entry['heading']
                     for o in sec:
-                        for _, _, nm in o.get('people', []):
-                            roles.setdefault(nm, [])
-                            if 'mentioned' not in roles[nm]:
-                                roles[nm].append('mentioned')
+                        for _, _, _, res in o.get('people', []):
+                            if 'id' in res and not res.get('ambiguous'):
+                                roles.setdefault(res['id'], [])
+                                if 'mentioned' not in roles[res['id']]:
+                                    roles[res['id']].append('mentioned')
+                            elif 'id' in res:
+                                amb_only.add(res['id'])
                     text = '\n'.join(o['t'] for o in sec)
                 else:
                     entry['incipit'] = entry['heading']
@@ -529,11 +627,14 @@ def build(seg_cache=None):
                     text = ''
                 if notes.get(lid):
                     shards[v][lid] = dict(body=[], editorNotes=notes[lid], siteNotes=[])
-            entry['people'] = [dict(id=n, roles=rs, **({'ambiguous': True} if n in AMBIGUOUS else {}))
-                               for n, rs in roles.items()]
+            for pid in amb_only - set(roles):
+                roles[pid] = ['mentioned']
+            entry['people'] = [dict(id=pid, name=R.name[pid], roles=rs,
+                                    **({'ambiguous': True} if pid in amb_only and rs == ['mentioned'] else {}))
+                               for pid, rs in roles.items()]
             stats[entry['status']] += 1
             index.append(entry)
-            iso, label = date_fields(entry['year'], entry['date'])
+            mention_ids = [x['id'] for x in entry['people'] if 'mentioned' in x['roles'] and not x.get('ambiguous')]
             records.append(dict(
                 id=f'fu-{lid}', letterId=lid, type='letter', sourceType='letter', collection='fu-sinian-yizha',
                 review=entry['status'] if entry['status'] != 'attached' else 'draft',
@@ -544,19 +645,37 @@ def build(seg_cache=None):
                 zhu=entry['zhu']['role'] if entry['zhu'] else None,
                 textIn=None if text or entry['seq'] == 0 else f'fu-{r["no"]}',
                 text=text,
+                parties=[x['id'] for x in entry['people'] if set(x['roles']) & {'sender', 'recipient'}],
+                persons=mention_ids,
+                notes='\n'.join(n['text'] for n in notes.get(lid, [])),
+                holding=' '.join(x for x in (HOLDING_LABEL.get(entry['holding']['kind'], ''), entry['holding']['id'] or '',
+                                             entry['holding']['oldId'] or '') if x),
             ))
     OUT.mkdir(parents=True, exist_ok=True)
     doc = dict(source=SOURCE, status=STATUS, annTypes=sorted(ANN_TYPES), count=len(index), letters=index)
     (OUT / 'index.json').write_text(json.dumps(doc, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     for v, sh in shards.items():
         (OUT / f'v{v}.json').write_text(json.dumps(sh, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
-    corpus = dict(schemaVersion=1, collection='fu-sinian-yizha', sourceType='letter',
-                  note='《傅斯年遺札》函電全文檢索語料，一函（含附件）一筆。正文照原書字形，異體字折合在讀取端用 variants 做。',
+    used = sorted({p for x in records for p in x['parties'] + x['persons']})
+    corpus = dict(schemaVersion=2, collection='fu-sinian-yizha', sourceType='letter',
+                  note='《傅斯年遺札》函電全文檢索語料，一函（含附件）一筆。正文照原書字形，異體字折合在讀取端用 variants 做。'
+                       '分層：title 函題、parties 收發人、persons 正文提及人物、body 正文（即 text 欄）、notes《遺札》編按、holding 典藏號；'
+                       'parties、persons 為人物 id，其全部稱呼形式在頂層 persons。',
+                  layers=SEARCH_LAYERS,
+                  persons={pid: dict(name=R.name[pid], forms=R.forms_of[pid]) for pid in used},
                   variants=load_variants(),
                   stats=dict(records=len(records), chars=sum(len(x['text']) for x in records)),
                   records=records)
     (OUT / 'search.json').write_text(json.dumps(corpus, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
-    print(f'函目 {len(index)} 列；檢索 {len(records)} 筆、{corpus["stats"]["chars"]:,} 字；人名表 {len(names)}（正文比對用 {len(mention_names)}）')
+    net = build_network(index, letters, rel, zrel, attach_text)
+    (OUT / 'network.json').write_text(json.dumps(net, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+    if os.environ.get('FU_PERSON_AUDIT'):
+        Path(os.environ['FU_PERSON_AUDIT']).write_text(json.dumps(audit, ensure_ascii=False, indent=0), encoding='utf-8')
+    lm = sum(1 for e in index if any('mentioned' in x['roles'] and not x.get('ambiguous') for x in e['people']))
+    print(f'函目 {len(index)} 列；檢索 {len(records)} 筆、{corpus["stats"]["chars"]:,} 字；'
+          f'人物比對 {stats["person_spans"]} 處（連結 {stats["person_linked"]}、ambiguous {stats["person_ambiguous"]}、'
+          f'多人未判 {stats["person_unresolved_multi"]}），有 mentioned 的函 {lm}；關係網邊 '
+          + '，'.join(f'{k} {v}' for k, v in sorted(collections.Counter(x['type'] for x in net['edges']).items())))
     for k in sorted(stats):
         print(f'  {k}: {stats[k]}')
     if os.environ.get('FU_SAMPLE_OUT'):
@@ -570,7 +689,7 @@ def utf16_slice(s, a, b):
     return e[2 * a:2 * b].decode('utf-16-le', errors='strict')
 
 
-def check_para(lid, i, para, n_notes, people_ids, errs):
+def check_para(lid, i, para, n_notes, people_ids, errs, pids_all=frozenset()):
     t = para.get('t')
     if not isinstance(t, str):
         errs.append(f'#{lid} 段 {i} 無 t')
@@ -600,10 +719,23 @@ def check_para(lid, i, para, n_notes, people_ids, errs):
         if ty == 'noteRef' and not (0 <= a.get('note', -1) < n_notes):
             errs.append(f'#{lid} 段 {i} noteRef 指向不存在的編按 {a.get("note")}')
         if ty == 'person':
-            if utf16_slice(t, s, e) != a.get('id'):
-                errs.append(f'#{lid} 段 {i} person 區間文字「{utf16_slice(t, s, e)}」≠ id「{a.get("id")}」')
-            if a.get('id') not in people_ids:
-                errs.append(f'#{lid} 段 {i} person {a.get("id")} 不在函目 people')
+            if set(a) - {'type', 'start', 'end', 'form', 'id', 'candidates', 'ambiguous'}:
+                errs.append(f'#{lid} 段 {i} person 有未登記屬性 {sorted(set(a))}')
+            if utf16_slice(t, s, e) != a.get('form'):
+                errs.append(f'#{lid} 段 {i} person 區間文字「{utf16_slice(t, s, e)}」≠ form「{a.get("form")}」')
+            if 'id' in a:
+                if 'candidates' in a:
+                    errs.append(f'#{lid} 段 {i} person 同時有 id 與 candidates')
+                if a['id'] not in pids_all:
+                    errs.append(f'#{lid} 段 {i} person id {a["id"]} 不在人物權威檔')
+                if a['id'] not in people_ids:
+                    errs.append(f'#{lid} 段 {i} person {a["id"]} 不在函目 people')
+            else:
+                c = a.get('candidates')
+                if not (isinstance(c, list) and len(c) >= 2 and all(x in pids_all for x in c) and a.get('ambiguous') is True):
+                    errs.append(f'#{lid} 段 {i} person 無 id 時須有兩個以上候選且標 ambiguous：{a}')
+            if 'ambiguous' in a and a['ambiguous'] is not True:
+                errs.append(f'#{lid} 段 {i} person ambiguous 只能為 true')
         if ty == 'attachmentHeading' and not (s == 0 and e == L):
             errs.append(f'#{lid} 段 {i} attachmentHeading 應涵蓋全段')
 
@@ -612,7 +744,7 @@ def check(out_dir=None, quiet=False):
     out_dir = Path(out_dir) if out_dir else OUT
     errs = []
     idx_p = out_dir / 'index.json'
-    paths = [idx_p] + [out_dir / f'v{v}.json' for v in (1, 2, 3)] + [out_dir / 'search.json']
+    paths = [idx_p] + [out_dir / f'v{v}.json' for v in (1, 2, 3)] + [out_dir / 'search.json', out_dir / 'network.json']
     for p in paths:
         if not p.exists():
             errs.append(f'缺 {p.name}')
@@ -627,6 +759,8 @@ def check(out_dir=None, quiet=False):
     if errs:
         return report(errs, quiet)
     doc = json.loads(idx_p.read_text(encoding='utf-8'))
+    PN = {p['id']: p['name'] for p in FP.tsv(FP.REG / 'persons.tsv')}
+    pids_all = frozenset(PN)
     n_letters = sum(1 for _ in open(MAT / 'letters.tsv', encoding='utf-8')) - 1
     if doc['count'] != n_letters or len(doc['letters']) != n_letters:
         errs.append(f'函目列數 {len(doc["letters"])} 與 letters.tsv {n_letters} 不符')
@@ -658,14 +792,16 @@ def check(out_dir=None, quiet=False):
             if not (isinstance(x, dict) and isinstance(x.get('id'), str) and x['id']
                     and isinstance(x.get('roles'), list) and x['roles']
                     and set(x['roles']) <= {'sender', 'recipient', 'mentioned'}
-                    and set(x) <= {'id', 'roles', 'ambiguous'}):
+                    and set(x) <= {'id', 'name', 'roles', 'ambiguous'}):
                 errs.append(f'#{lid} people 項結構不符：{x}')
+            elif x['id'] not in pids_all or x.get('name') != PN.get(x['id']):
+                errs.append(f'#{lid} people {x["id"]} 不在人物權威檔或 name 不符')
             else:
                 pids.add(x['id'])
         b = bodies.get(lid)
         if b:
             for i, para in enumerate(b['body']):
-                check_para(lid, i, para, len(b['editorNotes']), pids, errs)
+                check_para(lid, i, para, len(b['editorNotes']), pids, errs, pids_all)
             if e.get('lang') != 'en':
                 txt = ''.join(p['t'] for p in b['body'] if p.get('lang') != 'en')
                 apos += len(re.findall(rf"(?<=[{H}])'|'(?=[{H}])", txt))
@@ -696,7 +832,14 @@ def check(out_dir=None, quiet=False):
     if not corpus.get('variants'):
         errs.append('search.json 無 variants')
     need = {'id', 'letterId', 'type', 'sourceType', 'collection', 'review', 'status', 'title', 'dateIso',
-            'dateLabel', 'volume', 'bookPages', 'senders', 'recipients', 'zhu', 'textIn', 'text'}
+            'dateLabel', 'volume', 'bookPages', 'senders', 'recipients', 'zhu', 'textIn', 'text',
+            'parties', 'persons', 'notes', 'holding'}
+    if corpus.get('layers') != SEARCH_LAYERS:
+        errs.append(f'search.json layers 應為 {SEARCH_LAYERS}')
+    sp_persons = corpus.get('persons') or {}
+    for pid, v in sp_persons.items():
+        if pid not in pids_all or v.get('name') != PN[pid] or not v.get('forms') or PN[pid] not in v['forms']:
+            errs.append(f'search.json persons {pid} 不在人物權威檔、name 不符或 forms 未含本名')
     st = {e['id']: e['status'] for e in doc['letters']}
     for r in recs:
         if set(r) != need:
@@ -708,7 +851,69 @@ def check(out_dir=None, quiet=False):
             errs.append(f'{r["id"]} id 與 letterId 不符')
         if st.get(r['letterId']) in ('draft', 'verified') and not r['text']:
             errs.append(f'{r["id"]} 有正文而檢索無全文')
+        for k in ('parties', 'persons'):
+            if not isinstance(r[k], list) or any(p not in sp_persons for p in r[k]):
+                errs.append(f'{r["id"]} {k} 有不在頂層 persons 的 id')
+        for k in ('notes', 'holding', 'title'):
+            if not isinstance(r[k], str):
+                errs.append(f'{r["id"]} {k} 應為字串')
+    pe = {e['id']: e for e in doc['letters']}
+    for r in recs:
+        e = pe.get(r['letterId'])
+        if e is None:
+            continue
+        want_p = [x['id'] for x in e['people'] if set(x['roles']) & {'sender', 'recipient'}]
+        want_m = [x['id'] for x in e['people'] if 'mentioned' in x['roles'] and not x.get('ambiguous')]
+        if r['parties'] != want_p or r['persons'] != want_m:
+            errs.append(f'{r["id"]} parties／persons 與函目 people 不符')
+    # 函電關係網
+    errs += check_network(out_dir / 'network.json', set(ids), pids_all)
+    errs += check_topics(set(ids))
     return report(errs, quiet, apos=apos, unbal=unbal)
+
+
+def check_network(p, letter_ids, pids_all):
+    errs = []
+    net = json.loads(p.read_text(encoding='utf-8'))
+    if net.get('edgeTypes') != {k: list(v) for k, v in EDGE_TYPES.items()}:
+        errs.append('network.json edgeTypes 與 EDGE_TYPES 不符')
+    nodes = net.get('nodes', {})
+    if set(nodes) != {'letter', 'person', 'holding', 'topic'}:
+        errs.append(f'network.json 節點種類不符：{sorted(nodes)}')
+        return errs
+    have = {'letter': set(nodes['letter']), 'person': {x['id'] for x in nodes['person']},
+            'holding': {x['id'] for x in nodes['holding']}, 'topic': set(nodes['topic'])}
+    if have['letter'] != letter_ids:
+        errs.append('network.json 函節點與函目不一致')
+    if not have['person'] <= pids_all:
+        errs.append('network.json 有不在人物權威檔的人物節點')
+    for k, x in enumerate(net.get('edges', [])):
+        ty = x.get('type')
+        if ty not in EDGE_TYPES:
+            errs.append(f'network.json 邊 {k} 型別 {ty} 不在封閉集合')
+            continue
+        a, b = EDGE_TYPES[ty]
+        if x.get('source') not in have[a] or x.get('target') not in have[b]:
+            errs.append(f'network.json 邊 {k}（{ty}）端點不存在：{x.get("source")} → {x.get("target")}')
+        if not (isinstance(x.get('ground'), str) and x['ground'].strip()):
+            errs.append(f'network.json 邊 {k}（{ty}）無依據')
+        if set(x) != {'type', 'source', 'target', 'ground'}:
+            errs.append(f'network.json 邊 {k} 欄位不符')
+    return errs
+
+
+def check_topics(letter_ids):
+    errs = []
+    if not TOPICS.exists():
+        return ['缺 letter-topics.tsv']
+    head = next(l for l in open(TOPICS, encoding='utf-8') if not l.startswith('#')).rstrip('\n').split('\t')
+    if head != TOPIC_FIELDS:
+        errs.append(f'letter-topics.tsv 欄位應為 {TOPIC_FIELDS}')
+    slugs = subject_slugs()
+    for r in letter_topics():
+        if r['letter_id'] not in letter_ids or r['topic_id'] not in slugs or not r['basis'] or not r['judged_by']:
+            errs.append(f'letter-topics.tsv 列不合：{r}')
+    return errs
 
 
 def report(errs, quiet, **info):

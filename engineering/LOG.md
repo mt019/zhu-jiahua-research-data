@@ -1,5 +1,25 @@
 # 工程紀錄
 
+## 2026-12-07｜《傅斯年遺札》書末兩表、人物權威檔、全稱呼比對、函電關係網、檢索分層
+
+| 項 | 內容 |
+|---|---|
+| 書末兩表 | `build-fu-yizha-backmatter.py` → `backmatter-names.tsv`。對照表 683 款目（稱呼 734 形）：VT 542、VR 6、C 135；索引 431 款目：VT 366、C 65。款目切分取 Vision 行框幾何，文字層逐字對齊當字形一票 |
+| 核圖 | 32 頁由四個 sonnet agent 讀 500 dpi 頁圖逐款目寫印本讀法（含兩票相同者），裁定 205 條登 `backmatter-decisions.tsv`。主對話抽 20 處 600 dpi 裁圖（固定種子 14 處加楊肇熑、施汝爲、徐鴻寶、梁穎文、張一麐等字形存疑 6 處），20 處皆與裁定相同。第 3 卷書末為對開掃描，偶數 PDF 頁 CropBox 在右半，第一批裁圖取錯半頁，agent 自行重裁；`--crop` 已改為加 CropBox 左緣 |
+| 書末互見 | 對照表標＊者應見於索引：外國人五位索引寫法不同、曾廣珊索引未收（PDF 796 看圖），登 `STAR_ALIAS`；`--check` 核其餘全數互見、函號遞增且在 1–1286 |
+| 人物權威檔 | `build-persons.py` → `register/persons.tsv` 721 人（中文 611、外文 110）、`person-names.tsv` 4,230 形：本名 721、異寫 2、稱號 483、異名 1,511、簡稱 63、敬稱 5、譯名 96、外文名 1,332、職務稱謂 16、親屬稱謂 1。`names.tsv` 末欄加 `person_id`，`build-register-occurrences.mjs` 表頭同步 |
+| 近史所人物系統 | `fetch-mhpeople.py` 以本名查 599 名：ok 442、查無 157，抽出 `mhpeople.tsv`；職官年表 13 人細目入 `mhpeople-offices.tsv`（王世杰、胡適、俞鴻鈞查無本名，未取） |
+| 職務稱謂 | `person-names-manual.tsv` 16 列，期間取職官年表頁碼與 `chronology.json`：孔院長、孔副院長、孔部長、朱部長（三段）、朱院長、朱代院長、蔡院長、傅總幹事、傅校長（兩段）、王部長（王寵惠）、陳部長、翁部長、蔣部長、丁總幹事。俞部長（俞大維、俞鴻鈞任期重疊，後者無出處）、胡校長、蔣主席、羅總統未定期間 |
+| Wikidata | `fetch-wikidata-persons.py` 查 46 人後停（限流，每人約 15 秒）：ok 6、unverified 24、查無 16，其餘 675 人未查，可續跑。CBDB 試以姓名直查 10 人，「朱家驊」得 1854–1926 年同名異人，改只取 Wikidata 上的 P497 |
+| 比對前後 | 正文命中 1,659 → 6,398 處；連結 5,877、ambiguous 473（舊 27）、同形多人未判 48；有 mentioned 的函 711 → 1,276。規則在 `fu_yizha_persons.py`，README「人物比對」節 |
+| 抽核 | 新增的非本名命中三輪各抽 30 處（固定種子 20261207 兩輪、1207 一輪），每輪錯 1 處：子書（「經傳子書」）、勉之（「兄其勉之」，近史所異名）、敬之（「不敬之」）。前兩者改規則後重建，敬之登 `homograph-review.tsv`；錯率約 3% |
+| 同形歧義 | 同形多人 41 形（子元、文伯、政之、真如、西林、月波、Roosevelt 等）；常用詞同形 45 形（濟之、任之、百年、陳述等），逐形判定在 `homograph-review.tsv` |
+| 關係網 | `data/processed/fu-yizha/network.json`：sender 1,412、recipient 1,476、mentioned 4,425、encloses 148、replyTo 1、forwards 0、heldAt 1,289、topic 0。`letter-topics.tsv` 只建欄位 |
+| 檢索分層 | `search.json` schemaVersion 2：每筆加 parties、persons、notes、holding，頂層 layers 與 persons（id → 本名與全部稱呼）；body 即 text |
+| 檢查 | `--check` 擴充：person 標註 form／id／candidates、people 對權威檔、search 分層、network 型別與端點、letter-topics；`build-fu-yizha-backmatter.py --check`、`build-persons.py --check` 接 validate。test-fu-yizha-public 單元 33、反向 23 |
+| 輸入 | `holdings.tsv`、`search-corpus.json` 有另一 session 未提交的改動；重建前後函目 holding 欄逐列相同。`npm run validate` 停在另一 session 的書外文獻校訂表（pg-13），本輪各支單跑皆過 |
+| 限度 | 常用詞同形判定只量言論集語料出現 3 次以上者，未見者照連結；近史所異名以本名查得，同名異人未逐一核；親屬稱謂只有對照表一形；函與函的覆函鏈只取 zhu-relations 寫明月日者，傅斯年與他人的往來鏈未做 |
+
 ## 2026-12-06（續二）｜《傅斯年遺札》字號誤讀核圖、傅致朱函無稱謂者逐封查
 
 | 項 | 內容 |

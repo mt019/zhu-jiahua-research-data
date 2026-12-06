@@ -1,5 +1,6 @@
 #!/usr/bin/python3
-"""fu_yizha_text.py 的單元測試，與 build-fu-yizha-public.py --check 的反向測試（竄改產物副本，檢查須報錯）。接 validate。"""
+"""fu_yizha_text.py、fu_yizha_persons.py 的單元測試；build-fu-yizha-public.py、build-persons.py、build-fu-yizha-backmatter.py
+三支 --check 的反向測試（竄改產物副本，檢查須報錯）。接 validate。"""
 import copy, importlib.util, json, shutil, sys, tempfile
 from pathlib import Path
 
@@ -7,10 +8,22 @@ HERE = Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(HERE))
 import fu_yizha_text as T  # noqa: E402
+import fu_yizha_persons as FP  # noqa: E402
 
 spec = importlib.util.spec_from_file_location('pub', HERE / 'build-fu-yizha-public.py')
 pub = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(pub)
+
+
+def load(name, file):
+    sp = importlib.util.spec_from_file_location(name, HERE / file)
+    m = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(m)
+    return m
+
+
+bp = load('bp', 'build-persons.py')
+bm = load('bm', 'build-fu-yizha-backmatter.py')
 
 fails = []
 
@@ -43,6 +56,38 @@ eq('incipit 去稱謂', T.incipit(['濟之、彥堂兩兄：寅恪昨來大談�
 eq('incipit 斷在標點', T.incipit(['某兄：' + '甲' * 20 + '，' + '乙' * 30]), '甲' * 20 + '⋯⋯')
 eq('人名最長優先', T.find_people('李濟之與李濟', ['李濟之', '李濟']), [[0, 3, '李濟之'], [4, 6, '李濟']])
 eq('UTF-16 位置', pub.u16('𠀀甲', 1), 2)
+
+# 人物比對（小型權威檔）
+_P = [dict(id='P1', name='李濟', kind='中文'), dict(id='P2', name='朱森', kind='中文'), dict(id='P3', name='裘善元', kind='中文'),
+      dict(id='P4', name='孔祥熙', kind='中文'), dict(id='P5', name='黃炎培', kind='中文')]
+_N = [dict(person_id='P1', form='李濟', type='本名', **{'from': '', 'to': ''}, scope='', source='s', ambiguous='', note=''),
+      dict(person_id='P1', form='濟之', type='稱號', **{'from': '', 'to': ''}, scope='', source='s', ambiguous='homograph:17', note=''),
+      dict(person_id='P2', form='子元', type='稱號', **{'from': '', 'to': ''}, scope='', source='s', ambiguous='multi:P3', note=''),
+      dict(person_id='P3', form='子元', type='稱號', **{'from': '', 'to': ''}, scope='', source='s', ambiguous='multi:P2', note=''),
+      dict(person_id='P3', form='裘善元', type='本名', **{'from': '', 'to': ''}, scope='', source='s', ambiguous='', note=''),
+      dict(person_id='P4', form='孔院長', type='職務稱謂', **{'from': '1938-01-01', 'to': '1939-11-25'}, scope='', source='s', ambiguous='', note=''),
+      dict(person_id='P5', form='任之', type='稱號', **{'from': '', 'to': ''}, scope='', source='s', ambiguous='homograph:13', note='')]
+_R = FP.Registry(_P, _N)
+
+
+def _res(text, parties=(), iso='1938-05', letter=None):
+    hs = _R.spans(text, letter)
+    named = {e['pid'] for _, _, _, es in hs for e in es if e['type'] == '本名'}
+    return [(f, {k: v for k, v in (FP.resolve(text, a, b, f, es, set(parties), FP.date_range(iso), named) or {'none': 1}).items()})
+            for a, b, f, es in hs]
+
+
+eq('冠姓形最長優先', [f for f, _ in _res('李濟之來')], ['李濟之'])
+eq('常用詞同形：前接漢字不連結', _res('救濟之款')[0][1], {'id': 'P1', 'ambiguous': True})
+eq('常用詞同形：句首連結', _res('。濟之來信')[0][1], {'id': 'P1'})
+eq('常用詞同形：後接敬稱連結', _res('與濟之兄談')[0][1], {'id': 'P1'})
+eq('同形多人：收發人勝', _res('子元來', parties={'P3'})[0][1], {'id': 'P3'})
+eq('同形多人：本函另見本名者勝', _res('裘善元；子元來')[1][1], {'id': 'P3'})
+eq('同形多人：判不了', _res('子元來')[0][1], {'candidates': ['P2', 'P3'], 'ambiguous': True})
+eq('職務稱謂在任期內', _res('孔院長', iso='1938-05')[0][1], {'id': 'P4'})
+eq('職務稱謂不在任期內不標', _res('孔院長', iso='1941-05-01')[0][1], {'none': 1})
+eq('職務稱謂只知年份跨期間端點', _res('孔院長', iso='1939')[0][1], {'id': 'P4', 'ambiguous': True})
+eq('外文名比對鍵', bp.latin_key('Hughes, Ernest Richard'), bp.latin_key('Ernest Richard Hughes'))
 eq('頁眉殘片', T.strip_runhead('•傅斯年遺札•附：捐款分配試算表')[0], '附：捐款分配試算表')
 
 # ---------- 反向 ----------
@@ -120,6 +165,41 @@ def t_roles(docs):
     e['people'][0]['roles'] = ['author']
 
 
+def t_person_unknown(docs):
+    _, _, p = first_body(docs, 'person')
+    a = next(a for a in p['ann'] if a['type'] == 'person' and 'id' in a)
+    a['id'] = 'P9999'
+
+
+def t_person_cand(docs):
+    _, _, p = first_body(docs, 'person')
+    a = next(a for a in p['ann'] if a['type'] == 'person' and 'id' in a)
+    del a['id']
+    a['candidates'] = ['P0001']
+
+
+def t_search_layer(docs):
+    del docs['search.json']['records'][0]['holding']
+
+
+def t_search_party(docs):
+    r = next(r for r in docs['search.json']['records'] if r['parties'])
+    r['parties'] = r['parties'][:-1]
+
+
+def t_net_type(docs):
+    docs['network.json']['edges'][0]['type'] = 'cites'
+
+
+def t_net_dangling(docs):
+    e = next(x for x in docs['network.json']['edges'] if x['type'] == 'encloses')
+    e['target'] = '9999-1'
+
+
+def t_net_ground(docs):
+    docs['network.json']['edges'][0]['ground'] = ''
+
+
 def t_glyph(docs):
     for v in ('v1.json', 'v2.json', 'v3.json'):
         for b in docs[v].values():
@@ -129,12 +209,105 @@ def t_glyph(docs):
 
 for name, fn in [('校訂字未套上', t_glyph), ('incipit 缺', t_incipit), ('殘留撇號超上限', t_apos), ('引號不成對超上限', t_quotes),
                  ('人名區間錯位', t_person), ('未登記標註型別', t_type), ('註號指向不存在的編按', t_noteref),
-                 ('檢索少一筆', t_search), ('舊 breaks 欄位', t_breaks), ('people 角色不在封閉集合', t_roles)]:
+                 ('檢索少一筆', t_search), ('舊 breaks 欄位', t_breaks), ('people 角色不在封閉集合', t_roles),
+                 ('person id 不在權威檔', t_person_unknown), ('person 候選不足且未標 ambiguous', t_person_cand),
+                 ('檢索缺 holding 層', t_search_layer), ('檢索 parties 與函目不符', t_search_party),
+                 ('關係網邊型別不在封閉集合', t_net_type), ('關係網邊端點不存在', t_net_dangling), ('關係網邊無依據', t_net_ground)]:
     run_tampered(name, fn)
+
+
+# 人物權威檔與書末兩表：把檢查讀的路徑換成竄改過的副本
+def tamper_tsv(mod, attrs, name, fn):
+    with tempfile.TemporaryDirectory() as d:
+        saved = {a: getattr(mod, a) for a in attrs}
+        try:
+            for a in attrs:
+                q = Path(d) / saved[a].name
+                shutil.copy(saved[a], q)
+                setattr(mod, a, q)
+            fn({a: getattr(mod, a) for a in attrs})
+            errs = mod.check(quiet=True) if 'quiet' in mod.check.__code__.co_varnames else _catch(mod.check)
+        finally:
+            for a, v in saved.items():
+                setattr(mod, a, v)
+        if not errs:
+            fails.append(f'反向測試「{name}」：竄改後 --check 仍通過')
+
+
+def _catch(f):
+    try:
+        f()
+    except SystemExit:
+        return ['exit']
+    return []
+
+
+def edit(path, old, new, count=1):
+    t = path.read_text(encoding='utf-8')
+    if old not in t:
+        raise SystemExit(f'反向測試找不到要改的字串：{old[:30]}')
+    path.write_text(t.replace(old, new, count), encoding='utf-8')
+
+
+def _title_period(p):
+    t = p['PNAMES'].read_text(encoding='utf-8').split('\n')
+    i = next(i for i, l in enumerate(t) if '\t職務稱謂\t' in l and '\t1938-01-01\t' in l)
+    t[i] = t[i].replace('\t1938-01-01\t', '\t1938年\t')
+    p['PNAMES'].write_text('\n'.join(t), encoding='utf-8')
+
+
+def _no_source(p):
+    t = p['PNAMES'].read_text(encoding='utf-8').split('\n')
+    i = next(i for i, l in enumerate(t) if '\t稱號\t' in l)
+    c = t[i].split('\t')
+    c[6] = ''
+    t[i] = '\t'.join(c)
+    p['PNAMES'].write_text('\n'.join(t), encoding='utf-8')
+
+
+def _bad_type(p):
+    t = p['PNAMES'].read_text(encoding='utf-8').split('\n')
+    i = next(i for i, l in enumerate(t) if '\t稱號\t' in l)
+    t[i] = t[i].replace('\t稱號\t', '\t綽號\t', 1)
+    p['PNAMES'].write_text('\n'.join(t), encoding='utf-8')
+
+
+def _dangling_pid(p):
+    t = p['PNAMES'].read_text(encoding='utf-8').split('\n')
+    i = next(i for i, l in enumerate(t) if l.startswith('P'))
+    t[i] = 'P9999' + t[i][5:]
+    p['PNAMES'].write_text('\n'.join(t), encoding='utf-8')
+
+
+for name, fn in [('職務稱謂期間格式', _title_period), ('稱呼無出處', _no_source), ('稱呼類別不在封閉集合', _bad_type),
+                 ('稱呼指向不存在的人', _dangling_pid)]:
+    tamper_tsv(bp, ['PERSONS', 'PNAMES'], name, fn)
+
+
+def _bm_star(p):
+    t = p['OUT'].read_text(encoding='utf-8').split('\n')
+    i = next(i for i, l in enumerate(t) if l.startswith('對照表\t') and '\t1\t\t' in l)
+    c = t[i].split('\t')
+    c[7] = '查無此人'
+    t[i] = '\t'.join(c)
+    p['OUT'].write_text('\n'.join(t), encoding='utf-8')
+
+
+def _bm_support(p):
+    t = p['OUT'].read_text(encoding='utf-8').split('\n')
+    i = next(i for i, l in enumerate(t) if l.startswith('索引\t'))
+    c = t[i].split('\t')
+    c[10] = '?'
+    t[i] = '\t'.join(c)
+    p['OUT'].write_text('\n'.join(t), encoding='utf-8')
+
+
+for name, fn in [('書末對照表＊而索引無此人', _bm_star), ('書末款目未裁定', _bm_support)]:
+    tamper_tsv(bm, ['OUT'], name, fn)
 
 for f in fails:
     print('✗', f)
 if fails:
     print(f'test-fu-yizha-public：{len(fails)} 項失敗')
     sys.exit(1)
-print('test-fu-yizha-public：通過（單元 22、反向 10）')
+print('test-fu-yizha-public：通過（單元 33、反向 23）')

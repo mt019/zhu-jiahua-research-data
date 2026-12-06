@@ -18,6 +18,26 @@
 | `note-attribution.tsv` | 頁尾編者註的歸屬：卷、頁、註文開頭為鍵，對到函號，附看圖依據 | 人工（2026-12-06 agent 看頁圖） |
 | `holding-baseline/holding-candidates.tsv` | 文字層讀出的典藏號候選，當第二票 | `engineering/scripts/extract-fu-yizha-holdings.py` |
 | `vision/`、`text-layer/` | 三卷逐頁 macOS Vision 辨讀（帶行框）與 Acrobat 文字層快取 | `ocr-fu-yizha-vision.py`、`extract-fu-yizha-holdings.py` 重產，不進版控 |
+| `backmatter-names.tsv` | 第 3 卷書末〈書信關係人名稱對照表〉（書頁 1877–1894）與〈收（發）信方及書信編號索引〉（書頁 1895–1908），一款目一列 | `engineering/scripts/build-fu-yizha-backmatter.py` 產生，不手改 |
+| `backmatter-decisions.tsv` | 書末兩表看頁圖裁定的款目讀法 | 人工（2026-12-06 由 agent 逐頁看 500 dpi 頁圖，主對話抽核） |
+| `letter-topics.tsv` | 函與主題的對應：letter_id、topic_id（`data/derived/subjects.json` 的 slug）、basis、judged_by | 人工，現為空表 |
+
+人物權威檔在 `data/materials/register/`（`persons.tsv`、`person-names.tsv` 等），說明見下文「人物權威檔」節。
+
+## 書末兩表（backmatter-names.tsv）
+
+| 欄 | 內容 |
+|---|---|
+| `table` | 對照表、索引 |
+| `seq`、`pdf_page`、`book_page`、`group` | 表內序、第 3 卷 PDF 頁、書頁、筆畫分組（如「十二畫」「外文名稱」） |
+| `entry` | 款目全文。對照表如「孑公、孑民、孑師見蔡元培*」；索引為收發信方名稱 |
+| `forms`、`see`、`star` | 對照表才有：款目稱呼（「、」分隔）、參照對象、參照對象是否標＊（收發信人） |
+| `letters` | 索引才有：書信編號，逗號分隔 |
+| `support`、`basis` | VT：Vision 與文字層兩票正規化後相同；VR：文字層固定誤讀（「→厂、罨→菴、晝→畫等，見程式 `T_RULES`）換算後相同；R：兩票函號不同，取 relations.tsv 該函收發方有此名者；C：看頁圖裁定（`backmatter-decisions.tsv`） |
+
+款目切分只用 Vision 行框的幾何：同欄附近行首的 x0 最小值為基準，多縮進 0.012 以上者為上一款目的接續行；索引以數字起首的行一律為接續，「（續）」併回前一款目。文字層依欄拆成字串流，與 Vision 款目逐字對齊，只當字形一票。第 3 卷書末為對開掃描，偶數 PDF 頁的 CropBox 在 MediaBox 右半，裁圖時 `pdftoppm -x` 要加 CropBox 左緣（`--crop` 已處理）。
+
+對照表凡例：收錄「見於書信中之字號、暱稱、謔稱、外文姓名」；標＊者為收發信人，應見於索引。`--check` 核此互見：索引寫法與對照表不同的五位外國人（Karlgren、Needham, Dorothy M.、Gustaf VI Adolf、Elisséeff）與索引未收的曾廣珊，登在程式 `STAR_ALIAS`。
 
 ## 本站編註（site-notes/）
 
@@ -80,7 +100,7 @@ A 級 180 列只有 Acrobat 文字層兩卷一致，兩卷同錯時投票擋不�
 |---|---|
 | `incipit` | 正文開頭：首段去掉首個冒號以前的稱謂（冒號前有逗號者不去），取至 40 字內最後一個標點，後加「⋯⋯」；英文函去 Dear 一類稱呼，斷在詞界。附件取正文內附件題去掉「附一：」後的題名，正文內找不到附件題者取函目題名 |
 | `lang` | 首段為英文的函記 `en`；中文函不出此欄 |
-| `people` | `[{id, roles, ambiguous?}]`。`roles` 為 `sender`、`recipient`、`mentioned` 的子集。收發方取 `relations.tsv`（附件取附件自己那一列），只收人名，機構、文件名與 `NOT_PERSON` 所列不收；拉丁字母人名照 `relations.tsv` 原樣（多無空格）。`mentioned` 為正文字串精確比對所得 |
+| `people` | `[{id, name, roles, ambiguous?}]`。`id` 為人物權威檔的 P 號，`name` 為其本名。`roles` 為 `sender`、`recipient`、`mentioned` 的子集。收發方取 `relations.tsv`（附件取附件自己那一列），對到人物權威檔者才收，機構與文件名不收。`mentioned` 取正文中判定所指的稱呼；只有標 ambiguous 的稱呼而無收發角色者，`roles` 為 `['mentioned']` 並帶 `ambiguous: true` |
 
 ### 正文段落的 standoff 標註
 
@@ -92,7 +112,7 @@ A 級 180 列只有 Acrobat 文字層兩卷一致，兩卷同錯時投票擋不�
 |---|---|---|
 | `pageBreak` | `page`（書頁，整數） | 零寬；自此位置起為該書頁。取代舊版的 `breaks` 欄 |
 | `noteRef` | `note`（整數） | 零寬；腳註號，`note` 為本函 `editorNotes` 陣列的序（0 起）。顯示的號碼取該條編按的 `n`（本函腳註 1 起連號） |
-| `person` | `id`（人名）、`ambiguous?` | 人名區間，`t.slice(start, end) === id`。`ambiguous: true` 者是與常用詞同形的人名（陳述、方策、向達），不連結 |
+| `person` | `form`；`id` 或 `candidates`；`ambiguous?` | 人物稱呼區間，`t.slice(start, end) === form`。`id` 為人物權威檔 P 號；同一稱呼對多人而判不了者不給 `id`，改給 `candidates`（兩個以上 P 號）並標 `ambiguous: true`；有 `id` 而標 `ambiguous: true` 者（與常用詞同形、職務稱謂期間判不了）不連結。2026-12-07 起 `id` 由人名改為 P 號，判定規則見「人物比對」 |
 | `attachmentHeading` | `id`（附件函號，如 `624-1`） | 整段為附件題；至下一個附件題之前為該附件正文 |
 
 ### 正文正規化（只處理標點、註號、分段，不改字）
@@ -120,11 +140,76 @@ A 級 180 列只有 Acrobat 文字層兩卷一致，兩卷同錯時投票擋不�
 | `title`、`dateIso`、`dateLabel`、`volume`、`bookPages` | 函題（附形式）、日期（年取目次的年份分組，月日取目次所印）、卷、書頁 |
 | `senders`、`recipients`、`zhu` | 收發方原字串；朱家驊在本函的角色（取 `zhu-relations.tsv`），無者 null |
 | `text`、`textIn` | 全文，段落以換行接。有附件者，本函一筆只收第一個附件題之前的正文，各附件正文入附件那一筆，不重複；正文內找不到附件題者，附件筆 `text` 為空，`textIn` 指向本函筆 |
+| `parties` | 收發人的人物 P 號（函目 `people` 中有 sender 或 recipient 角色者） |
+| `persons` | 正文提及而已判定的人物 P 號（函目 `people` 中 mentioned 且未標 ambiguous 者） |
+| `notes` | 本函《遺札》編按全文（題下來源註與腳註），以換行接 |
+| `holding` | 典藏：機構名（傅斯年檔案、朱家驊檔案等）、典藏號、朱檔舊號，以空白接 |
+
+### 檢索分層（schemaVersion 2）
+
+頂層另有 `layers`（`['title', 'parties', 'persons', 'body', 'notes', 'holding']`，即報告命中層次的先後）與 `persons`（`{P 號: {name, forms}}`，`forms` 為該人在人物權威檔的全部稱呼，含本名、字號、外文名、職務稱謂；只收語料中出現過的人）。前端照下列順序比對，同一筆命中多層時報第一層：
+
+| 層 | 比對對象 | 例 |
+|---|---|---|
+| title | `title` 含查詢詞 | 「傅斯年致朱家驊」 |
+| parties | 查詢詞等於頂層 `persons[id].forms` 之一（異體字先用 `variants` 折合），且該 id 在本筆 `parties` | 查「騮先」：朱家驊的 forms 含騮先，命中朱家驊為收發人的各函 |
+| persons | 同上，id 在本筆 `persons` | 查「騮先」：命中正文提到朱家驊（不論寫作騮先、朱部長或朱家驊）的各函 |
+| body | `text` 含查詢詞 | 正文字面出現「騮先」者 |
+| notes | `notes` 含查詢詞 | 編按 |
+| holding | `holding` 含查詢詞 | 「301-01-09」 |
+
+body 層就是 `text` 欄，沒有另立欄位，現行 `buildIndex()` 照舊可用。人物層用的是判定過的 id：同一稱呼對多人而判不了、或與常用詞同形而未連結的處所不進 `persons`，這些處所仍可由 body 層查到。
 
 全站檢索的來源分層（`sourceType`）：`speech`（《朱家驊先生言論集》正文，即 search-corpus 的 `verified`、`draft`）、`front-matter`（卷首）、`chronology`（年表）、`external`（書外文獻）、`letter`（函電）。search-corpus.json 現行只有 `type`，對照如上；該檔日後補 `sourceType` 欄時照此填。
 
 ### 公開投影的已知限度
 
 - 註號配對依 `editor-notes.tsv` 的頁內次序；腳註漏抽、兩條抽成一條或歸屬錯的頁，註號配不上，候選照上列規則刪或留。腳註文字漏進正文行者（如「頁末附註：…」）仍在正文內。
-- 人名只比對全名。信中多稱字號（濟之、孟真、騮先），字號不比對，`mentioned` 因此偏少。兩字名會命中較長稱呼的前兩字（「李濟」命中「李濟之」）；長名先比對、不重疊。同名異人未建對照，`ambiguous` 只標與常用詞同形者。
+- 人物比對的已知錯誤類型：二字字號與常用詞同形（「不敬之」的敬之、「經傳子書」的子書）而言論集語料出現不足 3 次者，不會被標 homograph，照連結；抽核查出的兩形已登 `homograph-review.tsv`。近史所異名取自以本名查得的條目，同名異人未逐一核。
 - 「！」「•」等辨讀雜訊、表格頁（如 #891 帳目）的版面不處理。
+
+## 人物權威檔（data/materials/register/）
+
+| 檔 | 內容 | 產生方式 |
+|---|---|---|
+| `persons.tsv` | 一人一列：`id`（P 號）、`name`（本名，取書末索引或對照表的寫法；外國人取對照表的全名）、`kind`（中文、外文）、`mhpeople`（近史所人物系統 peopleId）、`cbdb`、`wikidata`、`viaf`、`sources`、`status`（ok、待核）、`note` | `engineering/scripts/build-persons.py` 產生；id 一經指派不改，重建時依本名比對沿用，新人接續編號 |
+| `person-names.tsv` | 一個稱呼一列：`person_id`、`form`、`type`、`from`、`to`、`scope`、`source`、`ambiguous`、`note` | 同上，不手改 |
+| `person-names-manual.tsv` | 人工增補：職務稱謂與任期、限某函的稱呼（如 #681「汪先生」）、類別更正 | 人工 |
+| `homograph-review.tsv` | 二字稱呼與常用詞同形與否的逐形判定 | 人工（主對話看言論集上下文） |
+| `mhpeople.tsv`、`mhpeople-offices.tsv` | 近史所人物系統以本名查得的 peopleId 與異名；《國民政府職官年表》細目 | `engineering/scripts/fetch-mhpeople.py`，原始回應在 `data/raw/web/mhpeople/`（不進版控） |
+| `wikidata.tsv` | Wikidata Q 號與其上的 VIAF（P214）、CBDB（P497） | `engineering/scripts/fetch-wikidata-persons.py` |
+
+人物的來源依序為書末索引、書末對照表的參照對象、函目收發方、言論集索引線 `names.tsv`。外國人在索引作「姓, 名」，在對照表作全名，以去空白、去變音後的比對鍵併為一人；函題寫的是對照表收錄的譯名（伯希和、史祿國）者併入其人。函目與書末索引字形不同的兩人（徐金涑／徐金湶、朱僕／朱偰）登在程式 `REL_ALIAS`，函目寫法記為「異寫」。
+
+`names.tsv`（言論集索引線，17 人）保留原有欄位與比對式，末欄 `person_id` 指向本檔；本檔是索引線與太湖子線共用的人物表。names.tsv 的欄位沿用翻譯倉 Register 的格式，帶比對式、篇號與 gloss，屬於該線的出現處判定，所以不併入本檔。
+
+`type` 為封閉集合：本名、異寫、稱號（書末對照表所收；凡例作「字號、暱稱、謔稱、外文姓名」，原表未分字、號、暱稱）、字、號、別名、筆名、異名（近史所人物系統所列，未分類）、簡稱、敬稱（稚老、沅老這類字的首字加老、翁）、譯名、外文名、職務稱謂、親屬稱謂。職務稱謂的 `from`、`to` 必填，寫 YYYY、YYYY-MM、YYYY-MM-DD 或「不明」；其他類別不填。`scope` 有值者只在該函（或言論集篇號）比對。
+
+`ambiguous` 以「;」分隔：`multi:<P 號,…>` 同一形式另對他人；`short` 單字；`homograph:<次數>` 與常用詞同形（二字形式在言論集語料出現 3 次以上者逐形看上下文判定，判定在 `homograph-review.tsv`；抽核查出的誤連形式也登在那裡）。
+
+外部識別碼：Wikidata 以本名查，候選須為人、標籤等於本名，且其別名含本人另一個稱呼，恰一筆相合才收；VIAF、CBDB 只取該條目上的屬性。CBDB 不以姓名直接查：試查時「朱家驊」得到 1854–1926 年的同名異人。
+
+## 人物比對
+
+規則在 `engineering/scripts/fu_yizha_persons.py`，單元測試在 `test-fu-yizha-public.py`。
+
+1. 全部稱呼形式精確比對，中文最長優先、不重疊，拉丁字母形式前後不接字母。字號類（稱號、字、號、異名、敬稱）另生冠姓形（騮先 → 朱騮先），「李濟之」因此整串歸李濟，不再只命中前兩字。
+2. 不進正文比對的形式：單字、不足三個字母的拉丁字母形式、只出自近史所而與常用詞同形者、只出自近史所的單詞拉丁字母異名（George、Kung-chao）。這些形式仍留在權威檔，供檢索層用。
+3. 職務稱謂依函的日期（目次年份分組加所印月日）與任期判定：落在任期內才連結；任期外不標；任期或函的日期不足以判定者標 ambiguous。
+4. 同一形式對多人：收發人之一者勝；否則本函正文另見其本名者勝；仍判不了者標 ambiguous，給 `candidates` 不給 `id`。
+5. 與常用詞同形者、只出自近史所的二字異名：後接敬稱（先生、兄、公、君、老、師等），或前一字不是漢字（段首、標點、空白之後），才連結；否則標 ambiguous。
+
+## 函電關係網（data/processed/fu-yizha/network.json）
+
+`build-fu-yizha-public.py` 與函目一起產生。頂層 `edgeTypes`（型別 → [起點種類, 終點種類]）、`nodes`（`letter` 函號陣列、`person` `[{id, name}]`、`holding` `[{id, kind, institution, holding, oldId}]`、`topic` slug 陣列）、`edges` `[{type, source, target, ground}]`，`ground` 寫成邊的原文依據。
+
+| 型別 | 兩端 | 來源 |
+|---|---|---|
+| sender、recipient | 函 → 人 | 函目收發方；ground「函題」 |
+| mentioned | 函 → 人 | 正文中已判定、未標 ambiguous 的稱呼；ground「正文」 |
+| encloses | 函 → 函 | 函目附件（主號 → 附件號）；ground 為附件標記 |
+| replyTo、forwards | 函 → 函 | `zhu-relations.tsv` 的 reply_to、forwarded 寫明發信人與月日，函目中該人致本函發信人、月日相同者恰一函，才成邊 |
+| heldAt | 函 → 典藏 | `holdings.tsv`；典藏節點 id 為「kind:典藏號」 |
+| topic | 函 → 主題 | `letter-topics.tsv`；topic_id 取 `data/derived/subjects.json` 的 slug |
+
+`--check` 核型別屬封閉集合、兩端節點存在且種類相符、每邊有依據。

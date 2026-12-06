@@ -21,7 +21,7 @@ const CORPUS = path.join(ROOT, 'data/processed/search-corpus.json')
 const GLOSS = path.join(ROOT, 'data/materials/register/names-gloss.tsv')
 const GLOSS_COLUMNS = ['sort', '原文名', '生卒', '身分', 'quote', 'source_url', 'source_level', 'retrieved', 'gloss', 'note']
 
-const NAME_COLUMNS = ['sort', 'display', 'patterns_en', 'patterns_de', 'role', 'note', 'works', 'patterns_zh', 'gloss', 'source', 'verification_status']
+const NAME_COLUMNS = ['sort', 'display', 'patterns_en', 'patterns_de', 'role', 'note', 'works', 'patterns_zh', 'gloss', 'source', 'verification_status', 'person_id']
 const STATUSES = ['project_attested', 'needs_verification', 'verified_external']
 const OCC_HEADER = [
   '# 人名出現處判定表：names.tsv 的比對式在全站語料命中之處，逐處判定是否指該人。',

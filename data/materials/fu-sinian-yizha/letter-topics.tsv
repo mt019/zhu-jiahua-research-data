@@ -1,0 +1,3 @@
+# 函電與主題的對應，一函一題一列。topic_id 取本站主題受控詞表 data/derived/subjects.json 的 slug（docs/data-contract.md「主題、補編與網址」）；letter_id 取 letters.tsv 的 id。
+# basis 寫判定所據的原文或《遺札》編按（可附書頁）；judged_by 寫判定者與日期。本表由站主與後續工作逐函標註，程式不批量產生。build-fu-yizha-public.py --check 核欄位、函號與 slug。
+letter_id	topic_id	basis	judged_by
