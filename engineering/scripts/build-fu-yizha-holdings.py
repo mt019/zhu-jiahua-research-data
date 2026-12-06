@@ -12,7 +12,9 @@ Acrobat 文字層候選（holding-baseline/holding-candidates.tsv，由 extract-
                     old_id 接 old-ids-301.tsv 的舊號。
                     support：VT 兩票一致、V1 文字層無可比值而僅 Vision 一票、V 兩票分歧（待裁定）、
                     C 裁定、- 無檔號。
-  editor-notes.tsv  《遺札》編者文字逐條：id kind volume pdf_page marker text
+  editor-notes.tsv  《遺札》編者文字逐條：id kind volume pdf_page marker text assign
+                    （assign：page-order 依頁內順序、guess 同頁數函而分不出、page-image 依
+                    note-attribution.tsv 的看圖判定、in-body／in-note 正文或註內）
                     kind：source（題下「取自／原載」來源註）、footnote（頁尾編號腳註）、
                     inline（正文或來源註內的「（編按：…）」）、supplied（正文【】內編者補字）。text 為 Vision 辨讀，
                     系統性誤讀（傳斯年→傅斯年）已改，其餘未逐字對頁圖。
@@ -132,6 +134,19 @@ def footnote_blocks(frows):
     return out
 
 
+SPLIT_AT = re.compile(r'(?<=[。」）)！？])\s*(?=(?:\d{1,2}|[^\w\s」』）)。，、（(]{1,2}|[二三四])?\s*(?:編按|编按|行首|行間|行旁|頁首|頁末|頁旁|頁尾|眉批|此處|附頁|手稿本行首|手稿本頁首|原載|取自))|(?<=[。」）)！？])\s*(?=\d{1,2}\s*(?:本函|收發|原件))')
+
+
+def split_merged(b):
+    """同一行並排的兩條短註（「2編按：…。3編按：…」）切開（2026-12-06 歸屬抽查查出）。"""
+    return [x for x in SPLIT_AT.split(b) if x.strip()]
+
+
+def note_key(volume, pdf_page, text):
+    """歸屬表的鍵：卷、頁、註文前 12 個漢字（不受列號與重建影響）。"""
+    return (str(volume), str(pdf_page), ''.join(re.findall(r'[\u4e00-\u9fff]', text))[:12])
+
+
 # ---------- 逐卷切函 ----------
 def segment(v, letters_v):
     """依函題行把一卷的正文切成逐函段落；回傳 {主號: dict(head, body, notes[])}。"""
@@ -183,7 +198,7 @@ def segment(v, letters_v):
                 if not started:
                     cont_above = True
             i += 1
-        blocks = [fix(b) for b in footnote_blocks(frows)]
+        blocks = [x for b in footnote_blocks(frows) for x in split_merged(fix(b))]
         if blocks and not NOTE_LIKE.match(blocks[0]) and cur and cur['notes']:
             cur['notes'][-1]['text'] += blocks.pop(0)   # 跨頁接續
             cur['notes'][-1]['cont'] = p
@@ -348,6 +363,13 @@ def build():
                            support='C' if d else 'pending', segmented='')
     H = [hm[i] for i in order]
     write_tsv(OUT_H, ['id', 'kind', 'holding', 'old_id', 'raw_vision', 'raw_text', 'support', 'segmented'], H)
+    ATT = MAT / 'note-attribution.tsv'
+    if ATT.exists():
+        att = {(r['volume'], r['pdf_page'], r['key']): r['letter_id'] for r in tsv(ATT)}
+        for n in N:
+            k = note_key(n['volume'], n['pdf_page'], n['text'])
+            if k in att:
+                n['id'], n['assign'] = att[k], 'page-image'
     write_tsv(OUT_N, ['id', 'kind', 'volume', 'pdf_page', 'marker', 'text', 'assign'], N)
     print('holdings', len(H), dict(stats), collections.Counter(h['kind'] for h in H))
     print('notes', len(N), collections.Counter(n['kind'] for n in N), collections.Counter(n['assign'] for n in N))
