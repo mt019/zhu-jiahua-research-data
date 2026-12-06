@@ -97,6 +97,8 @@ def split_page(lines):
     # 單行或多行，腳註區第一行須帶註號或編者用語；往下找第一個像註的行
     for k in range(j, len(rows)):
         if NOTE_LIKE.match(rowtext(rows[k])):
+            if k > j and gap(j) > 0.04:   # 上一頁腳註跨頁的接續行（2026-12-06 第 1 卷 p93）
+                return rows[:j], rows[j:]
             return rows[:k], rows[k:]
     return rows, []
 
@@ -105,7 +107,7 @@ def rowtext(r):
     return ''.join(l['t'] for l in sorted(r, key=lambda l: l['x0']))
 
 
-NOTE_LIKE = re.compile(r'^\s*([*＊•·．.洫\'‘’"“”]+\s*|\d{1,2}\s*)?(原載|取自|編按|编按|行首|行間|行旁|頁首|頁旁|眉批|此處|原件|本函|.{0,8}提供|又載)')
+NOTE_LIKE = re.compile(r'^\s*([*＊•·．.洫\'‘’"“”「]+\s*|\d{1,2}\s*)?(原載|取自|編按|编按|行首|行間|行旁|頁首|頁旁|眉批|此處|原件|本函|.{0,8}提供|又載)')
 SRC = re.compile(r'^.{0,4}(原載|取自|本函|此函)|^.{0,12}提供')  # 星號常讀成「洫*」「'」
 HOLD_START = re.compile(r'^\s*([）)]|[（(]\s*(暫繫|\d{4})|[檔擋]?號\s*[:：]|(I{1,3}|IV|V)\s*[:：]|[元李昆補考京台雜]\d|朱\s*[-－])')
 FN_START = re.compile(r'^\s*([*＊•·．.洫]+|\d{1,2}\s)')
@@ -120,7 +122,7 @@ def footnote_blocks(frows):
     for r in frows:
         t = rowtext(r)
         x = min(l['x0'] for l in r)
-        if not out or (x < left + 0.012 and FN_START.match(t)) or re.match(r'^\s*(原載|取自)', t) and x < left + 0.012:
+        if not out or (x < left + 0.012 and (FN_START.match(t) or NOTE_LIKE.match(t))):
             out.append(t)
         else:
             out[-1] += t
@@ -140,6 +142,7 @@ def segment(v, letters_v):
             continue
         brows, frows = split_page(pages[p])
         started = []
+        cont_above = False   # 本頁第一個函題之上有前一函的正文
         i = 0
         while i < len(brows):
             t = rowtext(brows[i])
@@ -162,8 +165,13 @@ def segment(v, letters_v):
                 started.append(cur)
             elif cur:
                 cur['body'].append((p, t))
+                if not started:
+                    cont_above = True
             i += 1
         blocks = [fix(b) for b in footnote_blocks(frows)]
+        if blocks and not NOTE_LIKE.match(blocks[0]) and cur and cur['notes']:
+            cur['notes'][-1]['text'] += blocks.pop(0)   # 跨頁接續
+            cur['notes'][-1]['cont'] = p
         blocks = [b for b in blocks if len(re.sub(r'[\W\d_]', '', b)) >= 3]
         src = [b for b in blocks if SRC.match(b)]
         num = [b for b in blocks if not SRC.match(b)]
@@ -176,7 +184,8 @@ def segment(v, letters_v):
                 tgt['notes'].append(dict(kind='source', p=p, text=b, guess=k >= len(unmarked)))
         for b in num:
             if cur:
-                cur['notes'].append(dict(kind='footnote', p=p, text=b, guess=len(started) > 1))
+                cur['notes'].append(dict(kind='footnote', p=p, text=b,
+                                         guess=len(started) > 1 or (bool(started) and cont_above)))
     return by_no
 
 
@@ -294,8 +303,8 @@ def build():
                 continue
             for n in s['notes']:
                 N.append(dict(id=r['id'], kind=n['kind'], volume=v, pdf_page=n['p'],
-                              marker=(re.match(r'^\s*(\d{1,2}|[*＊•·．.洫\'‘’"“”]+)', n['text']) or [''])[0].strip(),
-                              text=re.sub(r'^\s*(\d{1,2}|[*＊•·．.洫\'‘’"“”]+)\s*', '', n['text']),
+                              marker=(re.match(r'^\s*(\d{1,2}|[*＊•·．.洫\'‘’"“”]+|「(?=編按))', n['text']) or [''])[0].strip(),
+                              text=re.sub(r'^\s*(\d{1,2}|[*＊•·．.洫\'‘’"“”]+|「(?=編按))\s*', '', n['text']),
                               assign='guess' if n.get('guess') else 'page-order'))
                 for m in re.finditer(r'（編按[：:](.*?)）', n['text']):
                     N.append(dict(id=r['id'], kind='inline', volume=v, pdf_page=n['p'], marker='',
