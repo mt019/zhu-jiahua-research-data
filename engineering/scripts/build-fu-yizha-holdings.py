@@ -10,7 +10,7 @@ Acrobat 文字層候選（holding-baseline/holding-candidates.tsv，由 extract-
                     kind：fu 傅斯年檔案、ihp 史語所檔案、zhu 朱家驊檔案、other 其他典藏機構、
                     published 已刊、none 原書未印。holding 為正規化檔號，朱檔寫 301 新號，
                     old_id 接 old-ids-301.tsv 的舊號。
-                    support：VT 兩票一致、V 僅 Vision（文字層無值或分歧，見 raw_text）、
+                    support：VT 兩票一致、V1 文字層無可比值而僅 Vision 一票、V 兩票分歧（待裁定）、
                     C 裁定、- 無檔號。
   editor-notes.tsv  《遺札》編者文字逐條：id kind volume pdf_page marker text
                     kind：source（題下「取自／原載」來源註）、footnote（頁尾編號腳註）、
@@ -194,7 +194,7 @@ ROMAN = {'I': 1, 'II': 2, 'III': 3, 'IV': 4, 'V': 5}
 FU = re.compile(r'(I{1,3}|IV|V)\s*[:：]\s*(\d+[a-d]?(?:-\d+)?)')
 FU_LOOSE = re.compile(r'(?<![\dA-Za-z])([I1l|]{1,3}|[I1l|]V|V)\s*[:：]\s*(\d+[a-d]?(?:-\d+)?)')
 IHP = re.compile(r'([元李昆補考京台雜])\s*(\d+(?:-\d+)*[a-d]?)')
-ZHU = re.compile(r'朱\s*[-－—]\s*(\d{2})\s*[-－—]\s*(\d{3})(?:\s*[-－—]\s*(pp?\.\s*[\d\-]+))?')
+ZHU = re.compile(r'朱\s*[-－—]\s*(\d{2})\s*[-－—]\s*(\d{3})(?:\s*[-－—]?\s*(pp?\.\s*[\d\-]+))?', re.I)  # Vision 印 Pp.／PP.
 
 
 def holding_from(head, notes):
@@ -215,7 +215,7 @@ def holding_from(head, notes):
                     f = re.match(r'(.*)\s*[:：]\s*(.*)', re.sub(r'[1l|]', 'I', fl.group(1)) + ':' + fl.group(2))
             h = IHP.search(x)
             if z:
-                pp = re.sub(r'\s', '', z.group(3)) if z.group(3) else ''
+                pp = re.sub(r'\s', '', z.group(3)).lower() if z.group(3) else ''
                 items.append(('zhu', f'301-01-{z.group(1)}-{z.group(2)}' + (f';{pp}' if pp else '')))
             elif f:
                 items.append(('fu', f'{f.group(1)}:{f.group(2)}'))
@@ -235,7 +235,7 @@ def holding_from(head, notes):
         z = ZHU.search(t)
         if '朱家' in t and '檔案' in t:
             if z:
-                pp = re.sub(r'\s', '', z.group(3)) if z.group(3) else ''
+                pp = re.sub(r'\s', '', z.group(3)).lower() if z.group(3) else ''
                 return 'zhu', f'301-01-{z.group(1)}-{z.group(2)}' + (f';{pp}' if pp else ''), t
             return 'zhu', '', t
         if re.search(r'[檔擋]\W{0,3}號', t) and not re.search(r'取自|朱家', t):
@@ -292,6 +292,8 @@ def build():
                 sup = '-'
             elif ck == kind and norm_cmp(cn) == norm_cmp(hold):
                 sup = 'VT'
+            elif not re.search(r'\d', cn) and (kind in ('published', 'other', 'zhu') and not hold or ck in ('', 'none')):
+                sup = 'V1'   # 文字層無可比的值（空白或亂碼），僅 Vision 一票
             else:
                 sup = 'V'
             vol_id = hold.split(';')[0] if kind == 'zhu' else ''
