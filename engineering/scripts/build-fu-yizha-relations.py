@@ -10,7 +10,8 @@
   zhu_mentions  正文提到朱家驊的稱呼與次數（騮先 6；朱部長 1），取自 Vision 辨讀，未校
   cues          編者註中的轉交、覆函、批示線索（原文片段，「｜」分隔），未判定
   parse         函題拆解是否成功：ok、partial、none；nonletter 為非書信的主號（清單）
-轉交、覆函的確切對象要讀原文判定，cues 只是候選；判定結果在 zhu-relations.tsv（人工層，限朱家驊相關各函）。
+轉交、覆函的確切對象要讀原文判定，cues 只是候選；判定結果在 zhu-relations.tsv（人工層，限朱家驊相關各函；
+evidence_found：1 引文見於本函辨讀稿、0 見不到、image 引文照原頁圖抄錄）。
 
 用法：build-fu-yizha-relations.py 重建；--check 核每函一列、主號函題全數拆得出（附件可為 none）。
 """
@@ -123,7 +124,7 @@ def check():
         if need - have:
             errs.append(f'zhu-relations.tsv 缺：{sorted(need - have, key=int)[:10]}')
         for r in Z:
-            if r['confidence'] not in ('high', 'low') or r['evidence_found'] not in ('0', '1') or not r['basis']:
+            if r['confidence'] not in ('high', 'low') or r['evidence_found'] not in ('0', '1', 'image') or not r['basis']:
                 errs.append(f'zhu-relations.tsv {r["id"]} 欄位不全')
     for e in errs:
         print('✗', e)
