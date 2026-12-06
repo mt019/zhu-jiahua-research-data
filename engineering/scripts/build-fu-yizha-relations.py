@@ -21,7 +21,8 @@ REPO = Path(__file__).resolve().parents[2]
 MAT = REPO / 'data/materials/fu-sinian-yizha'
 OUT = MAT / 'relations.tsv'
 
-ZHU_ALIAS = re.compile(r'朱家驊|騮先|騮公|朱騮先|朱院長|朱部長|朱代院長|朱委員長|朱主任|朱秘書長|朱祕書長')
+ZHU_ALIAS = re.compile(r'朱家驊|騮先|騮公|騮兄|騮老|朱騮先|朱院長|朱部長|朱代院長|朱代部長|朱副院長|朱總幹事|朱校長|朱廳長|朱主席|朱委員長|朱主任|朱秘書長|朱祕書長')
+# 朱先生、朱君、朱公可能另指朱希祖等，不入此表；其判定在 zhu-relations.tsv（zhu_role「非朱家驊」者保留為紀錄）
 ACT = re.compile(r'^(.*?)(呈報|代擬|致|覆|復|呈|擬)(.*)$')
 # 目次函題拆不出、依正文函題（頁圖核過）改拆者；非書信的主號
 OVERRIDE = {'791': '傅斯年致何廉'}   # 目次漏印「致」，正文函題第 2 卷 PDF 617 頁作「傅斯年致何廉」

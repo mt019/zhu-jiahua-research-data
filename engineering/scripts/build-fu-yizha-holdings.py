@@ -6,7 +6,7 @@ Acrobat 文字層候選（holding-baseline/holding-candidates.tsv，由 extract-
 產生）為第二票。裁定寫在 holding-decisions.tsv（人工），每條須反映在產物裡。
 
 產物（進版控）：
-  holdings.tsv      每個主號一列：id kind holding old_id raw_vision raw_text support
+  holdings.tsv      每函一列（主號與附件，依函目順序；附件只有看圖裁定一途）：id kind holding old_id raw_vision raw_text support
                     kind：fu 傅斯年檔案、ihp 史語所檔案、zhu 朱家驊檔案、other 其他典藏機構、
                     published 已刊、none 原書未印。holding 為正規化檔號，朱檔寫 301 新號，
                     old_id 接 old-ids-301.tsv 的舊號。
@@ -335,6 +335,18 @@ def build():
             for m in re.finditer(r'（編按[：:](.*?)）', fix(body)):
                 N.append(dict(id=r['id'], kind='inline', volume=v, pdf_page=pg[0] if pg else s['p'], marker='',
                               text=m.group(1), assign='in-body'))
+    # 附件：典藏號只由看圖裁定（holding-decisions.tsv）而來；依函目順序插在主號之後
+    order = [r['id'] for r in letters]
+    hm = {x['id']: x for x in H}
+    for r in letters:
+        if r['seq'] == '0':
+            continue
+        d = dec.get(r['id'])
+        zm = re.search(r'301-01-\d{2}-\d{3}', d['holding']) if d else None
+        hm[r['id']] = dict(id=r['id'], kind=d['kind'] if d else '', holding=d['holding'] if d else '',
+                           old_id=old.get(zm.group(0), '') if zm else '', raw_vision='', raw_text='',
+                           support='C' if d else 'pending', segmented='')
+    H = [hm[i] for i in order]
     write_tsv(OUT_H, ['id', 'kind', 'holding', 'old_id', 'raw_vision', 'raw_text', 'support', 'segmented'], H)
     write_tsv(OUT_N, ['id', 'kind', 'volume', 'pdf_page', 'marker', 'text', 'assign'], N)
     print('holdings', len(H), dict(stats), collections.Counter(h['kind'] for h in H))
@@ -345,11 +357,14 @@ def check():
     letters = tsv(LET)
     H = tsv(OUT_H)
     errs = []
-    mains = [r['id'] for r in letters if r['seq'] == '0']
+    allids = [r['id'] for r in letters]
     hid = [h['id'] for h in H]
-    if hid != mains:
-        errs.append(f'holdings.tsv 主號與 letters.tsv 不一致：缺 {sorted(set(mains) - set(hid), key=int)[:10]}，'
-                    f'多 {sorted(set(hid) - set(mains))[:10]}')
+    if hid != allids:
+        errs.append(f'holdings.tsv 與 letters.tsv 的 id 不一致：缺 {sorted(set(allids) - set(hid))[:10]}，'
+                    f'多 {sorted(set(hid) - set(allids))[:10]}')
+    pend = [h['id'] for h in H if h['support'] == 'pending']
+    if pend:
+        errs.append(f'附件未裁定：{pend[:10]}')
     hm = {h['id']: h for h in H}
     if DEC.exists():
         for d in tsv(DEC):

@@ -581,7 +581,7 @@ id	senders	act	recipients	zhu_role	zhu_mentions	cues	parse
 508-1	傅斯年	致	汪詒蓀				ok
 509	傅斯年	致	任鴻雋				ok
 510	傅斯年	致	郭寶鈞		朱騮先 1；騮先 1		ok
-511	傅斯年	致	朱家驊	recipient			ok
+511	傅斯年	致	朱家驊	recipient	朱總幹事 1		ok
 512	傅斯年	致	容庚				ok
 513	傅斯年	致	趙萬里			「頁首朱家驊批示：「寄北大蔣校長轉	ok
 514	傅斯年	致	蔣炤祖				ok
@@ -626,7 +626,7 @@ id	senders	act	recipients	zhu_role	zhu_mentions	cues	parse
 548	傅斯年	致	蔡周峻				ok
 549	傅斯年	致	胡適		騮先 1		ok
 550	傅斯年	致	蔡周峻				ok
-551	傅斯年	致	朱家驊	recipient	騮先 1		ok
+551	傅斯年	致	朱家驊	recipient	朱主席 1；騮先 1		ok
 552	傅斯年	致	張元濟				ok
 553	傅斯年	致	容庚				ok
 554	傅斯年	致	蔣夢麟、胡適、周炳琳				ok
@@ -637,7 +637,7 @@ id	senders	act	recipients	zhu_role	zhu_mentions	cues	parse
 559	傅斯年	致	劉體智				ok
 560	傅斯年	致	孟森				ok
 561	傅斯年	致	陳叔陶				ok
-562	傅斯年	致	劉屺懷				ok
+562	傅斯年	致	劉屺懷		朱總幹事 1		ok
 563	傅斯年	致	張蔭麟				ok
 564	傅斯年	致	朱家驊	recipient	騮先 1		ok
 565	傅斯年	致	JeanG.Devaux				ok
@@ -700,7 +700,7 @@ id	senders	act	recipients	zhu_role	zhu_mentions	cues	parse
 619-1							none
 620	傅斯年	致	錢端升				ok
 621	傅斯年	致	王徵		騮先 2		ok
-622	傅斯年	致	朱家驊	recipient			ok
+622	傅斯年	致	朱家驊	recipient	朱主席 1		ok
 623	傅斯年	致	蔡元培				ok
 624	傅斯年	致	朱家驊	recipient	朱家驊 2；朱騮先 1		ok
 624-1	朱家驊	致	傅斯年	sender			ok
@@ -758,8 +758,8 @@ id	senders	act	recipients	zhu_role	zhu_mentions	cues	parse
 665	傅斯年	致	朱家驊	recipient	朱騮先 1		ok
 666	傅斯年	致	朱家驊	recipient	朱騮先 1	號：朱-07-001-p.106），頁首朱家驊批示：「1.函請書貽先生赴港一行：2.電復：本人決意辭去院務，因	ok
 667	傅斯年	致	王敬禮				ok
-668	傅斯年	致	王敬禮				ok
-669	傅斯年	致	杭立武		騮先 1		ok
+668	傅斯年	致	王敬禮		騮兄 2		ok
+669	傅斯年	致	杭立武		騮先 1；騮兄 1		ok
 670	傅斯年	致	杭立武			辦意見：「此電費余墊蕭未還」，後經傅斯年批示：「入中英庚款帳」，又收發註記：「27-9-22」	ok
 671	傅斯年	致	王世杰		騮先 2		ok
 672	傅斯年	致	蔡元培		騮先 3		ok
@@ -785,7 +785,7 @@ id	senders	act	recipients	zhu_role	zhu_mentions	cues	parse
 690	傅斯年	致	向達				ok
 691	傅斯年	致	中央研究院總辦事處文書處				ok
 692	傅斯年	致	任鴻雋				ok
-693	傅斯年	致	杭立武		騮先 1		ok
+693	傅斯年	致	杭立武		騮先 1；騮兄 1		ok
 693-1							none
 693-2							none
 694	傅斯年	致	梅貽琦、蔣夢麟、黃鈺生、楊振聲				ok
@@ -881,7 +881,7 @@ id	senders	act	recipients	zhu_role	zhu_mentions	cues	parse
 777	傅斯年	致	李澤彰				ok
 778	傅斯年	致	郭有守			頁末傅斯年批示：「印十二份，原函亦印十一份（附件不印，分送法面告）	ok
 779	傅斯年	致	胡適				ok
-780	傅斯年	致	朱家驊	recipient			ok
+780	傅斯年	致	朱家驊	recipient	騮兄 8		ok
 781	傅斯年	致	西北科學考察團理事				ok
 781-1	傅斯年	致	袁復禮				ok
 782	傅斯年	致	王雲五				ok
@@ -1428,8 +1428,8 @@ id	senders	act	recipients	zhu_role	zhu_mentions	cues	parse
 1281	傅斯年、余又蓀、姜立夫	致	中央研究院總辦事處				ok
 1281-1							none
 1281-2							none
-1282	傅斯年	致	朱家驊	recipient	騮先 2		ok
+1282	傅斯年	致	朱家驊	recipient	騮先 2；朱副院長 1		ok
 1283	傅斯年	致	郭寶鈞			頂首朱家驊批示：「詢杭部長意見後再復｜」及朱家驊再批示：「中央財政困難已極，弟當設法商請閣公籌撥一款補助也	ok
-1284	傅斯年	致	陳誠		騮先 1		ok
+1284	傅斯年	致	陳誠		騮先 1；騮兄 1		ok
 1285	傅斯年	致	傅仁軌				ok
 1286	傅斯年	致	朱家驊	recipient	騮先 1		ok
