@@ -34,7 +34,7 @@ id	kind	volume	pdf_page	marker	text	assign
 12	source	1	110	”	羅久芳女士提供，又載羅久芳、羅久蓉編校，《羅家倫先生文存補遺》（台北：中研院近史所，2009），頁343。	page-order
 12	footnote	1	110	•	正面寫：「禮服穿得有何效義？敢問！志希大禪師！」	page-image
 13	source	1	111		羅久芳女士提供，又載〈傅斯年留學時期的九封信〉第（三）信，《當代》127（1998）：113-115；羅久芳、羅久蓉編校，《羅家倫先生文存補遠》（台北：中研院近史所，2009），頁345-346，署「民國十四年底，柏林寄巴黎。」1首頁自註：「信中一切情由乞勿告人。」	page-order
-13	footnote	1	111		編按：陳賓恪（1890-1969），1921年由美國轉往德國柏林大學研究院研究，時受清華學校國學研究院之聘返國。	guess
+13	footnote	1	111		編按：陳賓恪（1890-1969），1921年由美國轉往德國柏林大學研究院研究，時受清華學校國學研究院之聘返國。	page-image
 13	footnote	1	112	1	編按：童冠賢（1894-1981），本名啟顏，曾於德國柏林大學及英國倫敦政治經濟學院研究。	page-order
 13	footnote	1	112	2	编按：周炳琳（1892-1963）。	page-order
 13	footnote	1	113		編按：郭有守（1900-1978），字子杰，獲法國巴黎大學博士學位。	page-order
@@ -106,7 +106,7 @@ id	kind	volume	pdf_page	marker	text	assign
 28	source	1	191		原載耿雲志主編，《胡適遺稿及秘藏書信》（合肥：黃山書社，1994），第37冊，頁387-390。	page-order
 28	footnote	1	192	•	編按：鋼和泰（Alexander von Stael-Holstein, 1877-1937），時任北京大學梵文教授。	page-order
 29	source	1	193		原載耿雲志主編，《胡適遺稿及秘藏書信》（合肥：黃山書社，1994），第37冊，頁363-375。	page-order
-29	footnote	1	193		頁首自註：「Strictly Confidential！（有些話）。」	guess
+29	footnote	1	193		頁首自註：「Strictly Confidential！（有些話）。」	page-image
 29	footnote	1	193	2	行首自註：「幸勿為任何人道及一字。」	page-image
 29	footnote	1	194		編按：衍一「于」字。	page-order
 29	footnote	1	194	2	行首自註：「一笑，弗謂我戲也。」	page-order
@@ -280,7 +280,7 @@ id	kind	volume	pdf_page	marker	text	assign
 131	footnote	1	367		頁末收發註記：「三月十日」。	page-image
 133	supplied	1	367		會	in-body
 134	source	1	368	•	本函有手稿本（檔號：元377-3）及抽印本（載《史學雜志》第2卷第3、4期合刊，南京：中國史學會，1930年9月）兩種，字句略異，據手稿本整理。又，抽印本標題：「附錄 中央研究院歷史語言研究所傅斯年君來函」。	page-order
-134	footnote	1	368		頁末有《史學雜志》編者附語：「編者按：傅君函中另附《國立中央研究院歷史語言研究所發掘安陽殷墟之經過》一冊，內分三篇，（一）敬告河南人士及他地人士之關心文化學術事業者，（二）現代考古學與殷墟發掘，（三）甲骨文研究的擴大，茲附錄（二）（三）兩篇于后，以見傅君所謂近代科學的考古方法研究之一斑云。」	guess
+134	footnote	1	368		頁末有《史學雜志》編者附語：「編者按：傅君函中另附《國立中央研究院歷史語言研究所發掘安陽殷墟之經過》一冊，內分三篇，（一）敬告河南人士及他地人士之關心文化學術事業者，（二）現代考古學與殷墟發掘，（三）甲骨文研究的擴大，茲附錄（二）（三）兩篇于后，以見傅君所謂近代科學的考古方法研究之一斑云。」	page-image
 134	footnote	1	368	1	编按：柳文載《史學雜志》第2卷第1期（南京：中國史學會，1930年3月）。	page-image
 134	footnote	1	369	'	編按：軒仲湘。	page-order
 134	footnote	1	370		編按：李時燦（1866-1943），字敏修。	page-order
@@ -455,7 +455,7 @@ id	kind	volume	pdf_page	marker	text	assign
 294	footnote	1	578	1	行首自註：「平時一草一木皆加愛護，而今去之，真正難過。」	page-image
 297	source	1	580	•	本函有手稿本（檔號：III:772）及抄件（檔號：II1:79），合併整理。	page-order
 296	footnote	1	580	1	頁末收發註記：「1933,3,24.」又自註：「社會所聘人。」	page-image
-297	footnote	1	580		手稿本頁首自註：「便函，私人名義。斯年、二十二年三月廿五日。（印）」	guess
+297	footnote	1	580		手稿本頁首自註：「便函，私人名義。斯年、二十二年三月廿五日。（印）」	page-image
 298	footnote	1	582	1	行首自註：「如大家一搶，恐抬上一倍。」	page-image
 300	footnote	1	584	•	編按：黃浚，牢伯川，尊古齋第二代老板。	page-image
 300	footnote	1	584	2	頁末收發註記：「中華民國廿二年四月四日收到。」	page-image
@@ -796,7 +796,7 @@ id	kind	volume	pdf_page	marker	text	assign
 624	source	2	345	*	取自「朱家驊檔案」（檔號：朱-07-002-p.101）。	page-order
 623	footnote	2	345	'	行首自註：「斯年曾以此信中各節面質李君，李謂彼有同感。」	page-image
 623	footnote	2	345	•	行首自註：「再，斯年請陳君來此，曾將此中各節面告之，陳君不能答。斯年當時曾大發脾氣，旋即謝過。然事實如此，終應有以明之。」	page-image
-624	footnote	2	345		頁末收發註記：「元月廿二到。」	guess
+624	footnote	2	345		頁末收發註記：「元月廿二到。」	page-image
 624	footnote	2	346	’	頁末附註：「已發。」	page-image
 628	footnote	2	350	'	行首自註：「弟尚有若干箱書存滇，因寄不起也。」	page-image
 630	source	2	356		本函有手稿本（檔號：考2-133）及抄件（檔號：II:122）兩種，據手稿本整理。	page-image
@@ -849,10 +849,10 @@ id	kind	volume	pdf_page	marker	text	assign
 663	footnote	2	418	2	編按：張邦翰（1887-1958），字西林，時任雲南省政府建設廳廳長。）	page-image
 665	footnote	2	418		頁末收發註記：「27-9-14」。	page-image
 666	source	2	419		本函（檔號：II1:1192）另有「朱家驊檔案」譯電（檔號：朱-07-001-p.106），頁首朱家驊批示：「1.函請書貽先生赴港一行：2.電復：本人決意辭去院務，因長此拖延，與事有碍。」	page-order
-668	footnote	2	419		此處自註：「以下密。」	guess
-668	footnote	2	419		此處自註：「明碼。」	guess
-668	footnote	2	419		頁末收發註記：「廿七年九月十九晚發。」	guess
-668	footnote	2	419		頁末收發註記：「廿七年九月十九日晚發。」	guess
+666	footnote	2	419		此處自註：「以下密。」	page-image
+666	footnote	2	419		此處自註：「明碼。」	page-image
+666	footnote	2	419		頁末收發註記：「廿七年九月十九晚發。」	page-image
+666	footnote	2	419		頁末收發註記：「廿七年九月十九日晚發。」	page-image
 668	footnote	2	419	“	頁首收發註記：「廿七年九月二十日發。」	page-image
 669	footnote	2	421		編按：熊慶來（1893-1969），字迪之，原任清華大學算學系教授兼系主任。	page-order
 670	footnote	2	423		頁末擬辦意見：「此電費余墊蕭未還」，後經傅斯年批示：「入中英庚款帳」，又收發註記：「27-9-22」。	page-image
@@ -881,7 +881,7 @@ id	kind	volume	pdf_page	marker	text	assign
 690	footnote	2	462		「行首自註：「專任導師，等于教授，其待遇則薄者，因不如此在學校行不通也。」	page-image
 691	footnote	2	462	2	頁首自註：「抄就發後存卷。斯年。」	page-image
 692	source	2	463		本函有手稿本及油印件兩種（檔號：昆18-2），據手稿本整理。	page-order
-692	footnote	2	463		手稿本頁首自註：「存卷。斯年。」油印件頁首自註：「秘。入卷。分寄翁、張道藩、蔣廷黻、王雪艇、馬叔平、杭立式。」	guess
+692	footnote	2	463		手稿本頁首自註：「存卷。斯年。」油印件頁首自註：「秘。入卷。分寄翁、張道藩、蔣廷黻、王雪艇、馬叔平、杭立式。」	page-image
 692	footnote	2	465	’	編按：「砧」當作「粘」，以往甲骨碎裂以膠粘合。	page-image
 693	footnote	2	473	'	編按：「二百」當作「三百」。	page-order
 693	supplied	2	465		研	in-body
@@ -1090,7 +1090,7 @@ id	kind	volume	pdf_page	marker	text	assign
 890	source	3	100	*	取自「朱家驊檔案」（檔號：朱-07-012-p.16）。	page-order
 889	footnote	3	100		編按：此信只述二事。	page-image
 891	source	3	101	*	本函有手稿本及油印本兩種（檔號：昆21-31），據油印本整理。	page-order
-891	footnote	3	101	1	手稿本頁首附註：「昆明黃公東街北平研究院 李潤章先生。」	guess
+891	footnote	3	101	1	手稿本頁首附註：「昆明黃公東街北平研究院 李潤章先生。」	page-image
 891	footnote	3	101	2	編按：手稿本日期署「二月五日」。	page-image
 894	source	3	113	*	本函有手稿本（檔號：李75-2）、存底抄件（檔號：李75-2）及「朱家驊檔案」（檔號：朱-07-012-Pp.30-35）三種，據朱檔整理。	page-order
 895	source	3	114	*	取自「朱家驊檔案」（檔號：朱-07-012-P.37）。	page-order

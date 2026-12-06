@@ -405,6 +405,16 @@ def check():
                 errs.append(f'{h["id"]} 朱檔 {vol} 無舊號')
         if h['kind'] not in ('fu', 'ihp', 'zhu', 'other', 'published', 'none', '?'):
             errs.append(f'{h["id"]} kind 不明：{h["kind"]}')
+    NT = tsv(OUT_N)
+    g = [n['id'] for n in NT if n['assign'] == 'guess']
+    if g:
+        errs.append(f'editor-notes.tsv 有 {len(g)} 條歸屬未判（guess）：{g[:10]}')
+    ATT = MAT / 'note-attribution.tsv'
+    if ATT.exists():
+        keys = {note_key(n['volume'], n['pdf_page'], n['text']) for n in NT}
+        stale = [r for r in tsv(ATT) if (r['volume'], r['pdf_page'], r['key']) not in keys]
+        if stale:   # 抽取規則改動後鍵對不上，看圖判定會靜默失效
+            errs.append(f'note-attribution.tsv 有 {len(stale)} 個鍵對不到任何註：{[(r["pdf_page"], r["key"]) for r in stale[:5]]}')
     for e in errs[:30]:
         print('✗', e)
     print(f'holdings --check：{len(H)} 列，錯 {len(errs)}')
