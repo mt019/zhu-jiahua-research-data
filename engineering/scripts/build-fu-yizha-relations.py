@@ -126,6 +126,16 @@ def check():
         for r in Z:
             if r['confidence'] not in ('high', 'low') or r['evidence_found'] not in ('0', '1', 'image') or not r['basis']:
                 errs.append(f'zhu-relations.tsv {r["id"]} 欄位不全')
+    # 本站編註 site-notes/<函號>.tsv：五類、anchor 須見於校訂稿 texts/<函號>.txt、出處不得空
+    CATS = {'人物', '機構與職官', '時事與事件', '文獻與典故', '語詞與地名'}
+    for f in sorted((MAT / 'site-notes').glob('*.tsv')):
+        t = MAT / 'texts' / (f.stem + '.txt')
+        body = t.read_text(encoding='utf-8') if t.exists() else ''
+        for r in tsv(f, raw=True):
+            if r['category'] not in CATS or not r['sources'].strip() or r['confidence'] not in ('high', 'low'):
+                errs.append(f'{f.name} 第 {r["no"]} 條欄位不合')
+            if r['anchor'] not in body:
+                errs.append(f'{f.name} 第 {r["no"]} 條 anchor 不見於 {t.name}：{r["anchor"][:20]}')
     for e in errs:
         print('✗', e)
     print(f'relations --check：{len(R)} 列，parse none {none}，錯 {len(errs)}')

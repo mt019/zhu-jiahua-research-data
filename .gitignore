@@ -18,6 +18,9 @@ data/raw/web/reminiscences-cn/*
 !data/raw/web/reminiscences-tw/
 data/raw/web/reminiscences-tw/*
 !data/raw/web/reminiscences-tw/index.md
+!data/raw/web/mhpeople/
+data/raw/web/mhpeople/*
+!data/raw/web/mhpeople/index.md
 data/raw/articles/*
 !data/raw/articles/.gitkeep
 !data/raw/articles/index.md

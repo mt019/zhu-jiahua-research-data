@@ -19,6 +19,14 @@
 | `holding-baseline/holding-candidates.tsv` | 文字層讀出的典藏號候選，當第二票 | `engineering/scripts/extract-fu-yizha-holdings.py` |
 | `vision/`、`text-layer/` | 三卷逐頁 macOS Vision 辨讀（帶行框）與 Acrobat 文字層快取 | `ocr-fu-yizha-vision.py`、`extract-fu-yizha-holdings.py` 重產，不進版控 |
 
+## 本站編註（site-notes/）
+
+`site-notes/<函號>.tsv` 是本站替讀者補的註，與《遺札》編者文字（`editor-notes.tsv`，前端標「《遺札》編按」）分開。一條一列：no、category、anchor（照校訂稿 `texts/<函號>.txt` 原文抄的加註字串）、note、sources、confidence、basis。
+
+category 分五類（2026-12-06 主對話暫定，站主可改）：人物（稱謂字號對應本名、生卒、寫信當時職務）、機構與職官、時事與事件、文獻與典故、語詞與地名。出處依序取：《遺札》編按（附書頁）、中央研究院近代史研究所近現代人物資訊整合系統（原始回應存 `data/raw/web/mhpeople/`）、國史館與工具書、學術論文；只有維基百科可據者 confidence 為 low，sources 註明未核原書。只能依信中語境推定者，note 末以括號標「據信中語境推定」。
+
+試作 #681 共 41 條，high 21、low 20；low 多在機構與時事兩類。`build-fu-yizha-relations.py --check` 核五類、出處非空、anchor 見於校訂稿。
+
 ## holdings.tsv 的 support 與已知限度
 
 support：VT 為 Vision 與文字層兩票一致；C 為看原頁圖裁定；V1 為僅 Vision 一票（文字層空白或亂碼）；`-` 為兩份讀法都無檔號。2026-12-06 全書 1,286 函：VT 1,043、C 243。V1 與 `-` 原有 59 函，審核輪全數看圖後併入 C，其中 7 函與機器值不同（#505、#1092 機器判無檔號而實有）。VT 隨機抽 40 函看圖，40 函皆同。兩份讀法各有固定的錯：Vision 掉羅馬數字開頭的 I（IV 讀作 V、III 讀作 II），文字層把 I 讀作 1 或 l、「考」讀作「片」「尊」；兩支抽取都依頁內順序配題下註，同頁兩函時可能配錯（#325、#552 實例）。
