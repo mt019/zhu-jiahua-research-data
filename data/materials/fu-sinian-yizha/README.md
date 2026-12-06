@@ -13,6 +13,8 @@
 | `holdings.tsv` | 每個主號一列的典藏號：kind（fu 傅斯年檔案、ihp 史語所檔案、zhu 朱家驊檔案、other 其他典藏機構、published 已刊、none 未印）、holding（朱檔寫 301 新號）、old_id（朱檔舊號，取自 `old-ids-301.tsv`）、support | `engineering/scripts/build-fu-yizha-holdings.py` 產生，不手改 |
 | `holding-decisions.tsv` | 兩份讀法分歧或缺值的函，看原頁圖所定的 kind 與 holding，`printed` 照印抄錄，`basis` 寫看的頁與核對情形 | 人工（2026-12-06 由 agent 看圖、主對話抽核） |
 | `editor-notes.tsv` | 《遺札》編者文字逐條：source 題下來源註、footnote 頁尾腳註與編者附註（含跨頁接續）、inline 正文或註內「（編按：…）」、supplied 正文【】內編者補字 | 同 `holdings.tsv` |
+| `relations.tsv` | 每函（含附件）一列：函題拆出的發信人、動作（致、覆、呈、代擬）、收信人，朱家驊在函題中的角色，正文提到朱家驊的稱呼與次數，編者註中的轉交、覆函、批示片段 | `engineering/scripts/build-fu-yizha-relations.py` 產生，不手改 |
+| `zhu-relations.tsv` | 涉及朱家驊的 209 封：朱家驊的角色（收信人、正文提及、經手轉交、批示者等）、本函回覆的來函來電、轉交、附寄，附原文依據；`evidence_found` 為引文能否在本函辨讀稿中找到 | 人工（2026-12-06 agent 讀辨讀稿，主對話核引文；#1217、#1286 主對話標） |
 | `holding-baseline/holding-candidates.tsv` | 文字層讀出的典藏號候選，當第二票 | `engineering/scripts/extract-fu-yizha-holdings.py` |
 | `vision/`、`text-layer/` | 三卷逐頁 macOS Vision 辨讀（帶行框）與 Acrobat 文字層快取 | `ocr-fu-yizha-vision.py`、`extract-fu-yizha-holdings.py` 重產，不進版控 |
 
