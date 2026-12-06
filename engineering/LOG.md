@@ -1,5 +1,17 @@
 # 工程紀錄
 
+## 2026-12-06｜《傅斯年遺札》函電公開投影
+
+| 項 | 內容 |
+|---|---|
+| 依據 | 站主令「全部上線」；`docs/source-policy.md` 同日補一段，未校辨讀稿帶狀態公開 |
+| 產物 | `data/processed/fu-yizha/index.json` 函目 1,434 列；`v1.json`–`v3.json` 逐函正文與《遺札》編按（主函 1,286：未校辨讀稿 1,285、校訂稿 #681；附件 148 標「正文併見本函」） |
+| 建置 | `engineering/scripts/build-fu-yizha-public.py`，正文由 `build-fu-yizha-holdings.py` 的 `segment()` 切出；段落依前一行是否排滿判斷（原書首行懸排與齊頭並見，縮排不可靠）；段內換頁記 `breaks`（字元位置、書頁）。全書約 100 秒 |
+| 不出 | support、raw_*、assign、confidence、basis、mention_gist；#681 本站編註只出 high 21 條，low 20 條待補一手出處 |
+| 同步 | `sync-to-frontend.mjs --dataset=fu-yizha` 只搬四檔到前端 `src/data/fuYizha/`，另寫 `fuYizha.sync.json`，不動朱家驊主線的對帳清單 |
+| 檢查 | `--check` 核列數、id、狀態封閉集合、有正文者分卷檔確有正文、工作欄位與工作用語；接進 `npm run validate`。反向測試：注入「本倉」、注入 support 欄，皆報錯 |
+| 限度 | 未校辨讀稿保留辨讀錯字；正文行若在函題判讀時被併入函題，該行不在正文內 |
+
 ## 2026-12-06｜《傅斯年遺札》函目母本
 
 | 項 | 內容 |
