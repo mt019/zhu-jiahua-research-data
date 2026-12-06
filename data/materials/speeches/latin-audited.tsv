@@ -1,0 +1,7 @@
+# 西文詞核對登記（體例見 engineering/scripts/check-latin-runs.mjs）。
+# 欄：篇號、詞、原書頁、核對註記。登記的詞是回原頁圖核過、原書即如此（或是拉丁文、德文等
+# 英文字典不收的詞）者；改讀稿不走這張表，走 corrections/。
+ZJH-079	fundamentum	329	拉丁文，原書 329 頁印「Justicia regncrum fundamentum」；「regncrum」原書即印如此（PDF 368 核），照錄
+ZJH-175	compossion	693	原書 693 頁印「compossion」（PDF 729 核），照錄
+ZJH-175	MongolianN	694	原書 694 頁印「MongolianN. D.」，N 前無空格（PDF 730 核），照錄
+ZJH-174	TEK	678	待核：「和闐(Khotan),<(TEK)庫爾勒」一段辨讀稿疑為括注殘片，未對上頁圖（PDF 713 原頁圖該欄頂端待裁）

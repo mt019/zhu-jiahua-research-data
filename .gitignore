@@ -105,3 +105,5 @@ data/raw/imh-reading-room/*
 !data/raw/imh-reading-room/index.md
 # 閱覽室照片的轉錄與索引（純文字，自己辨讀的）進版控
 !data/materials/imh-reading-room/
+# 西文詞核對登記（check-latin-runs.mjs 讀取）：人工對頁圖核過的判定，進版控
+!data/materials/speeches/latin-audited.tsv

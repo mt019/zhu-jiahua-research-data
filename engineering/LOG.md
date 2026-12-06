@@ -1,5 +1,17 @@
 # 工程紀錄
 
+## 2026-12-07｜《言論集》讀稿西文段檢查與逐處校訂
+
+| 項 | 內容 |
+|---|---|
+| 檢查 | `engineering/scripts/check-latin-runs.mjs`，接在 `npm run validate` 的 `validate-processed.mjs` 之後。規則：cjk-punct（西文段內夾全形標點）、curly-quote、hyphen-gap（跨行連字號後留空格）、glued-word（詞黏連，需 `/usr/share/dict/words`）、stray-caps（全大寫兩字母以上夾在中文裡）、confusable（詞內數字、rn／m 互認）。讀不到字典或讀稿少於 100 篇即退出碼 2，不當作通過 |
+| 改前改後 | 以 HEAD 的讀稿跑（`ZJH_DRAFT_DIR` 指到匯出目錄）17 處：hyphen-gap 7、cjk-punct 7、stray-caps 2、confusable 1；改後 0 處 |
+| 登記表 | `data/materials/speeches/latin-audited.tsv`：回頁圖核過、原書即如此的詞（fundamentum、compossion、MongolianN）與待核詞（ZJH-174 的 TEK）；登記詞不再出現在讀稿時檢查報錯 |
+| 校訂 | 新增 `corrections/` 條目 18 條，篇別 ZJH-010、012、013、015、039、048、083、174、175、177，逐條對 PDF 頁圖。跨行斷詞接回 8 處（Reflection、Geology、Television、Studienssesor、spranger、Stevenson、Shirokogoroff、Buriyat）；全形句點改半形 7 處；JEN 改「諄諄」；BL 改 B2（原書為 B 加下標 2）；「朱邊先」改「朱逷先」（頁圖第二字從辶，PDF 735） |
+| 原書自身寫法照錄 | Tesperser（ZJH-010）、Wissssenschaft（ZJH-030）、Ltatik（ZJH-011）、Roouinski 與 Toyce（ZJH-174）、regncrum（ZJH-079）、dienssesor、compossion、MongolianN，頁圖核過皆原書即印 |
+| ZJH-160 | 讀稿的英文四行與評語內的西文與 PDF 674–676 頁圖相符，未見所有格與撇號之誤；「power 後邊的 s」「heavenlypowers」出自書外文獻 ZJR-005（現代評論原刊），歸書外文獻校訂表 |
+| 輸入 | 重建讀稿與 `search-corpus.json`；先前一個 session 留在工作樹的 ZJH-181、182、189、190、FM-002、021 蔡孑民校訂（站主 2026-11-02 令）一併提交 |
+
 ## 2026-12-07（續）｜《傅斯年遺札》公開投影：腳註混入正文、英文段標點與空白
 
 站主讀預覽點名 #1118、#51、#1285、#1281 四函，本輪全書量過再修。

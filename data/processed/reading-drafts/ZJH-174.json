@@ -5,11 +5,11 @@
   "dateOriginal": "民國四十三年十月一日",
   "bookPages": "675–687",
   "status": "未校辨讀稿",
-  "statusNote": "Google Cloud Vision 的辨讀結果，未經逐字人工校訂。2026-08-27 在未校的各篇裡隨機抽 10 頁、7,007 字回原頁圖逐字核，24 處與原書不符：誤認 9 處、漏字或漏標點 13 處、書眉與頁碼混進正文 1 處、小標與正文黏在一起 1 處，合 0.34%；文言的序跋一頁就佔 8 處。引用前請核對原書。本篇另有 11 處回原頁圖核過的錯字已改。",
-  "charCount": 9857,
+  "statusNote": "Google Cloud Vision 的辨讀結果，未經逐字人工校訂。2026-08-27 在未校的各篇裡隨機抽 10 頁、7,007 字回原頁圖逐字核，24 處與原書不符：誤認 9 處、漏字或漏標點 13 處、書眉與頁碼混進正文 1 處、小標與正文黏在一起 1 處，合 0.34%；文言的序跋一頁就佔 8 處。引用前請核對原書。本篇另有 13 處回原頁圖核過的錯字已改。",
+  "charCount": 9854,
   "noiseRemoved": 9,
-  "textVersion": "a6a884569b64",
-  "manualCorrections": 11,
+  "textVersion": "7f67dad0cd56",
+  "manualCorrections": 13,
   "corrections": [
     {
       "para": 3,
@@ -87,6 +87,20 @@
       "from": "前後統治",
       "to": "前後共統治",
       "bookPage": 679
+    },
+    {
+      "para": 22,
+      "at": 833,
+      "from": "P.H. Steven- son",
+      "to": "P.H. Stevenson",
+      "bookPage": 678
+    },
+    {
+      "para": 22,
+      "at": 966,
+      "from": "Shirokogor off:",
+      "to": "Shirokogoroff:",
+      "bookPage": 678
     }
   ],
   "missingBookPages": [],
@@ -113,7 +127,7 @@
     "一九、三九二人。",
     "（附註）如作廣義解釋，則錫伯及索倫兩族，亦爲滿洲人，合計三族共爲一萬三千八百九十四人，因此三族原先皆住於滿洲（東北），嗣在清朝乾隆年間，清廷派此三種旗兵駐紮新疆後，逐繁衍而爲三族。",
     "以上只有前六種同操東突厥語，信伊斯蘭教，可以說是屬於土耳其語系的民族，然合計其數三、五八八、一四〇人，亦僅約佔總人口數百分之八十九強，並無百分之九十六。且全新人口不過四百萬強，所謂在八百萬以上之說，更不知由何而來？",
-    "二爲血統，這涉及人種學問題。據L. H. D. Buxtan研究的結果L. H. D. Buxtan研究的結果，新疆人種可分四組：(1)塔蘭其(Taranchi)和土耳扈特(Torgot)蒙古；(2)吉爾吉斯(Kirghiz)，巴楚縣屬的朶蘭人(Dolan)坏人(Kelpin)和阿克蘇(Aksu)人（均維族）；(3)沙漠居民，包括土魯番(Turfan)，和闐(Khotan),<(TEK)庫爾勒(Korla)及諾羌(Charklik)人（均維族）；(4)與羅布里克(Loplik)有關的漢人（見氏所著The Peoples of Asia, 1925; and China, The Land and People, 1929）。又T. A. Toyce對此四組人的種族曾有詳細的研究，他的結論指出：大多數人具有的種族成分，是帕米爾種型(Pamiri)，並土耳其（突厥）、土伯特及漢人三種型的成份。（見氏所著On the Physical Anthropology of the Oases of Khotan and Keriya 1903）。可知新疆維族人並非完全屬於土耳其（突厥）血統，同時也可知道漢人和新疆人的血統關係。按今日所謂土耳其種，據L. Bartucz, E. Krecsmarik, V. Lebzelter, A.Roouinski,G. Debetz, S. Zaborowski, P. Greguss, J. Graspar, V. V. Brnak, B. N. Vishnevsky,V.I...Gromov, A.J. Kagantsev, S. Sommier, S. Klimek, C.S. Coon等許多學者專家的研究，在體質上現在雖類似歐洲人，但在古代實爲與匈奴、柔然相同的蒙古種，兼有今日所謂通古斯與布里雅特蒙古的種族成分；（詳見C.S. Coon: The Races of Europe, 1948）而所謂漢人，據P.H. Steven- son, S. M. Shirokogoroff等專家的研究，華北人爲突厥、塔塔爾、契丹、通古斯、女眞、蒙古、滿洲等族的混血種。（詳見Stevenson: Detailed Anthropometric Measurements, 1938; Shirokogor off: Anthropology of Northern China, 1923）。所以由學術中立的尺度來加以衡量，從客觀態度來從事研討，您所謂新疆人有百分之九十六係與漢族迥異，而屬於土耳其血統之說，是不能成立的。",
+    "二爲血統，這涉及人種學問題。據L. H. D. Buxtan研究的結果L. H. D. Buxtan研究的結果，新疆人種可分四組：(1)塔蘭其(Taranchi)和土耳扈特(Torgot)蒙古；(2)吉爾吉斯(Kirghiz)，巴楚縣屬的朶蘭人(Dolan)坏人(Kelpin)和阿克蘇(Aksu)人（均維族）；(3)沙漠居民，包括土魯番(Turfan)，和闐(Khotan),<(TEK)庫爾勒(Korla)及諾羌(Charklik)人（均維族）；(4)與羅布里克(Loplik)有關的漢人（見氏所著The Peoples of Asia, 1925; and China, The Land and People, 1929）。又T. A. Toyce對此四組人的種族曾有詳細的研究，他的結論指出：大多數人具有的種族成分，是帕米爾種型(Pamiri)，並土耳其（突厥）、土伯特及漢人三種型的成份。（見氏所著On the Physical Anthropology of the Oases of Khotan and Keriya 1903）。可知新疆維族人並非完全屬於土耳其（突厥）血統，同時也可知道漢人和新疆人的血統關係。按今日所謂土耳其種，據L. Bartucz, E. Krecsmarik, V. Lebzelter, A.Roouinski,G. Debetz, S. Zaborowski, P. Greguss, J. Graspar, V. V. Brnak, B. N. Vishnevsky,V.I...Gromov, A.J. Kagantsev, S. Sommier, S. Klimek, C.S. Coon等許多學者專家的研究，在體質上現在雖類似歐洲人，但在古代實爲與匈奴、柔然相同的蒙古種，兼有今日所謂通古斯與布里雅特蒙古的種族成分；（詳見C.S. Coon: The Races of Europe, 1948）而所謂漢人，據P.H. Stevenson, S. M. Shirokogoroff等專家的研究，華北人爲突厥、塔塔爾、契丹、通古斯、女眞、蒙古、滿洲等族的混血種。（詳見Stevenson: Detailed Anthropometric Measurements, 1938; Shirokogoroff: Anthropology of Northern China, 1923）。所以由學術中立的尺度來加以衡量，從客觀態度來從事研討，您所謂新疆人有百分之九十六係與漢族迥異，而屬於土耳其血統之說，是不能成立的。",
     "而且，您要曉得，在您所認爲屬於土耳其血統的民族中，原來却有與漢人在千餘年乃至兩千年前卽曾混血的。例如吉爾吉斯人，據唐會要引蓋嘉運西域記說：「堅昆（卽吉爾吉斯）國人皆赤髮綠睛，其有黑髮黑睛者，卽李陵之後。」新唐書黠憂斯（卽堅昆，亦卽吉爾吉斯）傳也說：『人皆長大，赤髮、皙面、綠瞳；以黑髮爲不祥。黑瞳者，必曰：「陵（卽李陵）苗裔也。」』段成式酉陽雜俎所記尤詳：「其髭髯俱黑者，漢將軍李陵及其兵衆之胤也。」所以黠憂斯在唐高宗永徽四年（西元六五三年）朝貢時，其使者有「國中大有中國人」之語。中宗景龍中（西元七〇〇至七〇九）獻方物時，中宗勞其使者，亦有「爾國與我同宗，非他國比」之語。按唐代李氏爲西涼李暠之後。據十六國春秋所記，暠之始祖爲漢將軍李廣，李陵爲李廣之孫，降匈奴後，封於堅昆。其國逐多李陵及其兵衆苗裔。可知現在的吉爾吉斯與突厥本不同種，而與漢人却早有混血關係。不獨漢籍所記如此，西籍所記也有傳說可資佐證。蘇俄M. A. Czaplicka引德國W. Schott的Ueber Die Archten Kirgisen, 1865一書說：「吉爾吉斯乃四十個中國女子嫁給四十個U- Si人所生的苗裔。」見Czaplicka: The Turks of Central Asia, 1918, p. 48 Note, 1這個傳說與漢籍所記雖異，而顯示吉爾吉斯含有漢人的血統則相同。",
     "（二）您論新疆與中國之政治關係，斷章取義，引述自漢至唐的戰爭事件，強調地說：「八百五十五年新疆除漢軍佔領之一百五十七年外，餘近七百年，概係自主。」自唐至清，則又強調說：「此千餘年間，新疆除西遼及蒙古統治二百零七年外，餘八百餘年，槪係自主。」您會細心研究中國史籍，我所素悉。不料所有新疆與中原政治關係的史實，多在您所用「佔領」及「侵略」的字樣下，給抹煞了這使我不得不把兩千年來中國治理新疆的經過事實，根據史籍，撮要一述：",
     "(1)漢武帝太初元年（西元前一〇四），李廣利伐大宛，於太初四年（西元前一〇一）凱旋時，在敦煌以西至鹽澤(Lopnor)一帶僅建亭障。（您說李廣進佔新疆，恐怕是弄錯了。）我們並不以爲新疆在那時卽已列入中國版圖。",

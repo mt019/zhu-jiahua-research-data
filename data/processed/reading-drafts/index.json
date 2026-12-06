@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-01",
+  "generatedAt": "2026-12-06",
   "status": "未校辨讀稿",
   "count": 200,
   "reviewedCount": 1,
-  "totalChars": 544005,
+  "totalChars": 543992,
   "items": [
     {
       "id": "ZJH-FM-001",
@@ -95,7 +95,7 @@
     },
     {
       "id": "ZJH-010",
-      "charCount": 6386,
+      "charCount": 6385,
       "noiseRemoved": 8,
       "pageCount": 9,
       "paragraphCount": 35,
@@ -111,7 +111,7 @@
     },
     {
       "id": "ZJH-012",
-      "charCount": 2913,
+      "charCount": 2909,
       "noiseRemoved": 1,
       "pageCount": 5,
       "paragraphCount": 7,
@@ -119,7 +119,7 @@
     },
     {
       "id": "ZJH-013",
-      "charCount": 6782,
+      "charCount": 6780,
       "noiseRemoved": 2,
       "pageCount": 9,
       "paragraphCount": 22,
@@ -329,7 +329,7 @@
     },
     {
       "id": "ZJH-039",
-      "charCount": 4328,
+      "charCount": 4326,
       "noiseRemoved": 0,
       "pageCount": 7,
       "paragraphCount": 19,
@@ -401,7 +401,7 @@
     },
     {
       "id": "ZJH-048",
-      "charCount": 2394,
+      "charCount": 2395,
       "noiseRemoved": 8,
       "pageCount": 4,
       "paragraphCount": 10,
@@ -601,7 +601,7 @@
     },
     {
       "id": "ZJH-073",
-      "charCount": 3794,
+      "charCount": 3799,
       "noiseRemoved": 3,
       "pageCount": 6,
       "paragraphCount": 13,
@@ -681,7 +681,7 @@
     },
     {
       "id": "ZJH-083",
-      "charCount": 2835,
+      "charCount": 2829,
       "noiseRemoved": 2,
       "pageCount": 5,
       "paragraphCount": 9,
@@ -1414,7 +1414,7 @@
     },
     {
       "id": "ZJH-174",
-      "charCount": 9857,
+      "charCount": 9854,
       "noiseRemoved": 9,
       "pageCount": 13,
       "paragraphCount": 49,
@@ -1422,7 +1422,7 @@
     },
     {
       "id": "ZJH-175",
-      "charCount": 6173,
+      "charCount": 6172,
       "noiseRemoved": 23,
       "pageCount": 8,
       "paragraphCount": 32,
