@@ -24,13 +24,15 @@ async function copyTracked(from, to) {
   manifest.files[relative(frontendRoot, to)] = createHash('sha256').update(await readFile(to)).digest('hex');
 }
 
-// 《傅斯年遺札》函電：只搬 data/processed/fu-yizha/ 四檔到 src/data/fuYizha/，另寫一份對帳清單
+// 《傅斯年遺札》函電：只搬 data/processed/fu-yizha/ 的公開投影到 src/data/fuYizha/，另寫一份對帳清單
 // fuYizha.sync.json，不碰朱家驊主線的清單（兩倉常有別線未提交的改動，2026-12-06 加）。
+// 2026-12-07 加 search.json（分層檢索語料，含人物對照 persons）與 network.json（函電關係網）；
+// 前端施工在 worktree 時，第一個參數指到該 worktree 的 src/data/zhuJiahua.json，輸出跟著它走。
 if (process.argv.includes('--dataset=fu-yizha')) {
   const outDir = resolve(dirname(target), 'fuYizha');
   await mkdir(outDir, { recursive: true });
   const m = { source: 'zhu-jiahua-research-data，sync-to-frontend.mjs --dataset=fu-yizha', generatedAt: new Date().toISOString().slice(0, 10), files: {} };
-  for (const f of ['index.json', 'v1.json', 'v2.json', 'v3.json']) {
+  for (const f of ['index.json', 'v1.json', 'v2.json', 'v3.json', 'search.json', 'network.json']) {
     const to = resolve(outDir, f);
     await copyFile(resolve(here, '../../data/processed/fu-yizha', f), to);
     m.files[relative(frontendRoot, to)] = createHash('sha256').update(await readFile(to)).digest('hex');
