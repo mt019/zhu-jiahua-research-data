@@ -59,7 +59,7 @@ def fix(s):
 
 
 # ---------- 版面 ----------
-HEAD = re.compile(r'^\s*[\.．•*＊]{0,2}\s*(\d{1,4})\s*[•·．.丶]\s*(.*)$')
+HEAD = re.compile(r'^[^\w\d]{0,3}\s*(\d{1,4})\s*[•·．.丶]\s*(.*)$')  # 函號前常讀進「：」「- 」
 PAGENO = re.compile(r'^[-—一\s]*\d{1,4}[-—一\s]*$')
 RUNHEAD = re.compile(r'傅斯年遺札|^[•·\s]*[一二三四五六七八九〇零]+年[•·\s]*$|勘誤')
 
@@ -136,7 +136,7 @@ def segment(v, letters_v):
     cur = None
     first = min(int(r['pdf_page']) for r in want.values())
     for p in sorted(pages):
-        if p < first:
+        if p < first - 1:
             continue
         brows, frows = split_page(pages[p])
         started = []
@@ -146,7 +146,7 @@ def segment(v, letters_v):
             m = HEAD.match(t)
             n = int(m.group(1)) if m else None
             exp = int(want[n]['pdf_page']) if n in want else None
-            if n in want and n not in by_no and exp <= p <= exp + 1:
+            if n in want and n not in by_no and exp - 1 <= p <= exp + 1:  # 函題可排在前一頁底
                 head = t
                 # 函題折行：下一行縮排較深且不是正文起頭（稱謂＋冒號）時併入
                 while i + 1 < len(brows):
