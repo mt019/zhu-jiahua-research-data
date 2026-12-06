@@ -296,7 +296,8 @@ def build():
                 sup = 'V1'   # 文字層無可比的值（空白或亂碼），僅 Vision 一票
             else:
                 sup = 'V'
-            vol_id = hold.split(';')[0] if kind == 'zhu' else ''
+            zm = re.search(r'301-01-\d{2}-\d{3}', hold)   # 傅檔與朱檔並列時也接舊號
+            vol_id = zm.group(0) if zm else ''
             H.append(dict(id=r['id'], kind=kind, holding=hold, old_id=old.get(vol_id, ''),
                           raw_vision=re.sub(r'\s+', ' ', raw)[:200], raw_text=re.sub(r'\s+', ' ', c.get('raw', ''))[:200],
                           support=sup, segmented='1' if s else '0'))
@@ -340,8 +341,9 @@ def check():
     import json
     cat = {json.loads(l)['id'] for l in open(CAT, encoding='utf-8')}
     for h in H:
-        if h['kind'] == 'zhu' and h['holding']:
-            vol = h['holding'].split(';')[0]
+        zm = re.search(r'301-01-\d{2}-\d{3}', h['holding'])
+        if zm:
+            vol = zm.group(0)
             if vol not in cat:
                 errs.append(f'{h["id"]} 朱檔 {vol} 不在近史所詳目')
             if not h['old_id']:
