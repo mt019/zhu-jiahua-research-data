@@ -63,3 +63,67 @@ support：VT 為 Vision 與文字層兩票一致；C 為看原頁圖裁定；V1 
 ## 已知限度
 
 A 級 180 列只有 Acrobat 文字層兩卷一致，兩卷同錯時投票擋不下。2026-12-06 把 GCV 兩卷一致而與母本不同的 46 列逐列比過，改正四列（178、1074、1106、1118-2），其餘是 GCV 掉字。GCV 兩卷也分歧的 A 級列未逐列看圖。
+
+## 公開投影（data/processed/fu-yizha/）
+
+`engineering/scripts/build-fu-yizha-public.py` 產生，標點與註號的規則在同目錄 `fu_yizha_text.py`，測試 `test-fu-yizha-public.py`；兩支都接 `npm run validate`。全書重建約 40 秒。
+
+| 檔 | 內容 |
+|---|---|
+| `index.json` | 函目，一列一函（含附件），共 1,434 列；`annTypes` 列出正文標註的型別 |
+| `v1.json`–`v3.json` | 逐函正文 `body`、《遺札》編按 `editorNotes`、本站編註 `siteNotes`，以函號為鍵 |
+| `search.json` | 檢索語料，一函（含附件）一筆，與函目同序 |
+
+### 函目新增欄位
+
+| 欄 | 內容 |
+|---|---|
+| `incipit` | 正文開頭：首段去掉首個冒號以前的稱謂（冒號前有逗號者不去），取至 40 字內最後一個標點，後加「⋯⋯」；英文函去 Dear 一類稱呼，斷在詞界。附件取正文內附件題去掉「附一：」後的題名，正文內找不到附件題者取函目題名 |
+| `lang` | 首段為英文的函記 `en`；中文函不出此欄 |
+| `people` | `[{id, roles, ambiguous?}]`。`roles` 為 `sender`、`recipient`、`mentioned` 的子集。收發方取 `relations.tsv`（附件取附件自己那一列），只收人名，機構、文件名與 `NOT_PERSON` 所列不收；拉丁字母人名照 `relations.tsv` 原樣（多無空格）。`mentioned` 為正文字串精確比對所得 |
+
+### 正文段落的 standoff 標註
+
+每段 `{t, lang?, ann?}`。`t` 為段落文字；`lang: 'en'` 標英文段（中文函內的英文附件、英文信）；`ann` 為標註陣列，每項 `{type, start, end, ...}`，依 `start` 排序。`start`、`end` 以 JavaScript 字串索引計（UTF-16 碼元），`t.slice(start, end)` 即標註範圍；擴充區漢字（U+20000 以上）佔兩個碼元。零寬標註 `start == end`，表示插在該位置之前。
+
+型別是封閉集合，正本為 `build-fu-yizha-public.py` 的 `ANN_TYPES`（型別對必備屬性），`--check` 拒收未登記的型別。新增型別只改 `ANN_TYPES` 一處，再補本表。
+
+| type | 屬性 | 意義 |
+|---|---|---|
+| `pageBreak` | `page`（書頁，整數） | 零寬；自此位置起為該書頁。取代舊版的 `breaks` 欄 |
+| `noteRef` | `note`（整數） | 零寬；腳註號，`note` 為本函 `editorNotes` 陣列的序（0 起）。顯示的號碼取該條編按的 `n`（本函腳註 1 起連號） |
+| `person` | `id`（人名）、`ambiguous?` | 人名區間，`t.slice(start, end) === id`。`ambiguous: true` 者是與常用詞同形的人名（陳述、方策、向達），不連結 |
+| `attachmentHeading` | `id`（附件函號，如 `624-1`） | 整段為附件題；至下一個附件題之前為該附件正文 |
+
+### 正文正規化（只處理標點、註號、分段，不改字）
+
+未校辨讀稿在建置時逐行處理；校訂稿（`texts/*.txt`）只把 `[編按N]` 轉為 `noteRef`。
+
+- 頁眉漏進正文的「•傅斯年遺札•」「•一九四八年•」刪去；無書頁的夾頁（第 3 卷 PDF 714 勘誤頁）整頁略去。
+- 註號：原書腳註號為上標數字，逐頁自 1 起編，同頁數函共用一組序號。Vision 把上標讀成漢字旁的「'」「"」、不成對的彎引號、行末的「「」、單一「*」或數字本身。同一頁上，數字候選依值對本函在該頁的腳註頁序；其餘候選與尚未配到的腳註數目相等者依序配。配上者刪字並記 `noteRef`；配不上的「'」「"」、彎引號、行末「「」刪去，「*」與數字保留。
+- 漢字右鄰的半形「.」：後接拉丁字母者（英文句末）與行首「一.」保留；後接空白者刪「.」留空白（空抬、署名與日期之間）；後接日期者改空白；其餘刪去。不改為「。」。
+- 彎引號：成對者轉「」『』，英文字間的「’」是撇號，照留；依字形轉後全函不成對者，改依開收次序重派，重派後成對才採用。
+- 英文行、英文段（拉丁字母多於漢字兩倍者）以上各條都不套。
+- 分段：前一行右端距版心右緣超過約一字半者，段落到此為止（原規則）。另加三條：行首為附件題者另起一段；行首為列點（一、（一））且前文以句末標點收者另起一段；單獨一行縮進超過版寬兩成、且前文已以標點收或本行帶署名日期者，自成一段。連續數行縮進者是版面另一欄或地址塊，不拆。
+
+### search.json
+
+頂層 `{schemaVersion, collection, sourceType, note, variants, stats, records}`，與 `data/processed/search-corpus.json` 同形，`variants` 取同一份異體字表，`buildIndex()` 可直接載入或與既有語料合併。每筆的欄位：
+
+| 欄 | 內容 |
+|---|---|
+| `id` | `fu-<函號>`（如 `fu-624`、`fu-624-1`），與言論集篇號分開；`letterId` 為函號 |
+| `type`、`sourceType` | 都是 `letter`。`type` 供現行 `buildIndex()` 排序（未列入其排序表者排最後），`sourceType` 供全站分層 |
+| `collection` | `fu-sinian-yizha` |
+| `review`、`status` | `draft`、`verified`；`status` 為顯示用語（未校辨讀稿、校訂稿、僅列函目） |
+| `title`、`dateIso`、`dateLabel`、`volume`、`bookPages` | 函題（附形式）、日期（年取目次的年份分組，月日取目次所印）、卷、書頁 |
+| `senders`、`recipients`、`zhu` | 收發方原字串；朱家驊在本函的角色（取 `zhu-relations.tsv`），無者 null |
+| `text`、`textIn` | 全文，段落以換行接。有附件者，本函一筆只收第一個附件題之前的正文，各附件正文入附件那一筆，不重複；正文內找不到附件題者，附件筆 `text` 為空，`textIn` 指向本函筆 |
+
+全站檢索的來源分層（`sourceType`）：`speech`（《朱家驊先生言論集》正文，即 search-corpus 的 `verified`、`draft`）、`front-matter`（卷首）、`chronology`（年表）、`external`（書外文獻）、`letter`（函電）。search-corpus.json 現行只有 `type`，對照如上；該檔日後補 `sourceType` 欄時照此填。
+
+### 公開投影的已知限度
+
+- 註號配對依 `editor-notes.tsv` 的頁內次序；腳註漏抽、兩條抽成一條或歸屬錯的頁，註號配不上，候選照上列規則刪或留。腳註文字漏進正文行者（如「頁末附註：…」）仍在正文內。
+- 人名只比對全名。信中多稱字號（濟之、孟真、騮先），字號不比對，`mentioned` 因此偏少。兩字名會命中較長稱呼的前兩字（「李濟」命中「李濟之」）；長名先比對、不重疊。同名異人未建對照，`ambiguous` 只標與常用詞同形者。
+- 「！」「•」等辨讀雜訊、表格頁（如 #891 帳目）的版面不處理。
