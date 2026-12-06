@@ -159,7 +159,8 @@ def segment(v, letters_v):
             m = HEAD.match(t)
             n = int(m.group(1)) if m else None
             exp = int(want[n]['pdf_page']) if n in want else None
-            if n in want and n not in by_no and exp - 1 <= p <= exp + 1:  # 函題可排在前一頁底
+            if n in want and n not in by_no and (exp - 1 <= p <= exp + 1 or (cur and n == cur['no'] + 1 and p >= cur['p'])):
+                # 函題可排在前一頁底；目次頁碼印錯時（#174、#1286）以「緊接前一函的下一號」認
                 head = t
                 # 函題折行：下一行縮排較深且不是正文起頭（稱謂＋冒號）時併入
                 while i + 1 < len(brows):

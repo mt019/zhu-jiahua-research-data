@@ -326,7 +326,7 @@ id	kind	volume	pdf_page	marker	text	assign
 170	footnote	1	430	*	貢末自註：「即發」，又收發註記：「中華民國廿年貳月廿六日」。	guess
 171	footnote	1	431		編按：「Houoi」當作「Hanoi」。	guess
 173	footnote	1	438	1	編按：項次當作「四」。	page-order
-173	footnote	1	440	1	編按：「教育部」傅斯年改作「中央研究院」。	page-order
+174	footnote	1	440	1	編按：「教育部」傅斯年改作「中央研究院」。	page-order
 177	footnote	1	450	1	頁首附註：「照錄五月八日致朱邊先先生函。」	guess
 177	footnote	1	450	2	編按：朱著《宋代官私書錄考》及《宋代金石書錄》二種。	guess
 179	supplied	1	451		究	in-body
@@ -742,8 +742,8 @@ id	kind	volume	pdf_page	marker	text	assign
 607	footnote	2	310	1	編按：嚴學宭（1910-1992），字子君，時任史語所第二組臨時書記。	guess
 607	footnote	2	310	2	頁首收發註記：「中華民國廿六年七月十日發。」	guess
 608	source	2	313		取自南京第二歷史檔案館（檔號：393-0-0870-00-pp.3-5）。	page-order
-609	footnote	2	314		「頁首陳鈍附註：「照鈔致蔡院長函，廿六、八、六。」	guess
-609	footnote	2	315		編按：何鍵（1887-1956），字蕓樵，時任湖南省政府主席。	page-order
+610	footnote	2	314		「頁首陳鈍附註：「照鈔致蔡院長函，廿六、八、六。」	guess
+610	footnote	2	315		編按：何鍵（1887-1956），字蕓樵，時任湖南省政府主席。	page-order
 611	source	2	316		本函有手稿本及打字件兩種（檔號：1：1026），合併整理。	page-order
 615	footnote	2	322	'	頁首自註：「存底。」	page-order
 615	footnote	2	322	2	編按：余漢謀（1896-1981），字幄奇，時任廣東綏靖公署主任、第十二集團軍總司令兼第四戰區副司令長官。	page-order
@@ -1322,13 +1322,13 @@ id	kind	volume	pdf_page	marker	text	assign
 1174	source	3	600	*	原載（天津）《大公報》，1946年9月26日，3版。	guess
 1174	supplied	3	597		本報北李電話	in-body
 1174	supplied	3	597		本報北平電話	in-body
-1177	source	3	604		原載耿雲志主編，《胡適遺稿及秘藏書信》（合肥：黃山書社，1994），第37冊，頁482-488。	page-order
-1177	footnote	3	604		頁末收發註記：「三五、十、五、上午十一時。」	guess
-1177	footnote	3	604		頁末收發註記：「三五、十、十。」	guess
-1177	footnote	3	605	1	編按：美國醫藥援華會 （American Bureau for Medical Advancement inChina，簡稱ABMAC），1937年Dr. Frank Co Tui, Dr. Farn B. Chu and Mr.Joseph Wei（魏火曜）在紐約創立。	page-order
-1177	footnote	3	606	1	行首自註：「三院是我們收復的。」	page-order
-1177	supplied	3	604		拓	in-body
-1177	supplied	3	604		界	in-body
+1178	source	3	604		原載耿雲志主編，《胡適遺稿及秘藏書信》（合肥：黃山書社，1994），第37冊，頁482-488。	page-order
+1178	footnote	3	604		頁末收發註記：「三五、十、五、上午十一時。」	guess
+1178	footnote	3	604		頁末收發註記：「三五、十、十。」	guess
+1178	footnote	3	605	1	編按：美國醫藥援華會 （American Bureau for Medical Advancement inChina，簡稱ABMAC），1937年Dr. Frank Co Tui, Dr. Farn B. Chu and Mr.Joseph Wei（魏火曜）在紐約創立。	page-order
+1178	footnote	3	606	1	行首自註：「三院是我們收復的。」	page-order
+1178	supplied	3	604		拓	in-body
+1178	supplied	3	604		界	in-body
 1180	footnote	3	609	1	頁首收發註記：「三五、十、十四。」	guess
 1182	footnote	3	610	1	頁末收發註記：「三五、十、十八、上午。」	guess
 1182	footnote	3	610	2	編按：李景潞（1904-），時任交通部航政司司長。	guess
@@ -1370,10 +1370,10 @@ id	kind	volume	pdf_page	marker	text	assign
 1214	footnote	3	645	2	編按：「敵方」當作「地方」。	guess
 1215	supplied	3	647		友	in-body
 1216	footnote	3	649	「	編按：陳鈍，字驥塵，時任北平圖書史料整理處事務員。	guess
-1216	source	3	650	*	原載耿雲志主編，《胡適遺稿及秘藏書信》（合肥：黃山書社，1994），第37冊，頁518-521。	guess
-1216	footnote	3	650	'	編按：張紫常。	page-order
-1216	source	3	652		原載耿雲志主編，《胡適遺稿及秘藏書信》（合肥：黃山書社，1994），第37冊，頁575-577。	guess
-1216	footnote	3	652	1	頁首附註：「此件，抄。」	page-order
+1217	source	3	650	*	原載耿雲志主編，《胡適遺稿及秘藏書信》（合肥：黃山書社，1994），第37冊，頁518-521。	page-order
+1217	footnote	3	650	'	編按：張紫常。	guess
+1217	source	3	652		原載耿雲志主編，《胡適遺稿及秘藏書信》（合肥：黃山書社，1994），第37冊，頁575-577。	guess
+1217	footnote	3	652	1	頁首附註：「此件，抄。」	page-order
 1218	source	3	653		原載耿雲志主編，《胡適遺稿及秘藏書信》（合肥：黃山書社，1994），第37冊，頁524-528。	page-order
 1218	footnote	3	653	1	頁首自註：「Confidential」。	guess
 1218	footnote	3	654	1	編按：指吳敬恆、胡適。	page-order
@@ -1426,52 +1426,52 @@ id	kind	volume	pdf_page	marker	text	assign
 1283	footnote	3	762	1	頂首朱家驊批示：「詢杭部長意見後再復。朱。十五。」杭立武覆示：「發一個月薪津似難提出，擬俟查明一月薪確數再酌呈 院批發補助費。立武。六、十八。」及朱家驊再批示：「中央財政困難已極，弟當設法商請閣公籌撥一款補助也。朱。廿二。行。」	guess
 1284	footnote	3	763	1	編按：張厲生（1901-1971），字少武，1950年3月12日就任行政院副院長。	guess
 1284	footnote	3	764	1	行首自註：「即如吳國楨問題，如雪艇為副院長，當可由其解決一時，今張厲生」。	page-order
-1285	source	3	769	*	取自「朱家驊檔案」（檔號：朱-07-012-p.122）。	guess
-1285	supplied	3	765		一畫	in-body
-1285	supplied	3	765		二畫	in-body
-1285	supplied	3	765		三畫	in-body
-1285	supplied	3	765		四畫	in-body
-1285	supplied	3	765		五畫	in-body
-1285	supplied	3	765		六畫	in-body
-1285	supplied	3	765		七畫	in-body
-1285	supplied	3	765		八畫	in-body
-1285	supplied	3	765		九畫	in-body
-1285	supplied	3	765		十畫	in-body
-1285	supplied	3	765		十一畫	in-body
-1285	supplied	3	765		十二畫	in-body
-1285	supplied	3	765		十三畫	in-body
-1285	supplied	3	765		十四畫	in-body
-1285	supplied	3	765		十五畫	in-body
-1285	supplied	3	765		十七畫	in-body
-1285	supplied	3	765		十六畫	in-body
-1285	supplied	3	765		二十畫	in-body
-1285	supplied	3	765		十八畫	in-body
-1285	supplied	3	765		 一畫	in-body
-1285	supplied	3	765		十九畫	in-body
-1285	supplied	3	765		二十二畫	in-body
-1285	supplied	3	765		 十三畫	in-body
-1285	supplied	3	765		二十四畫	in-body
-1285	supplied	3	765		二十五畫	in-body
-1285	supplied	3	765		二十六畫	in-body
-1285	supplied	3	765		外文名稱	in-body
-1285	supplied	3	765		二畫	in-body
-1285	supplied	3	765		三畫	in-body
-1285	supplied	3	765		四畫	in-body
-1285	supplied	3	765		五畫	in-body
-1285	supplied	3	765		六畫	in-body
-1285	supplied	3	765		七畫	in-body
-1285	supplied	3	765		八畫	in-body
-1285	supplied	3	765		九畫	in-body
-1285	supplied	3	765		十畫	in-body
-1285	supplied	3	765		十一畫	in-body
-1285	supplied	3	765		十二畫	in-body
-1285	supplied	3	765		十三畫	in-body
-1285	supplied	3	765		十四畫	in-body
-1285	supplied	3	765		十五畫	in-body
-1285	supplied	3	765		十六畫	in-body
-1285	supplied	3	765		十九畫	in-body
-1285	supplied	3	765		十七畫	in-body
-1285	supplied	3	765		二十畫	in-body
-1285	supplied	3	765		十八畫	in-body
-1285	supplied	3	765		二十 畫	in-body
-1285	supplied	3	765		外文名稱	in-body
+1286	source	3	769	*	取自「朱家驊檔案」（檔號：朱-07-012-p.122）。	page-order
+1286	supplied	3	769		一畫	in-body
+1286	supplied	3	769		二畫	in-body
+1286	supplied	3	769		三畫	in-body
+1286	supplied	3	769		四畫	in-body
+1286	supplied	3	769		五畫	in-body
+1286	supplied	3	769		六畫	in-body
+1286	supplied	3	769		七畫	in-body
+1286	supplied	3	769		八畫	in-body
+1286	supplied	3	769		九畫	in-body
+1286	supplied	3	769		十畫	in-body
+1286	supplied	3	769		十一畫	in-body
+1286	supplied	3	769		十二畫	in-body
+1286	supplied	3	769		十三畫	in-body
+1286	supplied	3	769		十四畫	in-body
+1286	supplied	3	769		十五畫	in-body
+1286	supplied	3	769		十七畫	in-body
+1286	supplied	3	769		十六畫	in-body
+1286	supplied	3	769		二十畫	in-body
+1286	supplied	3	769		十八畫	in-body
+1286	supplied	3	769		 一畫	in-body
+1286	supplied	3	769		十九畫	in-body
+1286	supplied	3	769		二十二畫	in-body
+1286	supplied	3	769		 十三畫	in-body
+1286	supplied	3	769		二十四畫	in-body
+1286	supplied	3	769		二十五畫	in-body
+1286	supplied	3	769		二十六畫	in-body
+1286	supplied	3	769		外文名稱	in-body
+1286	supplied	3	769		二畫	in-body
+1286	supplied	3	769		三畫	in-body
+1286	supplied	3	769		四畫	in-body
+1286	supplied	3	769		五畫	in-body
+1286	supplied	3	769		六畫	in-body
+1286	supplied	3	769		七畫	in-body
+1286	supplied	3	769		八畫	in-body
+1286	supplied	3	769		九畫	in-body
+1286	supplied	3	769		十畫	in-body
+1286	supplied	3	769		十一畫	in-body
+1286	supplied	3	769		十二畫	in-body
+1286	supplied	3	769		十三畫	in-body
+1286	supplied	3	769		十四畫	in-body
+1286	supplied	3	769		十五畫	in-body
+1286	supplied	3	769		十六畫	in-body
+1286	supplied	3	769		十九畫	in-body
+1286	supplied	3	769		十七畫	in-body
+1286	supplied	3	769		二十畫	in-body
+1286	supplied	3	769		十八畫	in-body
+1286	supplied	3	769		二十 畫	in-body
+1286	supplied	3	769		外文名稱	in-body
