@@ -6,7 +6,7 @@ build-fu-yizha-public.py 呼叫，test-fu-yizha-public.py 測。
 註號：原書腳註號為上標阿拉伯數字，逐頁自 1 起編（同頁數函共用一組序號）；Vision 把上標讀成
 「'」「’」「"」、行末的「「」或數字本身。判準見 find_candidates()。
 """
-import re
+import collections, re
 
 HAN = '一-鿿㐀-䶿'
 CJK_PUNCT = '。，、；：！？」』）〕】'
@@ -41,6 +41,18 @@ def strip_runhead(line):
     return new, n
 
 
+def find_en_candidates(line):
+    """英文行的上標註號殘形：拉丁字母後緊接「'」「’」「"」，其後不是字母（「Pettiot',」）。類別 esym：
+    配不上時照留（英文撇號、引號），只有本頁未配腳註數目相等時才依序配。字尾為 s 者（複數所有格）不算。"""
+    out = []
+    for i, ch in enumerate(line):
+        if ch in '\'’"' and i > 0 and RE_LATIN.match(line[i - 1]) and line[i - 1] not in 'sS':
+            R = line[i + 1] if i + 1 < len(line) else ''
+            if not RE_LATIN.match(R or ' ') and line[:i].count('"') % 2 == 0 and line.count(ch) == 1:
+                out.append((i, 'esym', None))
+    return out
+
+
 def find_candidates(line, is_last_on_line=True, lone=()):
     """一行內疑為上標註號的字元。回傳 [(位置, 類別, 數字或 None)]。
 
@@ -70,9 +82,13 @@ def find_candidates(line, is_last_on_line=True, lone=()):
             if is_cjkish(L) or is_cjkish(R):
                 out.append((i, 'star', None))
         elif ch.isdigit() and '0' <= ch <= '9':
-            if L.isdigit() or RE_LATIN.match(L or ' ') or L in '.．-/:：':
+            if L.isdigit() or RE_LATIN.match(L or ' ') or L in '.．-/:':
                 continue
-            if R and (R in NUM_FOLLOW or RE_LATIN.match(R) or R.isdigit()):
+            if L == '：' and not is_han(R):   # 「彥堂我兄：²連接」之註號接漢字；「：3，」「：10」不算
+                continue
+            # 「骨場（？）³，」：右括號、右引號後的數字接逗號句號者也是註號（2026-12-07 補）
+            after_close = L in '）」』' and R in '，。；、'
+            if R and not after_close and (R in NUM_FOLLOW or RE_LATIN.match(R) or R.isdigit()):
                 continue
             if not (is_han(L) or (L and L in CJK_PUNCT)):
                 continue
@@ -280,3 +296,192 @@ def find_people(text, names):
             start = i + 1
     hits.sort()
     return hits
+
+
+# ---------- 英文段（lang: 'en'）的標點與空白 ----------
+# 英文段＝拉丁字母多於漢字兩倍的段（is_english）。只處理英文片段內的標點：全形標點右鄰（略過空白）為漢字者、
+# 括號內或左鄰有漢字者，視為中文片段，照留。2026-12-07 站主逐段點名後補。
+FW2ASCII = {'（': '(', '）': ')', '，': ',', '。': '.', '：': ':', '；': ';', '！': '!', '？': '?', '、': ',',
+            '「': '"', '」': '"', '『': "'", '』': "'"}
+I_GLUED = re.compile(r'(?<![A-Za-z])I(?=(?:am|had|have|was|shall|will|hope|think|know)(?![A-Za-z]))')
+ORD_QUOTE = re.compile(r'\b(\d{1,2})\s?["”“\'’](?=\s*(?:century|centuries)\b)')
+
+
+def ordinal(n):
+    n = int(n)
+    return f'{n}th' if 10 <= n % 100 <= 20 else f'{n}' + {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')
+
+
+def _nb(tok, i, step):
+    """tok 中自 i 起往 step 方向第一個非空白字元。"""
+    j = i + step
+    while 0 <= j < len(tok) and tok[j][1] in ' 　':
+        j += step
+    return tok[j][1] if 0 <= j < len(tok) else ''
+
+
+def normalize_en(t, stats=None):
+    """英文段的全形標點改半形、補空白、序數上標誤讀。回傳 (新字串, 位置對照 list：舊位置 → 新位置，長度 len(t)+1)。
+    不改字母（辨讀錯字另以 glyph-fixes.tsv 依頁圖逐條改）。"""
+    stats = stats if stats is not None else collections.Counter()
+    tok = [(i, ch) for i, ch in enumerate(t)]
+    # 1. 序數：「16" century」→「16th century」（數字後緊接引號、下一詞為 century 才改）
+    s = ''.join(c for _, c in tok)
+    for m in reversed(list(ORD_QUOTE.finditer(s))):
+        q = m.end() - 1
+        suf = ordinal(m.group(1))[len(m.group(1)):]
+        a = m.start(1) + len(m.group(1))
+        tok[a:q + 1] = [(None, c) for c in suf]
+        stats['en_ordinal'] += 1
+    # 1b. 「Iam」「Ihad」：Vision 吃掉 I 後的空格（第 1 卷 PDF 237 頁圖作「I am,」）
+    s = ''.join(c for _, c in tok)
+    for m in reversed(list(I_GLUED.finditer(s))):
+        tok.insert(m.start() + 1, (None, ' '))
+        stats['en_i_space'] += 1
+    # 2. 全形標點：英文片段內者改半形
+    pair = {}
+    stack = []
+    for k, (_, ch) in enumerate(tok):
+        if ch == '（':
+            stack.append(k)
+        elif ch == '）' and stack:
+            pair[stack.pop()] = k
+    keep, conv = set(), set()
+    has_han = bool(RE_HAN.search(t))
+    for a, z in pair.items():
+        inner = ''.join(c for _, c in tok[a + 1:z])
+        if len(RE_HAN.findall(inner)) > len(re.findall(r'[A-Za-z0-9]', inner)):   # 括號內以漢字為主
+            keep.update((a, z))
+        elif is_han(_nb(tok, a, -1)):   # 左鄰漢字：夾在英文句中的漢字詞（「Koxinga 國姓爺（his name…）」）才改
+            j = a - 1
+            while j >= 0 and (is_han(tok[j][1]) or tok[j][1] in ' \u3000'):
+                j -= 1
+            if j < 0 or not RE_LATIN.match(tok[j][1]):
+                keep.update((a, z))
+    paired = set(pair) | set(pair.values())
+    for k, (o, ch) in enumerate(tok):
+        if ch not in FW2ASCII or k in keep:
+            continue
+        if ch in '（）':
+            if k not in paired and (is_han(_nb(tok, k, -1)) or is_han(_nb(tok, k, 1))):
+                continue
+        elif ch in '「」『』':
+            # 段內有漢字者，引號照留（中文句裡的英文引文用「」是中文體例）；無漢字的段才改
+            if has_han:
+                continue
+        else:
+            L = _nb(tok, k, -1)
+            if is_han(_nb(tok, k, 1)) or L in FW2ASCII:
+                continue
+            if is_han(L):   # 左鄰漢字：只有夾在英文句中的漢字詞（「Hainan 海南島，already」）才算英文片段
+                j = k - 1
+                while j >= 0 and (is_han(tok[j][1]) or tok[j][1] in ' \u3000'):
+                    j -= 1
+                if j < 0 or not RE_LATIN.match(tok[j][1]):
+                    continue
+            # 左側子句（至上一個句末標點或開括號、開引號）漢字多於拉丁字母之半者是中文句，照留
+            j = k - 1
+            while j >= 0 and tok[j][1] not in '。！？；.!?;（「(':
+                j -= 1
+            span = ''.join(c for _, c in tok[j + 1:k])
+            if 2 * len(RE_HAN.findall(span)) > len(RE_LATIN.findall(span)):
+                continue
+        tok[k] = (o, FW2ASCII[ch])
+        conv.add(o)
+        stats['en_fw_converted'] += 1
+    # 3. 空白：標點前不留空、後留一空；括號內側不留空（空括號「( )」留一空表原稿空格）；數字間的 , . : 不加空
+    out = []
+    n = len(tok)
+    dq = [k for k, (_, c) in enumerate(tok) if c == '"']
+    dq_open, dq_close = (set(dq[0::2]), set(dq[1::2])) if len(dq) % 2 == 0 else (set(), set())
+    for k, (o, ch) in enumerate(tok):
+        prev = out[-1][1] if out else ''
+        nxt = tok[k + 1][1] if k + 1 < n else ''
+        if ch == ' ' and (nxt in ',.;:!?)' and not (prev == '(' and nxt == ')')):
+            stats['en_space_removed'] += 1
+            continue
+        if ch == ' ' and prev == '(' and nxt != ')':
+            stats['en_space_removed'] += 1
+            continue
+        if ch == ' ' and prev == ' ':
+            stats['en_space_removed'] += 1
+            continue
+        if ch == '(' and prev and (prev.isalnum() or prev in ',.;:') and not is_han(prev):
+            out.append((None, ' '))
+            stats['en_space_added'] += 1
+        if ch == '“' and prev and RE_LATIN.match(prev):
+            out.append((None, ' '))
+            stats['en_space_added'] += 1
+        out.append((o, ch))
+        if ch == '(' and nxt == ')':
+            out.append((None, ' '))
+            stats['en_space_added'] += 1
+            continue
+        after = nxt and (RE_LATIN.match(nxt) or nxt in '(“') or (nxt.isdigit() and (ch not in ',.:' or not prev.isdigit()))
+        if ch in ',;:!?)”' and after and not (ch in ',.:' and prev.isdigit() and nxt.isdigit()):
+            out.append((None, ' '))
+            stats['en_space_added'] += 1
+        elif (ch == '.' and k + 2 < n and nxt.isupper() and tok[k + 2][1].islower() and prev.islower()
+              and len(re.search(r'[A-Za-z]*$', ''.join(c for _, c in out[:-1]) + prev).group(0)) >= 3):
+            out.append((None, ' '))   # 「Prof.Pioro」「Chams.Frcs.」：小寫詞後的句點緊接大寫起首的詞，補空
+            stats['en_space_added'] += 1
+        elif ch == '.' and is_han(prev) and nxt.isupper():
+            out.append((None, ' '))   # 「閩南話.The」
+            stats['en_space_added'] += 1
+        elif ch == '"' and k in dq_open and prev and RE_LATIN.match(prev) and len(out) >= 2:
+            out.insert(len(out) - 1, (None, ' '))   # 開引號前補空
+            stats['en_space_added'] += 1
+        elif ch == '"' and k in dq_close and nxt and RE_LATIN.match(nxt):
+            out.append((None, ' '))
+            stats['en_space_added'] += 1
+        elif ch == '.' and o in conv and nxt and RE_LATIN.match(nxt):
+            out.append((None, ' '))   # 由「。」轉來的句點，後接字母者補空
+            stats['en_space_added'] += 1
+    new = ''.join(c for _, c in out)
+    pos = [0] * (len(t) + 1)
+    j = 0
+    seen = {o: idx for idx, (o, _) in enumerate(out) if o is not None}
+    nxt_new = len(out)
+    for i in range(len(t), -1, -1):
+        if i in seen:
+            nxt_new = seen[i]
+        pos[i] = nxt_new
+    return new, pos
+
+
+def join_space(prev, t):
+    """併段時兩行之間補不補半形空格：兩側都不是漢字或中文標點者補（英文跨行），行尾為字母後的連字號者不補（斷詞）。"""
+    if not prev or not t:
+        return False
+    a, b = prev[-1], t[0]
+    if a in ' 　' or b in ' 　':
+        return False
+    if is_cjkish(a) or is_cjkish(b) or b in '」』）' or a in '「『（':
+        return False
+    if a == '-' and len(prev) > 1 and RE_LATIN.match(prev[-2]):
+        return False
+    if a in '“‘(/' or b in '”’),.;:!?/':
+        return False
+    return True
+
+
+def is_page_number(line, book_page):
+    """整行是本頁頁碼（容許兩側雜訊與截掉末位：「-1868-」「- 186.」）。"""
+    if not book_page:
+        return False
+    m = re.fullmatch(r'[\s\-—–=~•.·_]*(\d{2,4})[\s\-—–=~•.·_]*', line)
+    return bool(m) and str(book_page).startswith(m.group(1)) and len(m.group(1)) >= len(str(book_page)) - 1
+
+
+# ---------- --check 用的判準（與 normalize_en 分開寫，免得檢查與修正共用同一個函式而必然通過） ----------
+FW_PUNCT = '（），。：；「」『』！？、'
+RE_EN_FW_BETWEEN = re.compile(r'(?<=[A-Za-z])\s*[（），。：；「」『』！？、]\s*(?=[A-Za-z])')   # 兩側都是拉丁字母的全形標點
+RE_EN_QUOTE_GLUED = re.compile(r'[A-Za-z][“「]|[”」][A-Za-z]')
+RE_ORD_RESIDUE = re.compile(r'\b\d{1,2}["”“\'’]\s*centur')
+RE_PAGENO_PARA = re.compile(r'[\s•.·_]*[\-—–=~][\s\-—–=~•.·_]*\d{2,4}[\s\-—–=~•.·_]*|[\s•.·_]*\d{2,4}[\s•.·_]*[\-—–=~][\s\-—–=~•.·_]*')   # 須帶頁碼兩側的橫線
+
+
+def note_start_re(terms):
+    """正文段不得以「註號＋編者用語」開段（「3 原稿此處空四格。」「5行首自註」），也不得以無號的「原稿此處」「抄者註」開段。
+    terms 取 build-fu-yizha-holdings.py 的 NOTE_TERMS（一處定義）。"""
+    return re.compile(rf'^\s*(?:[*＊•·\'‘’"“”「]*\s*\d{{1,2}}\s*(?:{terms})|[*＊•·\'‘’"“”「]?\s*(?:原稿此處|原稿如此|抄者註|繕稿者註))')

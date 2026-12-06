@@ -7,7 +7,8 @@ id	kind	volume	pdf_page	marker	text	assign
 3	footnote	1	88	1	編按：袁希濤（1866-1930），又名鶴齡，字觀瀾，時任教育部次長。	page-order
 3	footnote	1	88	2	編按：狄福鼎（1895-1964），後改名膺，字君武，時就讀北京大學文科哲學門。	page-order
 3	footnote	1	89	1	編按：溫宗禹，原任北京大學工科學長，時代理北京大學校長。	page-order
-3	footnote	1	89	2	編按：「婦寓就寖」當作「歸寓就寢」。3編接：孟壽椿（1896-？），時就讀北京大學文科，國民雜誌社成員。	page-order
+3	footnote	1	89	2	編按：「婦寓就寖」當作「歸寓就寢」。	page-order
+3	footnote	1	89	3	編接：孟壽椿（1896-？），時就讀北京大學文科，國民雜誌社成員。	page-order
 3	footnote	1	89	*	編按：熊夢飛（？-1962），時就讀北京高等師範學校，國民雜誌社成員S編按：疑指王造時（1903-1971），本名雄生，時任清華學校學生代表。	page-order
 3	footnote	1	90		編按：曹汝森（1877-1966），字潤田，原任外交部次長，時任交通總長；陸宗輿（1876-1941），字潤生，原任駐日公使，時任幣制局總裁；章宗祥（1879-1962），字仲和，原任司法總長，時任駐日公使。	page-order
 3	footnote	1	90	2	編按：范源濂（1876-1927），字靜生，原任段祺瑞內閣教育總長，時任國民外交協會理事。	page-order
@@ -17,7 +18,11 @@ id	kind	volume	pdf_page	marker	text	assign
 3	footnote	1	93	3	編按：張元奇（1858-1922），字貞午，時任安福系國會議員。	page-order
 4	source	1	96		原載耿雲志主編，《胡適遺稿及秘藏書信》（合肥：黃山書社，1994），第37冊，頁348-354。	page-order
 5	source	1	101		原載《北京大學日刊》1920年10月13日，第3、4版，題〈傅斯年君致校長函〉。	page-order
-5	footnote	1	101	1	編按：指1919年10月至1920年7月間胡適與周作人關於「新村運動」的討論。1傅文連載於《展報》1920年6月9-12日，第3版「倫敦特約通信」。	page-order
+5	footnote	1	101	1	編按：指1919年10月至1920年7月間胡適與周作人關於「新村運動」的討論。	page-order
+5	footnote	1	102		編按：「Hobbouse」當作「Hobhouse」，即霍布豪斯 （Leonard TrelawnyHobhouse, 1864-1929）。中文譯名據傅氏《心理分析導引》及《樂體心理學〉譯稿。下同。	page-order
+5	footnote	1	102	2	編按：「Mc Douyall」當作「McDougall」，即馬克孤（William McDougall，1871-1938。	page-order
+5	footnote	1	102	’	編接：「Frend」當作「Freud」，即伏奥伊特 （Sigmund Freud, 1856-1939）。	page-order
+5	footnote	1	104	1	傅文連載於《展報》1920年6月9-12日，第3版「倫敦特約通信」。	page-order
 5	footnote	1	104	2	編按：丁燮林（1893-1974），字巽甫，筆名西林，1919年獲英國伯明罕續前頁性 大學理科碩士學位。	page-order
 5	footnote	1	105	「	編按：「學年」當作「學生」。	page-order
 5	supplied	1	101		外	in-body
@@ -53,7 +58,8 @@ id	kind	volume	pdf_page	marker	text	assign
 17	footnote	1	120	3	行首自註：「聞山東寄出一季，惟一希望在此。」	page-order
 17	footnote	1	120	4	編按：陳維城，時任駐英代辦使事（1926年1月-1929年10月）。	page-order
 17	footnote	1	122	'	編按：周樹人（1881-1936），筆名魯迅；周作人（1885-1967），字啟明。	page-order
-18	source	1	123		羅久芳女士提供，又載〈傅斯年留學時期的九封信〉第（八）信，《當代》127（1998）：118-119；羅久芳、羅久蓉編校，《羅家倫先生文存補遗》（台北：中研院近史所，2009），頁360-361，署「民國十五年春，柏林寄巴黎。」編接：即Dr.Chen（陳維城）。	page-order
+18	source	1	123		羅久芳女士提供，又載〈傅斯年留學時期的九封信〉第（八）信，《當代》127（1998）：118-119；羅久芳、羅久蓉編校，《羅家倫先生文存補遗》（台北：中研院近史所，2009），頁360-361，署「民國十五年春，柏林寄巴黎。」	page-order
+18	footnote	1	123		編接：即Dr.Chen（陳維城）。	page-order
 18	footnote	1	123	2	編按：衍一「可」字。	page-order
 19	source	1	125		原載耿雲志主編，《胡適遺稿及秘藏書信》（合肥：黃山書社，1994），第37冊，頁356-360。	page-order
 19	footnote	1	127	'	行首自註：「一時突然想起，亦有些費話。見時或可更說點比這較囚的話。」	page-order
@@ -82,10 +88,13 @@ id	kind	volume	pdf_page	marker	text	assign
 20	footnote	1	160	1	行首自註：「以上是1925春夏問所寫（原稱）。」	page-order
 20	footnote	1	170	•	編按：「實為」《週刊》本作「實惟」，當作「時惟」，語出《詩•大雅．生民〉。	page-order
 20	footnote	1	172	「	編按：「魯家」當作「儒家」。	page-order
+20	footnote	1	173	'	行末自註：「下半封于明日仍在香港寄。」	page-order
 20	footnote	1	176	1	行首自註：「此一段稱是1925春所寫，今加入于此。前論《春秋）一段，已是一年前意思。」	page-order
 20	supplied	1	134		想	in-body
 20	supplied	1	134		表一	in-body
 20	supplied	1	134		表二	in-body
+21	source	1	178	*	羅久芳女士提供，又載羅久芳、羅久蓉編校，《羅家倫先生文存補遺》（台北：中研院近史所，2009），頁361-364，署「民國十五年十一月九日，上海寄南京。」	page-order
+20	footnote	1	178	1	編按：《週刊》本有顧頡剛案語：「頡剛案，傅孟真先生此書，從一九二四年一月寫起，直寫到一九二六年十月卅日船到香港為止，還沒有完。他歸國後，我展次催他把未完之稿寫給我；無奈他不忙便懶，不懶便忙，到今一年餘還不曾給我一個字。現在《週刊》需稿，即以此書付印。未完之稿，只得過後再催了。書中看不清的草書字甚多，恐有誤鈔，亦俟他日校正。一九二八，二，二。」	page-image
 21	footnote	1	179		編按：胡適（1891-1962），字適之，時奉派赴英國參加中英庚子賠款全體委員會會議。	page-order
 21	footnote	1	180	1	編按：指塞萬提斯 （Miguel de Cervantes, 1547-1616）筆下的Sancho Panza與Don Quixote。（本註係根據張谷銘教授所做的解讀，特此致謝。）	page-order
 21	footnote	1	180	2	行首自註：「前云寄頡剛信，終于在船上寫成，約六十頁。其中有許多意思，我甚喜。後必要來請兄一看，而批評之。」	page-order
@@ -150,15 +159,20 @@ id	kind	volume	pdf_page	marker	text	assign
 49	footnote	1	237	1	編按：「Pettiot」當作「Pelliot」。	page-image
 50	footnote	1	239		「繕稿者註。（編按：「敝院院院」當作「敝院院長」。）	page-image
 51	inline	1	239		「敝院院院」當作「敝院院長」。	in-note
-51	footnote	1	239		頁首附註：「覆董作賓書。」3抄者註。（編按：據董作賓第二信，指「甲骨之堆棧」，「龜版製造廠」。）	page-image
+51	footnote	1	239		頁首附註：「覆董作賓書。」	page-image
+51	footnote	1	239	3	抄者註。（編按：據董作賓第二信，指「甲骨之堆棧」，「龜版製造廠」。）	page-image
 51	inline	1	239		據董作賓第二信，指「甲骨之堆棧」，「龜版製造廠」。	in-note
-51	inline	1	239		據董作賓第二信，指「13坑磚塊甚多，皆殘破。上有平行脈紋」事。	in-body
+51	footnote	1	240	'	原稿此處空四格。（編按：據董作賓第二信，指「13坑磚塊甚多，皆殘破。上有平行脈紋」事。）	page-order
+51	inline	1	240		據董作賓第二信，指「13坑磚塊甚多，皆殘破。上有平行脈紋」事。	in-note
+51	footnote	1	241	'	抄者註。	page-order
+51	footnote	1	241	’	原稿此處空一格。	page-order
 51	footnote	1	242	1	編按：李春昱（1904-1988），字賡陽，北京大學地質學系畢業，時負責測繪地圖。	page-image
 51	footnote	1	242	2	編按：「誠立」當作「成立」。	page-image
 52	footnote	1	242		編按：薛篤弼（1890-1973），字子良，時任內政部部長，1928年8月受國民政府之令「擬訂褒揚條例暨施行細則草案」。	page-image
 53	footnote	1	247	1	編按：「氣狀」當作「氣壯」。	page-order
 54	footnote	1	248	1	頁首附註：「致陳賓恪先生書，十一月十四日。」	page-image
-54	footnote	1	248	2	編按：「檔按」當作「檔案」。'抄者註。	page-image
+54	footnote	1	248	2	編按：「檔按」當作「檔案」。	page-image
+54	footnote	1	249	'	抄者註。	page-order
 54	footnote	1	249	2	編按：「負素」當作「負責」。	page-order
 56	source	1	250	*	取自南京第二歷史檔案館（檔號：393-0-0421-01-pp.71-74）。	page-order
 55	footnote	1	250	1	頁首附註：「聘任、報告書。」	page-image
@@ -175,14 +189,18 @@ id	kind	volume	pdf_page	marker	text	assign
 62	footnote	1	264	2	編按：「主組」當作「主任」。	page-image
 63	source	1	265	•	取自南京第二歷史檔案館（檔號：393-0-0421-01-Pp.122-138）。	page-order
 64	footnote	1	269		】頁首附註：「二月十六日致黎光明函」。	page-image
-64	footnote	1	269	2	行首自註：「自抵成都數月中豈無暇就近搜集些材料耶？」'抄者註。	page-image
-64	footnote	1	270	2	行首自註：「大規模者，所無此準備，兄無此經驗及工具。」3抄者註。	page-order
+64	footnote	1	269	2	行首自註：「自抵成都數月中豈無暇就近搜集些材料耶？」	page-image
+64	footnote	1	270	'	抄者註。	page-order
+64	footnote	1	270	2	行首自註：「大規模者，所無此準備，兄無此經驗及工具。」	page-order
+64	footnote	1	270	3	抄者註。	page-order
+64	footnote	1	272	1	原稿此處空五格。	page-image
 66	source	1	273	•	取自南京第二歷史檔案館（檔號：393-0-0421-01-pp.162-164）。	page-order
 67	source	1	274	*	取自南京第二歷史檔案館（檔號：393-0-0421-01-pp.186-188）。	page-order
 66	footnote	1	274	1	頁首許壽裳附註：「此兩件存院。」	page-image
 68	supplied	1	275		平	in-body
 69	footnote	1	277	「	編按：「則弟豈可關中央史言所之門」原作「或有疑弟不願兄來中央研究院之事」，後改。	page-order
 69	footnote	1	278	1	編按：莊澤宣（1895-1976），時任廣州中山大學教育研究所所長。	page-order
+70	footnote	1	280		「抄者註。	page-image
 72	source	1	281	•	取自南京第二歷史檔案館（檔號：393-0-0421-01-Pp.208-211）。	page-order
 72	footnote	1	281	1	行首楊銓批示：「照復」。	page-image
 72	footnote	1	282	1	行首楊銓批示：「發聘書」。	page-image
@@ -194,7 +212,8 @@ id	kind	volume	pdf_page	marker	text	assign
 76	footnote	1	284	3	編按：譚延闅（1880-1930），字組安，時任國民政府委員、行政院院長。	page-image
 76	footnote	1	285		編按：「子木君」當指李濟琛（1885-1959），改名濟深，字任潮。1929年3月，蔣介石與桂系之爭，被蔣介石以「謀反黨國」罪名扣押，後由吳敬恆陪同下移禁南京湯山。	page-order
 76	footnote	1	285	2	編按：「商山四皓」，指國民政府成立之初「彷彿代表一種道德的勢力」（羅家倫語）的四位國民黨元老，包括：吳敬恆、蔡元培、李煜灜、張靜江。	page-order
-76	footnote	1	285	3	行首自註：「其實，如此只能增加政治上之力量，不能減也。」原稿將「蔣」字塗去，下同。	page-order
+76	footnote	1	285	3	行首自註：「其實，如此只能增加政治上之力量，不能減也。」	page-order
+76	footnote	1	287		原稿將「蔣」字塗去，下同。	page-order
 76	footnote	1	287	2	編按：指胡漢民（1879-1936），字展堂，時任國民政府委員、立法院院長：戴季陶（1891-1946），本名傳賢，時任國民政府委員、考試院院長。	page-order
 76	footnote	1	287	3	行首自註：「此語恐是傳于右任的。」	page-order
 76	footnote	1	288	'	行首自註：「尤其是逢迎宋的背影。」	page-order
@@ -248,7 +267,8 @@ id	kind	volume	pdf_page	marker	text	assign
 115	source	1	341	•	本函（檔號：元142-4）背面為傅斯年致Carl Whiting Bishop函稿，列為附錄。	page-order
 115	footnote	1	341		「頁末附註：「此件《大公報》一月十四日已登出。」	page-image
 115	footnote	1	341	2	頁首傅斯年塗鴨，有「快挖」字樣。	page-image
-116	footnote	1	342	「	編按：「下待」當作「下季」。「抄者註。	page-image
+116	footnote	1	342	「	編按：「下待」當作「下季」。	page-image
+116	footnote	1	343		「抄者註。	page-order
 116	footnote	1	343	2	此處附註：「十九年」。	page-order
 117	footnote	1	344		】此處附註：「十九年」。	page-image
 118	footnote	1	344	2	頁首附註：「照鈔一月十五日致河南建設廳王紘先函。」	page-image
@@ -433,6 +453,7 @@ id	kind	volume	pdf_page	marker	text	assign
 269	supplied	1	523		究	in-body
 270	supplied	1	524		究	in-body
 270	footnote	1	524	•	頁首收發註記：「中華民國廿一年十二月廿六日」。	page-image
+272	footnote	1	526	'	原稿空一格。	page-order
 274	footnote	1	529	'	行首自註：「此事手續，斯年有忽略處。」	page-order
 275	footnote	1	530	1	編按：李著〈殷虛銅器五種及其相關之問題〉，載《慶祝蔡元培先生六十五歲論文集》（北平：中研院史語所，1933），上冊，頁73-104。	page-image
 282	footnote	1	538	'	行首自註：「將來一、二兩組設平，三、四兩組設京，如北平不安，即全設京，否則北平不放棄也。」	page-order
@@ -444,6 +465,7 @@ id	kind	volume	pdf_page	marker	text	assign
 289	footnote	1	564	2	編按：「說死說話」當作「說死說活」。	page-order
 289	footnote	1	564	3	編按：余青松（1897-1978），時任中研院天文所所長。	page-order
 289	footnote	1	566		編按：「省失」當作「損失」。	page-order
+289	footnote	1	567	'	原稿如此。	page-order
 289	footnote	1	569	「	編按：「既去」當作「寄去」。	page-order
 289	footnote	1	569	2	編按：「知道知」當作「知道之」。	page-order
 289	footnote	1	571	'	頁末自註：「後以另函上蔡、楊二先生矣。」	page-order
@@ -494,6 +516,9 @@ id	kind	volume	pdf_page	marker	text	assign
 328	source	1	610		原載耿雲志主編，《胡適遺藕及秘藏書信〉（合肥：黃山書社，1994），第37冊，頁409-410。	page-order
 329	footnote	1	611	1	行首自註：「中央大學事一時不易成。」	page-image
 329	footnote	1	612	1	行首自註：「實力派對子老亦大不好感，若京中表面有變，此院必不延命矣。」	page-image
+334	footnote	1	617	1	行首自註：「我們offer的個人待遇決不願與人賽多，但工作費及一切工作之facilities絕對在任何機關之上，此情形乞兄以經驗convince他也。叩頭叩頭。」	page-image
+334	footnote	1	617	2	原稿如此。	page-image
+334	footnote	1	617	3	編按：即黃汝琪（Yue Kei Wong），1931年獲芝加哥大學數學博士學位。	page-image
 336	source	1	618	'	本函（檔號：考2-22）郵戳日期：「廿二年七月廿三日」。	page-order
 335	footnote	1	618		编按：當作《時代公論》，1932年4月創刊，成員以中央大學法學院教授為主。	page-image
 336	footnote	1	619	1	行首自註：「如發電給何，此間有相宜之人。」	page-image
@@ -525,6 +550,7 @@ id	kind	volume	pdf_page	marker	text	assign
 356	supplied	1	639		史	in-body
 357	footnote	1	640	1	行首自註：「五千之數，所謂籌備處有法清還也。」	page-order
 358	footnote	1	642	1	頁首收發註記：「中華民國廿貳年八月廿壹日收到。」	page-image
+358	footnote	1	643	'	行首自註：「休養不在不做事（其貴弟尚可做事），而在精神之安靜，故非離此不可。」	page-image
 361	footnote	1	645	1	編按：段錫朋（1896-1948），時任教育部政務次長。	page-image
 361	footnote	1	645	2	行首自註：「騮先只是要教部認此四千之賬，他便可墊。」	page-image
 361	footnote	1	646	1	行首自註：「如用此法，乞告何，切勿向人說四千已清付，因教部聞之，必又不管了。不妨告何，此是私人他處挪的。待教部款再還。」	page-order
@@ -568,6 +594,7 @@ id	kind	volume	pdf_page	marker	text	assign
 392	footnote	2	96	2	頁首自註：「日前上蔡先生信一段，抄乞 兄與元任、心田二兄一看。」	page-order
 392	footnote	2	96	’	編按：衍一「月」字。	page-order
 392	footnote	2	97		編按：「俓扳」當作「須拔」。	page-order
+392	footnote	2	98	'	原稿如此。	page-image
 397	source	2	102	*	本函有抄件（檔號：元463-2、IV:95）及全集抄本兩種，文字略異，據抄件整理。	page-order
 398	footnote	2	105	'	編按：衍一「文」字。	page-order
 400	footnote	2	109	'	原件數量標示法如此。（編按：據孟森跋，當作「九千零九十四件」。）	page-image
@@ -632,6 +659,7 @@ id	kind	volume	pdf_page	marker	text	assign
 445	footnote	2	154	'	編按：「不銷」當作「不錯」。	page-image
 445	footnote	2	154		頁首自註：「Confidential」。又收發註記：「廿四年三月十四日到。」	page-image
 449	footnote	2	156		「頁末李濟附註：「廿六日照發倫敦使館轉。濟。」	page-image
+450	footnote	2	157	'	頁末收發註記：「廿四年三月廿六日發出。吳金鼎。」	page-image
 453	footnote	2	159		「行首自註：「其實此書本文不過如《明清史料》一百本，在貴館非大事也。」	page-order
 454	footnote	2	160	1	頁末收發註記：「中華民國廿四年四月廿五日」。	page-image
 456	supplied	2	160		于	in-body
@@ -671,6 +699,7 @@ id	kind	volume	pdf_page	marker	text	assign
 490	footnote	2	194	'	行首自註：「Greene係于23日中午來（初次），下午八時用手術。以前楊未請他。」	page-order
 490	footnote	2	195		编按：婁克思（Harold H. Loucks,1894-1982），時任北京協和醫院外科主任。	page-image
 493	footnote	2	197		頁末自註：「25年」，又註：「抄存。兩件均入于道泉欄中。」	page-image
+494	footnote	2	198	'	原稿此處空三格。	page-order
 495	footnote	2	199		編按：「潜然」當作「潜然」。	page-image
 496	source	2	201	•	原載耿雲志主編，《胡適遺稿及秘藏書信》（合肥：黃山書社，1994），第37冊，頁542-543。	page-order
 497	source	2	202	•	本函有手稿本及抄件（檔號：I1:143）兩種，據手稿本整理。	page-order
@@ -759,6 +788,7 @@ id	kind	volume	pdf_page	marker	text	assign
 592	footnote	2	298	1	頁末收發註記：「中華民國廿六年四月廿一日發。」	page-image
 594	footnote	2	299		頁末收發註記：「中華民國廿六年四月廿八日發。」	page-image
 596	footnote	2	300	1	編按：（漢）劉向，字子政，著有《七略》、《別錄》。《漢書》有傳。	page-order
+597	footnote	2	302	'	編按：「大妥」當作「不妥」。	page-image
 600	footnote	2	304	「	編按：潘宗周（1867-1939），字明訓，所藏宋元版書委張元濟編成《寶禮堂宋本書錄》一種。	page-image
 602	footnote	2	306	1	編按：孫著〈章實齋年譜補正序〉，載《人物月刊》，第1卷第2期，1936。	page-image
 604	footnote	2	307		「頁首附註：「潼關禁煙督察處潼關事務所。」	page-image
@@ -769,6 +799,7 @@ id	kind	volume	pdf_page	marker	text	assign
 610	footnote	2	314		「頁首陳鈍附註：「照鈔致蔡院長函，廿六、八、六。」	page-image
 610	footnote	2	315		編按：何鍵（1887-1956），字蕓樵，時任湖南省政府主席。	page-order
 611	source	2	316		本函有手稿本及打字件兩種（檔號：1：1026），合併整理。	page-order
+612	footnote	2	319		原稿此處空一格。	page-order
 615	footnote	2	322	'	頁首自註：「存底。」	page-order
 615	footnote	2	322	2	編按：余漢謀（1896-1981），字幄奇，時任廣東綏靖公署主任、第十二集團軍總司令兼第四戰區副司令長官。	page-order
 616	source	2	323		原載耿雲志主編，《胡適遺稿及秘藏書信》（合肥；黃山書社，1994），第37冊，頁450-453。	page-order
@@ -840,6 +871,7 @@ id	kind	volume	pdf_page	marker	text	assign
 652	source	2	395		取自「朱家驊檔案」（檔號：朱-07-011-Pp.18-20）	page-order
 652	footnote	2	395	2	編按：是項動物包括3隻熊貓（panda），1隻扭角羊（takin），1隻羊（sheep），以及14隻雉鷄（pheasant）。	page-order
 655	source	2	405		本函有手稿本（檔號：1:753）、抄件（檔號：1:753）及油印件（檔號：1:106）三種，抄件及油印件頗有錯漏，以手稿為底本整理。又抄件及油印件題：「抄印行楊守敬水經注疏案」。	page-order
+655	footnote	2	407	'	抄件及油印件頁末附註：「回信在朱先生處。」	page-order
 656	source	2	410	•	取自「朱家驊檔案」（檔號：朱-07-001-pp.78-80）。	page-order
 657	footnote	2	411		編按：沈仲章（1904-1985），時任北京大學語音樂律實驗室助教兼中瑞西北科學考察團理事會幹事。	page-order
 659	footnote	2	414	'	頁末收發註記：「廿七年八月十六日發出。」	page-image
@@ -863,6 +895,7 @@ id	kind	volume	pdf_page	marker	text	assign
 674	footnote	2	429	•	編按：衍一「在」字。	page-order
 674	footnote	2	430	「	編按：范銳（1883-1945），字旭東，時任永利化學工業公司負責人、國民參政會參政員。	page-order
 674	footnote	2	436		頁末自註：「廿五日、廿六初稿、廿七最後稿、廿八開會。」	page-order
+675	footnote	2	437		編按：即前函參政員傅斯年等上蔣介石書（1938年10月30日）。	page-order
 676	footnote	2	439	'	行首自註：「兄交大維廿元，因以後未見，尚存弟處也。」	page-order
 677	footnote	2	440	'	編按：孫以芾，時任史語所書記。	page-image
 677	footnote	2	441	1	行首自註：「雪艇（對立武）即云『殺了頭也不來』者也。」	page-order
@@ -918,11 +951,13 @@ id	kind	volume	pdf_page	marker	text	assign
 718	footnote	2	511		編按：徐炳昶（1888-1976），字旭生，時任北平研究院史學研究所研究員。	page-order
 718	footnote	2	511		編按：龍雲（1884-1962），字志舟，人稱「雲南王」、「龍猓猓」，時任雲南省政府主席。	page-order
 719	footnote	2	514		編按：「澈等」當作「澈底」。	page-image
-719	footnote	2	515		編按：「謝」當作「卸」。原稿此處空一格。	page-image
+719	footnote	2	515		編按：「謝」當作「卸」。	page-image
+720	footnote	2	515		原稿此處空一格。	page-image
 721	footnote	2	517		頁末收發註記：「七月九日」。	page-image
 723	footnote	2	519	""""	頁末收發註記：「七月十二日」。	page-image
 725	footnote	2	521		行首自註：「此事近與思永談過。」	page-order
 729	source	2	526	•	原載耿雲志主編，《胡適遺稿及秘藏書信》（合肥：黃山書社，1994），第37冊，頁579。	page-order
+728	footnote	2	526	'	編按：馬長壽（1906-1971），字松齡，時任國立中央博物院籌備處專	page-image
 730	footnote	2	527		編按：「糾糾」當作「糾紛」。	page-image
 730	footnote	2	528		編按：「計計」當作「計劃」。	page-order
 730	footnote	2	530	1	行首自註：「此目的亦須較長時間方可達到，故須使英法與德長久戰，而自己不須參加。然決不容德國大敗也。」	page-order
@@ -936,6 +971,8 @@ id	kind	volume	pdf_page	marker	text	assign
 738	footnote	2	547		編按：章嶔（1880-1931），自署天行草堂主人，著有《中華通史》（上海：商務印書館，1933）。	page-image
 739	footnote	2	548	'	編按：歷史科名單未見。	page-order
 739	footnote	2	548	2	編按：「張玉哲」當作「張鈺哲」。	page-order
+739	footnote	2	549	'	行末傅斯年附註：「工程中，弟覺須愷亦可。（斯年附注）」	page-order
+739	footnote	2	550	'	行末傅斯年附註：「？」	page-image
 742	footnote	2	557	'	頁末收發註記：「29/1/4。」	page-image
 745	footnote	2	560	'	編按：「先生」當作「先至」。	page-order
 747	source	2	561		本函有手稿本（檔號：昆21-17）及油印件（檔號：IV:50）兩種，據油印件整理。	page-order
@@ -1042,6 +1079,8 @@ id	kind	volume	pdf_page	marker	text	assign
 842	footnote	2	662		編按：酚紅排泌試驗（Phenolsulfonphthalein，簡稱P.S.P.）。	page-order
 842	footnote	2	662	2	編按：非蛋白氮 （nonprotein nitrogen，簡稱N.P.N.）。	page-order
 844	source	2	664	*	取自「朱家驊檔案」（檔號：朱-07-002-Pp.123-124）。	page-order
+845	source	2	666	•	取自「朱家驊檔案」（檔號：朱-07-002-p.125）。	page-order
+846	footnote	2	666	1	頁首余又蓀附註：「（三五）致張鈺哲函稿。30/6/5。」	page-image
 847	footnote	2	667	1	頁首余又蓀附註：「（三七）函陳克文。30 6/11。」	page-image
 848	footnote	2	667	2	頁首余又蓀附註：「（二六）復中英庚款董事會。30 6/11。」	page-image
 849	source	2	668		取自「朱家驊檔案」（檔號：朱-07-011-Pp.61-65）。	page-order
@@ -1111,6 +1150,10 @@ id	kind	volume	pdf_page	marker	text	assign
 917	source	3	145	*	本函有手稿本（檔號：II:1219）及抄件（檔號：III:1218）兩種，合併整理。	page-order
 917	footnote	3	146		編按：「Penisula」當作「Peninsula」。	page-order
 920	footnote	3	151	1	頁首自註：「乙、務乞即寄還。」	page-image
+920	footnote	3	152	1	原稿如此。	page-order
+921	footnote	3	154		「原稿如此，當即「戰時醫療葯品經理委員會」之省略。	page-image
+922	footnote	3	155	1	原稿如此。	page-order
+923	source	3	156		本函有手稿本（檔號：I:1532）、那廉君抄並經傅斯年改訂本（檔號：I:1533），及那廉君抄件（檔號：I:1530）三種，據改訂本整理。	page-order
 926	source	3	166	'	本函有手稿本（檔號：TIT:1264）及抄件（檔號：TII:1266），據手稿本整理。	page-order
 926	footnote	3	166	「	編按：「自樣」抄件作「字樣」。	page-order
 928	source	3	169	*	本函有手稿本（檔號：I:266）及抄件（檔號：II:518） 兩種，據手稿本整理。	page-order
@@ -1134,18 +1177,24 @@ id	kind	volume	pdf_page	marker	text	assign
 943	footnote	3	190	1	編按：「宜莊」當作「宜賓」。	page-image
 944	source	3	191	•	取自「朱家驊檔案」（檔號：朱-07-029-pp.10-12）。	page-order
 944	footnote	3	191	1	行首自註：「其實他來後，無人管他，只是弟一人多事耳。蓋本所同人，除其自己之研究外，皆不管他人事也。」	page-order
+946	footnote	3	194	'	原稿此處空三格。	page-order
 949	source	3	198		本函有抄件（檔號：II1:1257）及「朱家驊檔案」（檔號：朱-07-029-p.5）兩種，據朱檔整理。	page-order
 950	source	3	199	*	取自南京第二歷史檔案館（檔號：393-0-0060-00-p.44）。	page-order
+951	footnote	3	201	'	原稿將「企孫」二字塗去。	page-image
 954	source	3	202		取自「朱家驊檔案」（檔號：朱-07-029-Pp.13-14）。	page-order
 954	footnote	3	203	1	編按：戴季陶（1891-1946），時任考試院院長。	page-order
 957	footnote	3	206		編按：保君建（1896-1970），字既星，時任試署駐加爾各答（Calcutta）總領事。	page-image
+960	source	3	209	*	取自「朱家驊檔案」（檔號：朱-07-029-p.20）。	page-order
+961	source	3	209	“	本函有手稿本（檔號：1:1529）及抄件（I:1531、I:1533）三種，字句略有出入，合併整理。	page-order
+959	footnote	3	209	1	頁未那廉君附註：「另月子目葉總幹事桑函，傅晃生呆员乘。31/9/26。」	page-image
+960	footnote	3	209	2	頁首劉次簫附註：「呈核。次簫。卅一、十、十五。」	page-image
+960	footnote	3	209	3	頁末朱家驊批示：「函該公司朱總經理（朱【炳】現在渝）。朱。十五。」	page-image
 961	source	3	213	'	編按：本函「層次」手稿本多作「叢次」，此據抄本。	page-image
 961	footnote	3	213	2	此處自註：「此節混西漢初與西漢末，各層非同時並有，乞注意。」	page-order
 961	footnote	3	213	•	（編按：抄本標題及註文「西漢」皆作「兩漢」。）	page-order
 961	inline	3	213		抄本標題及註文「西漢」皆作「兩漢」。	in-note
 961	footnote	3	214	1	此處自註：「此雖與本題不相涉，然為明漢初諸侯王制，亦須知之。」	page-order
 961	footnote	3	223	1	編按：「近因」抄件作「正因」。	page-order
-961	supplied	3	209		炳	in-body
 961	footnote	3	224	•	編按：抄件署年為「31/10/11」。	page-image
 963	source	3	225	•	編按：本函問號皆王敬禮所註，又「向愾」當即「向達」。	page-order
 962	footnote	3	225	1	頁末收發註記：「31/10/12封發。」	page-image
@@ -1160,15 +1209,19 @@ id	kind	volume	pdf_page	marker	text	assign
 973	footnote	3	258	2	頁末附傅斯年開列寄送名單：「《雲南日報》、陳布雷三份、陳樹人（中大美術系，顧校長轉）、徐悲鴻、宗白華、大胡子、程滄波、衛聚賢、教育部：陳、顧、余、劉、張道藩、蔣廷黻、条、葉、王、甘肅省政府、《大公》、《中央週刊》、中央圖書館、戴季陶、陳果夫、主雪艇、農、政、閣、張、古物保管委員會」。	page-image
 974	footnote	3	259	1	編按：指臧啟芳（1894-1961），字哲先，時任東北大學校長；蕭一山（1902-1978），本名桂森，時任東北大學文學院院長。	page-image
 978	footnote	3	262	「	編按：「最後」當作「最好」。	page-image
+978	footnote	3	263	•	「頁末附註：「已分抄給王雲五先生及王毅侯先生。」	page-order
 979	footnote	3	264	「	編按：費孝通（1910-2005），時任雲南大學社會學系教授。	page-image
 980	footnote	3	266	1	頁首收發註記：「中華民國32年1月12日發。」	page-image
 982	source	3	268		本函有手稿本（檔號：李38-7-1）及抄件（檔號：III:1246、李38-7-1）兩種，合併整理。	page-order
 982	footnote	3	274	1	手稿本原推舉：「李方桂（語言）、于道泉（蒙藏語文）、芮逸夫（民族）、凌純聲（民族及人生地理）。」	page-image
 982	footnote	3	274	2	手稿本原推舉：「張寶堃（本院氣象所研究員，對邊地氣候著作甚多。）」本函有手稿本及抄件兩種（檔號：李38-1-12），據手稿本整理。	page-image
 983	footnote	3	275		編按：「陝川」抄件作「陝甘」，是。	page-order
+983	footnote	3	277	「	編按：「專指」抄件作「事指」，誤讀。	page-order
+983	footnote	3	277	2	編按：「請人」抄件作「諸人」，誤讀。	page-order
 984	footnote	3	278	1	行首自註：「此點與敝所專治漢語者討論過。」	page-order
 985	footnote	3	282	1	行首自註：「米貼、生活費，當然在外。」	page-order
 985	supplied	3	282		所	in-body
+991	footnote	3	291	1	行末自註：「傅、趙太侔、劉次簫、楊振聲、孔令燦。」	page-image
 993	footnote	3	292	「	編按：（清）文祥，姓瓜爾佳，字博川，號子山，盛京正紅旗人。清咸豐間任總理各國事務衙門、軍機大臣上行走。	page-image
 993	footnote	3	292	2	頁末附註：「青木關勞作師範學校工廠葉偉珍先生。」	page-image
 996	footnote	3	293		吾兄部長賜鑒：！做省瀕年災情慘重，幸蒙後方各界竭1	page-image
@@ -1179,12 +1232,16 @@ id	kind	volume	pdf_page	marker	text	assign
 1001	source	3	297	*	本函有手稿本及抄件兩種（檔號：李61-5-4），合併整理。	page-order
 1003	footnote	3	304	1	編按：「七百八十九元」當作「七百八十七元」。	page-order
 1005	footnote	3	308	1	編按：汪和宗之陳述未見。	page-order
-1008	source	3	312		本函有那廉君記錄稿（檔號：I:267）及繕本（檔號：I:63）兩種，合併整理。'原稿此處空數格，待填藥名。	page-order
+1008	source	3	312		本函有那廉君記錄稿（檔號：I:267）及繕本（檔號：I:63）兩種，合併整理。	page-order
+1008	footnote	3	312	'	原稿此處空數格，待填藥名。	page-image
+1008	footnote	3	313	1	原稿此處空數格，待填藥名。	page-order
+1008	footnote	3	313	2	原稿此處空數格。	page-order
 1009	footnote	3	314	1	頁首那廉君摘述：「曹樹銘先生：在高空飛行時，感覺如何辛苦？」	page-image
 1015	footnote	3	322	1	頁末附註：「抄戚壽南醫師來函。」	page-order
 1015	footnote	3	322	2	頁首附註：「抄曹樹銘先生來函。」	page-order
 1017	footnote	3	324	1	頁首自註：「未用。」	page-image
 1017	footnote	3	325	1	編按：李約瑟 （Joseph Terence Montgomery Needham, 1900-1995），時任重慶中英科學合作館（The Sino-British Science Co-operation Office）館長。	page-order
+1017	footnote	3	327	'	原稿此處空雨格。	page-order
 1018	footnote	3	329	1	編按：即王敬禮覆函所稱：「法無明文規定，似以由原機關報領為妥」二語。	page-order
 1019	supplied	3	330		生	in-body
 1020	source	3	331	*	本函有手稿本及油印件兩種（檔號：李61-5-30），據油印件整理。	page-order
@@ -1199,14 +1256,17 @@ id	kind	volume	pdf_page	marker	text	assign
 1025	footnote	3	338	'	頁首傅斯年批註：「此件弟僅存此份，傳觀後乞交敝所那先生保留。以後尚有公事來往，然與『社會科學』無涉矣。」	page-image
 1025	footnote	3	340	1	行首傅斯年批註：「有人謂天文可不設！」	page-order
 1027	source	3	348	*	本函有手稿本及抄件兩種（檔號：李67-1-1），合併整理。抄件頁首附註：「抄致燕京大學梅校長貽寶函」，又註：「原件存於李字67號李莊文件之『借聘』案中（李方桂一宗）。」	page-order
-1026	footnote	3	348	1	編按：「至不不已」當作「至不得已」。1手稿本行首自註：「近日各學術機關聚族而居，故有時無事生事情形。」	page-image
+1026	footnote	3	348	1	編按：「至不不已」當作「至不得已」。	page-image
+1027	footnote	3	349	1	手稿本行首自註：「近日各學術機關聚族而居，故有時無事生事情形。」	page-order
 1027	footnote	3	349	2	行首自註：「此外貴校教員之待遇，如子女疾病等，自當適用。」	page-order
-1027	footnote	3	350	1	編按：「渝」抄件作「蓉」，是。1行末自註：「我們無權干預個人之自由（此語對月涵、芝生皆曾說明）。」	page-image
+1027	footnote	3	350	1	編按：「渝」抄件作「蓉」，是。	page-image
+1028	footnote	3	352	1	行末自註：「我們無權干預個人之自由（此語對月涵、芝生皆曾說明）。」	page-order
 1028	footnote	3	352	2	行首自註：「兄所謂祕密協定，因此罵弟一大頓者內容。」	page-order
 1028	footnote	3	352	3	行首自註：「且我若請他們不請 兄，兄之疑此猶可想像，實則弟固絕未請他們不請你也。」	page-order
 1029	source	3	354		取自香港大學馮平山圖書館。	page-order
 1031	source	3	357	*	取自香港大學馮平山圖書館。	page-order
 1031	footnote	3	358	1	編按：衍一「中」字。	page-image
+1032	footnote	3	359	1	行首自註：「注意遠東一名詞。注意發展一名詞。發展二字照字義，不是說其無有，是說其未擴大。」	page-order
 1032	footnote	3	360		行首自註：「此一類中，封、貴二字亦不同。貢者之中，常有全不相千者，只有『封』王一類，乃可謂真有宗主權。緬甸與清在乾隆末以前無甚關係，乾隆中大討伐而大敗，及暹羅獨立，然後向中國入貢，迄未若朝鮮、安南，于王即位時請封也。故在此一類中，琉球最親，緬甸則並暹羅亦不如也。明朝情形不同。所以假如你嫌我用『遠東』二字，無形把緬甸除外，而不足以洩憤的話，儘可改作『中國』，原文若用中國，不用遠東，照樣適用。因中國對緬甸，既不能要求『主權』（sovereignty），亦非其保護國（protectorate）。史實，你可看任何有權威的史書；法律意義，你可問任何研究國際法者。」	page-order
 1032	footnote	3	361		行首自註：（一）：「還有帝俄佔全部滿洲那一件事，你知道嗎？這事在庚子年，那時中俄還是同盟國，這事是日俄戰之結果，美國前大總統羅斯福替我們解決的。」（二）：「蘇俄革命時，中國人在俄境者尚有數十萬，斯太林在清黨中全數遷到Kharsakstan，或以西，下落全不明瞭，你知道嗎？這些人有許多在蘇聯建過功勛，蘇波戰事中，中國人有十幾萬！」	page-order
 1032	footnote	3	362	1	行首自註：「當時英廷要以緬甸征服的怒江東岸撣人（此指猛馬以西，孟定以南之一片，你看丁、翁、曾三氏地圖，至今猶未定界）給中國，而北京政府誤以為已為法併，不敢收，坐失良機，中暹遂無交界處。後來薛福成時，英廷翻悔，故至今未決。」	page-order
@@ -1219,6 +1279,7 @@ id	kind	volume	pdf_page	marker	text	assign
 1039	supplied	3	373		查	in-body
 1044	footnote	3	380	「	編按：馬鑑（1883-1959），字季明，時任燕京大學文學院院長。	page-image
 1045	supplied	3	381		此	in-body
+1049	footnote	3	385	1	頁首自註：「稿」。	page-image
 1050	footnote	3	387	1	行首自註：「此二點記得皆兄交又蓀轉交一信中之事，弟一時找不到原信，故不知與弟所說有無出入，要之，大意如此，兄必諒察也。」	page-order
 1050	footnote	3	388	1	編按：丁聲樹（1909-1989），號梧梓，時任史語所專任研究員。	page-order
 1050	footnote	3	388	2	編按：全漢昇（1912-2001），時任史語所副研究員。	page-order
@@ -1252,6 +1313,13 @@ id	kind	volume	pdf_page	marker	text	assign
 1081	footnote	3	432	2	頁首自註：「電存底。三十三年十月°」	page-image
 1081	footnote	3	432	3	頁末收發註記：「十月六日發出。」	page-image
 1082	footnote	3	433	1	頁首余又蓀附註：「紙條係本院派人至衛處，衛交來之原件。請歷史語言研究所存查。又蓀，三十三年十月六日。」	page-order
+1083	footnote	3	434	1	行末自註：「十七、八、九左右關，故所中不必再有信來，乞告蕭、那諸位。」	page-order
+1083	footnote	3	434	2	行首自註：「此加成數。」	page-order
+1083	footnote	3	435	1	此處原註：「注：魏、王、王、李、胡諸君，其未為正式職員之時間，似可一律作為十年，即折為五年，以其詳數不易查也。」	page-order
+1083	footnote	3	435	2	行首自註：「此基本數。」	page-order
+1083	footnote	3	435	3	行首自註：「以上仿生活補助費法！」	page-order
+1083	footnote	3	435	4	行首自註：「其淪陷區之眷屬，因兌款目下實已無法，恐另給亦只是自己用也。」	page-order
+1083	footnote	3	435	5	行首自註：「五千實無幾何，更少于此，似說不出也。然弟亦無成見。」	page-order
 1083	footnote	3	436	1	行首自註：「或者稍緩俟會後再補，因如『最少五千』之原則變更，尚有數人須退，故可稍待，如何？」	page-order
 1083	footnote	3	438	「	編按：此算法誤，得數當作「1760」，共數當作「7760」。	page-order
 1085	footnote	3	441	1	編按：衍一「中」字。𠄌行首自註：「歐戰將終時，最危險期到來。」又註：「多寄信。」	page-image
@@ -1259,6 +1327,7 @@ id	kind	volume	pdf_page	marker	text	assign
 1085	footnote	3	443	3	編按：「立立點」當作「立足點」。	page-order
 1085	footnote	3	443	4	編按：衍一「始」字。	page-order
 1085	footnote	3	448	'	編按：「軍署署」當作「軍需署」。	page-order
+1085	footnote	3	451	1	行首自註：「川、滇勢力與孔合流。」	page-order
 1086	footnote	3	453	1	行首自註：「此事乞兄即一辦，至乞至乞。」	page-order
 1086	footnote	3	453	2	編按：「信懶」當作「信賴」。	page-order
 1086	supplied	3	452		月	in-body
@@ -1270,6 +1339,7 @@ id	kind	volume	pdf_page	marker	text	assign
 1094	footnote	3	465	'	頁首附註：「底稿。」	page-image
 1094	footnote	3	468	•	編按：即傅斯年致朱家驊函（1945年2月6日，檔號：李38-1-17）。	page-image
 1095	footnote	3	468	2	頁首自註：「此信僅存此稿一份，看後乞置接寄那兔星入卷。斯年。」	page-image
+1095	footnote	3	469	1	編按：孫越崎（1893-1995），本名毓騏，時任資源委員會甘肅油礦局總經理。	page-order
 1098	footnote	3	474	1	編按：「師祝」當作「尸祝」。	page-image
 1099	supplied	3	474		以	in-body
 1100	footnote	3	477	1	編按：即傅斯年致夏鼐函（1945年2月5日，檔號：李38-5-8）。	page-image
@@ -1285,11 +1355,19 @@ id	kind	volume	pdf_page	marker	text	assign
 1114	footnote	3	493	1	頁首自註：「極密」。	page-image
 1115	source	3	494	*	取自南京第二歷史檔案館（檔號：393-0-0144-00-p.104）。	page-order
 1115	footnote	3	494	1	頁末余又蓀附註：「存查。又蓀。34/6/30發。」	page-image
-1118	footnote	3	508	'	編按：另一件有傅斯年批註：「成都原不止此交來之號碼單」。*本附件抄在中央銀行帳簿活頁紙上，共兩份（檔號：I:684），僅節出有效欄位合併整理。	page-order
+1117	footnote	3	498	'	原稿此處刪節兩行。	page-image
+1118	footnote	3	507	1	原稿此處空五格。	page-order
+1118	footnote	3	507	2	原稿此處空七格。	page-order
+1118	footnote	3	507	3	原稿此處空四格。	page-order
+1118	footnote	3	508	'	編按：另一件有傅斯年批註：「成都原不止此交來之號碼單」。	page-order
+1118	footnote	3	509	*	本附件抄在中央銀行帳簿活頁紙上，共兩份（檔號：I:684），僅節出有效欄位合併整理。	page-order
 1118	footnote	3	509	•	此處傅斯年批註：「此即向上司送禮之數字，與簽呈所說數目合（每一美元，以二十元法幣計）。」	page-order
 1118	footnote	3	510		「此處鈴「曹瑞鳳印」，並有傅斯年批註：「曹君至此移交，以下呂印。」	page-order
+1118	footnote	3	513	*	本附件抄在中央銀行帳薄活頁紙上，共兩份（檔號：I:684、I:697），僅節出有效欄位合併整理。	page-order
+1118	footnote	3	515		本附件有二份，一件抄在中央銀行業務局往來帳活頁紙上（檔號：I:683），另一件（檔號：I:696） 表首有傅斯年批註：「此件已失時代性，因已在業務局補賬。」僅節出有效欄位合併整理。	page-order
 1119	footnote	3	516	1	頁首自註：「此信曾託道藩送去一份，越數日，道藩一問則未見，只說無結果。故又寫此一份。以後兩次吃飯，皆因說他事未拿出此信，旋即解決矣。留以為稿。」	page-image
 1120	footnote	3	517		「此處自註：「亦須看成績。」	page-image
+1121	footnote	3	518	1	原稿經刪節，行數不明。下同。	page-image
 1121	footnote	3	520	「	編按：「Wilmar」當作「Wilma」。	page-order
 1122	source	3	521		原載耿雲志主編，《胡適遺稿及秘藏書信》（合肥：黃山書社，1994），第37冊，頁460-461。	page-order
 1122	footnote	3	521	「	編按：據胡適致朱家驊電（1945年9月3日），「妄人」指李煜瀛（1881-1973），時任國立北平研究院院長。	page-image
@@ -1310,6 +1388,7 @@ id	kind	volume	pdf_page	marker	text	assign
 1135	footnote	3	545	2	行首董作賓附註：「擬不發旅費。」	page-image
 1135	footnote	3	545	3	行首董作賓附註：「業已照辦。賓注。」	page-image
 1136	footnote	3	546		編按：陳新午（1894-1981），家中姐妹排行第九。	page-image
+1137	footnote	3	548	'	原稿經刪節，行數不明。	page-order
 1138	footnote	3	550	1	頁末收發註記：「十二、九日發。」	page-image
 1139	footnote	3	550	2	頁末收發註記：「十二、十日發。」	page-image
 1140	footnote	3	550	3	頁末收發註記：「十二、十一、午發。」	page-image
@@ -1423,6 +1502,8 @@ id	kind	volume	pdf_page	marker	text	assign
 1212	footnote	3	642	1	頁末史語所同仁簽名（由右至左）：「芮逸夫、夏鼐、楊時逢、李光濤、董同龢、郭寶鈞、岑仲勉、陳槃、傅樂煥、勞榦、石璋如、王崇武」。	page-image
 1214	footnote	3	645	1	編按：楊守敬（1839-1915），字惺吾，晚號鄰蘇老人。	page-image
 1214	footnote	3	645	2	編按：「敵方」當作「地方」。	page-image
+1214	footnote	3	646	1	原稿省略「庚款會」三字。	page-order
+1214	footnote	3	646	2	原稿省略「務印書館」四字。	page-order
 1215	supplied	3	647		友	in-body
 1215	footnote	3	649	「	編按：陳鈍，字驥塵，時任北平圖書史料整理處事務員。	page-image
 1217	source	3	650	*	原載耿雲志主編，《胡適遺稿及秘藏書信》（合肥：黃山書社，1994），第37冊，頁518-521。	page-order
@@ -1476,9 +1557,11 @@ id	kind	volume	pdf_page	marker	text	assign
 1276	footnote	3	750	2	頁末收發註記：「中華民國37年12月18日送發。」	page-image
 1278	footnote	3	751	1	頁末收發註記：「中華民國37年12月20日送發。」	page-order
 1280	source	3	754		本函有抄件（檔號：IV:387，首題：「鈔傅SN給Li的信」）及影印本（梁升俊，《蔣李鬥爭內幕》（台北：新新聞文化，1992），頁93-94）兩種，合併整理。	page-order
+1280	footnote	3	755	1	抄件頁末附註：「卅八年二月四（？）日。錄自《蔣李鬥爭內幕》，葉六三一六四，梁升俊著。香港亞聯出版社出版，民國四十三年二月十九日出版。」	page-image
 1281	footnote	3	758	1	編按：表一及表二內之金額原以國字書寫，今改為阿拉伯數字。	page-order
 1282	source	3	762	*	取自「朱家驊檔案」（檔號：朱-07-012-P.114）。	page-order
 1282	footnote	3	762	1	頂首朱家驊批示：「詢杭部長意見後再復。朱。十五。」杭立武覆示：「發一個月薪津似難提出，擬俟查明一月薪確數再酌呈 院批發補助費。立武。六、十八。」及朱家驊再批示：「中央財政困難已極，弟當設法商請閣公籌撥一款補助也。朱。廿二。行。」	page-image
 1284	footnote	3	763	1	編按：張厲生（1901-1971），字少武，1950年3月12日就任行政院副院長。	page-image
 1284	footnote	3	764	1	行首自註：「即如吳國楨問題，如雪艇為副院長，當可由其解決一時，今張厲生」。	page-order
+1285	footnote	3	766	1	原稿此處空四格。	page-order
 1286	source	3	769	*	取自「朱家驊檔案」（檔號：朱-07-012-p.122）。	page-order

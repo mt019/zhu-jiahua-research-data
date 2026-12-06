@@ -49,7 +49,9 @@ ANN_TYPES = {
 }
 
 # 檢查上限：正規化後仍殘留者，以 2026-12-06 重建所量為上限，只准減不准增
-LIMITS = {'apos_cjk': 20, 'quote_unbalanced_letters': 90}
+LIMITS = {'apos_cjk': 20, 'quote_unbalanced_letters': 90,
+          'en_paras_min': 900,           # 2026-12-07 重建量得英文段 1,074
+          'en_fw_between_latin': 0}
 
 SOURCE = {
     'id': 'SRC-fu-sinian-yizha-2011',
@@ -166,11 +168,27 @@ def draft_body(m, v, body, book_page_of, G, fn_by_page, stats, sample):
             continue
         x0, x1 = G['geo'].get((p, t), (None, None))
         t = apply_glyph_fixes(v, p, 'body', m.fix(t).strip(), stats)
+        if T.is_page_number(t, book_page_of(v, p)):   # 頁碼漏進正文（「-1868-」「- 186.」）
+            stats['pageno_lines_dropped'] += 1
+            continue
         t, k = T.strip_runhead(t)
         stats['runhead_removed'] += k
         t = t.strip()
+        if re.fullmatch(r'[•·．.]+', t):   # 頁眉「•傅斯年遺札 •」拆成兩框時剩下的圓點（第 3 卷 PDF 761 橫排表頁）
+            stats['runhead_removed'] += 1
+            continue
+        forced = []   # glyph-fixes.tsv 的正字串可帶 [編按N]（N 為本頁腳註頁序）：Vision 漏讀的註號，依頁圖補
+        while True:
+            mk = T.INLINE_NOTE.search(t)
+            if not mk:
+                break
+            o2idx = dict(fn_by_page.get(p, []))
+            if int(mk.group(1)) in o2idx:
+                forced.append((mk.start(), o2idx[int(mk.group(1))]))
+                stats['mark_forced_glyphfix'] += 1
+            t = t[:mk.start()] + t[mk.end():]
         if t:
-            lines.append([p, t, x0, x1, []])
+            lines.append([p, t, x0, x1, forced])
     english = T.is_english(''.join(l[1] for l in lines))
     if english:
         stats['english_letters'] += 1
@@ -184,6 +202,7 @@ def draft_body(m, v, body, book_page_of, G, fn_by_page, stats, sample):
         cands = []   # (行序, 位置, 類別, 數字)
         for li, l in enumerate(lines):
             if l[5]:
+                cands += [(li, i, k, d) for i, k, d in T.find_en_candidates(l[1])]
                 continue
             mine = {i for x, i in lone if x == li}
             cands += [(li, i, k, d) for i, k, d in T.find_candidates(l[1], True, mine)]
@@ -218,8 +237,10 @@ def draft_body(m, v, body, book_page_of, G, fn_by_page, stats, sample):
                         marks.append((len(out), rm[i]))
                     continue
                 out.append(ch)
+            # 已有的強制註號（[編按N]）依刪字後的位置平移
+            shift = lambda a: a - sum(1 for i in rm if i < a)
             lines[li][1] = ''.join(out)
-            lines[li][4] = marks
+            lines[li][4] = sorted([(shift(a), b) for a, b in lines[li][4]] + marks)
         n_fn = sum(len(x) for x in fn_by_page.values())
         stats['footnotes_on_draft_letters'] += n_fn
 
@@ -245,7 +266,7 @@ def draft_body(m, v, body, book_page_of, G, fn_by_page, stats, sample):
             out.append({'t': t, 'breaks': [(0, book_page_of(v, p))] if newpage else [], 'marks': list(marks)})
         else:
             prev = out[-1]['t']
-            sep = ' ' if re.search(r'[A-Za-z0-9,.;:!?]$', prev) and re.match(r'^[A-Za-z0-9(]', t) else ''
+            sep = ' ' if T.join_space(prev, t) else ''
             off = len(prev) + len(sep)
             if newpage:
                 out[-1]['breaks'].append((off, book_page_of(v, p)))
@@ -255,6 +276,12 @@ def draft_body(m, v, body, book_page_of, G, fn_by_page, stats, sample):
     for o in out:
         if T.is_english(o['t']):
             o['lang'] = 'en'
+            t2, pos = T.normalize_en(o['t'], stats)
+            if t2 != o['t']:
+                stats['en_paras_normalized'] += 1
+                o['t'] = t2
+                o['breaks'] = [(pos[a], b) for a, b in o['breaks']]
+                o['marks'] = [(pos[a], b) for a, b in o['marks']]
     zh = [o for o in out if not o.get('lang')]
     if zh:
         texts = T.convert_quotes([o['t'] for o in zh], stats)
@@ -775,6 +802,8 @@ def check(out_dir=None, quiet=False):
     apos = 0
     unbal = 0
     H = '一-鿿'
+    note_start = T.note_start_re(load_holdings_module().NOTE_TERMS)
+    en_n = en_fw = 0
     for e in doc['letters']:
         lid = e['id']
         if e['status'] in ('draft', 'verified') and not bodies.get(lid, {}).get('body'):
@@ -802,11 +831,29 @@ def check(out_dir=None, quiet=False):
         if b:
             for i, para in enumerate(b['body']):
                 check_para(lid, i, para, len(b['editorNotes']), pids, errs, pids_all)
+                t = para.get('t', '')
+                if e['status'] == 'draft' and note_start.match(t):
+                    errs.append(f'#{lid} 段 {i} 以註號加編者用語開段（腳註混入正文）：{t[:30]}')
+                if T.RE_PAGENO_PARA.fullmatch(t):
+                    errs.append(f'#{lid} 段 {i} 整段是頁碼：{t}')
+                if para.get('lang') == 'en':
+                    en_n += 1
+                    if not re.search(f'[{H}]', t) and any(ch in T.FW_PUNCT for ch in t):
+                        errs.append(f'#{lid} 段 {i} 英文段（無漢字）含全形標點：{t[:40]}')
+                    en_fw += len(T.RE_EN_FW_BETWEEN.findall(t))
+                    for mm in T.RE_EN_QUOTE_GLUED.finditer(t):
+                        errs.append(f'#{lid} 段 {i} 英文段引號緊貼字母：{t[max(0, mm.start() - 10):mm.end() + 10]}')
+                    if T.RE_ORD_RESIDUE.search(t):
+                        errs.append(f'#{lid} 段 {i} 英文段序數上標誤讀未改：{T.RE_ORD_RESIDUE.search(t).group(0)}')
             if e.get('lang') != 'en':
                 txt = ''.join(p['t'] for p in b['body'] if p.get('lang') != 'en')
                 apos += len(re.findall(rf"(?<=[{H}])'|'(?=[{H}])", txt))
                 if not all(T.balanced([txt], a, z) for a, z in ('「」', '『』')):
                     unbal += 1
+    if en_n < LIMITS['en_paras_min']:
+        errs.append(f'英文段只有 {en_n} 段，少於下限 {LIMITS["en_paras_min"]}（lang 標記或段落切分壞了，英文段的檢查等於沒做）')
+    if en_fw > LIMITS['en_fw_between_latin']:
+        errs.append(f'英文段內兩側皆拉丁字母的全形標點 {en_fw} 處，超過上限 {LIMITS["en_fw_between_latin"]}')
     if apos > LIMITS['apos_cjk']:
         errs.append(f'漢字旁殘留半形「\'」{apos} 處，超過上限 {LIMITS["apos_cjk"]}')
     if unbal > LIMITS['quote_unbalanced_letters']:
@@ -814,7 +861,8 @@ def check(out_dir=None, quiet=False):
     alltext = '\n'.join(p['t'] for b in bodies.values() for p in b['body']) + '\n'.join(
         n['text'] for b in bodies.values() for n in b['editorNotes'])
     for r in GLYPH_FIXES:
-        if r['wrong'] in alltext or r['right'] not in alltext:
+        right = T.INLINE_NOTE.sub('', r['right'])   # 正字串可帶 [編按N]（補註號），比對時去掉；英文行另比對英文段正規化後的寫法
+        if r['wrong'] in alltext or not (right in alltext or T.normalize_en(right)[0] in alltext):
             errs.append(f'glyph-fixes 卷 {r["volume"]} PDF {r["pdf_page"]}「{r["wrong"]}」→「{r["right"]}」未套上')
     if not any(e['status'] == 'verified' for e in doc['letters']):
         errs.append('無任何校訂稿（#681 應為 verified）')

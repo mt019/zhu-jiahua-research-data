@@ -88,10 +88,20 @@ def split_page(lines):
             rows[-1].append(l)
         else:
             rows.append([l])
+    # 頁底誤讀的頁碼（「~20-」「-806=」「一：.」「沙」）與讀成「—」的註線：不剔除時，頁尾行距判準從這一行起算就斷了，
+    # 整個腳註區落入正文（2026-12-07 查出）
+    while rows and is_pageno_noise(rows[-1]):
+        rows.pop()
+    rows = [r for r in rows if not (r[0]['y0'] > 0.6 and RULE_LINE.match(rowtext(r)))]
     if len(rows) < 2:
         return rows, [], []
     def gap(j):
         return rows[j][0]['y0'] - rows[j - 1][0]['y0']
+    def extend_up(k):
+        # 腳註區首條與下一條之間行距較寬（漏讀一行）時，帶註號的上一行也是註（第 2 卷 PDF 526）
+        while k > 1 and rows[k - 1][0]['y0'] > 0.7 and gap(k) < 0.05 and NOTE_MARKED.match(rowtext(rows[k - 1])):
+            k -= 1
+        return k
     # 頁底一段行距小於 0.0285 的連續行（腳註行距約 0.021，帶上標註號的行可到 0.027；正文約 0.031；字高各頁不一，不用）
     j = len(rows) - 1
     while j > 1 and gap(j) < 0.0285:
@@ -101,17 +111,41 @@ def split_page(lines):
         if NOTE_LIKE.match(rowtext(rows[k])):
             if k > j and gap(j) > 0.04:   # 上一頁腳註跨頁的接續行（2026-12-06 第 1 卷 p93）
                 return rows[:j], rows[j:], []
+            k = extend_up(k)
+            return rows[:k], rows[k:], []
+    # 腳註行距偶有 0.0285 以上（Vision 把一行拆成兩列）：取頁下部一個大空白之後、像註的行，其下行距都不到正文行距
+    for k in range(len(rows) - 1, 0, -1):
+        if rows[k][0]['y0'] < 0.7:
+            break
+        if gap(k) >= 0.04 and NOTE_LIKE.match(rowtext(rows[k])) and all(gap(i) < 0.034 for i in range(k + 1, len(rows))):
             return rows[:k], rows[k:], []
     if j < len(rows) and gap(j) > 0.034:   # 正文行距約 0.031；第 1 卷 p91 接續行隔 0.038
         return rows[:j], [], rows[j:]   # 只有接續行、沒有新註（第 1 卷 p91）；由 segment 依上一條註是否斷句決定收不收
     return rows, [], []
 
 
+RULE_LINE = re.compile(r'^[—_－─]+$')
+HAN_NOT_ONE = re.compile(r'[\u4e00-\u9fff]')
+
+
+def is_pageno_noise(r):
+    """頁底的頁碼誤讀：y0 > 0.9、去空白後至多 8 字、「一」以外的漢字至多一個、行首在左右邊界之外（頁碼置中或貼邊）。
+    腳註接續行行首在版心左緣（x0 約 0.06–0.25），不會被當成頁碼。"""
+    t = re.sub(r'\s', '', rowtext(r))
+    x0 = min(l['x0'] for l in r)
+    return (r[0]['y0'] > 0.9 and 0 < len(t) <= 8 and len(HAN_NOT_ONE.findall(t.replace('一', ''))) <= 1
+            and (x0 > 0.35 or x0 < 0.05))
+
+
 def rowtext(r):
     return ''.join(l['t'] for l in sorted(r, key=lambda l: l['x0']))
 
 
-NOTE_LIKE = re.compile(r'^\s*([*＊•·．.洫\'‘’"“”「]+\s*|\d{1,2}\s*)?(原載|取自|編按|编按|行首|行間|行旁|頁首|頁旁|頁末|頁尾|文末|信末|函末|眉批|此處|原件|本函|收發|.{0,8}提供|又載)')  # 頁末附註等 2026-12-06 抽查補
+# 編者用語：腳註區首行、並排短註切分、公開投影「正文不得以註號加編者用語開段」共用這一份
+NOTE_TERMS = ('原載|取自|編按|编按|行首|行間|行旁|頁首|頁旁|頁末|頁尾|文末|信末|函末|眉批|此處|原件|本函|收發|又載'
+              '|原稿|原信|抄者註|繕稿者註|抄件|本附件|行末|頁未')   # 原稿起 2026-12-07 補：漏判時腳註行落入正文或黏到前一頁的註；頁未為頁末之誤讀
+NOTE_LIKE = re.compile(rf'^\s*([*＊•·．.洫\'‘’"“”「]+\s*|\d{{1,2}}\s*)?({NOTE_TERMS}|.{{0,8}}提供)')  # 頁末附註等 2026-12-06 抽查補
+NOTE_MARKED = re.compile(rf'^\s*([*＊•·\'‘’"“”「]+\s*|\d{{1,2}}\s*)({NOTE_TERMS})')   # 帶註號的註首行
 SRC = re.compile(r'^.{0,4}(原載|取自|本函|此函)|^.{0,12}提供')  # 星號常讀成「洫*」「'」
 HOLD_START = re.compile(r'^\s*([）)]|[（(]\s*(暫繫|\d{4})|[檔擋]?號\s*[:：]|(I{1,3}|IV|V)\s*[:：]|[元李昆補考京台雜]\d|朱\s*[-－])')
 BACKMATTER = re.compile(r'^\W{0,3}(書信關係人名稱對照表|收（發）信方及書信編號索引|收\(發\)信方及書信編號索引)')
@@ -134,7 +168,7 @@ def footnote_blocks(frows):
     return out
 
 
-SPLIT_AT = re.compile(r'(?<=[。」）)！？])\s*(?=(?:\d{1,2}|[^\w\s」』）)。，、（(]{1,2}|[二三四])?\s*(?:編按|编按|行首|行間|行旁|頁首|頁末|頁旁|頁尾|眉批|此處|附頁|手稿本行首|手稿本頁首|原載|取自))|(?<=[。」）)！？])\s*(?=\d{1,2}\s*(?:本函|收發|原件))')
+SPLIT_AT = re.compile(r'(?<=[。」）)！？])\s*(?=(?:\d{1,2}|[^\w\s」』）)。，、（(]{1,2}|[二三四])?\s*(?:編按|编按|行首|行間|行旁|頁首|頁末|頁旁|頁尾|眉批|此處|附頁|手稿本行首|手稿本頁首|原載|取自|編接))|(?<=[。」）)！？])\s*(?=\d{1,2}\s*(?:本函|收發|原件))|(?<=[。」）)！？])\s*(?=(?:\d{1,2}|[*＊\x27’‘"“”])\s*(?:原稿|抄者註|繕稿者註))')   # 末一組 2026-12-07 補，須帶註號
 
 
 def split_merged(b):
@@ -199,7 +233,10 @@ def segment(v, letters_v):
                     cont_above = True
             i += 1
         blocks = [x for b in footnote_blocks(frows) for x in split_merged(fix(b))]
-        if blocks and not NOTE_LIKE.match(blocks[0]) and cur and cur['notes']:
+        # 跨頁接續：上一條註已斷句、本頁首條帶數字註號者是新註（2026-12-07：第 1 卷 PDF 103「1傅文連載於…」曾黏到前頁）
+        if (blocks and not NOTE_LIKE.match(blocks[0]) and cur and cur['notes']
+                and not (re.match(r'^\s*\d{1,2}\s*[\u4e00-\u9fff《〈「]', blocks[0])
+                         and re.search(r'[。」）』]$', cur['notes'][-1]['text'].strip()))):
             cur['notes'][-1]['text'] += blocks.pop(0)   # 跨頁接續
             cur['notes'][-1]['cont'] = p
         blocks = [b for b in blocks if len(re.sub(r'[\W\d_]', '', b)) >= 3]

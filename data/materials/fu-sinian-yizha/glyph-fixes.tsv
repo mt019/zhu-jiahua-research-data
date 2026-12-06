@@ -4,3 +4,19 @@ volume	pdf_page	scope	wrong	right	basis
 2	212	body	遏先先生賜鑒	逷先先生賜鑒	600 dpi 頁圖：稱謂行首字為辶旁、上日下勿「逷」，Vision 讀作「遏」
 3	137	body	餾先吾兄	騮先吾兄	600 dpi 頁圖：稱謂行首字為馬旁「騮」，Vision 讀作「餾」
 2	197	body	導艇、書詒	雪艇、書詒	600 dpi 頁圖：稱謂行首字為「雪」（雪艇，王世杰字），Vision 讀作「導」
+3	766	body	Is century B.C.	1st century B.C.	110 dpi 頁圖（2026-12-07）：行首作「1st century B.C.」（st 上標），Vision 讀作「Is」
+3	766	body	interval（ ）. Then	interval（ ）[編按1]. Then	110 dpi 頁圖（2026-12-07）：「a short interval (　)¹.」括號原稿留空，註號 1 在右括號後，Vision 漏讀；註 1 為「原稿此處空四格。」
+3	768	body	drill by the Comintem	drill by the Comintern	110 dpi 頁圖（2026-12-07）：作「Comintern」，Vision 讀 rn 為 m；同行「drill by」原書如此
+3	768	body	who in tur help	who in turn help	110 dpi 頁圖（2026-12-07）：作「in turn」，Vision 掉 n
+1	508	body	Part I-IIl.	Part I-III.	110 dpi 頁圖（2026-12-07）：作「Part I-III.」，Vision 讀末一 I 為 l
+1	237	body	Pettiot' ，	Pettiot[編按1]	110 dpi 頁圖（2026-12-07）：「To Professor Paul Pettiot¹, Paris」只一個逗號，註號 1 在 Pettiot 後（Vision 讀作「'」）；Vision 把同一行切成兩段，兩段各讀出一個逗號
+3	756	body	主席：余叉蓀紀錄：蕭綸徽	主席：余又蓀　紀錄：蕭綸徽	120 dpi 頁圖（2026-12-07）：「主　席：余又蓀」與「紀　錄：蕭綸徽」原書排在同一行左右兩處，以全形空格隔開；「又」Vision 讀作「叉」
+3	756	body	台未經行政院核	尚未經行政院核	120 dpi 頁圖（2026-12-07）：「倘未經行政院核准」句首字作「尚」，Vision 讀作「台」
+3	757	body	叉蓀二、八	又蓀 二、八	120 dpi 頁圖（2026-12-07）：署「又蓀　二、八」，Vision 讀作「叉」並吃掉間隔
+3	757	body	薪俸數日清單	薪俸數目清單	120 dpi 頁圖（2026-12-07）：附二題作「墊發二月份薪俸數目清單」
+3	757	body	T友	工友	120 dpi 頁圖（2026-12-07）：作「工友」，Vision 讀作「T」
+3	758	body	月份新資預發數	月份薪資預發數	120 dpi 頁圖（2026-12-07）：表一題作「薪資預發數」
+3	758	body	2.415,543元	2,415,543元	120 dpi 頁圖（2026-12-07）：表一合計實領款數作「2,415,543元」；同表胡世楨按台幣月支數原書即印「292.530」，照錄
+3	759	body	321,390.	321,390	120 dpi 頁圖（2026-12-07）：表二董作賓按台幣月支數作「321,390」，無句點
+3	760	body	李光字400	李光宇400	120 dpi 頁圖（2026-12-07）：表二管理員作「李光宇」
+3	761	body	123,600•	123,600	120 dpi 頁圖（2026-12-07）：表二工友金國良列末無圓點；「•」是側排頁眉「•傅斯年遺札 •」的末一點，Vision 併入同高的表列

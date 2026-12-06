@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 """fu_yizha_text.py、fu_yizha_persons.py 的單元測試；build-fu-yizha-public.py、build-persons.py、build-fu-yizha-backmatter.py
 三支 --check 的反向測試（竄改產物副本，檢查須報錯）。接 validate。"""
-import copy, importlib.util, json, shutil, sys, tempfile
+import copy, importlib.util, json, re, shutil, sys, tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -28,7 +28,13 @@ bm = load('bm', 'build-fu-yizha-backmatter.py')
 fails = []
 
 
+N_UNIT = 0
+N_REV = 0
+
+
 def eq(name, got, want):
+    global N_UNIT
+    N_UNIT += 1
     if got != want:
         fails.append(f'{name}：得 {got!r}，應為 {want!r}')
 
@@ -56,6 +62,34 @@ eq('incipit 去稱謂', T.incipit(['濟之、彥堂兩兄：寅恪昨來大談�
 eq('incipit 斷在標點', T.incipit(['某兄：' + '甲' * 20 + '，' + '乙' * 30]), '甲' * 20 + '⋯⋯')
 eq('人名最長優先', T.find_people('李濟之與李濟', ['李濟之', '李濟']), [[0, 3, '李濟之'], [4, 6, '李濟']])
 eq('UTF-16 位置', pub.u16('𠀀甲', 1), 2)
+
+# 2026-12-07：註號殘形、英文段標點、腳註區判準
+eq('註號候選：冒號後接漢字的數字', [(c[1], c[2]) for c in T.find_candidates('彥堂我兄：2連接兩書')], [('digit', 2)])
+eq('註號候選：右括號後接逗號的數字', [(c[1], c[2]) for c in T.find_candidates('得一骨場（？）3，此實')], [('digit', 3)])
+eq('註號候選：冒號後數字接逗號不算', T.find_candidates('檔號：3，'), [])
+eq('英文行註號殘形', [c[1] for c in T.find_en_candidates("To Professor Paul Pettiot' ，")], ['esym'])
+eq('英文行複數所有格不算', T.find_en_candidates("the scholars' work"), [])
+en = lambda t: T.normalize_en(t)[0]
+eq('英文段：全形括號與逗號', en('seasons （October to March） contributed，perhaps'), 'seasons (October to March) contributed, perhaps')
+eq('英文段：空括號留一空', en('a short interval（ ）. Then'), 'a short interval ( ). Then')
+eq('英文段：序數上標誤讀', en('before the 16" century.'), 'before the 16th century.')
+eq('英文段：數字間逗號不加空', en('1，208 and 3。5'), '1,208 and 3.5')
+eq('英文段：中文片段照留', en('附：傅斯年致Carl Whiting Bishop（稿）'), '附：傅斯年致Carl Whiting Bishop（稿）')
+eq('英文段：夾在英文句中的漢字詞', en('Hainan 海南島，already a'), 'Hainan 海南島, already a')
+eq('英文段：引號補空', en('he“dissolved”the Comintern'), 'he “dissolved” the Comintern')
+eq('英文段：I am', en('Iam，'), 'I am,')
+eq('英文段：位置對照', T.normalize_en('a（b）')[1], [0, 2, 3, 4, 5])
+eq('跨行補空：& 起首', T.join_space('Mao Tse-tung', '& Co, but'), True)
+eq('跨行補空：斷詞連字號', T.join_space('Mao Tse-', 'tung'), False)
+eq('跨行補空：中文不補', T.join_space('弟斯年', '敬上'), False)
+eq('頁碼行', (T.is_page_number('-1868-', 1868), T.is_page_number('- 186.', 1868), T.is_page_number('2060', 1868)), (True, True, False))
+hm = load('hm', 'build-fu-yizha-holdings.py')
+ns = T.note_start_re(hm.NOTE_TERMS)
+eq('正文不得以註號加編者用語開段', [bool(ns.match(x)) for x in ('3 原稿此處空四格。', '5行首自註：「五千」', '原稿此處空一格。', '3月5日原稿寄出', '原稿即由吾兄逕寄')],
+   [True, True, True, False, False])
+eq('頁碼誤讀行', [hm.is_pageno_noise([dict(x0=x, y0=y, x1=x + 0.1, y1=y + 0.02, t=t)]) for x, y, t in
+                  ((0.493, 0.949, '~20-'), (0.004, 0.930, '沙'), (0.16, 0.904, '1939）。'), (0.44, 0.80, '-806='))],
+   [True, True, False, False])
 
 # 人物比對（小型權威檔）
 _P = [dict(id='P1', name='李濟', kind='中文'), dict(id='P2', name='朱森', kind='中文'), dict(id='P3', name='裘善元', kind='中文'),
@@ -95,6 +129,8 @@ base = pub.OUT
 
 
 def run_tampered(name, fn):
+    global N_REV
+    N_REV += 1
     with tempfile.TemporaryDirectory() as d:
         d = Path(d)
         for f in base.glob('*.json'):
@@ -207,6 +243,55 @@ def t_glyph(docs):
                 n['text'] = n['text'].replace('朱逷先', '朱邊先')
 
 
+def t_note_para(docs):
+    lid, b, p = first_body(docs)
+    b['body'].append({'t': '3 原稿此處空四格。'})
+
+
+def t_note_para2(docs):
+    lid, b, p = first_body(docs)
+    b['body'].append({'t': '5行首自註：「五千實無幾何。」'})
+
+
+def t_pageno_para(docs):
+    lid, b, p = first_body(docs)
+    b['body'].append({'t': '-1868-'})
+
+
+def _first_en(docs):
+    for v in ('v1.json', 'v2.json', 'v3.json'):
+        for lid, b in docs[v].items():
+            for p in b['body']:
+                if p.get('lang') == 'en' and not re.search('[一-鿿]', p['t']) and len(p['t']) > 40:
+                    return p
+    raise SystemExit('產物中找不到無漢字的英文段')
+
+
+def t_en_fw(docs):
+    p = _first_en(docs)
+    p['t'] = p['t'][:20] + '，' + p['t'][20:]
+
+
+def t_en_quote(docs):
+    _first_en(docs)['t'] += ' he“dissolved”the'
+
+
+def t_en_floor(docs):
+    for v in ('v1.json', 'v2.json', 'v3.json'):
+        for b in docs[v].values():
+            for p in b['body']:
+                p.pop('lang', None)
+
+
+def t_en_ordinal(docs):
+    _first_en(docs)['t'] += ' before the 16" century.'
+
+
+for name, fn in [('正文以註號加編者用語開段', t_note_para), ('正文以註號加行首自註開段', t_note_para2), ('整段是頁碼', t_pageno_para),
+                 ('英文段含全形標點', t_en_fw), ('英文段引號緊貼字母', t_en_quote), ('英文段數低於下限', t_en_floor),
+                 ('序數上標誤讀未改', t_en_ordinal)]:
+    run_tampered(name, fn)
+
 for name, fn in [('校訂字未套上', t_glyph), ('incipit 缺', t_incipit), ('殘留撇號超上限', t_apos), ('引號不成對超上限', t_quotes),
                  ('人名區間錯位', t_person), ('未登記標註型別', t_type), ('註號指向不存在的編按', t_noteref),
                  ('檢索少一筆', t_search), ('舊 breaks 欄位', t_breaks), ('people 角色不在封閉集合', t_roles),
@@ -218,6 +303,8 @@ for name, fn in [('校訂字未套上', t_glyph), ('incipit 缺', t_incipit), ('
 
 # 人物權威檔與書末兩表：把檢查讀的路徑換成竄改過的副本
 def tamper_tsv(mod, attrs, name, fn):
+    global N_REV
+    N_REV += 1
     with tempfile.TemporaryDirectory() as d:
         saved = {a: getattr(mod, a) for a in attrs}
         try:
@@ -310,4 +397,4 @@ for f in fails:
 if fails:
     print(f'test-fu-yizha-public：{len(fails)} 項失敗')
     sys.exit(1)
-print('test-fu-yizha-public：通過（單元 33、反向 23）')
+print(f'test-fu-yizha-public：通過（單元 {N_UNIT}、反向 {N_REV}）')
