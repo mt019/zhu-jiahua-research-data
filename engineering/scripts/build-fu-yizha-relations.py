@@ -10,7 +10,7 @@
   zhu_mentions  正文提到朱家驊的稱呼與次數（騮先 6；朱部長 1），取自 Vision 辨讀，未校
   cues          編者註中的轉交、覆函、批示線索（原文片段，「｜」分隔），未判定
   parse         函題拆解是否成功：ok、partial、none；nonletter 為非書信的主號（清單）
-轉交、覆函的確切對象要讀原文判定，cues 只是候選。
+轉交、覆函的確切對象要讀原文判定，cues 只是候選；判定結果在 zhu-relations.tsv（人工層，限朱家驊相關各函）。
 
 用法：build-fu-yizha-relations.py 重建；--check 核每函一列、主號函題全數拆得出（附件可為 none）。
 """
@@ -113,6 +113,17 @@ def check():
     main_none = [r['id'] for r in R if r['parse'] == 'none' and '-' not in r['id']]
     if main_none:   # 附件多為清單、文稿，可無收發；主號應全數拆得出
         errs.append(f'主號函題無法拆解：{main_none[:10]}')
+    # zhu-relations.tsv（agent 與主對話判讀，人工層）：函題或正文涉及朱家驊的主號每封一列
+    zf = MAT / 'zhu-relations.tsv'
+    if zf.exists():
+        Z = tsv(zf)
+        need = {r['id'] for r in R if '-' not in r['id'] and (r['zhu_role'] or r['zhu_mentions'])}
+        have = {r['id'] for r in Z}
+        if need - have:
+            errs.append(f'zhu-relations.tsv 缺：{sorted(need - have, key=int)[:10]}')
+        for r in Z:
+            if r['confidence'] not in ('high', 'low') or r['evidence_found'] not in ('0', '1') or not r['basis']:
+                errs.append(f'zhu-relations.tsv {r["id"]} 欄位不全')
     for e in errs:
         print('✗', e)
     print(f'relations --check：{len(R)} 列，parse none {none}，錯 {len(errs)}')

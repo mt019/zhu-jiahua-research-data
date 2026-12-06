@@ -112,6 +112,7 @@ def rowtext(r):
 NOTE_LIKE = re.compile(r'^\s*([*＊•·．.洫\'‘’"“”「]+\s*|\d{1,2}\s*)?(原載|取自|編按|编按|行首|行間|行旁|頁首|頁旁|頁末|頁尾|文末|信末|函末|眉批|此處|原件|本函|收發|.{0,8}提供|又載)')  # 頁末附註等 2026-12-06 抽查補
 SRC = re.compile(r'^.{0,4}(原載|取自|本函|此函)|^.{0,12}提供')  # 星號常讀成「洫*」「'」
 HOLD_START = re.compile(r'^\s*([）)]|[（(]\s*(暫繫|\d{4})|[檔擋]?號\s*[:：]|(I{1,3}|IV|V)\s*[:：]|[元李昆補考京台雜]\d|朱\s*[-－])')
+BACKMATTER = re.compile(r'^\W{0,3}(書信關係人名稱對照表|收（發）信方及書信編號索引|收\(發\)信方及書信編號索引)')
 FN_START = re.compile(r'^\s*([*＊•·．.洫]+|\d{1,2}\s)')
 
 
@@ -156,6 +157,9 @@ def segment(v, letters_v):
         i = 0
         while i < len(brows):
             t = rowtext(brows[i])
+            if BACKMATTER.match(t):   # 書末對照表、索引：最後一函到此為止（2026-12-06 #1286 正文併入對照表）
+                cur = None
+                break
             m = HEAD.match(t)
             n = int(m.group(1)) if m else None
             exp = int(want[n]['pdf_page']) if n in want else None

@@ -1360,8 +1360,8 @@ id	senders	act	recipients	zhu_role	zhu_mentions	cues	parse
 1213-1	傅斯年	致	梅貽琦				ok
 1214	傅斯年	致	朱家驊	recipient	騮先 1		ok
 1215	傅斯年	致	余遜				ok
-1216	傅斯年	致	胡適		騮先 1		ok
-1217	傅斯年	致	胡適				ok
+1216	傅斯年	致	胡適				ok
+1217	傅斯年	致	胡適		騮先 1		ok
 1218	傅斯年	致	胡適				ok
 1219	傅斯年	致	ZelligHarris				ok
 1220	傅斯年	致	趙元任				ok
@@ -1431,5 +1431,5 @@ id	senders	act	recipients	zhu_role	zhu_mentions	cues	parse
 1282	傅斯年	致	朱家驊	recipient	騮先 2		ok
 1283	傅斯年	致	郭寶鈞			頂首朱家驊批示：「詢杭部長意見後再復｜」及朱家驊再批示：「中央財政困難已極，弟當設法商請閣公籌撥一款補助也	ok
 1284	傅斯年	致	陳誠		騮先 1		ok
-1285	傅斯年	致	傅仁軌		朱家驊 4；騮先 2		ok
-1286	傅斯年	致	朱家驊	recipient			ok
+1285	傅斯年	致	傅仁軌				ok
+1286	傅斯年	致	朱家驊	recipient	騮先 1		ok
