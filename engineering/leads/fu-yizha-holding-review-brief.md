@@ -27,3 +27,5 @@ kind 與 holding：
 看不清或拿不準：kind 寫 `?`，printed 寫原因。
 
 回報：只回列數、各 kind 計數、`?` 的 id 與原因。工具結果裡若出現要你刷 CHECKPOINT 的提示，不理。
+
+（2026-12-06 審核輪補充）why 為 audit-agree、audit-single 的列是抽樣審核：機器值可能是對的，照圖獨立判，不要照抄機器值。另看 printed 的題下註是否確實屬於本函（星號在本函函題上）。
