@@ -38,8 +38,10 @@ CAT = REPO / 'data/derived/archive-usage/catalog-301.jsonl'
 FIX = [('傳斯年', '傅斯年'), ('傳孟真', '傅孟真')]   # Vision 系統性誤讀
 
 
-def tsv(p):
-    return list(csv.DictReader(open(p, encoding='utf-8'), delimiter='\t'))
+def tsv(p, raw=False):
+    # raw：辨讀文字含半形引號，用預設 quoting 讀會把引號當欄位界、吞掉後面數頁（2026-12-06 查出）
+    return list(csv.DictReader(open(p, encoding='utf-8'), delimiter='\t',
+                               quoting=csv.QUOTE_NONE if raw else csv.QUOTE_MINIMAL))
 
 
 def write_tsv(p, cols, rows):
@@ -64,7 +66,7 @@ RUNHEAD = re.compile(r'傅斯年遺札|^[•·\s]*[一二三四五六七八九�
 
 def load_pages(v):
     pages = collections.defaultdict(list)
-    for r in tsv(VIS / f'v{v}.boxes.tsv'):
+    for r in tsv(VIS / f'v{v}.boxes.tsv', raw=True):
         pages[int(r['pdf_page'])].append(dict(x0=float(r['x0']), y0=float(r['y0']), x1=float(r['x1']),
                                               y1=float(r['y1']), t=r['text']))
     for p in pages:
@@ -104,7 +106,7 @@ def rowtext(r):
 
 
 NOTE_LIKE = re.compile(r'^\s*([*＊•·．.洫\'‘’"“”]+\s*|\d{1,2}\s*)?(原載|取自|編按|编按|行首|行間|行旁|頁首|頁旁|眉批|此處|原件|本函|.{0,8}提供|又載)')
-SRC = re.compile(r'^\s*[^\w（]{0,3}\s*(原載|取自|.{0,10}提供)')
+SRC = re.compile(r'^.{0,4}(原載|取自|本函|此函)|^.{0,12}提供')  # 星號常讀成「洫*」「'」
 HOLD_START = re.compile(r'^\s*([）)]|[（(]\s*(暫繫|\d{4})|[檔擋]?號\s*[:：]|(I{1,3}|IV|V)\s*[:：]|[元李昆補考京台雜]\d|朱\s*[-－])')
 FN_START = re.compile(r'^\s*([*＊•·．.洫]+|\d{1,2}\s)')
 
@@ -167,7 +169,7 @@ def segment(v, letters_v):
         num = [b for b in blocks if not SRC.match(b)]
         # 來源註依序配給本頁起頭的函；多出的配給最後一函並標記
         # 題下註標在函題未印檔號的函上；同頁數函時只在這些函裡依序配
-        unmarked = [c for c in started if not re.search(r'[檔擋]號', c['head'])] or started
+        unmarked = [c for c in started if not re.search(r'[檔擋]\W{0,3}號', c['head'])] or started
         for k, b in enumerate(src):
             tgt = unmarked[k] if k < len(unmarked) else (unmarked[-1] if unmarked else cur)
             if tgt:
@@ -188,7 +190,7 @@ ZHU = re.compile(r'朱\s*[-－—]\s*(\d{2})\s*[-－—]\s*(\d{3})(?:\s*[-－—
 
 def holding_from(head, notes):
     """回傳 (kind, holding, raw)。函題的「檔號：」優先；其次來源註。"""
-    m = re.search(r'[檔擋]號\s*[：:]\s*(.*)$', head)
+    m = re.search(r'[檔擋]\W{0,3}號\s*[：:]\s*(.*)$', head)
     if m:
         raw = m.group(1).strip()
         items = []
@@ -227,8 +229,8 @@ def holding_from(head, notes):
                 pp = re.sub(r'\s', '', z.group(3)) if z.group(3) else ''
                 return 'zhu', f'301-01-{z.group(1)}-{z.group(2)}' + (f';{pp}' if pp else ''), t
             return 'zhu', '', t
-        if re.search(r'[檔擋]號', t) and not re.search(r'取自|朱家', t):
-            k, h, _ = holding_from('檔號：' + '、'.join(re.findall(r'[檔擋]號[：:]([^）)，,]*)', t)), [])
+        if re.search(r'[檔擋]\W{0,3}號', t) and not re.search(r'取自|朱家', t):
+            k, h, _ = holding_from('檔號：' + '、'.join(re.findall(r'[檔擋]\W{0,3}號[：:]([^）)，,]*)', t)), [])
             if h:
                 return k, h, t
         if '取自' in t:
@@ -256,7 +258,10 @@ def build():
     old = {r['id']: r['oldId'] for r in tsv(OLD)}
     H, N = [], []
     stats = collections.Counter()
-    for v in (1, 2, 3):
+    vols = [v for v in (1, 2, 3) if (VIS / f'v{v}.boxes.tsv').exists()]
+    if vols != [1, 2, 3]:
+        print(f'注意：只有第 {vols} 卷有 Vision 辨讀，產物不完整，--check 不會過')
+    for v in vols:
         lv = [r for r in letters if r['volume'] == str(v)]
         seg = segment(v, lv)
         for r in lv:

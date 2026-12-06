@@ -7,6 +7,7 @@
 
 用法：
   /usr/bin/python3 engineering/scripts/ocr-fu-yizha-vision.py [--volumes 1,2,3] [--pages 445-449]
+  /usr/bin/python3 engineering/scripts/ocr-fu-yizha-vision.py --volumes 1 --redo-empty   組裝後補讀零行頁
 
 - 400 dpi 重新渲染（嵌圖只有 150 ppi，2026-12-06 以 #681 金標量：400 dpi 認錯率 0.45%，
   直接抽原圖 0.64%）。第 3 卷是對開掃描以 CropBox 切頁，一律加 -cropbox。
@@ -41,8 +42,34 @@ def ocr_page(pdf, p, tmp):
                     str(pdf), str(png)], check=True, stdin=subprocess.DEVNULL)
     r = subprocess.run([str(TOOL), str(png) + '.png'], capture_output=True, text=True, check=True,
                        stdin=subprocess.DEVNULL)
+    rows = [l.split('\t', 4) for l in r.stdout.splitlines() if l.count('\t') >= 4]
+    if not rows:   # 2026-12-06 第 1 卷 109、322-327 頁批次中讀空，單獨重跑讀得到：重試一次
+        r = subprocess.run([str(TOOL), str(png) + '.png'], capture_output=True, text=True, check=True,
+                           stdin=subprocess.DEVNULL)
+        rows = [l.split('\t', 4) for l in r.stdout.splitlines() if l.count('\t') >= 4]
     os.unlink(str(png) + '.png')
-    return [l.split('\t', 4) for l in r.stdout.splitlines() if l.count('\t') >= 4]
+    return rows
+
+
+def redo_empty(v):
+    """已組裝的卷：零行的頁重讀，有讀到就寫回。封面、封底等確無文字的頁照舊零行。"""
+    pdf = PDF.format(v)
+    f = OUT / f'v{v}.boxes.tsv'
+    lines = f.read_text(encoding='utf-8').splitlines()
+    have = {int(l.split('\t', 1)[0]) for l in lines[1:]}
+    empty = [p for p in range(1, npages(pdf) + 1) if p not in have]
+    got = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        for p in empty:
+            rows = ocr_page(pdf, p, tmp)
+            if rows:
+                got[p] = rows
+    body = [l for l in lines[1:]]
+    for p, rows in got.items():
+        body += [f'{p}\t' + '\t'.join(r) for r in rows]
+    body.sort(key=lambda l: int(l.split('\t', 1)[0]))   # 穩定排序，同頁行序不變
+    f.write_text(lines[0] + '\n' + '\n'.join(body) + '\n', encoding='utf-8')
+    print(f'v{v} 零行頁 {len(empty)}：補讀到 {sorted(got)}，仍零行 {sorted(set(empty) - set(got))}')
 
 
 def run_volume(v, rng):
@@ -86,12 +113,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--volumes', default='1,2,3')
     ap.add_argument('--pages', help='試跑範圍，如 445-449；只寫進度檔')
+    ap.add_argument('--redo-empty', action='store_true', help='已組裝的卷，零行的頁重讀')
     a = ap.parse_args()
     rng = tuple(int(x) for x in a.pages.split('-')) if a.pages else None
     if not TOOL.exists():
         sys.exit(f'缺 {TOOL}：cd 該目錄 swiftc -O ocr_vision_boxes.swift -o ocr_vision_boxes')
     for v in (int(x) for x in a.volumes.split(',')):
-        run_volume(v, rng)
+        redo_empty(v) if a.redo_empty else run_volume(v, rng)
 
 
 if __name__ == '__main__':
