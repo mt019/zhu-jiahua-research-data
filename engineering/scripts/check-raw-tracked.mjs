@@ -24,7 +24,8 @@ const BOOKS_ALLOW = [
   'data/raw/books/reminiscences/index.md',
   'data/raw/books/reminiscences/目錄.md',
 ]
-const CONTENT_EXT = /\.(pdf|epub|mobi|azw3|djvu|txt|gz|zip|rar|7z|jpe?g|png|tiff?|jp2|html?|docx?)$/i
+// heic、heif：站主手機翻拍的檔案照片（data/raw/imh-reading-room，2026-12-07 起）
+const CONTENT_EXT = /\.(pdf|epub|mobi|azw3|djvu|txt|gz|zip|rar|7z|jpe?g|png|tiff?|jp2|heic|heif|html?|docx?)$/i
 
 const out = execFileSync('git', ['ls-files', '-z', '--', 'data/raw'], { encoding: 'utf8' })
 const tracked = out.split('\0').filter(Boolean)

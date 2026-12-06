@@ -30,7 +30,8 @@ run('書的 PDF 進版控', [add('data/raw/books/jiniance/假書.pdf')], true, '
 run('書的辨讀全文進版控', [add('data/raw/books/jiniance/假書.ocr.txt')], true, '書的原件或全文進了版控')
 run('書目錄下的非放行檔', [add('data/raw/books/jiniance/notes.md')], true, '不在放行清單上')
 run('網頁層的全文進版控', [add('data/raw/web/假頁.txt')], true, '原始層的原件或全文進了版控')
+run('閱覽室翻拍照片進版控', [add('data/raw/imh-reading-room/20261202-photos/IMG_0000.HEIC')], true, '原始層的原件或全文進了版控')
 run('放行的著錄檔被撤出', [['update-index', '--force-remove', 'data/raw/books/index.md']], true, '放行清單上的著錄檔不在索引裡')
 rmSync(tmp, { recursive: true, force: true })
 if (failed) { console.error(`${failed} 項未如預期`); process.exit(1) }
-console.log('  六項皆如預期。')
+console.log('  七項皆如預期。')

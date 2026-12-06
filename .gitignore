@@ -98,3 +98,9 @@ engineering/gap-batch/batch-*/
 data/materials/fu-sinian-yizha/toc-gcv/
 data/materials/fu-sinian-yizha/text-layer/
 data/materials/fu-sinian-yizha/vision/
+
+# 近史所閱覽室翻拍照片（站主手機），原件不進版控；只放行 index.md
+data/raw/imh-reading-room/*
+!data/raw/imh-reading-room/index.md
+# 閱覽室照片的轉錄與索引（純文字，自己辨讀的）進版控
+!data/materials/imh-reading-room/
