@@ -53,6 +53,7 @@ data/materials/speeches/*
 !data/materials/speeches/boundary-reviews.json
 # 索引的人名表與出現處判定表是人工判定，進版控
 !data/materials/register/
+!data/materials/fu-sinian-chronology/
 # PDF 342–346 各有兩份辨讀結果，取哪一份是人工比對過的判定，讀稿建置與信心值分析共讀這一份。
 !data/materials/speeches/gcv-duplicate-pages.json
 # 逐頁核過的篇（reviewed）與原書排成詩行的段落（verse）也是人工判讀的結果，
