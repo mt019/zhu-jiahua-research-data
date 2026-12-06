@@ -1,0 +1,342 @@
+#!/usr/bin/python3
+"""《傅斯年遺札》逐函抽典藏號與編者文字，產兩份母本。
+
+讀法：Vision 逐頁辨讀（vision/v{N}.boxes.tsv，由 ocr-fu-yizha-vision.py 產生）為底，
+Acrobat 文字層候選（holding-baseline/holding-candidates.tsv，由 extract-fu-yizha-holdings.py
+產生）為第二票。裁定寫在 holding-decisions.tsv（人工），每條須反映在產物裡。
+
+產物（進版控）：
+  holdings.tsv      每個主號一列：id kind holding old_id raw_vision raw_text support
+                    kind：fu 傅斯年檔案、ihp 史語所檔案、zhu 朱家驊檔案、other 其他典藏機構、
+                    published 已刊、none 原書未印。holding 為正規化檔號，朱檔寫 301 新號，
+                    old_id 接 old-ids-301.tsv 的舊號。
+                    support：VT 兩票一致、V 僅 Vision（文字層無值或分歧，見 raw_text）、
+                    C 裁定、- 無檔號。
+  editor-notes.tsv  《遺札》編者文字逐條：id kind volume pdf_page marker text
+                    kind：source（題下「取自／原載」來源註）、footnote（頁尾編號腳註）、
+                    inline（正文或來源註內的「（編按：…）」）。text 為 Vision 辨讀，
+                    系統性誤讀（傳斯年→傅斯年）已改，其餘未逐字對頁圖。
+
+用法：
+  build-fu-yizha-holdings.py            重建兩份產物
+  build-fu-yizha-holdings.py --check    只讀進版控的檔，核每主號一列、裁定已反映（接 validate）
+"""
+import csv, re, sys, collections
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+MAT = REPO / 'data/materials/fu-sinian-yizha'
+VIS = MAT / 'vision'
+LET = MAT / 'letters.tsv'
+CAND = MAT / 'holding-baseline/holding-candidates.tsv'
+DEC = MAT / 'holding-decisions.tsv'
+OUT_H = MAT / 'holdings.tsv'
+OUT_N = MAT / 'editor-notes.tsv'
+OLD = REPO / 'data/derived/archive-usage/old-ids-301.tsv'
+CAT = REPO / 'data/derived/archive-usage/catalog-301.jsonl'
+
+FIX = [('傳斯年', '傅斯年'), ('傳孟真', '傅孟真')]   # Vision 系統性誤讀
+
+
+def tsv(p):
+    return list(csv.DictReader(open(p, encoding='utf-8'), delimiter='\t'))
+
+
+def write_tsv(p, cols, rows):
+    with open(p, 'w', encoding='utf-8', newline='') as f:
+        w = csv.writer(f, delimiter='\t', lineterminator='\n')
+        w.writerow(cols)
+        for r in rows:
+            w.writerow([r.get(c, '') for c in cols])
+
+
+def fix(s):
+    for a, b in FIX:
+        s = s.replace(a, b)
+    return s
+
+
+# ---------- 版面 ----------
+HEAD = re.compile(r'^\s*[\.．•*＊]{0,2}\s*(\d{1,4})\s*[•·．.丶]\s*(.*)$')
+PAGENO = re.compile(r'^[-—一\s]*\d{1,4}[-—一\s]*$')
+RUNHEAD = re.compile(r'傅斯年遺札|^[•·\s]*[一二三四五六七八九〇零]+年[•·\s]*$|勘誤')
+
+
+def load_pages(v):
+    pages = collections.defaultdict(list)
+    for r in tsv(VIS / f'v{v}.boxes.tsv'):
+        pages[int(r['pdf_page'])].append(dict(x0=float(r['x0']), y0=float(r['y0']), x1=float(r['x1']),
+                                              y1=float(r['y1']), t=r['text']))
+    for p in pages:
+        pages[p].sort(key=lambda l: (round(l['y0'], 3), l['x0']))
+    return pages
+
+
+def split_page(lines):
+    """回傳 (正文行, 腳註行)。頁眉、頁碼剔除。腳註區＝頁底一段行距小於 0.026 的連續行，
+    其上有大於 0.033 的空白。"""
+    body = [l for l in lines if not (l['y0'] < 0.105 and (RUNHEAD.search(l['t']) or l['y1'] < 0.09))
+            and not (l['y0'] > 0.9 and PAGENO.match(l['t']))]
+    # 疊在同一行的碎片（註號 *、**）併到同列
+    rows = []
+    for l in body:
+        if rows and abs(l['y0'] - rows[-1][-1]['y0']) < 0.006:
+            rows[-1].append(l)
+        else:
+            rows.append([l])
+    if len(rows) < 2:
+        return rows, []
+    def gap(j):
+        return rows[j][0]['y0'] - rows[j - 1][0]['y0']
+    # 頁底一段行距小於 0.0285 的連續行（腳註行距約 0.021，帶上標註號的行可到 0.027；正文約 0.031；字高各頁不一，不用）
+    j = len(rows) - 1
+    while j > 1 and gap(j) < 0.0285:
+        j -= 1
+    # 單行或多行，腳註區第一行須帶註號或編者用語；往下找第一個像註的行
+    for k in range(j, len(rows)):
+        if NOTE_LIKE.match(rowtext(rows[k])):
+            return rows[:k], rows[k:]
+    return rows, []
+
+
+def rowtext(r):
+    return ''.join(l['t'] for l in sorted(r, key=lambda l: l['x0']))
+
+
+NOTE_LIKE = re.compile(r'^\s*([*＊•·．.洫\'‘’"“”]+\s*|\d{1,2}\s*)?(原載|取自|編按|编按|行首|行間|行旁|頁首|頁旁|眉批|此處|原件|本函|.{0,8}提供|又載)')
+SRC = re.compile(r'^\s*[^\w（]{0,3}\s*(原載|取自|.{0,10}提供)')
+HOLD_START = re.compile(r'^\s*([）)]|[（(]\s*(暫繫|\d{4})|[檔擋]?號\s*[:：]|(I{1,3}|IV|V)\s*[:：]|[元李昆補考京台雜]\d|朱\s*[-－])')
+FN_START = re.compile(r'^\s*([*＊•·．.洫]+|\d{1,2}\s)')
+
+
+def footnote_blocks(frows):
+    """腳註行併成條：行首為註號（*、•、數字）且縮排在左者開新條，其餘接上一條。"""
+    if not frows:
+        return []
+    left = min(r[0]['x0'] for r in frows)
+    out = []
+    for r in frows:
+        t = rowtext(r)
+        x = min(l['x0'] for l in r)
+        if not out or (x < left + 0.012 and FN_START.match(t)) or re.match(r'^\s*(原載|取自)', t) and x < left + 0.012:
+            out.append(t)
+        else:
+            out[-1] += t
+    return out
+
+
+# ---------- 逐卷切函 ----------
+def segment(v, letters_v):
+    """依函題行把一卷的正文切成逐函段落；回傳 {主號: dict(head, body, notes[])}。"""
+    pages = load_pages(v)
+    want = {int(r['no']): r for r in letters_v if r['seq'] == '0'}
+    by_no = {}
+    cur = None
+    first = min(int(r['pdf_page']) for r in want.values())
+    for p in sorted(pages):
+        if p < first:
+            continue
+        brows, frows = split_page(pages[p])
+        started = []
+        i = 0
+        while i < len(brows):
+            t = rowtext(brows[i])
+            m = HEAD.match(t)
+            n = int(m.group(1)) if m else None
+            exp = int(want[n]['pdf_page']) if n in want else None
+            if n in want and n not in by_no and exp <= p <= exp + 1:
+                head = t
+                # 函題折行：下一行縮排較深且不是正文起頭（稱謂＋冒號）時併入
+                while i + 1 < len(brows):
+                    nt = rowtext(brows[i + 1])
+                    unclosed = head.count('（') + head.count('(') > head.count('）') + head.count(')')
+                    if re.search(r'([-－]|[檔擋元李昆補考京台雜]|號\s*[：:]|[IV]\s*[:：])\s*$', head) or unclosed or '（' not in head or HOLD_START.match(nt):
+                        head += nt
+                        i += 1
+                    else:
+                        break
+                cur = dict(no=n, head=fix(head), body=[], notes=[], v=v, p=p)
+                by_no[n] = cur
+                started.append(cur)
+            elif cur:
+                cur['body'].append((p, t))
+            i += 1
+        blocks = [fix(b) for b in footnote_blocks(frows)]
+        blocks = [b for b in blocks if len(re.sub(r'[\W\d_]', '', b)) >= 3]
+        src = [b for b in blocks if SRC.match(b)]
+        num = [b for b in blocks if not SRC.match(b)]
+        # 來源註依序配給本頁起頭的函；多出的配給最後一函並標記
+        # 題下註標在函題未印檔號的函上；同頁數函時只在這些函裡依序配
+        unmarked = [c for c in started if not re.search(r'[檔擋]號', c['head'])] or started
+        for k, b in enumerate(src):
+            tgt = unmarked[k] if k < len(unmarked) else (unmarked[-1] if unmarked else cur)
+            if tgt:
+                tgt['notes'].append(dict(kind='source', p=p, text=b, guess=k >= len(unmarked)))
+        for b in num:
+            if cur:
+                cur['notes'].append(dict(kind='footnote', p=p, text=b, guess=len(started) > 1))
+    return by_no
+
+
+# ---------- 典藏號 ----------
+ROMAN = {'I': 1, 'II': 2, 'III': 3, 'IV': 4, 'V': 5}
+FU = re.compile(r'(I{1,3}|IV|V)\s*[:：]\s*(\d+[a-d]?(?:-\d+)?)')
+FU_LOOSE = re.compile(r'(?<![\dA-Za-z])([I1l|]{1,3}|[I1l|]V|V)\s*[:：]\s*(\d+[a-d]?(?:-\d+)?)')
+IHP = re.compile(r'([元李昆補考京台雜])\s*(\d+(?:-\d+)*[a-d]?)')
+ZHU = re.compile(r'朱\s*[-－—]\s*(\d{2})\s*[-－—]\s*(\d{3})(?:\s*[-－—]\s*(pp?\.\s*[\d\-]+))?')
+
+
+def holding_from(head, notes):
+    """回傳 (kind, holding, raw)。函題的「檔號：」優先；其次來源註。"""
+    m = re.search(r'[檔擋]號\s*[：:]\s*(.*)$', head)
+    if m:
+        raw = m.group(1).strip()
+        items = []
+        for x in re.split(r'[、,，;；]', raw):
+            x = x.strip()
+            if not x:
+                continue
+            z = ZHU.search(x)
+            f = FU.search(x)
+            if not f:
+                fl = FU_LOOSE.search(x)   # Vision 把 I 讀成 1、l
+                if fl:
+                    f = re.match(r'(.*)\s*[:：]\s*(.*)', re.sub(r'[1l|]', 'I', fl.group(1)) + ':' + fl.group(2))
+            h = IHP.search(x)
+            if z:
+                pp = re.sub(r'\s', '', z.group(3)) if z.group(3) else ''
+                items.append(('zhu', f'301-01-{z.group(1)}-{z.group(2)}' + (f';{pp}' if pp else '')))
+            elif f:
+                items.append(('fu', f'{f.group(1)}:{f.group(2)}'))
+            elif h:
+                items.append(('ihp', f'{h.group(1)}{h.group(2)}'))
+            else:
+                items.append(('?', x))
+        good = [i for i in items if i[0] != '?']
+        if good:
+            return good[0][0], ','.join(i[1] for i in good), raw
+        if items:
+            return '?', ','.join(i[1] for i in items), raw
+    for n in notes:
+        if n['kind'] != 'source':
+            continue
+        t = re.sub(r'\s+', '', n['text'])
+        z = ZHU.search(t)
+        if '朱家' in t and '檔案' in t:
+            if z:
+                pp = re.sub(r'\s', '', z.group(3)) if z.group(3) else ''
+                return 'zhu', f'301-01-{z.group(1)}-{z.group(2)}' + (f';{pp}' if pp else ''), t
+            return 'zhu', '', t
+        if re.search(r'[檔擋]號', t) and not re.search(r'取自|朱家', t):
+            k, h, _ = holding_from('檔號：' + '、'.join(re.findall(r'[檔擋]號[：:]([^）)，,]*)', t)), [])
+            if h:
+                return k, h, t
+        if '取自' in t:
+            m = re.search(r'號[：:]([^）)]*)', t)
+            h = m.group(1) if m else ''
+            h = re.sub(r'[-－;；]\s*(p{1,2})\.', lambda x: ';' + x.group(1).lower() + '.', h, flags=re.I)
+            return 'other', h, t
+        if '原載' in t or '提供' in t:
+            return 'published', '', t
+    return 'none', '', ''
+
+
+KIND_T = {'fu': 'fu', 'ihp': 'ihp', 'zhu-numbered': 'zhu', 'zhu-unnumbered': 'zhu', 'other-archive': 'other',
+          'published': 'published', 'none': 'none'}
+
+
+def norm_cmp(s):
+    return re.sub(r'\s', '', s).lower()
+
+
+def build():
+    letters = tsv(LET)
+    cand = {r['id']: r for r in tsv(CAND)}
+    dec = {r['id']: r for r in tsv(DEC)} if DEC.exists() else {}
+    old = {r['id']: r['oldId'] for r in tsv(OLD)}
+    H, N = [], []
+    stats = collections.Counter()
+    for v in (1, 2, 3):
+        lv = [r for r in letters if r['volume'] == str(v)]
+        seg = segment(v, lv)
+        for r in lv:
+            if r['seq'] != '0':
+                continue
+            s = seg.get(int(r['no']))
+            if not s:
+                kind, hold, raw = 'none', '', ''
+                stats['heading-not-found'] += 1
+            else:
+                kind, hold, raw = holding_from(s['head'], s['notes'])
+            c = cand.get(r['id'], {})
+            ck = KIND_T.get(c.get('kind', ''), '')
+            cn = (c.get('normalized') or '').split(' | ')[0]
+            if r['id'] in dec:
+                d = dec[r['id']]
+                kind, hold, sup = d['kind'], d['holding'], 'C'
+            elif kind == 'none':
+                sup = '-'
+            elif ck == kind and norm_cmp(cn) == norm_cmp(hold):
+                sup = 'VT'
+            else:
+                sup = 'V'
+            vol_id = hold.split(';')[0] if kind == 'zhu' else ''
+            H.append(dict(id=r['id'], kind=kind, holding=hold, old_id=old.get(vol_id, ''),
+                          raw_vision=re.sub(r'\s+', ' ', raw)[:200], raw_text=re.sub(r'\s+', ' ', c.get('raw', ''))[:200],
+                          support=sup, segmented='1' if s else '0'))
+            stats[sup] += 1
+            if not s:
+                continue
+            for n in s['notes']:
+                N.append(dict(id=r['id'], kind=n['kind'], volume=v, pdf_page=n['p'],
+                              marker=(re.match(r'^\s*(\d{1,2}|[*＊•·．.洫\'‘’"“”]+)', n['text']) or [''])[0].strip(),
+                              text=re.sub(r'^\s*(\d{1,2}|[*＊•·．.洫\'‘’"“”]+)\s*', '', n['text']),
+                              assign='guess' if n.get('guess') else 'page-order'))
+                for m in re.finditer(r'（編按[：:](.*?)）', n['text']):
+                    N.append(dict(id=r['id'], kind='inline', volume=v, pdf_page=n['p'], marker='',
+                                  text=m.group(1), assign='in-note'))
+            body = ''.join(t for _, t in s['body'])
+            pg = [p for p, _ in s['body']]
+            for m in re.finditer(r'（編按[：:](.*?)）', fix(body)):
+                N.append(dict(id=r['id'], kind='inline', volume=v, pdf_page=pg[0] if pg else s['p'], marker='',
+                              text=m.group(1), assign='in-body'))
+    write_tsv(OUT_H, ['id', 'kind', 'holding', 'old_id', 'raw_vision', 'raw_text', 'support', 'segmented'], H)
+    write_tsv(OUT_N, ['id', 'kind', 'volume', 'pdf_page', 'marker', 'text', 'assign'], N)
+    print('holdings', len(H), dict(stats), collections.Counter(h['kind'] for h in H))
+    print('notes', len(N), collections.Counter(n['kind'] for n in N), collections.Counter(n['assign'] for n in N))
+
+
+def check():
+    letters = tsv(LET)
+    H = tsv(OUT_H)
+    errs = []
+    mains = [r['id'] for r in letters if r['seq'] == '0']
+    hid = [h['id'] for h in H]
+    if hid != mains:
+        errs.append(f'holdings.tsv 主號與 letters.tsv 不一致：缺 {sorted(set(mains) - set(hid), key=int)[:10]}，'
+                    f'多 {sorted(set(hid) - set(mains))[:10]}')
+    hm = {h['id']: h for h in H}
+    if DEC.exists():
+        for d in tsv(DEC):
+            h = hm.get(d['id'])
+            if not h or h['kind'] != d['kind'] or h['holding'] != d['holding'] or h['support'] != 'C':
+                errs.append(f'裁定 {d["id"]} 未反映')
+    import json
+    cat = {json.loads(l)['id'] for l in open(CAT, encoding='utf-8')}
+    for h in H:
+        if h['kind'] == 'zhu' and h['holding']:
+            vol = h['holding'].split(';')[0]
+            if vol not in cat:
+                errs.append(f'{h["id"]} 朱檔 {vol} 不在近史所詳目')
+            if not h['old_id']:
+                errs.append(f'{h["id"]} 朱檔 {vol} 無舊號')
+        if h['kind'] not in ('fu', 'ihp', 'zhu', 'other', 'published', 'none', '?'):
+            errs.append(f'{h["id"]} kind 不明：{h["kind"]}')
+    for e in errs[:30]:
+        print('✗', e)
+    print(f'holdings --check：{len(H)} 列，錯 {len(errs)}')
+    sys.exit(1 if errs else 0)
+
+
+if __name__ == '__main__':
+    check() if '--check' in sys.argv else build()
