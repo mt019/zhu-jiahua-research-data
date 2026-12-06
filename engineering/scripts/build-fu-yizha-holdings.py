@@ -14,7 +14,7 @@ Acrobat 文字層候選（holding-baseline/holding-candidates.tsv，由 extract-
                     C 裁定、- 無檔號。
   editor-notes.tsv  《遺札》編者文字逐條：id kind volume pdf_page marker text
                     kind：source（題下「取自／原載」來源註）、footnote（頁尾編號腳註）、
-                    inline（正文或來源註內的「（編按：…）」）。text 為 Vision 辨讀，
+                    inline（正文或來源註內的「（編按：…）」）、supplied（正文【】內編者補字）。text 為 Vision 辨讀，
                     系統性誤讀（傳斯年→傅斯年）已改，其餘未逐字對頁圖。
 
 用法：
@@ -87,7 +87,7 @@ def split_page(lines):
         else:
             rows.append([l])
     if len(rows) < 2:
-        return rows, []
+        return rows, [], []
     def gap(j):
         return rows[j][0]['y0'] - rows[j - 1][0]['y0']
     # 頁底一段行距小於 0.0285 的連續行（腳註行距約 0.021，帶上標註號的行可到 0.027；正文約 0.031；字高各頁不一，不用）
@@ -98,16 +98,18 @@ def split_page(lines):
     for k in range(j, len(rows)):
         if NOTE_LIKE.match(rowtext(rows[k])):
             if k > j and gap(j) > 0.04:   # 上一頁腳註跨頁的接續行（2026-12-06 第 1 卷 p93）
-                return rows[:j], rows[j:]
-            return rows[:k], rows[k:]
-    return rows, []
+                return rows[:j], rows[j:], []
+            return rows[:k], rows[k:], []
+    if j < len(rows) and gap(j) > 0.034:   # 正文行距約 0.031；第 1 卷 p91 接續行隔 0.038
+        return rows[:j], [], rows[j:]   # 只有接續行、沒有新註（第 1 卷 p91）；由 segment 依上一條註是否斷句決定收不收
+    return rows, [], []
 
 
 def rowtext(r):
     return ''.join(l['t'] for l in sorted(r, key=lambda l: l['x0']))
 
 
-NOTE_LIKE = re.compile(r'^\s*([*＊•·．.洫\'‘’"“”「]+\s*|\d{1,2}\s*)?(原載|取自|編按|编按|行首|行間|行旁|頁首|頁旁|眉批|此處|原件|本函|.{0,8}提供|又載)')
+NOTE_LIKE = re.compile(r'^\s*([*＊•·．.洫\'‘’"“”「]+\s*|\d{1,2}\s*)?(原載|取自|編按|编按|行首|行間|行旁|頁首|頁旁|頁末|頁尾|文末|信末|函末|眉批|此處|原件|本函|收發|.{0,8}提供|又載)')  # 頁末附註等 2026-12-06 抽查補
 SRC = re.compile(r'^.{0,4}(原載|取自|本函|此函)|^.{0,12}提供')  # 星號常讀成「洫*」「'」
 HOLD_START = re.compile(r'^\s*([）)]|[（(]\s*(暫繫|\d{4})|[檔擋]?號\s*[:：]|(I{1,3}|IV|V)\s*[:：]|[元李昆補考京台雜]\d|朱\s*[-－])')
 FN_START = re.compile(r'^\s*([*＊•·．.洫]+|\d{1,2}\s)')
@@ -140,7 +142,15 @@ def segment(v, letters_v):
     for p in sorted(pages):
         if p < first - 1:
             continue
-        brows, frows = split_page(pages[p])
+        brows, frows, crows = split_page(pages[p])
+        if crows:
+            if cur and cur['notes'] and not re.search(r'[。」）』]$', cur['notes'][-1]['text'].strip()):
+                ct = ''.join(rowtext(r) for r in crows)
+                ct = re.sub(r'^\S{0,4}頁\S{0,3}\s+', '', ct)   # 原書「續前頁註」標記（常誤讀）
+                cur['notes'][-1]['text'] += ct
+                cur['notes'][-1]['cont'] = p
+            else:
+                brows = brows + crows
         started = []
         cont_above = False   # 本頁第一個函題之上有前一函的正文
         i = 0
@@ -314,6 +324,9 @@ def build():
                                   text=m.group(1), assign='in-note'))
             body = ''.join(t for _, t in s['body'])
             pg = [p for p, _ in s['body']]
+            for m in re.finditer(r'【([^】]{1,12})】', fix(body)):   # 編者補字（2026-12-06 抽查補）
+                N.append(dict(id=r['id'], kind='supplied', volume=v, pdf_page=pg[0] if pg else s['p'], marker='',
+                              text=m.group(1), assign='in-body'))
             for m in re.finditer(r'（編按[：:](.*?)）', fix(body)):
                 N.append(dict(id=r['id'], kind='inline', volume=v, pdf_page=pg[0] if pg else s['p'], marker='',
                               text=m.group(1), assign='in-body'))

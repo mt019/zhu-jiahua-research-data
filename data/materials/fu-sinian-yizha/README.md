@@ -12,15 +12,15 @@
 | `toc-gcv/` | 第 1、3 卷目次頁 400 dpi 圖與 Google Vision 結果 | `--gcv` 重產，不進版控 |
 | `holdings.tsv` | 每個主號一列的典藏號：kind（fu 傅斯年檔案、ihp 史語所檔案、zhu 朱家驊檔案、other 其他典藏機構、published 已刊、none 未印）、holding（朱檔寫 301 新號）、old_id（朱檔舊號，取自 `old-ids-301.tsv`）、support | `engineering/scripts/build-fu-yizha-holdings.py` 產生，不手改 |
 | `holding-decisions.tsv` | 兩份讀法分歧或缺值的函，看原頁圖所定的 kind 與 holding，`printed` 照印抄錄，`basis` 寫看的頁與核對情形 | 人工（2026-12-06 由 agent 看圖、主對話抽核） |
-| `editor-notes.tsv` | 《遺札》編者文字逐條：source 題下來源註、footnote 頁尾腳註與編者附註、inline 正文或註內「（編按：…）」 | 同 `holdings.tsv` |
+| `editor-notes.tsv` | 《遺札》編者文字逐條：source 題下來源註、footnote 頁尾腳註與編者附註（含跨頁接續）、inline 正文或註內「（編按：…）」、supplied 正文【】內編者補字 | 同 `holdings.tsv` |
 | `holding-baseline/holding-candidates.tsv` | 文字層讀出的典藏號候選，當第二票 | `engineering/scripts/extract-fu-yizha-holdings.py` |
 | `vision/`、`text-layer/` | 三卷逐頁 macOS Vision 辨讀（帶行框）與 Acrobat 文字層快取 | `ocr-fu-yizha-vision.py`、`extract-fu-yizha-holdings.py` 重產，不進版控 |
 
 ## holdings.tsv 的 support 與已知限度
 
-support：VT 為 Vision 與文字層兩票一致；C 為看圖裁定；V1 為文字層空白或亂碼、僅 Vision 一票；`-` 為兩份讀法都無檔號。2026-12-06 全書 1,286 函：VT 1,043、C 184、V1 49、`-` 10。兩份讀法各有固定的錯：Vision 掉羅馬數字開頭的 I（IV 讀作 V、III 讀作 II），文字層把 I 讀作 1 或 l、「考」讀作「片」「尊」。
+support：VT 為 Vision 與文字層兩票一致；C 為看原頁圖裁定；V1 為僅 Vision 一票（文字層空白或亂碼）；`-` 為兩份讀法都無檔號。2026-12-06 全書 1,286 函：VT 1,043、C 243。V1 與 `-` 原有 59 函，審核輪全數看圖後併入 C，其中 7 函與機器值不同（#505、#1092 機器判無檔號而實有）。VT 隨機抽 40 函看圖，40 函皆同。兩份讀法各有固定的錯：Vision 掉羅馬數字開頭的 I（IV 讀作 V、III 讀作 II），文字層把 I 讀作 1 或 l、「考」讀作「片」「尊」；兩支抽取都依頁內順序配題下註，同頁兩函時可能配錯（#325、#552 實例）。附件 148 件未抽典藏號。
 
-`editor-notes.tsv` 的文字是 Vision 辨讀，未逐字校：第 1 卷抽 12 條約 400 字，8 條逐字相同、漢字認錯 2 處，偶出簡體字。頁尾編號腳註每頁從 1 起編，同頁有前一函正文又起新函時，無法從辨讀結果判定註屬哪一函，`assign` 標 `guess`（全書 519 條）；進公開面之前要逐條對頁圖。
+`editor-notes.tsv` 的文字是 Vision 辨讀，未逐字校：第 1 卷抽 12 條約 400 字，8 條逐字相同、漢字認錯 2 處，偶出簡體字。漏抽另量：隨機 20 頁由人看圖找齊 11 條，初版漏 3 條（「頁末附註」開頭、正文【】補字、只有接續行的頁），三種已補進規則後重建，全書 1,476 條；未再抽樣量一次。頁尾編號腳註每頁從 1 起編，同頁有前一函正文又起新函時，無法從辨讀結果判定註屬哪一函，`assign` 標 `guess`（全書 632 條）；進公開面之前要逐條對頁圖。
 
 目次印錯頁碼的兩函（#174、#1286）`book_page` 照目次所印，實際頁碼寫在 `note`。
 
