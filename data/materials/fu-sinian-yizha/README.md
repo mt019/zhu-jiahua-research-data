@@ -104,7 +104,7 @@ A 級 180 列只有 Acrobat 文字層兩卷一致，兩卷同錯時投票擋不�
 
 ### 正文段落的 standoff 標註
 
-每段 `{t, lang?, ann?}`。`t` 為段落文字；`lang: 'en'` 標英文段（中文函內的英文附件、英文信）；`ann` 為標註陣列，每項 `{type, start, end, ...}`，依 `start` 排序。`start`、`end` 以 JavaScript 字串索引計（UTF-16 碼元），`t.slice(start, end)` 即標註範圍；擴充區漢字（U+20000 以上）佔兩個碼元。零寬標註 `start == end`，表示插在該位置之前。
+每段 `{t, lang?, ann?, tr?}`（`tr` 見「譯文層」）。`t` 為段落文字；`lang: 'en'` 標英文段（中文函內的英文附件、英文信）；`ann` 為標註陣列，每項 `{type, start, end, ...}`，依 `start` 排序。`start`、`end` 以 JavaScript 字串索引計（UTF-16 碼元），`t.slice(start, end)` 即標註範圍；擴充區漢字（U+20000 以上）佔兩個碼元。零寬標註 `start == end`，表示插在該位置之前。
 
 型別是封閉集合，正本為 `build-fu-yizha-public.py` 的 `ANN_TYPES`（型別對必備屬性），`--check` 拒收未登記的型別。新增型別只改 `ANN_TYPES` 一處，再補本表。
 
@@ -151,10 +151,11 @@ A 級 180 列只有 Acrobat 文字層兩卷一致，兩卷同錯時投票擋不�
 | `persons` | 正文提及而已判定的人物 P 號（函目 `people` 中 mentioned 且未標 ambiguous 者） |
 | `notes` | 本函《遺札》編按全文（題下來源註與腳註），以換行接 |
 | `holding` | 典藏：機構名（傅斯年檔案、朱家驊檔案等）、典藏號、朱檔舊號，以空白接 |
+| `translation` | 本站譯文（見「譯文層」），段落以換行接，範圍與 `text` 相同（有附件者本函一筆只收第一個附件題之前，各附件入附件那一筆）；無譯文者為空字串 |
 
 ### 檢索分層（schemaVersion 2）
 
-頂層另有 `layers`（`['title', 'parties', 'persons', 'body', 'notes', 'holding']`，即報告命中層次的先後）與 `persons`（`{P 號: {name, forms}}`，`forms` 為該人在人物權威檔的全部稱呼，含本名、字號、外文名、職務稱謂；只收語料中出現過的人）。前端照下列順序比對，同一筆命中多層時報第一層：
+頂層另有 `layers`（`['title', 'parties', 'persons', 'body', 'translation', 'notes', 'holding']`，即報告命中層次的先後）與 `persons`（`{P 號: {name, forms}}`，`forms` 為該人在人物權威檔的全部稱呼，含本名、字號、外文名、職務稱謂；只收語料中出現過的人）。前端照下列順序比對，同一筆命中多層時報第一層：
 
 | 層 | 比對對象 | 例 |
 |---|---|---|
@@ -162,12 +163,44 @@ A 級 180 列只有 Acrobat 文字層兩卷一致，兩卷同錯時投票擋不�
 | parties | 查詢詞等於頂層 `persons[id].forms` 之一（異體字先用 `variants` 折合），且該 id 在本筆 `parties` | 查「騮先」：朱家驊的 forms 含騮先，命中朱家驊為收發人的各函 |
 | persons | 同上，id 在本筆 `persons` | 查「騮先」：命中正文提到朱家驊（不論寫作騮先、朱部長或朱家驊）的各函 |
 | body | `text` 含查詢詞 | 正文字面出現「騮先」者 |
+| translation | `translation` 含查詢詞 | 查「伯希和」：命中英文函電中譯文寫到伯希和之處（原文為 Pelliot） |
 | notes | `notes` 含查詢詞 | 編按 |
 | holding | `holding` 含查詢詞 | 「301-01-09」 |
 
 body 層就是 `text` 欄，沒有另立欄位，現行 `buildIndex()` 照舊可用。人物層用的是判定過的 id：同一稱呼對多人而判不了、或與常用詞同形而未連結的處所不進 `persons`，這些處所仍可由 body 層查到。
 
 全站檢索的來源分層（`sourceType`）：`speech`（《朱家驊先生言論集》正文，即 search-corpus 的 `verified`、`draft`）、`front-matter`（卷首）、`chronology`（年表）、`external`（書外文獻）、`letter`（函電）。search-corpus.json 現行只有 `type`，對照如上；該檔日後補 `sourceType` 欄時照此填。
+
+### 譯文層
+
+第 1 至 3 卷的英文函電（段落標 `lang: 'en'`）另有中文譯文，與原文分層：原文 `t` 照錄不動，譯文由本站翻譯，前端標「本站譯」。
+
+正本在 `translations/`：
+
+| 檔 | 內容 |
+|---|---|
+| `v1.tsv`、`v2.tsv`、`v3.tsv` | 各卷譯文，一段一列。欄 `letter`（函號，即 `v<卷>.json` 的鍵）、`idx`（段在該函 `body` 中的序，0 起）、`src_sha1`（該段 `t` 以 UTF-8 計 sha1 的前 10 碼）、`zh`（譯文，單行，段內換行寫 `\n`）、`note`（譯者備註，不進公開投影）。缺卷的檔照常跳過 |
+| `glossary-v<卷>.tsv` | 該卷譯名表，欄 `src`、`zh`、`source`（人名依人物權威檔，其餘依通行譯名，來歷寫在此欄）、`first_letter`（首見函號）。不進公開投影 |
+
+譯文中段內有註號之處寫 `[註N]`，N 為原文該處 `noteRef` 的 `note` 值（`editorNotes` 陣列的序，0 起，不是畫面顯示的註號）；原文該段有幾個 `noteRef`，譯文就有幾個 `[註N]`。建置時把 `[註N]` 自譯文刪去，改記為 `tr.ann` 的 `noteRef`：位置為刪去後的譯文字串索引，`note` 同為 N，與原文 `ann` 的 `noteRef` 同形，前端掛同一條註。
+
+公開投影在有譯文的段落加 `tr` 欄：
+
+```json
+{"t": "FU SSUNIEN", "lang": "en", "ann": [{"type": "noteRef", "start": 10, "end": 10, "note": 0}],
+ "tr": {"zh": "傅斯年", "by": "本站譯", "ann": [{"type": "noteRef", "start": 3, "end": 3, "note": 0}]}}
+```
+
+`tr` 的鍵只有 `zh`、`by`（固定為「本站譯」）、`ann`（無註號者不出此鍵，且只准零寬 `noteRef`）。沒有譯文的段落不帶 `tr`。`search.json` 的 `translation` 層收各段 `tr.zh`，查中文可命中英文函電。
+
+`--check` 對譯文層有四項：
+
+1. `src_sha1` 與現行原文不符即報錯，列出函號與段序。原文改過（校字、重新切段）就要重譯，並更新該列。
+2. `lang: 'en'` 的段沒有譯文，只報計數，不擋。第 1、3 卷譯畢之前，此數不為 0。
+3. 譯文的 `[註N]` 與原文註號集合不一致即報錯。
+4. 產物的 `tr` 與 `translations/` 不一致、譯文表有對不到原文段的列、檢索層與 `tr` 不符，一律報錯。
+
+測試在 `test-fu-yizha-public.py`：單元（`[註N]` 轉換、sha1、譯文表讀取）與十一項反向測試，其中一項為缺譯只計數、不擋。
 
 ### 公開投影的已知限度
 

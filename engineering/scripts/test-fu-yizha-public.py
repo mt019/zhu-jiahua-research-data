@@ -124,6 +124,29 @@ eq('職務稱謂只知年份跨期間端點', _res('孔院長', iso='1939')[0][1
 eq('外文名比對鍵', bp.latin_key('Hughes, Ernest Richard'), bp.latin_key('Ernest Richard Hughes'))
 eq('頁眉殘片', T.strip_runhead('•傅斯年遺札•附：捐款分配試算表')[0], '附：捐款分配試算表')
 
+# 譯文層（2026-12-07）：[註N] 轉 noteRef、src_sha1、tr 物件
+eq('譯文註號：位置在去標記後的字串上', pub.parse_tr_marks('傅斯年[註0]'), ('傅斯年', [(3, 0)]))
+eq('譯文註號：句中與多個', pub.parse_tr_marks('甲[註2]乙[註10]丙'), ('甲乙丙', [(1, 2), (2, 10)]))
+eq('譯文註號：UTF-16 位置', pub.parse_tr_marks('𠀀甲[註1]'), ('𠀀甲', [(3, 1)]))
+eq('譯文註號：無註號', pub.parse_tr_marks('不能准予使用未刊材料'), ('不能准予使用未刊材料', []))
+eq('src_sha1 為 UTF-8 sha1 前 10 碼', pub.sha10('Fussunien'), 'fea97e2d78')
+_NOTES = [dict(kind='source', marker='', page=1, text='取自'), dict(kind='footnote', marker='', page=1, text='自註', n=1)]
+eq('tr 物件：註號 N 即 noteRef 的 note', pub.tr_object('1', '傅斯年[註1]', _NOTES),
+   dict(zh='傅斯年', by='本站譯', ann=[dict(type='noteRef', start=3, end=3, note=1)]))
+eq('tr 物件：無註號不帶 ann', pub.tr_object('1', '同意', _NOTES), dict(zh='同意', by='本站譯'))
+try:
+    pub.tr_object('1', '同意[註2]', _NOTES)
+    eq('tr 物件：註號超出本函編按', 'no error', 'ValueError')
+except ValueError:
+    eq('tr 物件：註號超出本函編按', 'ValueError', 'ValueError')
+with tempfile.TemporaryDirectory() as _d:
+    (Path(_d) / 'v9.tsv').write_text('letter\tidx\tsrc_sha1\tzh\tnote\n1\t0\tabc\t一\\n二\t\n1\t0\tabc\t重\t\n', encoding='utf-8')
+    _rows, _errs = pub.load_translations(_d)
+    eq('讀譯文表：\\n 還原、重複列報錯', (_rows[('1', 0)]['zh'], len(_errs)), ('一\n二', 1))
+    (Path(_d) / 'v8.tsv').write_text('letter\tidx\tzh\n', encoding='utf-8')
+    eq('讀譯文表：欄位不符報錯', len(pub.load_translations(_d)[1]), 2)
+eq('讀譯文表：目錄不存在跳過', pub.load_translations('/nonexistent-dir'), ({}, []))
+
 # ---------- 反向 ----------
 base = pub.OUT
 
@@ -142,6 +165,54 @@ def run_tampered(name, fn):
         errs = pub.check(d, quiet=True)
         if not errs:
             fails.append(f'反向測試「{name}」：竄改後 --check 仍通過')
+
+
+def run_tampered_tr(name, fn, expect_ok=False):
+    """譯文層的反向測試：竄改產物與 translations/ 的副本，fn(docs, tr_dir)。expect_ok 為真時竄改後須通過（缺譯只計數）。"""
+    global N_REV
+    N_REV += 1
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        for f in base.glob('*.json'):
+            shutil.copy(f, d / f.name)
+        td = d / 'tr'
+        td.mkdir()
+        for f in pub.TRANS.glob('v[0-9]*.tsv'):
+            shutil.copy(f, td / f.name)
+        docs = {f.name: json.loads(f.read_text(encoding='utf-8')) for f in d.glob('*.json')}
+        fn(docs, td)
+        for k, v in docs.items():
+            (d / k).write_text(json.dumps(v, ensure_ascii=False), encoding='utf-8')
+        errs = pub.check(d, quiet=True, tr_dir=td)
+        if expect_ok and errs:
+            fails.append(f'反向測試「{name}」：應通過卻報錯 {errs[:2]}')
+        if not expect_ok and not errs:
+            fails.append(f'反向測試「{name}」：竄改後 --check 仍通過')
+
+
+def tr_rows(td):
+    p = next(td.glob('v[0-9]*.tsv'))
+    return p, p.read_text(encoding='utf-8').split('\n')
+
+
+def tr_edit(td, letter, idx, col, fn):
+    p = next(q for q in td.glob('v[0-9]*.tsv') if any(l.startswith(f'{letter}\t{idx}\t') for l in q.read_text(encoding='utf-8').split('\n')))
+    out = []
+    for l in p.read_text(encoding='utf-8').split('\n'):
+        c = l.split('\t')
+        if l.startswith(f'{letter}\t{idx}\t'):
+            c[col] = fn(c[col])
+        out.append('\t'.join(c))
+    p.write_text('\n'.join(out), encoding='utf-8')
+
+
+def first_tr(docs, need_ann=False):
+    for v in ('v1.json', 'v2.json', 'v3.json'):
+        for lid, b in docs[v].items():
+            for i, p in enumerate(b['body']):
+                if 'tr' in p and (not need_ann or 'ann' in p['tr']):
+                    return lid, i, p
+    raise SystemExit('產物中找不到帶 tr 的段落')
 
 
 def first_body(docs, need=None):
@@ -185,6 +256,70 @@ def t_type(docs):
 def t_noteref(docs):
     _, _, p = first_body(docs, 'noteRef')
     next(a for a in p['ann'] if a['type'] == 'noteRef')['note'] = 999
+
+
+def tt_orig_changed(docs, td):
+    _, _, p = first_tr(docs)
+    p['t'] += 'x'
+
+
+def tt_sha_bad(docs, td):
+    lid, i, _ = first_tr(docs)
+    tr_edit(td, lid, i, 2, lambda x: '0' * 10)
+
+
+def tt_note_dropped(docs, td):
+    lid, i, p = first_tr(docs, True)
+    tr_edit(td, lid, i, 3, lambda x: re.sub(r'\[註\d+\]', '', x))
+
+
+def tt_note_extra(docs, td):
+    lid, i, _ = first_tr(docs)
+    tr_edit(td, lid, i, 3, lambda x: x + '[註9]')
+
+
+def tt_tr_diverged(docs, td):
+    _, _, p = first_tr(docs)
+    p['tr']['zh'] += '甲'
+
+
+def tt_tr_note_range(docs, td):
+    _, _, p = first_tr(docs, True)
+    p['tr']['ann'][0]['note'] = 999
+
+
+def tt_tr_by(docs, td):
+    _, _, p = first_tr(docs)
+    p['tr']['by'] = 'AI'
+
+
+def tt_search_layer(docs, td):
+    next(r for r in docs['search.json']['records'] if r['translation'])['translation'] = ''
+
+
+def tt_row_dangling(docs, td):
+    p, rows = tr_rows(td)
+    rows.insert(1, '450\t99\t0000000000\t多出的一列\t')
+    p.write_text('\n'.join(rows), encoding='utf-8')
+
+
+def tt_header(docs, td):
+    p, rows = tr_rows(td)
+    rows[0] = 'letter\tidx\tsha\tzh\tnote'
+    p.write_text('\n'.join(rows), encoding='utf-8')
+
+
+def tt_missing_ok(docs, td):
+    # 缺譯只計數：同時自譯文表、產物段落與檢索層拿掉一段的譯文，--check 仍通過
+    lid, i, p = first_tr(docs)
+    line = p['tr']['zh']
+    del p['tr']
+    pth, rows = tr_rows(td)
+    pth.write_text('\n'.join(l for l in rows if not l.startswith(f'{lid}\t{i}\t')), encoding='utf-8')
+    r = next(r for r in docs['search.json']['records'] if line in r['translation'].split('\n'))
+    ls = r['translation'].split('\n')
+    ls.remove(line)
+    r['translation'] = '\n'.join(ls)
 
 
 def t_search(docs):
@@ -391,6 +526,15 @@ def _bm_support(p):
 
 for name, fn in [('書末對照表＊而索引無此人', _bm_star), ('書末款目未裁定', _bm_support)]:
     tamper_tsv(bm, ['OUT'], name, fn)
+
+for name, fn in [('原文改過而譯文 src_sha1 未更新', tt_orig_changed), ('src_sha1 填錯', tt_sha_bad),
+                 ('譯文漏了 [註N]', tt_note_dropped), ('譯文多出原文沒有的 [註9]', tt_note_extra),
+                 ('產物 tr 與譯文表不一致', tt_tr_diverged), ('tr 的 noteRef 指向不存在的編按', tt_tr_note_range),
+                 ('tr.by 不是「本站譯」', tt_tr_by), ('檢索缺譯文層', tt_search_layer),
+                 ('譯文表有對不到原文段的列', tt_row_dangling), ('譯文表欄位名不符', tt_header)]:
+    run_tampered_tr(name, fn)
+run_tampered_tr('缺譯只計數、不擋', tt_missing_ok, expect_ok=True)
+
 
 for f in fails:
     print('✗', f)

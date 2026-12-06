@@ -18,9 +18,12 @@
 
 用法：
   build-fu-yizha-public.py           重建，印各類正規化計數
-  build-fu-yizha-public.py --check   只讀進版控的產物，核列數、鍵、標註、檢索語料（接 validate）
+  build-fu-yizha-public.py --check   只讀進版控的產物，核列數、鍵、標註、檢索語料、譯文層（接 validate）
+
+譯文層：另讀 data/materials/fu-sinian-yizha/translations/v*.tsv（欄 letter、idx、src_sha1、zh、note），
+按函號與段序在該段加 tr:{zh, by, ann?}；格式見 README「譯文層」節。缺卷的檔照常跳過。
 """
-import csv, importlib.util, json, re, sys, collections, os
+import csv, hashlib, importlib.util, json, re, sys, collections, os
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -78,12 +81,77 @@ EDGE_TYPES = {
     'heldAt': ('letter', 'holding'), 'topic': ('letter', 'topic'),
 }
 HOLDING_LABEL = {'fu': '傅斯年檔案', 'ihp': '史語所檔案', 'zhu': '朱家驊檔案', 'other': '其他典藏機構', 'published': '已刊', 'none': '未印典藏號'}
-SEARCH_LAYERS = ['title', 'parties', 'persons', 'body', 'notes', 'holding']
+SEARCH_LAYERS = ['title', 'parties', 'persons', 'body', 'translation', 'notes', 'holding']
+
+# 譯文層：翻譯正本在 translations/v<卷>.tsv，建置時併進段落的 tr 欄；原文 t 不動
+TRANS = MAT / 'translations'
+TR_BY = '本站譯'
+TR_COLS = ['letter', 'idx', 'src_sha1', 'zh', 'note']
+RE_TR_NOTE = re.compile(r'\[註(\d+)\]')   # 譯文中的註號：N 為原文 noteRef 的 note（editorNotes 的序，0 起）
 
 
 def tsv(p, raw=False):
     return list(csv.DictReader(open(p, encoding='utf-8'), delimiter='\t',
                                quoting=csv.QUOTE_NONE if raw else csv.QUOTE_MINIMAL))
+
+
+def u16len(s):
+    return len(s.encode('utf-16-le')) // 2
+
+
+def sha10(t):
+    return hashlib.sha1(t.encode('utf-8')).hexdigest()[:10]
+
+
+def parse_tr_marks(zh):
+    """譯文 → (去掉 [註N] 的正文, [(UTF-16 位置, N)])；位置為註號插入處（零寬，插在該位置之前）。"""
+    out, marks, pos, last = [], [], 0, 0
+    for m in RE_TR_NOTE.finditer(zh):
+        seg = zh[last:m.start()]
+        out.append(seg)
+        pos += u16len(seg)
+        marks.append((pos, int(m.group(1))))
+        last = m.end()
+    out.append(zh[last:])
+    return ''.join(out), marks
+
+
+def load_translations(tr_dir=None):
+    """translations/v*.tsv → ({(函號, 段序): 列}, 錯誤清單)；目錄或卷檔不存在就跳過。"""
+    tr_dir = Path(tr_dir) if tr_dir else TRANS
+    rows, errs = {}, []
+    for p in sorted(tr_dir.glob('v[0-9]*.tsv')):
+        with open(p, encoding='utf-8', newline='') as f:
+            rd = csv.DictReader(f, delimiter='\t', quoting=csv.QUOTE_NONE)
+            if rd.fieldnames != TR_COLS:
+                errs.append(f'{p.name} 欄位應為 {TR_COLS}，實為 {rd.fieldnames}')
+                continue
+            for ln, r in enumerate(rd, 2):
+                if None in r or None in r.values() or not r['letter'].strip() or not r['idx'].isdigit():
+                    errs.append(f'{p.name} 第 {ln} 列欄數或 letter／idx 不合')
+                    continue
+                k = (r['letter'], int(r['idx']))
+                if k in rows:
+                    errs.append(f'{p.name} 第 {ln} 列 {k[0]}/{k[1]} 重複')
+                    continue
+                r['zh'] = r['zh'].replace('\\n', '\n')
+                r['file'] = p.name
+                rows[k] = r
+    return rows, errs
+
+
+def tr_object(lid, zh, notes):
+    """TSV 的 zh → 公開投影的 tr 物件；[註N] 的 N 即原文 noteRef 的 note（本函 editorNotes 的序，0 起），轉成 noteRef（形狀同原文 ann）。"""
+    clean, marks = parse_tr_marks(zh)
+    ann = []
+    for pos, n in marks:
+        if not (0 <= n < len(notes)):
+            raise ValueError(f'#{lid} 譯文 [註{n}] 超出本函編按範圍（0–{len(notes) - 1}）')
+        ann.append(dict(type='noteRef', start=pos, end=pos, note=n))
+    d = dict(zh=clean, by=TR_BY)
+    if ann:
+        d['ann'] = ann
+    return d
 
 
 def u16(s, i):
@@ -543,7 +611,12 @@ def build(seg_cache=None):
         if r['seq'] != '0':
             atts_of[r['no']].append(r)
 
+    TR, tr_errs = load_translations()
+    if tr_errs:
+        raise SystemExit('譯文層讀取失敗：' + '；'.join(tr_errs[:5]))
     index, shards, records = [], {1: {}, 2: {}, 3: {}}, []
+    attach_tr = {}
+    tr_used = set()
     sample = []
     attach_text = {}
     for v in (1, 2, 3):
@@ -583,7 +656,7 @@ def build(seg_cache=None):
                                 parties.add(R.person_of(n))
             iso, label = date_fields(r['year'], r['date_printed'])
             dates = FP.date_range(iso)
-            paras, english = [], False
+            paras, english, tr_text = [], False, ''
             if r['seq'] == '0':
                 fidx = [i for i, n in enumerate(notes.get(lid, [])) if n['kind'] == 'footnote']
                 vt = verified_body(r['no'], fidx)
@@ -629,7 +702,19 @@ def build(seg_cache=None):
                     entry['incipit'] = T.incipit([o['t'] for o in main] or [paras[0]['t']], english)
                     if english:
                         entry['lang'] = 'en'
-                    shards[v][lid] = dict(body=to_public(paras), editorNotes=notes.get(lid, []),
+                    body = to_public(paras)
+                    trs = {}
+                    for pi, pb in enumerate(body):
+                        if (lid, pi) in TR:
+                            try:
+                                pb['tr'] = trs[pi] = tr_object(lid, TR[(lid, pi)]['zh'], notes.get(lid, []))
+                            except ValueError as e:
+                                raise SystemExit(f'{e}（{TR[(lid, pi)]["file"]}，段 {pi}）')
+                            tr_used.add((lid, pi))
+                    for a, b in zip(cut, cut[1:]):
+                        attach_tr[paras[a]['attach']] = '\n'.join(trs[i]['zh'] for i in range(a, b) if i in trs)
+                    tr_text = '\n'.join(trs[i]['zh'] for i in range(cut[0]) if i in trs)
+                    shards[v][lid] = dict(body=body, editorNotes=notes.get(lid, []),
                                           siteNotes=site_notes(r['no']))
                     entry['siteNotes'] = len(shards[v][lid]['siteNotes'])
                 text = '\n'.join(o['t'] for o in (main if len(cut) > 1 else paras))
@@ -648,13 +733,14 @@ def build(seg_cache=None):
                             elif 'id' in res:
                                 amb_only.add(res['id'])
                     text = '\n'.join(o['t'] for o in sec)
+                    tr_text = attach_tr.get(lid, '')
                 else:
                     entry['incipit'] = entry['heading']
                     stats['attach_incipit_from_heading'] += 1
                     text = ''
                 if notes.get(lid):
                     shards[v][lid] = dict(body=[], editorNotes=notes[lid], siteNotes=[])
-            for pid in amb_only - set(roles):
+            for pid in sorted(amb_only - set(roles)):
                 roles[pid] = ['mentioned']
             entry['people'] = [dict(id=pid, name=R.name[pid], roles=rs,
                                     **({'ambiguous': True} if pid in amb_only and rs == ['mentioned'] else {}))
@@ -671,13 +757,16 @@ def build(seg_cache=None):
                 senders=entry['senders'], recipients=entry['recipients'],
                 zhu=entry['zhu']['role'] if entry['zhu'] else None,
                 textIn=None if text or entry['seq'] == 0 else f'fu-{r["no"]}',
-                text=text,
+                text=text, translation=tr_text,
                 parties=[x['id'] for x in entry['people'] if set(x['roles']) & {'sender', 'recipient'}],
                 persons=mention_ids,
                 notes='\n'.join(n['text'] for n in notes.get(lid, [])),
                 holding=' '.join(x for x in (HOLDING_LABEL.get(entry['holding']['kind'], ''), entry['holding']['id'] or '',
                                              entry['holding']['oldId'] or '') if x),
             ))
+    stale = sorted(set(TR) - tr_used)
+    if stale:
+        raise SystemExit(f'譯文 {len(stale)} 筆對不到原文段（函號／段序不在 v*.json）：{stale[:5]}')
     OUT.mkdir(parents=True, exist_ok=True)
     doc = dict(source=SOURCE, status=STATUS, annTypes=sorted(ANN_TYPES), count=len(index), letters=index)
     (OUT / 'index.json').write_text(json.dumps(doc, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
@@ -686,7 +775,7 @@ def build(seg_cache=None):
     used = sorted({p for x in records for p in x['parties'] + x['persons']})
     corpus = dict(schemaVersion=2, collection='fu-sinian-yizha', sourceType='letter',
                   note='《傅斯年遺札》函電全文檢索語料，一函（含附件）一筆。正文照原書字形，異體字折合在讀取端用 variants 做。'
-                       '分層：title 函題、parties 收發人、persons 正文提及人物、body 正文（即 text 欄）、notes《遺札》編按、holding 典藏號；'
+                       '分層：title 函題、parties 收發人、persons 正文提及人物、body 正文（即 text 欄）、translation 本站譯文（translation 欄，原文為英文的段）、notes《遺札》編按、holding 典藏號；'
                        'parties、persons 為人物 id，其全部稱呼形式在頂層 persons。',
                   layers=SEARCH_LAYERS,
                   persons={pid: dict(name=R.name[pid], forms=R.forms_of[pid]) for pid in used},
@@ -716,13 +805,74 @@ def utf16_slice(s, a, b):
     return e[2 * a:2 * b].decode('utf-16-le', errors='strict')
 
 
+def check_tr(lid, i, tr, n_notes, errs):
+    """段落的譯文物件 {zh, by, ann?}：ann 只准 noteRef，位置與 note 範圍同原文的規則。"""
+    if not (isinstance(tr, dict) and set(tr) <= {'zh', 'by', 'ann'} and {'zh', 'by'} <= set(tr)):
+        errs.append(f'#{lid} 段 {i} tr 欄位不符 {sorted(tr) if isinstance(tr, dict) else tr}')
+        return
+    zh = tr['zh']
+    if not (isinstance(zh, str) and zh.strip()):
+        errs.append(f'#{lid} 段 {i} tr.zh 為空')
+        return
+    if tr['by'] != TR_BY:
+        errs.append(f'#{lid} 段 {i} tr.by 應為「{TR_BY}」')
+    if '[註' in zh:
+        errs.append(f'#{lid} 段 {i} tr.zh 殘留 [註 標記')
+    L = u16len(zh)
+    for a in tr.get('ann', []):
+        s, e = a.get('start'), a.get('end')
+        if not (a.get('type') == 'noteRef' and isinstance(s, int) and s == e and 0 <= s <= L
+                and isinstance(a.get('note'), int) and 0 <= a['note'] < n_notes and set(a) == {'type', 'start', 'end', 'note'}):
+            errs.append(f'#{lid} 段 {i} tr.ann 項不合（只准零寬 noteRef，位置在 0–{L}，note 在 0–{n_notes - 1}）：{a}')
+
+
+def check_translations(bodies, TR, errs):
+    """譯文表與產物對帳。回 (已譯段數, 缺譯的英文段數)。三項：src_sha1 對現行原文（不符報錯）、缺譯只計數、[註N] 與原文註號集合一致。"""
+    seen, translated, missing = set(), 0, 0
+    for lid, b in bodies.items():
+        for i, para in enumerate(b['body']):
+            row = TR.get((lid, i))
+            if row is None:
+                if para.get('lang') == 'en':
+                    missing += 1
+                if 'tr' in para:
+                    errs.append(f'#{lid} 段 {i} 產物有 tr 而 translations 無此列')
+                continue
+            seen.add((lid, i))
+            translated += 1
+            where = f'{row["file"]} #{lid} 段 {i}'
+            if row['src_sha1'] != sha10(para['t']):
+                errs.append(f'{where} src_sha1 {row["src_sha1"]} 與現行原文 {sha10(para["t"])} 不符（原文改過，須重譯）')
+            if not row['zh'].strip():
+                errs.append(f'{where} zh 為空')
+            clean, marks = parse_tr_marks(row['zh'])
+            if '[註' in clean:
+                errs.append(f'{where} 有無法解讀的 [註 標記')
+            ns = b['editorNotes']
+            want = {a['note'] for a in para.get('ann', []) if a['type'] == 'noteRef'}
+            got = {n for _, n in marks}
+            if want != got:
+                errs.append(f'{where} 譯文註號 {sorted(got)} 與原文註號 {sorted(want)} 不一致')
+            try:
+                if para.get('tr') != tr_object(lid, row['zh'], ns):
+                    errs.append(f'{where} 產物的 tr 與 translations 不一致（須重建）')
+            except ValueError as e:
+                errs.append(f'{where} {e}')
+    for k, row in TR.items():
+        if k not in seen:
+            errs.append(f'{row["file"]} {k[0]}/{k[1]} 對不到原文段')
+    return translated, missing
+
+
 def check_para(lid, i, para, n_notes, people_ids, errs, pids_all=frozenset()):
     t = para.get('t')
     if not isinstance(t, str):
         errs.append(f'#{lid} 段 {i} 無 t')
         return
-    if set(para) - {'t', 'ann', 'lang'} or para.get('lang', 'en') != 'en':
+    if set(para) - {'t', 'ann', 'lang', 'tr'} or para.get('lang', 'en') != 'en':
         errs.append(f'#{lid} 段 {i} 有未登記欄位或 lang 值 {sorted(set(para) - {"t", "ann"})}')
+    if 'tr' in para:
+        check_tr(lid, i, para['tr'], n_notes, errs)
     L = len(t.encode('utf-16-le')) // 2
     for a in para.get('ann', []):
         ty = a.get('type')
@@ -767,7 +917,7 @@ def check_para(lid, i, para, n_notes, people_ids, errs, pids_all=frozenset()):
             errs.append(f'#{lid} 段 {i} attachmentHeading 應涵蓋全段')
 
 
-def check(out_dir=None, quiet=False):
+def check(out_dir=None, quiet=False, tr_dir=None):
     out_dir = Path(out_dir) if out_dir else OUT
     errs = []
     idx_p = out_dir / 'index.json'
@@ -799,6 +949,9 @@ def check(out_dir=None, quiet=False):
     bodies = {}
     for v in (1, 2, 3):
         bodies.update(json.loads((out_dir / f'v{v}.json').read_text(encoding='utf-8')))
+    TR, tr_errs = load_translations(tr_dir)
+    errs += tr_errs
+    n_tr, n_miss = check_translations(bodies, TR, errs)
     apos = 0
     unbal = 0
     H = '一-鿿'
@@ -881,7 +1034,7 @@ def check(out_dir=None, quiet=False):
         errs.append('search.json 無 variants')
     need = {'id', 'letterId', 'type', 'sourceType', 'collection', 'review', 'status', 'title', 'dateIso',
             'dateLabel', 'volume', 'bookPages', 'senders', 'recipients', 'zhu', 'textIn', 'text',
-            'parties', 'persons', 'notes', 'holding'}
+            'parties', 'persons', 'notes', 'holding', 'translation'}
     if corpus.get('layers') != SEARCH_LAYERS:
         errs.append(f'search.json layers 應為 {SEARCH_LAYERS}')
     sp_persons = corpus.get('persons') or {}
@@ -902,9 +1055,15 @@ def check(out_dir=None, quiet=False):
         for k in ('parties', 'persons'):
             if not isinstance(r[k], list) or any(p not in sp_persons for p in r[k]):
                 errs.append(f'{r["id"]} {k} 有不在頂層 persons 的 id')
-        for k in ('notes', 'holding', 'title'):
+        for k in ('notes', 'holding', 'title', 'translation'):
             if not isinstance(r[k], str):
                 errs.append(f'{r["id"]} {k} 應為字串')
+    # 譯文檢索層：各筆 translation 的各行，合起來等於全部 tr.zh 的各行
+    want_lines = collections.Counter(x for b in bodies.values() for p in b['body'] if 'tr' in p for x in p['tr']['zh'].split('\n'))
+    got_lines = collections.Counter(x for r in recs if isinstance(r.get('translation'), str) and r['translation']
+                                    for x in r['translation'].split('\n'))
+    if want_lines != got_lines:
+        errs.append(f'search.json 的 translation 層與段落 tr 不符（缺 {sum((want_lines - got_lines).values())} 行，多 {sum((got_lines - want_lines).values())} 行）')
     pe = {e['id']: e for e in doc['letters']}
     for r in recs:
         e = pe.get(r['letterId'])
@@ -917,7 +1076,7 @@ def check(out_dir=None, quiet=False):
     # 函電關係網
     errs += check_network(out_dir / 'network.json', set(ids), pids_all)
     errs += check_topics(set(ids))
-    return report(errs, quiet, apos=apos, unbal=unbal)
+    return report(errs, quiet, apos=apos, unbal=unbal, n_tr=n_tr, n_miss=n_miss)
 
 
 def check_network(p, letter_ids, pids_all):
@@ -972,7 +1131,7 @@ def report(errs, quiet, **info):
     if errs:
         print(f'build-fu-yizha-public --check：{len(errs)} 項錯')
         sys.exit(1)
-    print(f'build-fu-yizha-public --check：通過（漢字旁殘留「\'」{info.get("apos")}、引號不成對的函 {info.get("unbal")}）')
+    print(f'build-fu-yizha-public --check：通過（漢字旁殘留「\'」{info.get("apos")}、引號不成對的函 {info.get("unbal")}；譯文 {info.get("n_tr")} 段，英文段尚缺譯 {info.get("n_miss")} 段）')
     return errs
 
 
