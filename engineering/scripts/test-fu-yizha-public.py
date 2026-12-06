@@ -120,7 +120,14 @@ def t_roles(docs):
     e['people'][0]['roles'] = ['author']
 
 
-for name, fn in [('incipit 缺', t_incipit), ('殘留撇號超上限', t_apos), ('引號不成對超上限', t_quotes),
+def t_glyph(docs):
+    for v in ('v1.json', 'v2.json', 'v3.json'):
+        for b in docs[v].values():
+            for n in b['editorNotes']:
+                n['text'] = n['text'].replace('朱逷先', '朱邊先')
+
+
+for name, fn in [('校訂字未套上', t_glyph), ('incipit 缺', t_incipit), ('殘留撇號超上限', t_apos), ('引號不成對超上限', t_quotes),
                  ('人名區間錯位', t_person), ('未登記標註型別', t_type), ('註號指向不存在的編按', t_noteref),
                  ('檢索少一筆', t_search), ('舊 breaks 欄位', t_breaks), ('people 角色不在封閉集合', t_roles)]:
     run_tampered(name, fn)
@@ -130,4 +137,4 @@ for f in fails:
 if fails:
     print(f'test-fu-yizha-public：{len(fails)} 項失敗')
     sys.exit(1)
-print('test-fu-yizha-public：通過（單元 22、反向 9）')
+print('test-fu-yizha-public：通過（單元 22、反向 10）')

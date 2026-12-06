@@ -127,6 +127,23 @@ def page_geometry(m, v):
 CLOSING = re.compile(r'斯年|敬上|謹上|謹啟|敬啟|頓首|[上啟叩]$|[\d一二三四五六七八九十廿卅〇]\s*[年月日]|\d{4}|Sincerely|Yours')
 
 
+def load_glyph_fixes():
+    """glyph-fixes.tsv：對頁圖核過的辨讀錯字，限定卷、PDF 頁與範圍（body 正文行、note 編按），以含上下文的字串替換。"""
+    p = MAT / 'glyph-fixes.tsv'
+    return tsv(p) if p.exists() else []
+
+
+GLYPH_FIXES = load_glyph_fixes()
+
+
+def apply_glyph_fixes(v, pdf, scope, t, stats):
+    for r in GLYPH_FIXES:
+        if r['volume'] == str(v) and r['pdf_page'] == str(pdf) and r['scope'] == scope and r['wrong'] in t:
+            t = t.replace(r['wrong'], r['right'])
+            stats['glyph_fixed'] += 1
+    return t
+
+
 def draft_body(m, v, body, book_page_of, G, fn_by_page, stats, sample):
     """segment() 的逐行正文 → 段落（內部格式：t、breaks [(位置, 書頁)]、marks [(位置, 註序)]）。
 
@@ -142,7 +159,7 @@ def draft_body(m, v, body, book_page_of, G, fn_by_page, stats, sample):
             stats['errata_lines_dropped'] += 1
             continue
         x0, x1 = G['geo'].get((p, t), (None, None))
-        t = m.fix(t).strip()
+        t = apply_glyph_fixes(v, p, 'body', m.fix(t).strip(), stats)
         t, k = T.strip_runhead(t)
         stats['runhead_removed'] += k
         t = t.strip()
@@ -405,6 +422,7 @@ def build(seg_cache=None):
     rel = {r['id']: r for r in rel_rows}
     zrel = {r['id']: r for r in tsv(MAT / 'zhu-relations.tsv')}
     names, mention_names = name_inventory(rel_rows)
+    stats = collections.Counter()
     notes = collections.defaultdict(list)
     fn_rows = collections.defaultdict(list)   # 函號 → [(卷, pdf 頁, 頁內序, 本函 editorNotes 序)]
     page_ord = collections.Counter()
@@ -412,7 +430,8 @@ def build(seg_cache=None):
         if r['kind'] not in ('source', 'footnote'):
             continue   # inline、supplied 在正文裡，不另列
         d = dict(kind=r['kind'], marker=r['marker'],
-                 page=book_page_of(int(r['volume']), int(r['pdf_page'])), text=r['text'])
+                 page=book_page_of(int(r['volume']), int(r['pdf_page'])),
+                 text=apply_glyph_fixes(r['volume'], r['pdf_page'], 'note', r['text'], stats))
         if r['kind'] == 'footnote':
             page_ord[(r['volume'], r['pdf_page'])] += 1
             fn_rows[r['id']].append((int(r['pdf_page']), page_ord[(r['volume'], r['pdf_page'])], len(notes[r['id']])))
@@ -425,7 +444,6 @@ def build(seg_cache=None):
             atts_of[r['no']].append(r)
 
     index, shards, records = [], {1: {}, 2: {}, 3: {}}, []
-    stats = collections.Counter()
     sample = []
     attach_text = {}
     for v in (1, 2, 3):
@@ -657,6 +675,11 @@ def check(out_dir=None, quiet=False):
         errs.append(f'漢字旁殘留半形「\'」{apos} 處，超過上限 {LIMITS["apos_cjk"]}')
     if unbal > LIMITS['quote_unbalanced_letters']:
         errs.append(f'引號不成對的函 {unbal}，超過上限 {LIMITS["quote_unbalanced_letters"]}')
+    alltext = '\n'.join(p['t'] for b in bodies.values() for p in b['body']) + '\n'.join(
+        n['text'] for b in bodies.values() for n in b['editorNotes'])
+    for r in GLYPH_FIXES:
+        if r['wrong'] in alltext or r['right'] not in alltext:
+            errs.append(f'glyph-fixes 卷 {r["volume"]} PDF {r["pdf_page"]}「{r["wrong"]}」→「{r["right"]}」未套上')
     if not any(e['status'] == 'verified' for e in doc['letters']):
         errs.append('無任何校訂稿（#681 應為 verified）')
     # 檢索語料
