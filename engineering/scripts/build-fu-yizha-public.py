@@ -152,6 +152,7 @@ EDGE_TYPES = {
     'replyTo': ('letter', 'letter'), 'forwards': ('letter', 'letter'), 'encloses': ('letter', 'letter'),
     'heldAt': ('letter', 'holding'), 'topic': ('letter', 'topic'),
 }
+ZHU_PID = 'P0043'  # 朱家驊，persons.tsv
 HOLDING_LABEL = {'fu': '傅斯年檔案', 'ihp': '史語所檔案', 'zhu': '朱家驊檔案', 'other': '其他典藏機構', 'published': '已刊', 'none': '未印典藏號'}
 SEARCH_LAYERS = ['title', 'parties', 'persons', 'body', 'translation', 'notes', 'holding']
 
@@ -778,6 +779,14 @@ def build(seg_cache=None):
                 entry['zhu'] = dict(role=z['zhu_role'],
                                     replyTo=z['reply_to'] or None, forwarded=z['forwarded'] or None,
                                     encloses=z['encloses'] or None)
+            # 發信人：發信人欄只有朱家驊一人者（主函與附件皆然）。多人署名照人工層記「共同署名」。
+            _snd = split_names(rl.get('senders'))
+            if _snd and all(R.person_of(n) == ZHU_PID for n in _snd):
+                if entry['zhu'] is None:
+                    entry['zhu'] = dict(role='發信人', replyTo=None, forwarded=None, encloses=None)
+                elif '發信人' not in entry['zhu']['role'].split('、'):
+                    entry['zhu']['role'] = '發信人、' + entry['zhu']['role']
+                stats['zhu_sender'] += 1
             roles = collections.OrderedDict()
             amb_only = set()
             for f, role in (('senders', 'sender'), ('recipients', 'recipient')):

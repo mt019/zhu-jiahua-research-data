@@ -353,6 +353,25 @@ def build():
                 x['note'] = (x['note'] + '；' if x['note'] else '') + f'類別依 {r["source"]}'
             continue
         add(p['id'], r['form'], r['type'], r['source'], r['from'], r['to'], r['scope'], r.get('note', ''))
+    # 冠姓字號：姓＋二字的字或號（李＋濟之＝李濟之、胡＋適之＝胡適之）。只取兩個漢字、無範圍限制、
+    # 本身不以姓起頭的稱號、字、號；同形撞到他人者由下方歧義標記處理（multi:）。
+    base = {x['person_id']: x['form'] for x in rows if x['type'] == '本名'}
+    have = {(x['person_id'], x['form']) for x in rows}
+    derived = []
+    for x in rows:
+        if x['type'] not in ('稱號', '字', '號', '異名') or x['scope'] or not re.fullmatch(f'[{CJK}]{{2}}', x['form']):
+            continue
+        name = base.get(x['person_id'], '')
+        sn = surname(name) if is_cjk_name(name) else ''
+        if not sn or x['form'].startswith(sn) or TITLE.search(x['form']):
+            continue
+        f = sn + x['form']
+        if (x['person_id'], f) not in have:
+            have.add((x['person_id'], f))
+            derived.append(dict(person_id=x['person_id'], form=f, type='稱號', **{'from': '', 'to': ''}, scope='',
+                                source='由姓與字號組合（' + x['form'] + '）', ambiguous='', note='冠姓字號'))
+    rows.extend(derived)
+    print(f'冠姓字號衍生 {len(derived)} 形')
     # 合併同人同形同範圍者的出處
     merged = collections.OrderedDict()
     for x in rows:
