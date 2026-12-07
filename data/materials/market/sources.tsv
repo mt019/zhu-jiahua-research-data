@@ -1,0 +1,75 @@
+platform	type	region	url	search_url_pattern	past_results	login_required	has_letters_sale	checked_at	access	monitor_ok	note
+雅昌藝術網拍賣頻道	聚合平台	中國大陸	https://auction.artron.net/	https://auction.artron.net/searchresult/?keyword={q}（拍賣結果）；https://auction.artron.net/paimai-search/?keyword={q}（拍品）	是	部分	有（轉載各公司專場）	2026-12-07	部分	否	未登入可開首頁與逐件頁；逐件頁成交價顯示 ****，高清大圖需開通會員。搜尋頁為前端渲染，抓取須用瀏覽器並攔 XHR。收錄僅限曾向雅昌送圖錄資料的公司
+博寶拍賣網（博寶藝術網）	聚合平台	中國大陸	https://auction.artxun.com/	站內搜尋網址未取得	是	未知	未知	2026-12-07	本次未通	否	2026-12-07 首頁回 HTTP 500；未取得搜尋網址
+孔夫子舊書網（在售）	聚合平台	中國大陸	https://www.kongfz.com/	https://search.kongfz.com/product_result/?keyword={q}	是（已售書目另頁）	是	有（古籍文獻、信札專區）	2026-12-07	需登入	否	搜尋介面回 JSON「抱歉，请登录以后进行访问」；未登入只見首頁與分類頁
+孔夫子舊書網（拍賣）	聚合平台	中國大陸	https://pm.kongfz.com/	站內搜尋網址未取得（同樣回請登入）	是	是	有	2026-12-07	需登入	否	pm.kongfz.com 的 common-web 介面回「請登錄」；同帳號體系
+7788 收藏	聚合平台	中國大陸	https://www.7788.com/	https://www.7788.com/all_0/0/?searchtype=1&keyword={q}	部分（拍賣區 /auction_0/）	否	未知	2026-12-07	可查	待測	搜尋網址不登入可開；以 傅斯年 為詞回應 0 筆，未見結果列，尚不能確認搜尋表單的行為
+華夏收藏網	聚合平台	中國大陸	https://www.cang.com/	站內搜尋網址未取得	是	未知	未知	2026-12-07	部分	否	curl 首頁 HTTP 403；Google 索引有 cang.com/sync/goods 逐件頁（艺动拍卖 傅斯年信札成交 3400 元），逐件頁網址可開
+Invaluable	海外聚合	美國	https://www.invaluable.com/	https://www.invaluable.com/search?keyword={q}	是	部分	無專場概念	2026-12-07	部分	待測	curl 回 HTTP 202（挑戰頁），Chrome 逾時；2026-12-07 未取得結果頁
+LiveAuctioneers	海外聚合	美國	https://www.liveauctioneers.com/	https://www.liveauctioneers.com/search/?q={q}	是	部分	無	2026-12-07	部分	否	Chrome 首頁與搜尋頁載入但正文為空（前端渲染未完成）；curl 連線失敗
+the-saleroom	海外聚合	英國	https://www.the-saleroom.com/	https://www.the-saleroom.com/en-gb/search-results?searchterm={q}	是	未知	無	2026-12-07	擋（人機驗證）	否	首頁回 HTTP 405「Human Verification」，須通過人機驗證，不繞過
+MutualArt	海外聚合	以色列／美國	https://www.mutualart.com/	https://www.mutualart.com/Search?q={q}	是	是（結果詳情多需訂閱）	無	2026-12-07	部分	否	Chrome 載入逾時；成交價詳情依其訂閱制需登入（未實測）
+Artnet	海外聚合	美國／德國	https://www.artnet.com/	https://www.artnet.com/search/artists/?q={q}	是	部分	無	2026-12-07	部分	待測	curl 回 Cloudflare 挑戰；Chrome 可開搜尋頁，以 傅斯年 搜得藝術家頁 1 筆（文史哲文稿手跡一冊）；成交價須訂閱
+ヤフオク（Yahoo!拍賣日本）	海外聚合	日本	https://auctions.yahoo.co.jp/	https://auctions.yahoo.co.jp/search/search?p={q}	是（closedsearch）	部分（已結束檢索須登入）	無	2026-12-07	可查	待測	搜尋網址不登入可開；以 傅斯年 回 0 筆（頁面 Chrome 可載入，輸出文字為空，結果需更長等待時重測）
+日本の古本屋	二手書網	日本	https://www.kosho.or.jp/	https://www.kosho.or.jp/products/list.php?mode=search&search_word={q}	否（只列在庫）	否	無	2026-12-07	可查	待測	首頁可開；curl 回 HTTP 202；搜尋頁 Chrome 逾時，待重測
+eBay	海外聚合	美國	https://www.ebay.com/	https://www.ebay.com/sch/i.html?_nkw={q}	是（已售出篩選）	否	無	2026-12-07	擋（HTTP 403）	否	curl 與 Chrome 皆回 HTTP 403（Error Page），未通過
+Yahoo!奇摩拍賣（台灣）	網拍	臺灣	https://tw.bid.yahoo.com/	https://tw.bid.yahoo.com/search/auction/product?p={q}	部分	否	無	2026-12-07	可查	是	2026-12-07 curl 取回伺服器端渲染的結果頁（傅斯年 86 筆、胡適 822 筆），不登入；逐件頁含 JSON（價格、結標時間）。可 curl 穩定抓取
+露天拍賣	網拍	臺灣	https://www.ruten.com.tw/	https://rtapi.ruten.com.tw/api/search/v3/index.php/core/prod?q={q}&type=direct&sort=rnk%2Fdc&offset=1&limit=40	否	否	無	2026-12-07	可查	是	2026-12-07 搜尋介面回 JSON（TotalRows、商品 Id），商品名另查 /api/prod/v2/index.php/prod?id=；不登入，curl 可抓
+Buyee（日本代購）	海外聚合	日本	https://buyee.jp/	https://buyee.jp/item/search/query/{q}	否	部分	無	2026-12-07	未實測	待測	僅作 ヤフオク 查詢備援
+中國嘉德	拍賣公司	中國大陸	https://www.cguardian.com/	cguardian.com 站內搜尋為前端表單，網址未取得	是（拍賣結果頁）	未知	有（古籍善本、筆墨文章——信札寫本專場）	2026-12-07	可查（首頁可開，站內搜尋未實測）	否	首頁可開；站內搜尋需登入才給成交價（頁面含登录）
+北京保利	拍賣公司	中國大陸	https://www.polypm.com.cn/	站內搜尋網址未取得	是（拍賣結果頁）	未知	有（古籍文獻、名人手札）	2026-12-07	可查（首頁可開，站內搜尋未實測）	否	首頁可開；Google site: 查得 10 筆結果
+中國匡時	拍賣公司	中國大陸	https://www.kuangshi.com/	站內搜尋網址未取得	是（拍賣結果頁）	未知	有（名人手札）	2026-12-07	本次未通（未判定）	否	www.council.com.cn 憑證名稱不符（ERR_CERT_COMMON_NAME_INVALID），kuangshi.com 逾時
+西泠印社拍賣	拍賣公司	中國大陸	https://www.xlysauc.com/	站內搜尋網址未取得	是（拍賣結果頁）	未知	有（古籍善本、名人手札）	2026-12-07	本次未通（未判定）	否	Chrome ERR_SSL_VERSION_OR_CIPHER_MISMATCH（伺服器僅支援舊版 TLS 組合）
+朵雲軒	拍賣公司	中國大陸	https://www.duoyunxuan.com/	站內搜尋網址未取得	是（拍賣結果頁）	未知	有（信札專場）	2026-12-07	本次未通（未判定）	否	此網址 DNS 解析失敗；官網網址待查
+榮寶齋拍賣	拍賣公司	中國大陸	https://www.rongbaozhai.cn/	站內搜尋網址未取得	是（拍賣結果頁）	未知	有（古籍文獻）	2026-12-07	本次未通（未判定）	否	首頁回 HTTP 502
+中貿聖佳	拍賣公司	中國大陸	https://www.sungari1995.com/	站內搜尋網址未取得	是（拍賣結果頁）	未知	有（名人信札古籍善本專場，頁面見 萬卷——名人信札古籍善本專場）	2026-12-07	本次未通（未判定）	否	Chrome 逾時；Google 索引有專場頁
+泰和嘉成	拍賣公司	中國大陸	https://www.thjc.cn/	站內搜尋網址未取得	是（拍賣結果頁）	未知	有（古籍文獻）	2026-12-07	本次未通（未判定）	否	Chrome ERR_SSL_VERSION_OR_CIPHER_MISMATCH
+北京華辰	拍賣公司	中國大陸	https://www.huachenauctions.com/	站內搜尋網址未取得	是（拍賣結果頁）	未知	有（信札文獻）	2026-12-07	本次未通（未判定）	否	Chrome ERR_CERT_AUTHORITY_INVALID
+北京誠軒	拍賣公司	中國大陸	https://www.ichengxuan.com/	站內搜尋網址未取得	是（拍賣結果頁）	未知	有（古籍文獻、名人手札）	2026-12-07	可查（首頁可開，站內搜尋未實測）	否	首頁可開
+北京德寶	拍賣公司	中國大陸	https://www.dbe.cn/	站內搜尋網址未取得	是（拍賣結果頁）	未知	有（古籍文獻）	2026-12-07	本次未通（未判定）	否	www.dbe.cn 拒連；官網網址待查
+北京翰海	拍賣公司	中國大陸	https://www.hanhai.net/	站內搜尋網址未取得	是（拍賣結果頁）	未知	有（古籍文獻）	2026-12-07	本次未通（未判定）	否	Chrome 逾時
+北京東正	拍賣公司	中國大陸	未取得	站內搜尋網址未取得	是（拍賣結果頁）	未知	待查	2026-12-07	未測（網址未取得）	否	網址未取得
+博美拍賣	拍賣公司	中國大陸	未取得	站內搜尋網址未取得	是（拍賣結果頁）	未知	待查	2026-12-07	未測（網址未取得）	否	網址未取得
+上海嘉泰	拍賣公司	中國大陸	https://www.jt-pm.com/	站內搜尋網址未取得	是（拍賣結果頁）	未知	待查	2026-12-07	本次未通（未判定）	否	Chrome 逾時
+上海工美	拍賣公司	中國大陸	未取得	站內搜尋網址未取得	是（拍賣結果頁）	未知	待查	2026-12-07	未測（網址未取得）	否	網址未取得；Google 指向 alltobid.com（上海國際商品拍賣平台）
+上海泓盛	拍賣公司	中國大陸	https://www.hosane.com/	站內搜尋網址未取得	是（拍賣結果頁）	未知	有（古籍文獻、信札）	2026-12-07	本次未通（未判定）	否	curl 首頁 HTTP 200；Chrome 載入被中止
+南京經典	拍賣公司	中國大陸	https://www.njjdpm.com/	站內搜尋網址未取得	是（拍賣結果頁）	未知	待查	2026-12-07	本次未通（未判定）	否	Chrome 逾時
+江蘇鳳凰	拍賣公司	中國大陸	未取得	站內搜尋網址未取得	是（拍賣結果頁）	未知	待查	2026-12-07	未測（網址未取得）	否	網址未取得
+廣州華藝	拍賣公司	中國大陸	https://www.hollypm.com.cn/	站內搜尋網址未取得	是（拍賣結果頁）	未知	待查	2026-12-07	本次未通（未判定）	否	Chrome 首頁載入但正文為空
+中國書店海王村拍賣	拍賣公司	中國大陸	https://www.cathayauction.com/	站內搜尋網址未取得	是（拍賣結果頁）	未知	有（古籍善本、名人信札）	2026-12-07	本次未通（未判定）	否	Chrome ERR_CONNECTION_RESET
+上海國際商品拍賣（阿里拍賣聯拍平台）	拍賣公司	中國大陸	https://www.alltobid.com/	站內搜尋網址未取得	是（拍賣結果頁）	未知	待查	2026-12-07	本次未通（未判定）	否	首頁 HTTP 202（挑戰頁）
+天津國拍	拍賣公司	中國大陸	https://www.chinaefa.com/	站內搜尋網址未取得	是（拍賣結果頁）	未知	待查	2026-12-07	本次未通（未判定）	否	Chrome ERR_SSL_PROTOCOL_ERROR
+卓德	拍賣公司	中國大陸	未取得	站內搜尋網址未取得	是（拍賣結果頁）	未知	待查	2026-12-07	未測（網址未取得）	否	網址未取得
+佳士得（Christie's）	拍賣公司	香港	https://www.christies.com/	https://www.christies.com/en/search?entry={q}&page=1&tab=sold_lots	是（拍賣結果頁）	未知	有（Chinese Paintings、名人手札見於 Online Only）	2026-12-07	本次未通（未判定）	否	Google 索引有 christies.com.cn 逐件頁（蔣介石致吳國楨信函）、onlineonly.christies.com（胡適英文信件）；官網首頁 Chrome 逾時，未判定
+蘇富比（Sotheby's）	拍賣公司	香港	https://www.sothebys.com/	https://www.sothebys.com/en/search?query={q}	是（拍賣結果頁）	否（逐件頁；成交價需登入）	有	2026-12-07	部分	否	逐件頁可開不登入（傅斯年致林秀欒信札，2023-04-07 香港）；站內搜尋未實測
+邦瀚斯（Bonhams）	拍賣公司	香港	https://www.bonhams.com/	https://www.bonhams.com/search/?q={q}	是（拍賣結果頁）	未知	有	2026-12-07	本次未通（未判定）	否	curl 首頁 HTTP 200；站內搜尋未實測
+嘉德香港	拍賣公司	香港	https://www.cguardian.com.hk/	站內搜尋網址未取得	是（拍賣結果頁）	未知	有	2026-12-07	可查（首頁可開，站內搜尋未實測）	否	首頁可開；正文為前端渲染
+保利香港	拍賣公司	香港	https://www.polyauction.com.hk/	站內搜尋網址未取得	是（拍賣結果頁）	未知	有	2026-12-07	可查（首頁可開，站內搜尋未實測）	否	首頁可開；正文為前端渲染
+香港中環拍賣	拍賣公司	香港	未取得	站內搜尋網址未取得	是（拍賣結果頁）	未知	有（見聯拍在線載入的蔡元培信札封）	2026-12-07	未測（網址未取得）	否	網址未取得
+嘉藝拍賣行（Great Arts）	拍賣公司	香港	http://www.great-arts.hk/	站內搜尋網址未取得	是（拍賣結果頁）	未知	有（杭立武致陳貽鈺信札）	2026-12-07	本次未通（未判定）	否	Google 索引；http 站，Chrome 預設阻擋 http
+景薰樓	拍賣公司	臺灣	https://www.jslauction.com/	站內搜尋網址未取得	是（拍賣結果頁）	未知	有	2026-12-07	可查（首頁可開，站內搜尋未實測）	否	首頁可開（curl 200）；Google 索引拍賣結果頁 auctions_results2
+羅芙奧（Ravenel）	拍賣公司	臺灣	https://ravenel.com/	站內搜尋網址未取得	是（拍賣結果頁）	未知	有（古籍文獻、名人信札）	2026-12-07	可查（首頁可開，站內搜尋未實測）	否	首頁可開（curl 200）
+宇珍	拍賣公司	臺灣	https://www.yu-jen.tw/zh-tw	站內搜尋網址未取得	是（拍賣結果頁）	未知	待查	2026-12-07	可查（首頁可開，站內搜尋未實測）	否	首頁可開（curl 200）
+帝圖	拍賣公司	臺灣	https://auctions.artemperor.tw/	站內搜尋網址未取得	是（拍賣結果頁）	否	有（手札墨跡本、信札見於 Lot 逐件頁）	2026-12-07	可查	待測	首頁與逐件頁可開，不登入可見估價與成交
+金仕發	拍賣公司	臺灣	https://www.kingsarts.com/	站內搜尋網址未取得	是（拍賣結果頁）	未知	待查	2026-12-07	本次未通（未判定）	否	首頁僅 3 KB，內容待查
+藝流	拍賣公司	臺灣	https://www.artnumberone.com/	站內搜尋網址未取得	是（拍賣結果頁）	未知	待查	2026-12-07	本次未通（未判定）	否	curl 回 Cloudflare 挑戰（403）
+正德	拍賣公司	臺灣	https://www.zendeart.com/	站內搜尋網址未取得	是（拍賣結果頁）	未知	待查	2026-12-07	可查（首頁可開，站內搜尋未實測）	否	首頁可開（正德藝術集團）
+中誠	拍賣公司	臺灣	https://www.tianchengauction.com/	站內搜尋網址未取得	是（拍賣結果頁）	未知	待查	2026-12-07	本次未通（未判定）	否	網址取自 Google 結果，未實測
+清風似友台北古書拍賣會	拍賣公司	臺灣	https://www.facebook.com/DreamBooks888/	站內搜尋網址未取得	是（拍賣結果頁）	未知	有（名人信札、作家手稿專場）	2026-12-07	本次未通（未判定）	否	僅在 Facebook 與 Threads（@dreambooks888）公布拍品；Facebook 頁面未登入正文為空
+補破網拍賣	拍賣公司	臺灣	https://www.reusebupo.com/auctions	站內搜尋網址未取得	是（拍賣結果頁）	未知	有（孔夫子代拍、名家早期信札）	2026-12-07	可查（首頁可開，站內搜尋未實測）	否	逐件頁可開不登入
+東京中央オークション（Tokyo Chuo）	拍賣公司	日本	https://www.chuo-auction.com/	站內搜尋網址未取得	是（拍賣結果頁）	未知	有（中国書画）	2026-12-07	可查（首頁可開，站內搜尋未實測）	否	首頁可開（curl 200）
+古裂會（こぎれかい）	拍賣公司	日本	https://www.kogire-kai.co.jp/	站內搜尋網址未取得	是（拍賣結果頁）	未知	待查	2026-12-07	可查（首頁可開，站內搜尋未實測）	否	首頁可開（curl 200）
+雅鑒藝術網（artauctioner）	聚合平台	中國大陸	https://www.artauctioner.com/	站內搜尋網址未取得	是	否	有（轉載嘉德專題）	2026-12-07	可查	待測	逐件頁不登入可開，含圖錄號、估價、釋文；成交價狀態「未知」
+聯拍在線（51bidlive）	聚合平台	中國大陸／香港	http://cn.51bidlive.com/	站內搜尋網址未取得	是	未知	有	2026-12-07	部分	否	http 站，Chrome 預設阻擋 http；Google 索引有逐件頁
+品得拍（pinauc）	網拍	中國大陸	http://www.pinauc.com/	站內搜尋網址未取得	未知	未知	未知	2026-12-07	部分	否	http 站；Google 索引有逐件頁（傅斯年書法立軸、蔡元培信札）
+SoWAs	聚合平台	日本／中國大陸	https://cn.sowas-group.com/	https://cn.sowas-group.com/auctions/artist（依藝術家頁）	是	未知	有	2026-12-07	部分	待測	Google 索引有藝術家頁（傅斯年的作品）
+卓克（zhuokearts）	聚合平台	中國大陸	http://auction.zhuokearts.com/	站內搜尋網址未取得	是	未知	未知	2026-12-07	未測	待測	Google 結果含其拍賣頁；未實測
+鼎盛拍賣聯盟（n21ce 等行業資訊站）	聚合平台	中國大陸	http://www.n21ce.com/	站內搜尋網址未取得	是	未知	未知	2026-12-07	未測	否	出現在拍賣公司官網搜尋結果前列，未實測
+Barnebys	海外聚合	瑞典	https://www.barnebys.com/	https://www.barnebys.com/search?q={q}	是	否	無	2026-12-07	未測	待測	出現在 博美拍賣 搜尋結果，未實測
+Buyee 日本代購	海外聚合	日本	https://buyee.jp/	https://buyee.jp/item/search/query/{q}	否	部分	無	2026-12-07	未測	待測	ヤフオク 備援入口，未實測
+北京中漢	拍賣公司	中國大陸／臺灣	https://www.johan.cn/	站內搜尋網址未取得	未知	未知	有（名人信札專場）	2026-12-07	未測	否	www.johan.cn 拒連（ERR_CONNECTION_REFUSED）；Google 結果含 johan.cn
+浙江佳翰	拍賣公司	中國大陸／臺灣	未取得	站內搜尋網址未取得	未知	未知	待查	2026-12-07	未測（網址未取得）	否	網址未取得；Google 指向雅昌專場頁
+北京盛佳	拍賣公司	中國大陸／臺灣	未取得	站內搜尋網址未取得	未知	未知	有（名人信札）	2026-12-07	未測（網址未取得）	否	網址未取得
+中鴻信	拍賣公司	中國大陸／臺灣	https://www.zhxpm.com/	站內搜尋網址未取得	未知	未知	待查	2026-12-07	未測	否	本次未實測
+北京銀座	拍賣公司	中國大陸／臺灣	未取得	站內搜尋網址未取得	未知	未知	待查	2026-12-07	未測（網址未取得）	否	網址未取得
+馳翰拍賣（臺灣）	拍賣公司	中國大陸／臺灣	https://www.johhan-auction.com/	站內搜尋網址未取得	未知	未知	待查	2026-12-07	未測	否	Google 索引有拍品列表頁；未實測
