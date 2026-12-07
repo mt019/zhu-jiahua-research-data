@@ -143,12 +143,17 @@ def rowtext(r):
 
 # 編者用語：腳註區首行、並排短註切分、公開投影「正文不得以註號加編者用語開段」共用這一份
 NOTE_TERMS = ('原載|取自|編按|编按|行首|行間|行旁|頁首|頁旁|頁末|頁尾|文末|信末|函末|眉批|此處|原件|本函|收發|又載'
-              '|原稿|原信|抄者註|繕稿者註|抄件|本附件|行末|頁未')   # 原稿起 2026-12-07 補：漏判時腳註行落入正文或黏到前一頁的註；頁未為頁末之誤讀
-NOTE_LIKE = re.compile(rf'^\s*([*＊•·．.洫\'‘’"“”「]+\s*|\d{{1,2}}\s*)?({NOTE_TERMS}|.{{0,8}}提供)')  # 頁末附註等 2026-12-06 抽查補
-NOTE_MARKED = re.compile(rf'^\s*([*＊•·\'‘’"“”「]+\s*|\d{{1,2}}\s*)({NOTE_TERMS})')   # 帶註號的註首行
+              '|原稿|原信|抄者註|繕稿者註|抄件|本附件|行末|頁未|附頁|首頁|反頁')   # 原稿起 2026-12-07 補：漏判時腳註行落入正文或黏到前一頁的註；頁未為頁末之誤讀
+# 「頁末收發註記」一類格式用語的誤讀：頁讀作貢、真、頂、項、須，末首旁讀作求、本、未、木。只在其後接註的種類時認，免得正文行首的「真本」「項目」誤入
+FORM_MIS = r'[\u4e00-\u9fff][末首尾旁眉求本未木](?:收發|自註|附註|註記|批示|簽註|[\u4e00-\u9fff]{1,4}(?:附註|批示|簽註))'
+FORM_BASE = FORM_MIS   # 頁末收發註記一類格式用語（含誤讀），並排註切分用
+FORM_MIS = FORM_BASE + r'|附[\u4e00-\u9fff][^，。]{0,3}(?:註記|批示)|[\u4e00-\u9fff]{2,4}簽註[：:]'   # 附頁註記；「陳寅恪簽註：」「李濟簽註：」（2026-12-08：頁底註以人名起首而漏讀）
+NOTE_LIKE = re.compile(rf'^\s*([*＊•·．.洫，,\'‘’"“”「]+\s*|\d{{1,2}}\s*[、]?\s*)?({NOTE_TERMS}|{FORM_MIS}|.{{0,8}}提供)')  # 頁末附註等 2026-12-06 抽查補
+NOTE_MARKED = re.compile(rf'^\s*([*＊•·\'‘’"“”「]+\s*|\d{{1,2}}\s*[、]?\s*)({NOTE_TERMS}|{FORM_MIS})')   # 帶註號的註首行
 SRC = re.compile(r'^.{0,4}(原載|取自|本函|此函)|^.{0,12}提供')  # 星號常讀成「洫*」「'」
 HOLD_START = re.compile(r'^\s*([）)]|[（(]\s*(暫繫|\d{4})|[檔擋]?號\s*[:：]|(I{1,3}|IV|V)\s*[:：]|[元李昆補考京台雜]\d|朱\s*[-－])')
 BACKMATTER = re.compile(r'^\W{0,3}(書信關係人名稱對照表|收（發）信方及書信編號索引|收\(發\)信方及書信編號索引)')
+LONE_MARK = re.compile(r'^\s*\d{1,2}\s*[、，,.]?\s*$')
 FN_START = re.compile(r'^\s*([*＊•·．.洫]+|\d{1,2}\s)')
 
 
@@ -158,17 +163,26 @@ def footnote_blocks(frows):
         return []
     left = min(r[0]['x0'] for r in frows)
     out = []
+    lone = False
     for r in frows:
         t = rowtext(r)
         x = min(l['x0'] for l in r)
+        if LONE_MARK.match(t):   # 註號單獨成一行（「2、」），註文在下一行（第 1 卷 PDF 430 陳寅恪簽註）
+            out.append(re.sub(r'\D', '', t))
+            lone = True
+            continue
         if not out or (x < left + 0.012 and (FN_START.match(t) or NOTE_LIKE.match(t))):
             out.append(t)
+            lone = False
+        elif lone:
+            out[-1] += t
+            lone = False
         else:
             out[-1] += t
     return out
 
 
-SPLIT_AT = re.compile(r'(?<=[。」）)！？])\s*(?=(?:\d{1,2}|[^\w\s」』）)。，、（(]{1,2}|[二三四])?\s*(?:編按|编按|行首|行間|行旁|頁首|頁末|頁旁|頁尾|眉批|此處|附頁|手稿本行首|手稿本頁首|原載|取自|編接))|(?<=[。」）)！？])\s*(?=\d{1,2}\s*(?:本函|收發|原件))|(?<=[。」）)！？])\s*(?=(?:\d{1,2}|[*＊\x27’‘"“”])\s*(?:原稿|抄者註|繕稿者註))')   # 末一組 2026-12-07 補，須帶註號
+SPLIT_AT = re.compile(r'(?<=[。」）)！？])\s*(?=(?:\d{1,2}|[^\w\s」』）)。，、（(]{1,2}|[二三四])?\s*(?:編按|编按|行首|行間|行旁|頁首|頁末|頁旁|頁尾|眉批|此處|附頁|首頁|反頁|手稿本行首|手稿本頁首|原載|取自|編接))|(?<=[。」）)！？])\s*(?=\d{1,2}\s*(?:本函|收發|原件))|(?<=[。」）)！？])\s*(?=(?:\d{1,2}|[*＊\x27’‘"“”])\s*(?:原稿|抄者註|繕稿者註))|(?<=[。」])[、，]\s*(?=[\u4e00-\u9fff]{2,3}簽註[：:]「)|(?<=[。」）)！？°])(?![。，、；」』）])\s*(?=[*＊\x27’‘"“”•^]?[了丁\d]?\s*(?:'+FORM_BASE+'|附[\u4e00-\u9fff][^，。]{0,3}(?:註記|批示)))')   # 末一組 2026-12-08 補：並排兩條註，後一條的註號誤讀成「了」「^」，或格式用語誤讀（頁求收發註記）   # 末一組 2026-12-07 補，須帶註號
 
 
 def split_merged(b):
@@ -373,8 +387,8 @@ def build():
                 continue
             for n in s['notes']:
                 N.append(dict(id=r['id'], kind=n['kind'], volume=v, pdf_page=n['p'],
-                              marker=(re.match(r'^\s*(\d{1,2}|[*＊•·．.洫\'‘’"“”]+|「(?=編按))', n['text']) or [''])[0].strip(),
-                              text=re.sub(r'^\s*(\d{1,2}|[*＊•·．.洫\'‘’"“”]+|「(?=編按))\s*', '', n['text']),
+                              marker=(re.match(r'^\s*(\d{1,2}|[*＊•·．.洫，\'‘’"“”]+|[了丁^](?=[頁貢真頂項須页])|「(?=編按|[頁貢真首]|行首|行末|附|反頁|段首|此處|原稿))', n['text']) or [''])[0].strip(),
+                              text=re.sub(r'^\s*(\d{1,2}[、]?|[*＊•·．.洫，\'‘’"“”]+|[了丁^](?=[頁貢真頂項須页])|「(?=編按|[頁貢真首]|行首|行末|附|反頁|段首|此處|原稿))\s*', '', n['text']),
                               assign='guess' if n.get('guess') else 'page-order'))
                 for m in re.finditer(r'（編按[：:](.*?)）', n['text']):
                     N.append(dict(id=r['id'], kind='inline', volume=v, pdf_page=n['p'], marker='',
@@ -402,11 +416,16 @@ def build():
     write_tsv(OUT_H, ['id', 'kind', 'holding', 'old_id', 'raw_vision', 'raw_text', 'support', 'segmented'], H)
     ATT = MAT / 'note-attribution.tsv'
     if ATT.exists():
-        att = {(r['volume'], r['pdf_page'], r['key']): r['letter_id'] for r in tsv(ATT)}
+        # nth 欄：同頁有數條註的鍵相同（兩條「頁末收發註記：「廿一年十二月十七日」」）時，標第幾條（依頁內抽取次序，1 起）；
+        # 空白者套用全部同鍵的註（2026-12-08 前的舊列，同鍵者全歸一函而錯歸，#265／#266）
+        att = {(r['volume'], r['pdf_page'], r['key'], r.get('nth') or ''): r['letter_id'] for r in tsv(ATT)}
+        seen = collections.Counter()
         for n in N:
             k = note_key(n['volume'], n['pdf_page'], n['text'])
-            if k in att:
-                n['id'], n['assign'] = att[k], 'page-image'
+            seen[k] += 1
+            hit = att.get(k + (str(seen[k]),)) or att.get(k + ('',))
+            if hit:
+                n['id'], n['assign'] = hit, 'page-image'
     write_tsv(OUT_N, ['id', 'kind', 'volume', 'pdf_page', 'marker', 'text', 'assign'], N)
     print('holdings', len(H), dict(stats), collections.Counter(h['kind'] for h in H))
     print('notes', len(N), collections.Counter(n['kind'] for n in N), collections.Counter(n['assign'] for n in N))
@@ -450,6 +469,14 @@ def check():
     if ATT.exists():
         keys = {note_key(n['volume'], n['pdf_page'], n['text']) for n in NT}
         stale = [r for r in tsv(ATT) if (r['volume'], r['pdf_page'], r['key']) not in keys]
+        # 同頁同鍵的註（註文前 12 個漢字相同）必須逐條登 nth；空白 nth 會把它們全歸一函（#265／#266 的成因）
+        cnt = collections.Counter(note_key(n['volume'], n['pdf_page'], n['text']) for n in NT if n['kind'] in ('footnote', 'source'))
+        rows_by = collections.defaultdict(list)
+        for r in tsv(ATT):
+            rows_by[(r['volume'], r['pdf_page'], r['key'])].append(r.get('nth') or '')
+        for k, c in cnt.items():
+            if c > 1 and k in rows_by and (not all(rows_by[k]) or len(rows_by[k]) < c):
+                errs.append(f'note-attribution.tsv：{k[0]} 卷 PDF {k[1]} 有 {c} 條註的鍵相同（{k[2]}），歸屬須逐條登 nth（1 起）')
         if stale:   # 抽取規則改動後鍵對不上，看圖判定會靜默失效
             errs.append(f'note-attribution.tsv 有 {len(stale)} 個鍵對不到任何註：{[(r["pdf_page"], r["key"]) for r in stale[:5]]}')
     for e in errs[:30]:

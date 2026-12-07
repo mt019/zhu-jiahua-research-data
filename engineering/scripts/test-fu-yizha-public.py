@@ -422,9 +422,59 @@ def t_en_ordinal(docs):
     _first_en(docs)['t'] += ' before the 16" century.'
 
 
+def t_tail_digit(docs):
+    lid, b, p = first_body(docs)
+    b['body'].append({'t': '請兄清收各件木器設法賣。年。3'})
+
+
+def t_page_misread(docs):
+    for v in ('v1.json', 'v2.json', 'v3.json'):
+        for b in docs[v].values():
+            for n in b['editorNotes']:
+                if n['text'].startswith('頁末收發註記'):
+                    n['text'] = '貢' + n['text'][1:]
+                    return
+
+
+def t_page_misread2(docs):
+    for v in ('v1.json', 'v2.json', 'v3.json'):
+        for b in docs[v].values():
+            for n in b['editorNotes']:
+                if n['text'].startswith('頁首'):
+                    n['text'] = n['text'].replace('頁首', '真首', 1)
+                    return
+
+
+def t_supplied_new(docs):
+    lid, b, p = first_body(docs)
+    b['body'].append({'t': '乙【虢】丙', 'ann': [{'type': 'supplied', 'start': 1, 'end': 4}]})
+
+
+def t_supplied_noann(docs):
+    for v in ('v1.json',):
+        for b in docs[v].values():
+            for p in b['body']:
+                for a in list(p.get('ann', [])):
+                    if a['type'] == 'supplied':
+                        p['ann'].remove(a)
+                        return
+
+
+def t_datecode_day(docs):
+    for v in ('v1.json', 'v2.json', 'v3.json'):
+        for b in docs[v].values():
+            for p in b['body']:
+                for a in p.get('ann', []):
+                    if a['type'] == 'dateCode':
+                        a['day'] += 1
+                        return
+
+
 for name, fn in [('正文以註號加編者用語開段', t_note_para), ('正文以註號加行首自註開段', t_note_para2), ('整段是頁碼', t_pageno_para),
                  ('英文段含全形標點', t_en_fw), ('英文段引號緊貼字母', t_en_quote), ('英文段數低於下限', t_en_floor),
-                 ('序數上標誤讀未改', t_en_ordinal)]:
+                 ('序數上標誤讀未改', t_en_ordinal),
+                 ('段尾殘留註號數字', t_tail_digit), ('編按頁末辨讀成貢末', t_page_misread), ('編按頁首辨讀成真首', t_page_misread2),
+                 ('補字【】未登記的新字', t_supplied_new), ('補字【】缺 supplied 標註', t_supplied_noann), ('電報日期 day 與韻目表不符', t_datecode_day)]:
     run_tampered(name, fn)
 
 for name, fn in [('校訂字未套上', t_glyph), ('incipit 缺', t_incipit), ('殘留撇號超上限', t_apos), ('引號不成對超上限', t_quotes),

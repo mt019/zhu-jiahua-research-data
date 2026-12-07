@@ -48,8 +48,24 @@ ANN_TYPES = {
     'pageBreak': {'page': (int, type(None))},          # 零寬；自此字元起為該書頁
     'noteRef': {'note': (int,)},                       # 零寬；註號插在此位置之前；note 為本函 editorNotes 序（0 起）
     'person': {'form': (str,)},                        # 人物稱呼區間；id（人物權威檔 P 號）或 candidates（未判定的候選），可帶 ambiguous: true
+    'supplied': {},                                    # 編者補字：區間含【】括號（凡例十）；role 可為 cable（緊接電報號碼數字之後）、label（表圖標籤）
+    'dateCode': {'day': (int,)},                       # 電報末單字日期（韻目代日），區間為該字，day 為日（1–31）
     'attachmentHeading': {'id': (str,)},               # 整段為附件題，id 為附件函號（如 624-1）
 }
+
+# 非英文段尾「標點＋1 到 2 位數字」：註號殘留的形狀。以下各函段尾的數字是真數字（表格、頁碼索引）或已知漏抽，逐函登記，其餘一律報錯
+TAIL_DIGIT_OK = {
+    '289': '月份百分比表', '545': '金文著錄索引頁碼', '891': '帳表', '1083': '薪俸算式', '1118': '帳表',
+    '1244': '帳表', '937': '表列', '961': '年表列',
+    '1085': '段 4 句末「1」為本頁註 1，該頁腳註漏抽一條（第 3 卷 PDF 442–443），待核',
+}
+RE_TAIL_DIGIT = re.compile(r'[。，、；：！？」』）.,)]\s*\d{1,2}$')
+# 編者常用語中「頁」的辨讀錯：頁末、頁首、附頁等，頁讀作貢、真、直、頂、項、須，末首讀作求、未、本、木
+RE_PAGE_MISREAD = re.compile(
+    r'(?<![\u4e00-\u9fff])[貢真直頂項須][末首尾旁眉](?=[\u4e00-\u9fff]{0,4}(?:收發|自註|附註|批示|簽註|批註|註記))'
+    r'|(?<![\u4e00-\u9fff])頁[求未本木](?=[\u4e00-\u9fff]{0,4}(?:收發|自註|附註|批示|簽註|批註|註記))'
+    r'|附[貢真直頂項須]註記')
+SUPPLIED_REG = MAT / 'supplied-registry.tsv'
 
 # 檢查上限：正規化後仍殘留者，以 2026-12-06 重建所量為上限，只准減不准增
 LIMITS = {'apos_cjk': 20, 'quote_unbalanced_letters': 90,
@@ -547,6 +563,8 @@ def to_public(paras):
             x = dict(type='person', start=u16(t, a), end=u16(t, b), form=form)
             x.update({k: v for k, v in res.items() if not k.startswith('_')})
             ann.append(x)
+        for a, b, ty, attrs in o.get('extra', []):
+            ann.append(dict(type=ty, start=u16(t, a), end=u16(t, b), **attrs))
         ann.sort(key=lambda x: (x['start'], x['end']))
         d = {'t': t}
         if o.get('lang'):
@@ -555,6 +573,26 @@ def to_public(paras):
             d['ann'] = ann
         pub.append(d)
     return pub
+
+
+def mark_extra(paras, telegram, date_printed, stats, log, lid):
+    """standoff 補標記：supplied（編者補字【】）、dateCode（電報末單字日期，附 day）。只加標記，不改文字。"""
+    cut = next((i for i, o in enumerate(paras) if o.get('attach')), len(paras))
+    pm = re.search(r'(\d{1,2})月(\d{1,2})日', date_printed or '')
+    for i, o in enumerate(paras):
+        o['extra'] = []
+        if o.get('lang'):
+            continue
+        for a, b, inner, role in T.find_supplied(o['t']):
+            o['extra'].append((a, b, 'supplied', {'role': role} if role else {}))
+            stats['supplied_' + (role or 'plain')] += 1
+        if i == cut - 1:
+            for a, b, ch, day in T.find_date_codes(o['t'], telegram):
+                o['extra'].append((a, b, 'dateCode', {'day': day}))
+                stats['date_code'] += 1
+                ok = bool(pm) and int(pm.group(2)) == day
+                stats['date_code_agree' if ok else 'date_code_disagree'] += 1
+                log.append((lid, ch, day, date_printed, ok))
 
 
 def assign_attachments(paras, atts, stats):
@@ -601,8 +639,11 @@ def build(seg_cache=None):
                  page=book_page_of(int(r['volume']), int(r['pdf_page'])),
                  text=apply_glyph_fixes(r['volume'], r['pdf_page'], 'note', r['text'], stats))
         if r['kind'] == 'footnote':
-            page_ord[(r['volume'], r['pdf_page'])] += 1
-            fn_rows[r['id']].append((int(r['pdf_page']), page_ord[(r['volume'], r['pdf_page'])], len(notes[r['id']])))
+            # 頁序號：註首若讀出數字註號且大於前一條，取該數字（腳註漏抽一條時，後面的註仍對得上正文的註號）；否則前一條加 1
+            pk = (r['volume'], r['pdf_page'])
+            mk = int(r['marker']) if re.fullmatch(r'\d{1,2}', r['marker'] or '') else 0
+            page_ord[pk] = mk if mk > page_ord[pk] else page_ord[pk] + 1
+            fn_rows[r['id']].append((int(r['pdf_page']), page_ord[pk], len(notes[r['id']])))
             d['n'] = len(fn_rows[r['id']])
         notes[r['id']].append(d)
 
@@ -619,6 +660,7 @@ def build(seg_cache=None):
     tr_used = set()
     sample = []
     attach_text = {}
+    datecode_log = []
     for v in (1, 2, 3):
         lv = [r for r in letters if r['volume'] == str(v)]
         seg = seg_cache[v] if seg_cache else m.segment(v, lv)
@@ -670,6 +712,7 @@ def build(seg_cache=None):
                     paras, english = draft_body(m, v, s['body'], book_page_of, G, fbp, stats, sample)
                     entry['status'] = 'draft'
                 assign_attachments(paras, atts_of.get(r['no'], []), stats)
+                mark_extra(paras, '電' in (r['form'] or ''), r['date_printed'], stats, datecode_log, lid)
                 # 人物
                 find_persons(R, paras, r['no'], parties, dates)
                 for pi, o in enumerate(paras):
@@ -913,6 +956,14 @@ def check_para(lid, i, para, n_notes, people_ids, errs, pids_all=frozenset()):
                     errs.append(f'#{lid} 段 {i} person 無 id 時須有兩個以上候選且標 ambiguous：{a}')
             if 'ambiguous' in a and a['ambiguous'] is not True:
                 errs.append(f'#{lid} 段 {i} person ambiguous 只能為 true')
+        if ty == 'dateCode':
+            ch = utf16_slice(t, s, e)
+            if T.DAY_CODE.get(ch) != a.get('day') or set(a) - {'type', 'start', 'end', 'day'}:
+                errs.append(f'#{lid} 段 {i} dateCode「{ch}」與 day {a.get("day")} 不符（韻目代日表 {T.DAY_CODE.get(ch)}）')
+        if ty == 'supplied':
+            tx = utf16_slice(t, s, e)
+            if not (tx.startswith('【') and tx.endswith('】')) or set(a) - {'type', 'start', 'end', 'role'} or a.get('role') not in (None, 'cable', 'label'):
+                errs.append(f'#{lid} 段 {i} supplied 區間「{tx}」不是【…】或屬性不符')
         if ty == 'attachmentHeading' and not (s == 0 and e == L):
             errs.append(f'#{lid} 段 {i} attachmentHeading 應涵蓋全段')
 
@@ -1003,6 +1054,34 @@ def check(out_dir=None, quiet=False, tr_dir=None):
                 apos += len(re.findall(rf"(?<=[{H}])'|'(?=[{H}])", txt))
                 if not all(T.balanced([txt], a, z) for a, z in ('「」', '『』')):
                     unbal += 1
+    # 2026-12-08：段尾殘留註號數字、「頁」辨讀錯、補字【】登記
+    reg = {r['inner']: int(r['count']) for r in FP.tsv(SUPPLIED_REG)} if SUPPLIED_REG.exists() else {}
+    got = collections.Counter()
+    for lid, b in bodies.items():
+        for i, para in enumerate(b['body']):
+            t = para.get('t', '')
+            if para.get('lang') != 'en' and RE_TAIL_DIGIT.search(t) and lid not in TAIL_DIGIT_OK:
+                errs.append(f'#{lid} 段 {i} 段尾殘留註號數字（「標點＋數字」結尾，註號未接成 noteRef）：{t[-20:]}')
+            for mm in re.finditer(r'【([^】]{1,12})】', t):
+                got[mm.group(1)] += 1
+        for n in b['editorNotes']:
+            mm = RE_PAGE_MISREAD.search(n['text'])
+            if mm:
+                errs.append(f'#{lid} 編按「頁」辨讀錯（{mm.group(0)}）：{n["text"][:24]}')
+        for i, para in enumerate(b['body']):
+            mm = RE_PAGE_MISREAD.search(para.get('t', ''))
+            if mm:
+                errs.append(f'#{lid} 段 {i} 正文有「頁」辨讀錯（{mm.group(0)}）')
+    sup_ann = sum(1 for b in bodies.values() for para in b['body'] for a in para.get('ann', []) if a.get('type') == 'supplied')
+    if sup_ann != sum(got.values()):
+        errs.append(f'正文【】共 {sum(got.values())} 處，supplied 標註 {sup_ann} 個，兩者不符')
+    for x, n in got.items():
+        if x not in reg:
+            errs.append(f'補字【{x}】未登記於 supplied-registry.tsv（{n} 處）；新字須看頁圖確認為原書所印再登記')
+        elif n > reg[x]:
+            errs.append(f'補字【{x}】{n} 處，多於登記的 {reg[x]} 處')
+    if sum(got.values()) < 50:
+        errs.append(f'補字【】只有 {sum(got.values())} 處，少於下限 50（檢查等於沒做）')
     if en_n < LIMITS['en_paras_min']:
         errs.append(f'英文段只有 {en_n} 段，少於下限 {LIMITS["en_paras_min"]}（lang 標記或段落切分壞了，英文段的檢查等於沒做）')
     if en_fw > LIMITS['en_fw_between_latin']:

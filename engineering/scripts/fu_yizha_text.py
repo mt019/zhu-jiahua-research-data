@@ -84,7 +84,7 @@ def find_candidates(line, is_last_on_line=True, lone=()):
         elif ch.isdigit() and '0' <= ch <= '9':
             if L.isdigit() or RE_LATIN.match(L or ' ') or L in '.．-/:':
                 continue
-            if L == '：' and not is_han(R):   # 「彥堂我兄：²連接」之註號接漢字；「：3，」「：10」不算
+            if L == '：' and not is_han(R) and R != '':   # 「彥堂我兄：²連接」之註號接漢字；「：3，」「：10」不算；稱謂行末「兄：²」（R 為空）算（2026-12-08，電報稿稱謂行）
                 continue
             # 「骨場（？）³，」：右括號、右引號後的數字接逗號句號者也是註號（2026-12-07 補）
             after_close = L in '）」』' and R in '，。；、'
@@ -485,3 +485,42 @@ def note_start_re(terms):
     """正文段不得以「註號＋編者用語」開段（「3 原稿此處空四格。」「5行首自註」），也不得以無號的「原稿此處」「抄者註」開段。
     terms 取 build-fu-yizha-holdings.py 的 NOTE_TERMS（一處定義）。"""
     return re.compile(rf'^\s*(?:[*＊•·\'‘’"“”「]*\s*\d{{1,2}}\s*(?:{terms})|[*＊•·\'‘’"“”「]?\s*(?:原稿此處|原稿如此|抄者註|繕稿者註))')
+
+
+# ---------- 電報韻目代日、編者補字【】（2026-12-08） ----------
+# 韻目代日：前十五日用上平聲，後十五日用上聲、去聲（中華民國交通部《國內電報規則》、《電報新編》；說明見維基百科「代日韻目」）。
+# 同一日常有平、上、去聲數字並用，全收；正本是 README「電報日期（韻目代日）」節的表。
+_DAY_GROUPS = {
+    1: '東董送', 2: '冬腫宋', 3: '江講絳', 4: '支紙寘', 5: '微尾未', 6: '魚語御', 7: '虞麌遇', 8: '齊薺霽',
+    9: '佳蟹', 10: '灰賄隊', 11: '真軫震', 12: '文吻問', 13: '元阮願', 14: '寒旱翰', 15: '刪删潸諫',
+    16: '先銑霰', 17: '蕭篠嘯', 18: '肴巧效', 19: '豪皓號', 20: '歌哿箇', 21: '麻馬禡', 22: '陽養',
+    23: '庚漾梗', 24: '青敬迥', 25: '蒸徑有', 26: '尤宥寢', 27: '侵沁感', 28: '覃勘儉', 29: '鹽豔艷豏', 30: '咸陷卅',
+    31: '世引',
+}
+DAY_CODE = {ch: d for d, chars in _DAY_GROUPS.items() for ch in chars}
+DAY_CODE_TAIL = re.compile(r'[。，]\s*(?:代日\s*)?[（(]?([一-鿿])[）)]?(?:（\s*[\d廿卅一二三四五六七八九十]{1,3}\s*日?\s*）)?[。.]?$')
+
+
+def find_date_codes(text, form_is_telegram):
+    """電報段末的單字日期（「斯年。豔。」「斯年。代日（皓）。」）。回傳 [(起, 迄, 字, 日)]。只在函的文件形式含「電」時找。"""
+    if not form_is_telegram:
+        return []
+    m = DAY_CODE_TAIL.search(text)
+    if not m or m.group(1) not in DAY_CODE:
+        return []
+    return [(m.start(1), m.end(1), m.group(1), DAY_CODE[m.group(1)])]
+
+
+SUPPLIED_RE = re.compile(r'【([^】]{1,12})】')
+CABLE_PRE = re.compile(r'(?:\d{3,6}|[〇一二三四五六七八九]{3,6})$')
+LABEL_RE = re.compile(r'^(?:表[一二三四五六七八九十]|附圖[一二三四五六七八九十])$')
+
+
+def find_supplied(text):
+    """《遺札》編按凡例十：佚文逕補於正文內，並加【】括符。回傳 [(起, 迄, 內文, 角色)]；起迄含括號。
+    角色：cable＝緊接在電報號碼數字（「14496【究】」「二九八〇【歷】」）之後；label＝表圖標籤（【表一】【附圖一】）；其餘 None。"""
+    out = []
+    for m in SUPPLIED_RE.finditer(text):
+        role = 'cable' if CABLE_PRE.search(text[max(0, m.start() - 8):m.start()]) else ('label' if LABEL_RE.match(m.group(1)) else None)
+        out.append((m.start(), m.end(), m.group(1), role))
+    return out
