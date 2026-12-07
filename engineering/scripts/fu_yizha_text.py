@@ -42,11 +42,11 @@ def strip_runhead(line):
 
 
 def find_en_candidates(line):
-    """英文行的上標註號殘形：拉丁字母後緊接「'」「’」「"」，其後不是字母（「Pettiot',」）。類別 esym：
+    """英文行的上標註號殘形：拉丁字母、數字、句點、右括號後緊接「'」「’」「"」，其後不是字母（「Pettiot',」）。類別 esym：
     配不上時照留（英文撇號、引號），只有本頁未配腳註數目相等時才依序配。字尾為 s 者（複數所有格）不算。"""
     out = []
     for i, ch in enumerate(line):
-        if ch in '\'’"' and i > 0 and RE_LATIN.match(line[i - 1]) and line[i - 1] not in 'sS':
+        if ch in '\'’"' and i > 0 and (RE_LATIN.match(line[i - 1]) or line[i - 1] in '0123456789.)：:') and line[i - 1] not in 'sS':   # 數字、句點、右括號後的撇號也是註號殘形（#1219「September 22, 1923'」，2026-12-08）
             R = line[i + 1] if i + 1 < len(line) else ''
             if not RE_LATIN.match(R or ' ') and line[:i].count('"') % 2 == 0 and line.count(ch) == 1:
                 out.append((i, 'esym', None))

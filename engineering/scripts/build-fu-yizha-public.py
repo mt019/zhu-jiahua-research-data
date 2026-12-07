@@ -59,6 +59,9 @@ TAIL_DIGIT_OK = {
     '1244': '帳表', '937': '表列', '961': '年表列',
     '1085': '段 4 句末「1」為本頁註 1，該頁腳註漏抽一條（第 3 卷 PDF 442–443），待核',
 }
+# 英文段中字母、數字、句點、右括號後緊接撇號而其後不是字母：註號（上標）的殘形。下列各函的撇號經頁圖確認為英文撇號或引號，照留
+EN_APOS_OK = {'171': '法文 L\' Art', '202': '引號收尾', '247': 'Noulens\' 所有格', '372': '法文 d\' echange', '1065': 'Peoples\' 所有格'}
+RE_EN_APOS_NOTE = re.compile(r"(?<=[A-Za-z0-9\)\.：:])['’`´](?![A-Za-z])")
 RE_TAIL_DIGIT = re.compile(r'[。，、；：！？」』）.,)]\s*\d{1,2}$')
 # 編者常用語中「頁」的辨讀錯：頁末、頁首、附頁等，頁讀作貢、真、直、頂、項、須，末首讀作求、未、本、木
 RE_PAGE_MISREAD = re.compile(
@@ -74,7 +77,7 @@ CONFUSABLE_BAD = [
 ]
 
 # 檢查上限：正規化後仍殘留者，以 2026-12-06 重建所量為上限，只准減不准增
-LIMITS = {'apos_cjk': 20, 'quote_unbalanced_letters': 90,
+LIMITS = {'apos_cjk': 7, 'quote_unbalanced_letters': 90,
           'en_paras_min': 900,           # 2026-12-07 重建量得英文段 1,074
           'en_fw_between_latin': 0}
 
@@ -252,6 +255,7 @@ def draft_body(m, v, body, book_page_of, G, fn_by_page, stats, sample):
       - 行首為附件題（附一：）者另起一段；行首為列點（一、（一））且前文以句末標點收者另起一段。
     """
     lines = []
+    forced_ord = collections.defaultdict(set)   # 頁 → 已由 glyph-fixes 指定的頁序號，不再配給其他候選
     for p, t in body:
         if book_page_of(v, p) is None:
             stats['errata_lines_dropped'] += 1
@@ -279,6 +283,7 @@ def draft_body(m, v, body, book_page_of, G, fn_by_page, stats, sample):
             o2idx = dict(fn_by_page.get(p, []))
             if int(mk.group(1)) in o2idx:
                 forced.append((mk.start(), o2idx[int(mk.group(1))]))
+                forced_ord[p].add(int(mk.group(1)))
                 stats['mark_forced_glyphfix'] += 1
             t = t[:mk.start()] + t[mk.end():]
         if t:
@@ -305,7 +310,7 @@ def draft_body(m, v, body, book_page_of, G, fn_by_page, stats, sample):
             bypage[lines[c[0]][0]].append(c)
         remove = collections.defaultdict(dict)   # 行序 → {位置: 註序或 None}
         for p, cs in bypage.items():
-            ords = [o for o, _ in fn_by_page.get(p, [])]
+            ords = [o for o, _ in fn_by_page.get(p, []) if o not in forced_ord[p]]
             o2idx = dict(fn_by_page.get(p, []))
             pair, rm = T.match_page([(i, k, d) for _, i, k, d in cs], ords)
             for k_, c in enumerate(cs):
@@ -1071,6 +1076,9 @@ def check(out_dir=None, quiet=False, tr_dir=None):
     for lid, b in bodies.items():
         for i, para in enumerate(b['body']):
             t = para.get('t', '')
+            if para.get('lang') == 'en' and lid not in EN_APOS_OK and RE_EN_APOS_NOTE.search(t):
+                mm = RE_EN_APOS_NOTE.search(t)
+                errs.append(f'#{lid} 段 {i} 英文段撇號緊貼字詞而其後不是字母（註號殘形，未接成 noteRef）：{t[max(0, mm.start() - 14):mm.end() + 6]}')
             if para.get('lang') != 'en' and len(t) <= 60 and T.RE_SIG_DATE.match(t):
                 errs.append(f'#{lid} 段 {i} 署名緊接日期（排印本署名與日期同行而中間有空，須補一個半形空格）：{t[-24:]}')
             if para.get('lang') != 'en' and RE_TAIL_DIGIT.search(t) and lid not in TAIL_DIGIT_OK:

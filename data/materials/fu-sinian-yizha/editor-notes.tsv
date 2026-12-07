@@ -33,8 +33,9 @@ id	kind	volume	pdf_page	marker	text	assign
 9	source	1	108	""""	羅久芳女士提供，又載羅久芳、羅久蓉編校，《羅家倫先生文存補遺》（台北：中研院近史所，2009），頁343。（編按：德國Marne寄巴黎。）	page-order
 9	inline	1	108		德國Marne寄巴黎。	in-note
 8	footnote	1	108	1	編按：朱兆莘（1879-1932），宇少卿、鼎青，時任駐英代辦使事（1921年11月-1925年3月），1926年1月調駐意大利全權公使（1925年10月-1927年7月）。	page-image
-10	source	1	109	*	羅久芳女士提供，又載羅久芳、羅久蓉編校，《羅家倫先生文存補遺》（台北：中研院近史所，2009），頁343。（編按：傅斯年於1925年9月由柏林赴巴黎訪羅家倫。）’正面寫：「此在Koin遊Kunstgewerbe Museum所買，送志希。」	page-order
+10	source	1	109	*	羅久芳女士提供，又載羅久芳、羅久蓉編校，《羅家倫先生文存補遺》（台北：中研院近史所，2009），頁343。（編按：傅斯年於1925年9月由柏林赴巴黎訪羅家倫。）	page-order
 10	inline	1	109		傅斯年於1925年9月由柏林赴巴黎訪羅家倫。	in-note
+10	footnote	1	109	’	正面寫：「此在Koin遊Kunstgewerbe Museum所買，送志希。」	page-image
 11	source	1	110	*	羅久芳女士提供，又載羅久芳、羅久蓉編校，《羅家倫先生文存補遺》（台北：中研院近史所，2009），頁343。繫年據Charlottenburg郵戳所載。	page-order
 12	source	1	110	”	羅久芳女士提供，又載羅久芳、羅久蓉編校，《羅家倫先生文存補遺》（台北：中研院近史所，2009），頁343。	page-order
 12	footnote	1	110	•	正面寫：「禮服穿得有何效義？敢問！志希大禪師！」	page-image
@@ -1331,6 +1332,7 @@ id	kind	volume	pdf_page	marker	text	assign
 1057	footnote	3	396	「	編按：「工作」當作「工具」。	page-order
 1058	footnote	3	397	1	行首自註：「來信于結婚事一字未提，若此事不曾影響 兄之返所時日者然，豈有是耶。」	page-image
 1059	footnote	3	398		頁末那廉君附註：「董作賓赴蓉講學事。」	page-image
+1065	footnote	3	406	I	編按：「subfects」當作「subjects」。	page-image
 1069	footnote	3	410	1	頁首自註：「尼德漢（李約瑟）。存。」	page-image
 1071	footnote	3	414		編按：胡著《甲骨學商史論叢 •初集》（成都：齊魯大學國學研究所，1944）。本書印就，自序第五頁前面七至十行有云：「抑余既離中央研究院，則曩作論文，即不便在外間發表。所知材料雖多，中央研究院既未出版，亦自不便引用。故余書頗有未便收入之論文，而忍痛割愛之材料，尤為不少。文中有注明（十三次）者，係轉引自董彥堂先生及厚宣曩在中央研究院所發表之論文者，至希讀者鑒諒為幸！」甫流傳數部，著者即將此四行刪去另印，學者稱之為「刪改本」。	page-image
 1074	footnote	3	420		編按：「profects」當作「projects」。	page-image
