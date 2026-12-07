@@ -51,6 +51,7 @@ ANN_TYPES = {
     'supplied': {},                                    # 編者補字：區間含【】括號（凡例十）；role 可為 cable（緊接電報號碼數字之後）、label（表圖標籤）
     'honorificSpace': {},                              # 漢字間半形空格：敬空或抬頭（凡例第六條），區間為該空格
     'separator': {},                                   # 漢字間半形空格：署名與日期、日期各段之間的分隔
+    'nameAlign': {},                                   # 漢字間半形空格：兩字人名中間的排版對齊空格（「劉 復」「李 濟」），文字層照留
     'spaceUnclassified': {},                           # 漢字間半形空格：規則判不出
     'dateCode': {'day': (int,)},                       # 電報末單字日期（韻目代日），區間為該字，day 為日（1–31）
     'attachmentHeading': {'id': (str,)},               # 整段為附件題，id 為附件函號（如 624-1）
@@ -88,6 +89,21 @@ RE_PAGE_MISREAD = re.compile(
     r'(?<![\u4e00-\u9fff])[貢真直頂項須][末首尾旁眉](?=[\u4e00-\u9fff]{0,4}(?:收發|自註|附註|批示|簽註|批註|註記))'
     r'|(?<![\u4e00-\u9fff])頁[求未本木](?=[\u4e00-\u9fff]{0,4}(?:收發|自註|附註|批示|簽註|批註|註記))'
     r'|附[貢真直頂項須]註記')
+# 逐行提綱、題名頁：每行是原書獨立一行，段落帶 layout: 'lines'（函號 → 段序起訖，含兩端）。前端照行排版，不併成一段
+LINES_LAYOUT = {'115': (4, 15)}
+# 圈號與圈字母（原書印㊀㊁㊂㊃㊄與ⓐⓑⓒⓓⓔ；公開投影一律寫 ①②③④⑤ 與 ⓐⓑⓒⓓⓔ）。Vision 把圈號讀成 日月旦四安白〇回 與 @©◎®＠bD，建置前須改正。
+# 下列函的符號經頁圖確認不是圈號（原書印雙圈、脚註記號、帳目項），逐函登記
+CIRC_SYM_OK = {'32': '「〈中◎子民兔生央研究院」行內雜訊，待核圖', '38': '段末「◎」待核圖', '955': '原書印雙圈「◎暫加薪」', '19': '行首圈甲（原書排印），無對應字元，待核', '1232': '脚註字母記號與「口＠」缺字', '1118': '帳目 D 項、@ 為金額符號'}
+RE_CIRC_SYM = re.compile(r'(?<=[\u4e00-\u9fff，；：、。）（」])\s?[@©◎®＠]|[@©◎®＠]\s?(?=[\u4e00-\u9fff])|(?:(?<=[，；：、。）（])|^)[bBDd](?=[\u4e00-\u9fff])')
+CIRC_MISREAD = {1: '日〇白', 2: '月白〇', 3: '旦', 4: '四囚', 5: '安'}
+RE_CIRC_POS = r'(?:(?<=[：；，。）（、」…])|^)'
+LINES_CHECK_DUMMY = None
+# 單一符號段、三個以上符號連用、稱謂行末與署名日期後的註號殘形（上標註號讀成標點）
+RE_SYM3 = re.compile(r'[，。、；：！？\'’"”“]{3,}|[，。、；：！？][—\-]{2,}[，。、；：！？]')
+RE_SALUTE_TAIL = re.compile(r'：\s?[！？\'’"]$')
+RE_SIG_TAIL = re.compile(r'(?:[年月日]|敬上|謹上|敬啟|謹啟|頓首|拜上|手啟|斯年)\s?[？！—\'’"]$')
+SYM_OK = {'398': '單獨「。」段待核圖', '415': '「弟斯年！」待核圖', '418': '日期後「？」待核圖', '449': '「弟斯年！」待核圖', '1059': '日期後「！」待核圖',
+          '1153': '日期後「！」待核圖', '1212': '「傅斯年！」待核圖', '1233': '單獨符號段待核圖', '1251': '單獨「~」段待核圖', '1275': '單獨「~」段待核圖'}
 SUPPLIED_REG = MAT / 'supplied-registry.tsv'
 # 形近字辨讀錯（Vision 系統性誤讀，已對頁圖確認改過者）。正文與編按中不得再出現；原書即如此者（Potassiun、最消、措商）不在此表
 CONFUSABLE_BAD = [
@@ -99,6 +115,11 @@ CONFUSABLE_BAD = [
     (r'交化', '應為文化'), (r'(?<!問)題日', '應為題目'), (r'倚欲', '應為尚欲'), (r'丕生之', '應為平生之'), (r'白病發作', '應為自病發作'),
     (r'全侖所係', '應為生命所係'), (r'民爭愛緊', '應為此事要緊'), (r'囚口', '囚口為方框符號（☒）的辨讀錯'),
     (r'见', '见（簡體）為兄的辨讀錯'), (r'[成功考]續', '成續、功續、考續應為成績、功績、考績'), (r'年之問', '年之問應為年之間'), (r'五月問之', '應為五月間之'), (r'(?<=[，。：、]) 兒', '敬空後的兒為兄的辨讀錯'),
+    (r'(?<![江河〇一二三四五六七八九十廿卅])日下(?![午鄉])', '日下應為目下（「六日下三時」「江日下」例外）'),
+    (r'未節|未尾|頁未[、，]|清未大|西漢未|信未說|之未每曰|[上五]月未(?:收|認|難)|未後大罵|文未章|未次會|未一次|未一萬', '未應為末（末節、末尾、頁末、月末、清末⋯⋯）'),
+    (r'間家', '間家應為闔家'), (r'[）)、]土作', '土作應為工作（列點後）'), (r'謹早', '謹早應為謹呈'), (r'若千', '若千應為若干'), (r'鏊', '鏊理應為整理'),
+    (r'把掘', '把掘應為把握'), (r'唔(?![之爲])', '唔應為晤（晤面、快晤；「呫嗶唔之」原書即作唔）'), (r'千上月', '千上月應為于上月'),
+    (r'吳熱', '吳熱應為決不熱'), (r'(?<!問)題日|賬日|科日|觸日|日錄', '日應為目（題目、賬目、科目、觸目、目錄）'), (r'秘書兼代行', '祕書兼代行（示旁）'),
     (r'[續讀境繽績賡]前頁[註主注性]', '續前頁註為跨頁續註的小字標頭，不屬註文'),
 ]
 
@@ -263,7 +284,22 @@ def load_glyph_fixes():
 GLYPH_FIXES = load_glyph_fixes()
 
 
+# 全書通用的形近字改正（2026-12-08，逐處對頁圖與 Acrobat 文字層，語境無歧義者）：Vision 把干讀成千、呈讀成早、目讀成日、末讀成未。
+# 這幾個詞在全書沒有正確的用法，故不限頁。限頁的單處改正照舊登 glyph-fixes.tsv
+GLOBAL_FIXES = [(re.compile(a), b) for a, b in [
+    (r'若千', '若干'), (r'謹早', '謹呈'), (r'科日', '科目'), (r'(?<!問)題日', '題目'), (r'(?<!頁)頁未(?=[、，])', '頁末'), (r'鏊理', '整理'), (r'把掘', '把握'), (r'間家', '闔家'), (r'弟傅—敬啟', '弟傅——敬啟'), (r'秘書兼代行', '祕書兼代行'),
+]]
+
+
 def apply_glyph_fixes(v, pdf, scope, t, stats):
+    t = apply_glyph_fixes_page(v, pdf, scope, t, stats)
+    for pat, rep in GLOBAL_FIXES:
+        t, k = pat.subn(rep, t)
+        stats['global_fixed'] += k
+    return t
+
+
+def apply_glyph_fixes_page(v, pdf, scope, t, stats):
     for r in GLYPH_FIXES:
         if r['volume'] == str(v) and r['pdf_page'] == str(pdf) and r['scope'] == scope and r['wrong'] in t:
             t = t.replace(r['wrong'], r['right'])
@@ -407,6 +443,11 @@ def draft_body(m, v, body, book_page_of, G, fn_by_page, stats, sample):
                 o['t'] = t2
                 o['breaks'] = [(pos[a], b) for a, b in o['breaks']]
                 o['marks'] = [(pos[a], b) for a, b in o['marks']]
+    for o in out:   # 跨行併段後才連成的詞（「若」行末、「千」次行首）；改字等長，位置不動
+        if not o.get('lang'):
+            for pat, rep in GLOBAL_FIXES:
+                o['t'], k = pat.subn(rep, o['t'])
+                stats['global_fixed'] += k
     zh = [o for o in out if not o.get('lang')]
     if zh:
         texts = T.convert_quotes([o['t'] for o in zh], stats)
@@ -610,6 +651,8 @@ def to_public(paras):
         d = {'t': t}
         if o.get('lang'):
             d['lang'] = o['lang']
+        if o.get('layout'):
+            d['layout'] = o['layout']
         if ann:
             d['ann'] = ann
         pub.append(d)
@@ -767,6 +810,9 @@ def build(seg_cache=None):
                     paras, english = draft_body(m, v, s['body'], book_page_of, G, fbp, stats, sample)
                     entry['status'] = 'draft'
                 assign_attachments(paras, atts_of.get(r['no'], []), stats)
+                if lid in LINES_LAYOUT:
+                    for o in paras[LINES_LAYOUT[lid][0]:LINES_LAYOUT[lid][1] + 1]:
+                        o['layout'] = 'lines'
                 mark_extra(paras, '電' in (r['form'] or ''), r['date_printed'], stats, datecode_log, lid)
                 # 人物
                 find_persons(R, paras, r['no'], parties, dates)
@@ -983,7 +1029,9 @@ def check_para(lid, i, para, n_notes, people_ids, errs, pids_all=frozenset()):
     if not isinstance(t, str):
         errs.append(f'#{lid} 段 {i} 無 t')
         return
-    if set(para) - {'t', 'ann', 'lang', 'tr'} or para.get('lang', 'en') != 'en':
+    if para.get('layout', 'lines') != 'lines':
+        errs.append(f'#{lid} 段 {i} layout 只能為 lines')
+    if set(para) - {'t', 'ann', 'lang', 'tr', 'layout'} or para.get('lang', 'en') != 'en':
         errs.append(f'#{lid} 段 {i} 有未登記欄位或 lang 值 {sorted(set(para) - {"t", "ann"})}')
     if 'tr' in para:
         check_tr(lid, i, para['tr'], n_notes, errs)
@@ -1035,7 +1083,7 @@ def check_para(lid, i, para, n_notes, people_ids, errs, pids_all=frozenset()):
             ch = utf16_slice(t, s, e)
             if T.DAY_CODE.get(ch) != a.get('day') or set(a) - {'type', 'start', 'end', 'day'}:
                 errs.append(f'#{lid} 段 {i} dateCode「{ch}」與 day {a.get("day")} 不符（韻目代日表 {T.DAY_CODE.get(ch)}）')
-        if ty in ('honorificSpace', 'separator', 'spaceUnclassified'):
+        if ty in ('honorificSpace', 'separator', 'spaceUnclassified', 'nameAlign'):
             if utf16_slice(t, s, e) != ' ' or set(a) - {'type', 'start', 'end'}:
                 errs.append(f'#{lid} 段 {i} {ty} 區間不是單一半形空格')
         if ty == 'supplied':
@@ -1157,6 +1205,21 @@ def check(out_dir=None, quiet=False, tr_dir=None):
                 errs.append(f'#{lid} 段 {i} 連續兩個標點（註號讀成標點，或敬空處多讀）：{t[max(0, mm.start() - 8):mm.end() + 4]}')
             if para.get('lang') != 'en' and len(t) <= 60 and T.RE_SIG_DATE.match(t):
                 errs.append(f'#{lid} 段 {i} 署名緊接日期（排印本署名與日期同行而中間有空，須補一個半形空格）：{t[-24:]}')
+            if para.get('lang') != 'en' and lid not in CIRC_SYM_OK and (mm := RE_CIRC_SYM.search(t)):
+                errs.append(f'#{lid} 段 {i} 圈號或圈字母的辨讀殘形（@©◎®＠bD，原書為 ㊀㊁ 圈號與ⓐⓑ圈字母，應為 ①② 與 ⓐⓑ）：{t[max(0, mm.start() - 8):mm.end() + 8]}')
+            if para.get('lang') != 'en' and lid not in CIRC_SYM_OK:
+                for o, cs in CIRC_MISREAD.items():
+                    for mm in re.finditer(RE_CIRC_POS + '[' + cs + '](?=[^內本前後夜下薪份底中初月時百十千萬午晚年日。，、；：！？)）」』\s])', t):
+                        near = t[max(0, mm.start() - 120):mm.end() + 120]
+                        if re.search('[' + '①②③④⑤⑥⑦⑧'[max(0, o - 2):o + 1] + ']', near) and (mm.start() == 0 or t[mm.start() - 1] in '：；，。）（、」…'):
+                            errs.append(f'#{lid} 段 {i} 圈號被讀成漢字「{mm.group()}」（與鄰近圈號連號）：{t[max(0, mm.start() - 8):mm.end() + 10]}')
+            if para.get('lang') != 'en' and lid not in SYM_OK and lid not in PUNCT_PAIR_OK and lid not in TAIL_DIGIT_OK:
+                if (mm := RE_SYM3.search(t)):
+                    errs.append(f'#{lid} 段 {i} 三個以上符號連用（註號或空白被讀成標點）：{t[max(0, mm.start() - 8):mm.end() + 6]}')
+                if len(t.strip()) <= 2 and not re.search(r'[\w\u4e00-\u9fff]', t):
+                    errs.append(f'#{lid} 段 {i} 整段只有符號：{t!r}')
+                if RE_SALUTE_TAIL.search(t) or RE_SIG_TAIL.search(t):
+                    errs.append(f'#{lid} 段 {i} 稱謂行末或署名日期之後殘留符號（註號殘形）：{t[-14:]}')
             if para.get('lang') != 'en' and RE_TAIL_DIGIT.search(t) and lid not in TAIL_DIGIT_OK:
                 errs.append(f'#{lid} 段 {i} 段尾殘留註號數字（「標點＋數字」結尾，註號未接成 noteRef）：{t[-20:]}')
             for mm in re.finditer(r'【([^】]{1,12})】', t):

@@ -465,7 +465,7 @@ def join_space(prev, t):
     a, b = prev[-1], t[0]
     if a in ' 　' or b in ' 　':
         return False
-    if len(prev) <= 20 and re.search(SIG_END + '$', prev) and re.match(DATE_START, t) and re.search(r'斯年|學生|弟|[\u4e00-\u9fff]{2}' + SIG_END + '$', prev):   # 署名行與日期行併段（2026-12-08）
+    if len(prev) <= 20 and re.match(DATE_START, t) and (re.search(SIG_END + '$', prev) and re.search(r'斯年|學生|弟|[\u4e00-\u9fff]{2}' + SIG_END + '$', prev) or re.search(r'傅斯年$', prev)):   # 署名行與日期行併段（2026-12-08；署名無敬辭而以「傅斯年」結尾者 #62，12-09 補）
         return True
     if is_cjkish(a) or is_cjkish(b) or b in '」』）' or a in '「『（':
         return False
@@ -661,6 +661,8 @@ def classify_space(t, i):
     if re.fullmatch(r'[一二三四五六七八九十廿卅]+', left):   # 條列序號與條文之間（「十四　徐炳昶先生」）
         return 'separator'
     names = person_names()
+    if left[-1:] and right[:1] and left[-1] + right[0] in names and (len(left) == 1 or left[-2] in '、，：（ '):   # 兩字人名中間的排版對齊空格（劉 復、李 濟）
+        return 'nameAlign'
     if right[:1] in HONOR_START or right[:2] in HONOR2 or right[:2] in names or right[:3] in names or (left[-1:] in HONOR_LEFT and not RE_DATE_RIGHT.match(right)):
         return 'honorificSpace'
     return 'spaceUnclassified'
