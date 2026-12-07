@@ -320,6 +320,8 @@ Vision 把「又」系統性讀成「叉」。全書正文 287 處「叉」，Ac
 4. 同一形式對多人：收發人之一者勝；否則本函正文另見其本名者勝；仍判不了者標 ambiguous，給 `candidates` 不給 `id`。
 5. 與常用詞同形者、只出自近史所的二字異名：後接敬稱（先生、兄、公、君、老、師等），或前一字不是漢字（段首、標點、空白之後），才連結；否則標 ambiguous。
 
+6. 英文人名的區間（2026-12-08）：人名前緊接的首字母縮寫（`L.C. Goodrich`、`Mr.C. W. Bishop` 的「C. W. 」）與其前的名（`Carl W. Bishop`）併入區間，`form` 隨區間；頭銜（Professor、Dr.、Mr.、Dear、Monsieur）不併入。全書併入 8 處（Carl W. Bishop、S. M. Shirokogoroff、C. W. Bishop、V. K. Ting、Jean G. Devaux、Willys R. Peck、Philip M. Hayden、L.C. Goodrich 等）。人物權威檔本名即帶頭銜的一筆（「Mr. H. K. Yang」，#1261）照其權威檔寫法，未動。`--check` 驗英文人名前不得緊接首字母縮寫而未納入。
+
 ## 函電關係網（data/processed/fu-yizha/network.json）
 
 `build-fu-yizha-public.py` 與函目一起產生。頂層 `edgeTypes`（型別 → [起點種類, 終點種類]）、`nodes`（`letter` 函號陣列、`person` `[{id, name}]`、`holding` `[{id, kind, institution, holding, oldId}]`、`topic` slug 陣列）、`edges` `[{type, source, target, ground}]`，`ground` 寫成邊的原文依據。

@@ -589,3 +589,22 @@ def display_title(toc_heading, body_heading, names):
         return cjk_latin_space(y or (camel_space(x) if re.search(r'[a-z][A-Z]|[A-Z]\.[A-Za-z]|&', x or '') else x))
     title = cjk_latin_space(ref) if ref else cjk_latin_space(camel_space(toc_heading) if re.search(r'[a-z][A-Z]|[A-Z]\.[A-Za-z]|&', toc_heading or '') else toc_heading)
     return title, {n: fix(n) for n in names if n}
+
+
+# ---------- 英文人名的標記範圍（2026-12-08） ----------
+RE_INITIALS_BEFORE = re.compile(r'(?:(?<![A-Za-z])[A-Z][a-z]+[ ]+)?(?:(?<![A-Za-z])[A-Z]\.[ ]?){1,3}$')
+TITLE_WORDS = {'Professor', 'Prof', 'Mr', 'Mrs', 'Miss', 'Dr', 'Dear', 'Sir', 'Messrs', 'Director', 'Monsieur', 'Madame', 'Herr'}
+
+
+def extend_latin_name(t, a):
+    """英文人名前緊接的首字母縮寫（L.C. Goodrich、Mr.C. W. Bishop 的「C. W. 」）與其前的名（Carl W. Bishop 的「Carl 」）併入人名區間；
+    頭銜（Professor、Dr.、Mr.）不併入。回傳新的起點。"""
+    m = RE_INITIALS_BEFORE.search(t[:a])
+    if not m:
+        return a
+    s = t[m.start():a]
+    first = re.match(r'([A-Z][a-z]+)[ ]+', s)
+    if first and first.group(1) in TITLE_WORDS:
+        s2 = s[first.end():]
+        return a - len(s2)
+    return m.start()

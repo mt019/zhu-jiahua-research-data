@@ -745,6 +745,17 @@ def build(seg_cache=None):
                 mark_extra(paras, '電' in (r['form'] or ''), r['date_printed'], stats, datecode_log, lid)
                 # 人物
                 find_persons(R, paras, r['no'], parties, dates)
+                for o in paras:   # 英文人名併入前面的首字母縮寫與名（頭銜不併入）
+                    prev_end, out = 0, []
+                    for pa, pb, pform, pres in sorted(o.get('people', []), key=lambda x: x[0]):
+                        if re.match(r'[A-Z]', o['t'][pa:pa + 1]):
+                            na = T.extend_latin_name(o['t'], pa)
+                            if prev_end <= na < pa:
+                                stats['person_latin_extended'] += 1
+                                pa, pform = na, o['t'][na:pb]
+                        out.append((pa, pb, pform, pres))
+                        prev_end = pb
+                    o['people'] = out
                 for pi, o in enumerate(paras):
                     for a, b, form, res in o['people']:
                         stats['person_spans'] += 1
@@ -976,6 +987,10 @@ def check_para(lid, i, para, n_notes, people_ids, errs, pids_all=frozenset()):
         if ty == 'person':
             if set(a) - {'type', 'start', 'end', 'form', 'id', 'candidates', 'ambiguous'}:
                 errs.append(f'#{lid} 段 {i} person 有未登記屬性 {sorted(set(a))}')
+            if re.match(r'[A-Z]', a.get('form', '')):
+                pre = utf16_slice(t, 0, s)
+                if T.extend_latin_name(pre, len(pre)) < len(pre):
+                    errs.append(f'#{lid} 段 {i} person「{a.get("form")}」前緊接首字母縮寫或名而未納入區間：{pre[-12:]}')
             if utf16_slice(t, s, e) != a.get('form'):
                 errs.append(f'#{lid} 段 {i} person 區間文字「{utf16_slice(t, s, e)}」≠ form「{a.get("form")}」')
             if 'id' in a:
