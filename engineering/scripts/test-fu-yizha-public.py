@@ -91,6 +91,13 @@ eq('頁碼誤讀行', [hm.is_pageno_noise([dict(x0=x, y0=y, x1=x + 0.1, y1=y + 0
                   ((0.493, 0.949, '~20-'), (0.004, 0.930, '沙'), (0.16, 0.904, '1939）。'), (0.44, 0.80, '-806='))],
    [True, True, False, False])
 
+# 署名與日期（2026-12-08）
+eq('署名補空格', T.space_sig_date('弟傅斯年敬上四月廿六日'), '弟傅斯年敬上 四月廿六日')
+eq('署名已有空格不動', T.space_sig_date('弟傅斯年敬上 四月廿六日'), '弟傅斯年敬上 四月廿六日')
+eq('帶問號', T.space_sig_date('傅斯年謹上十二月十九日？'), '傅斯年謹上 十二月十九日？')
+eq('正文句不動', T.space_sig_date('意彼能去北平之新環境中住上一年，亦有好處。'), '意彼能去北平之新環境中住上一年，亦有好處。')
+eq('署名行日期行併段', T.join_space('學生斯年謹上', '十二月十九日'), True)
+
 # 人物比對（小型權威檔）
 _P = [dict(id='P1', name='李濟', kind='中文'), dict(id='P2', name='朱森', kind='中文'), dict(id='P3', name='裘善元', kind='中文'),
       dict(id='P4', name='孔祥熙', kind='中文'), dict(id='P5', name='黃炎培', kind='中文')]
@@ -480,11 +487,21 @@ def t_confusable2(docs):
     b['body'].append({'t': '得病至今已將句日，現已能起坐。'})
 
 
+def t_sig_date(docs):
+    lid, b, p = first_body(docs)
+    b['body'].append({'t': '弟傅斯年敬上四月廿六日'})
+
+
+def t_sig_date2(docs):
+    lid, b, p = first_body(docs)
+    b['body'].append({'t': '傅斯年謹上十二月十九日？'})
+
+
 for name, fn in [('正文以註號加編者用語開段', t_note_para), ('正文以註號加行首自註開段', t_note_para2), ('整段是頁碼', t_pageno_para),
                  ('英文段含全形標點', t_en_fw), ('英文段引號緊貼字母', t_en_quote), ('英文段數低於下限', t_en_floor),
                  ('序數上標誤讀未改', t_en_ordinal),
                  ('段尾殘留註號數字', t_tail_digit), ('編按頁末辨讀成貢末', t_page_misread), ('編按頁首辨讀成真首', t_page_misread2),
-                 ('形近字叉誤讀自又', t_confusable), ('形近字句日', t_confusable2), ('補字【】未登記的新字', t_supplied_new), ('補字【】缺 supplied 標註', t_supplied_noann), ('電報日期 day 與韻目表不符', t_datecode_day)]:
+                 ('署名緊接日期', t_sig_date), ('署名緊接日期（帶問號）', t_sig_date2), ('形近字叉誤讀自又', t_confusable), ('形近字句日', t_confusable2), ('補字【】未登記的新字', t_supplied_new), ('補字【】缺 supplied 標註', t_supplied_noann), ('電報日期 day 與韻目表不符', t_datecode_day)]:
     run_tampered(name, fn)
 
 for name, fn in [('校訂字未套上', t_glyph), ('incipit 缺', t_incipit), ('殘留撇號超上限', t_apos), ('引號不成對超上限', t_quotes),

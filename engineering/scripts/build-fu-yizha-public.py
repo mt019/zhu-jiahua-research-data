@@ -264,6 +264,10 @@ def draft_body(m, v, body, book_page_of, G, fn_by_page, stats, sample):
         t, k = T.strip_runhead(t)
         stats['runhead_removed'] += k
         t = t.strip()
+        t2 = T.space_sig_date(t)
+        if t2 != t:
+            stats['sig_date_spaced'] += 1
+            t = t2
         if re.fullmatch(r'[•·．.]+', t):   # 頁眉「•傅斯年遺札 •」拆成兩框時剩下的圓點（第 3 卷 PDF 761 橫排表頁）
             stats['runhead_removed'] += 1
             continue
@@ -1067,6 +1071,8 @@ def check(out_dir=None, quiet=False, tr_dir=None):
     for lid, b in bodies.items():
         for i, para in enumerate(b['body']):
             t = para.get('t', '')
+            if para.get('lang') != 'en' and len(t) <= 60 and T.RE_SIG_DATE.match(t):
+                errs.append(f'#{lid} 段 {i} 署名緊接日期（排印本署名與日期同行而中間有空，須補一個半形空格）：{t[-24:]}')
             if para.get('lang') != 'en' and RE_TAIL_DIGIT.search(t) and lid not in TAIL_DIGIT_OK:
                 errs.append(f'#{lid} 段 {i} 段尾殘留註號數字（「標點＋數字」結尾，註號未接成 noteRef）：{t[-20:]}')
             for mm in re.finditer(r'【([^】]{1,12})】', t):

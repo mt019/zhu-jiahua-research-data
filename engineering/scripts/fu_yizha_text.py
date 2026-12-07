@@ -456,6 +456,8 @@ def join_space(prev, t):
     a, b = prev[-1], t[0]
     if a in ' 　' or b in ' 　':
         return False
+    if len(prev) <= 20 and re.search(SIG_END + '$', prev) and re.match(DATE_START, t) and re.search(r'斯年|學生|弟|[\u4e00-\u9fff]{2}' + SIG_END + '$', prev):   # 署名行與日期行併段（2026-12-08）
+        return True
     if is_cjkish(a) or is_cjkish(b) or b in '」』）' or a in '「『（':
         return False
     if a == '-' and len(prev) > 1 and RE_LATIN.match(prev[-2]):
@@ -524,3 +526,19 @@ def find_supplied(text):
         role = 'cable' if CABLE_PRE.search(text[max(0, m.start() - 8):m.start()]) else ('label' if LABEL_RE.match(m.group(1)) else None)
         out.append((m.start(), m.end(), m.group(1), role))
     return out
+
+
+# ---------- 署名與日期（2026-12-08） ----------
+# 排印本署名與日期排在同一行，中間空一段（頁圖：第 1 卷 PDF 264、284、314 等）；Vision 有時吃掉這段空白，
+# 有時兩行（署名行、日期行）併段時沒補空白。全書多數寫法為一個半形空格（241 對 91），一律補成一個半形空格。
+SIG_END = r'(?:敬上|謹上|謹啟|敬啟|頓首|拜啟|謹呈|敬白|拜上|手啟|再拜|謹白|敬叩|叩上|[上啟叩白呈])'
+DATE_START = r'(?:(?:中華民國|民國)|[廿卅一二三四五六七八九十〇\d]{1,4}年|[一二三四五六七八九十廿卅〇\d]{1,3}月[一二三四五六七八九十廿卅〇\d]|\d{1,2}/\d{1,2}/\d{1,2})'
+RE_SIG_DATE = re.compile(rf'^([^。，；：！？「」『』（）]{{1,16}}?{SIG_END})({DATE_START}[^。；：！]*)$')
+RE_SIG_END_TAIL = re.compile(rf'[\u4e00-\u9fff{{2}}]{SIG_END}$|{SIG_END}$')
+RE_DATE_HEAD = re.compile(rf'^{DATE_START}')
+
+
+def space_sig_date(line):
+    """單行署名緊接日期（「弟傅斯年敬上四月廿六日」）：補一個半形空格。"""
+    m = RE_SIG_DATE.match(line)
+    return f'{m.group(1)} {m.group(2)}' if m else line
