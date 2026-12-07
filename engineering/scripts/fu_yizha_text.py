@@ -542,3 +542,50 @@ def space_sig_date(line):
     """單行署名緊接日期（「弟傅斯年敬上四月廿六日」）：補一個半形空格。"""
     m = RE_SIG_DATE.match(line)
     return f'{m.group(1)} {m.group(2)}' if m else line
+
+
+# ---------- 函題的西文名與中西文間距（2026-12-08） ----------
+# 目次抽取把西文名的空白吃掉（ZelligHarris），函題行（正文頁）與 Acrobat 文字層都印作「Zellig Harris」。
+# 顯示用的函題、收發信方：先以函題行的寫法還原空白，附件沒有函題行者以大小寫界線補，最後中西文之間補一個半形空格。
+RE_CJK_LAT = re.compile(r'([一-鿿])(?=[A-Za-z])|(?<=[A-Za-z])([一-鿿])')   # 只處理拉丁字母；數字與年月日相接（1930年10月）照原樣
+
+
+def cjk_latin_space(s):
+    """中文與拉丁字母之間補一個半形空格（全域中西文間距規則）；全形標點旁不補；數字不處理。"""
+    if not s:
+        return s
+    return RE_CJK_LAT.sub(lambda m: (m.group(1) + ' ') if m.group(1) else (' ' + m.group(2)), s)
+
+
+def camel_space(s):
+    """函題無函題行可對時的後備：小寫接大寫、連續大寫後接名、句點後接字母、&、Ltd.／Co. 之前補空格。"""
+    s = re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', s)
+    s = re.sub(r'(?<=[A-Z]{2})(?=[A-Z][a-z])', ' ', s)
+    s = re.sub(r'(?<=[A-Z]\.)(?=[A-Za-z])', ' ', s)
+    s = re.sub(r'\s*&\s*', ' & ', s)
+    return s
+
+
+def body_heading_name(head):
+    """正文頁函題行（「1219．傅斯年致Zellig Harris（打字件）（9月22日）」）取括號之前、去函號的部分。"""
+    h = re.sub(r'^\W{0,3}\s*\d{1,4}\s*[•·．.丶]\s*', '', head or '')
+    return re.split(r'[（(]', h)[0].strip()
+
+
+def respace_name(name, ref):
+    """name 去空白後等於 ref 中某一段去空白者，改用 ref 的寫法；找不到回 None。"""
+    if not name or not ref:
+        return None
+    pat = ' ?'.join(re.escape(c) for c in name.replace(' ', ''))
+    m = re.search(pat, ref)
+    return m.group(0) if m else None
+
+
+def display_title(toc_heading, body_heading, names):
+    """回傳 (函題, {原名: 顯示名})。"""
+    ref = body_heading if body_heading and body_heading.replace(' ', '') == (toc_heading or '').replace(' ', '') else None
+    def fix(x):
+        y = respace_name(x, ref) if ref else None
+        return cjk_latin_space(y or (camel_space(x) if re.search(r'[a-z][A-Z]|[A-Z]\.[A-Za-z]|&', x or '') else x))
+    title = cjk_latin_space(ref) if ref else cjk_latin_space(camel_space(toc_heading) if re.search(r'[a-z][A-Z]|[A-Z]\.[A-Za-z]|&', toc_heading or '') else toc_heading)
+    return title, {n: fix(n) for n in names if n}

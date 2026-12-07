@@ -696,6 +696,16 @@ def build(seg_cache=None):
                 holding=dict(kind=h.get('kind') or 'none', id=h.get('holding') or None, oldId=h.get('old_id') or None),
                 zhu=None, status='none', incipit=None, notes=len(notes.get(lid, [])),
             )
+            _s = seg.get(int(r['no'])) if r['seq'] == '0' else None
+            _title, _mp = T.display_title(entry['heading'], T.body_heading_name(_s['head']) if _s else None,
+                                          split_names(rl.get('senders')) + split_names(rl.get('recipients')))
+            if _title != entry['heading']:
+                stats['heading_respaced'] += 1
+            entry['heading'] = _title
+            for _f in ('senders', 'recipients'):
+                if entry[_f]:
+                    for _k, _v in _mp.items():
+                        entry[_f] = entry[_f].replace(_k, _v)
             if z:
                 entry['zhu'] = dict(role=z['zhu_role'],
                                     replyTo=z['reply_to'] or None, forwarded=z['forwarded'] or None,
@@ -809,6 +819,8 @@ def build(seg_cache=None):
                                     **({'ambiguous': True} if pid in amb_only and rs == ['mentioned'] else {}))
                                for pid, rs in roles.items()]
             stats[entry['status']] += 1
+            if entry.get('incipit'):
+                entry['incipit'] = T.cjk_latin_space(entry['incipit'])
             index.append(entry)
             mention_ids = [x['id'] for x in entry['people'] if 'mentioned' in x['roles'] and not x.get('ambiguous')]
             records.append(dict(
@@ -831,6 +843,9 @@ def build(seg_cache=None):
     if stale:
         raise SystemExit(f'譯文 {len(stale)} 筆對不到原文段（函號／段序不在 v*.json）：{stale[:5]}')
     OUT.mkdir(parents=True, exist_ok=True)
+    for e in index:   # 函目的 incipit 再統一補一次中西文間距（附件題等後設的 incipit 也涵蓋）
+        if e.get('incipit'):
+            e['incipit'] = T.cjk_latin_space(e['incipit'])
     doc = dict(source=SOURCE, status=STATUS, annTypes=sorted(ANN_TYPES), count=len(index), letters=index)
     (OUT / 'index.json').write_text(json.dumps(doc, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     for v, sh in shards.items():
@@ -1074,6 +1089,14 @@ def check(out_dir=None, quiet=False, tr_dir=None):
                 apos += len(re.findall(rf"(?<=[{H}])'|'(?=[{H}])", txt))
                 if not all(T.balanced([txt], a, z) for a, z in ('「」', '『』')):
                     unbal += 1
+    # 2026-12-08：函題、收發信方的西文名黏連（ZelligHarris）與中文緊接拉丁字母（傅斯年致Zellig Harris）
+    for e in doc['letters']:
+        for f in ('heading', 'senders', 'recipients', 'incipit'):
+            val = e.get(f) or ''
+            if re.search(r'[a-z][A-Z][a-z]', val):
+                errs.append(f'#{e["id"]} {f} 西文名小寫接大寫黏連（缺空格）：{val[:40]}')
+            if T.RE_CJK_LAT.search(val):
+                errs.append(f'#{e["id"]} {f} 中文緊接拉丁字母（中西文之間須一個半形空格）：{val[:40]}')
     # 2026-12-08：段尾殘留註號數字、「頁」辨讀錯、補字【】登記
     alltext_conf = '\n'.join(p['t'] for b in bodies.values() for p in b['body'] if p.get('lang') != 'en') + '\n' + '\n'.join(n['text'] for b in bodies.values() for n in b['editorNotes'])
     reg = {r['inner']: int(r['count']) for r in FP.tsv(SUPPLIED_REG)} if SUPPLIED_REG.exists() else {}

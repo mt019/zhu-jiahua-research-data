@@ -103,6 +103,16 @@ A 級 180 列只有 Acrobat 文字層兩卷一致，兩卷同錯時投票擋不�
 | `lang` | 首段為英文的函記 `en`；中文函不出此欄 |
 | `people` | `[{id, name, roles, ambiguous?}]`。`id` 為人物權威檔的 P 號，`name` 為其本名。`roles` 為 `sender`、`recipient`、`mentioned` 的子集。收發方取 `relations.tsv`（附件取附件自己那一列），對到人物權威檔者才收，機構與文件名不收。`mentioned` 取正文中判定所指的稱呼；只有標 ambiguous 的稱呼而無收發角色者，`roles` 為 `['mentioned']` 並帶 `ambiguous: true` |
 
+### 函題的西文名與中西文間距
+
+`letters.tsv` 的 `toc_text`、`heading` 取自目次抽取，西文名的空白被吃掉（「傅斯年致ZelligHarris」，63 筆）；正文頁的函題行與 Acrobat 文字層都印作「Zellig Harris」。公開投影的 `heading`、`senders`、`recipients` 與搜尋語料的 `title` 在建置端還原（`letters.tsv` 與人物權威檔照舊，人物比對仍用原串）：
+
+1. 函題行去掉函號與括號後，與目次函題去空白後相同者，採函題行的寫法（Gustaf VI Adolf of Sweden、Pierre Teilhard de Chardin、W.Heffer & Sons Ltd.；「C.Sidney Burwell」原書函題行即印作 C.Sidney，照錄）。
+2. 附件沒有自己的函題行（#219-1 DavidsonBlack），以大小寫界線、句點、「&」補空格。
+3. 中文與拉丁字母相接處補一個半形空格（傅斯年致 Zellig Harris）；數字與年月日相接不處理（1930年10月）。`incipit` 同。
+
+`--check`：函目的 `heading`、`senders`、`recipients`、`incipit` 不得有小寫接大寫的西文黏連，不得有中文緊接拉丁字母。
+
 ### 正文段落的 standoff 標註
 
 每段 `{t, lang?, ann?, tr?}`（`tr` 見「譯文層」）。`t` 為段落文字；`lang: 'en'` 標英文段（中文函內的英文附件、英文信）；`ann` 為標註陣列，每項 `{type, start, end, ...}`，依 `start` 排序。`start`、`end` 以 JavaScript 字串索引計（UTF-16 碼元），`t.slice(start, end)` 即標註範圍；擴充區漢字（U+20000 以上）佔兩個碼元。零寬標註 `start == end`，表示插在該位置之前。
