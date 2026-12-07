@@ -62,6 +62,15 @@ TAIL_DIGIT_OK = {
 # 英文段中字母、數字、句點、右括號後緊接撇號而其後不是字母：註號（上標）的殘形。下列各函的撇號經頁圖確認為英文撇號或引號，照留
 EN_APOS_OK = {'171': '法文 L\' Art', '202': '引號收尾', '247': 'Noulens\' 所有格', '372': '法文 d\' echange', '1065': 'Peoples\' 所有格'}
 RE_EN_APOS_NOTE = re.compile(r"(?<=[A-Za-z0-9\)\.：:])['’`´](?![A-Za-z])")
+# 連續兩個標點（「。！」「，，」「：？」）：多為上標註號讀成標點或敬空處多讀的標點，建置時已接成註號或刪去。下列各函所餘者，
+# 頁圖為原書排印（！！！強調、表格、括註）或尚未對圖，逐函登記，其餘一律報錯
+PUNCT_PAIR_OK = {
+    '17': '「（！！！）」原書排印', '29': '「好！！」待核圖', '30': '「，！—」待核圖', '54': '「成功：。」頁圖有小點，待核',
+    '123': '「！？」待核圖', '321': '「三、？」待核圖', '342': '「！：」待核圖', '566': '「！！！」強調', '612': '行首「、」待核', '693': '行首「、」待核',
+    '978': '行首「、」待核', '1083': '「，？」待核圖', '1131': '「！！！」強調', '1136': '「！！！」強調', '1217': '「！！！」強調',
+    '1279': '表格與雜訊', '891': '表格', '1118': '表格', '289': '表格', '545': '表格', '1117': '表格',
+}
+RE_PUNCT_PAIR = re.compile(r'[。，、；：！？][。，、；：！？]')
 RE_TAIL_DIGIT = re.compile(r'[。，、；：！？」』）.,)]\s*\d{1,2}$')
 # 編者常用語中「頁」的辨讀錯：頁末、頁首、附頁等，頁讀作貢、真、直、頂、項、須，末首讀作求、未、本、木
 RE_PAGE_MISREAD = re.compile(
@@ -1122,6 +1131,9 @@ def check(out_dir=None, quiet=False, tr_dir=None):
             if para.get('lang') == 'en' and lid not in EN_APOS_OK and RE_EN_APOS_NOTE.search(t):
                 mm = RE_EN_APOS_NOTE.search(t)
                 errs.append(f'#{lid} 段 {i} 英文段撇號緊貼字詞而其後不是字母（註號殘形，未接成 noteRef）：{t[max(0, mm.start() - 14):mm.end() + 6]}')
+            if para.get('lang') != 'en' and lid not in PUNCT_PAIR_OK and RE_PUNCT_PAIR.search(t):
+                mm = RE_PUNCT_PAIR.search(t)
+                errs.append(f'#{lid} 段 {i} 連續兩個標點（註號讀成標點，或敬空處多讀）：{t[max(0, mm.start() - 8):mm.end() + 4]}')
             if para.get('lang') != 'en' and len(t) <= 60 and T.RE_SIG_DATE.match(t):
                 errs.append(f'#{lid} 段 {i} 署名緊接日期（排印本署名與日期同行而中間有空，須補一個半形空格）：{t[-24:]}')
             if para.get('lang') != 'en' and RE_TAIL_DIGIT.search(t) and lid not in TAIL_DIGIT_OK:

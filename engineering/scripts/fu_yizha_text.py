@@ -62,6 +62,9 @@ def find_candidates(line, is_last_on_line=True, lone=()):
       lbr    行末的「「」：直排規則開引號不落行末
       star   單一「*」「＊」，漢字旁、不接「號」、不成串
       digit  單一數字，左鄰漢字或中文標點，右鄰不是數量詞或數字
+      gap    敬空處多讀出的「，」「、」「。」（「，，」「，、」「，。」）；一律刪去
+      pm     標點之後多出的「！？；、，：」（「年。！」「大鑒：？」）；配不上者刪去
+      qm     漢字後接「，」「：」的「？」（「一事？，」）；配不上者照留
     """
     out = []
     n = len(line)
@@ -76,6 +79,12 @@ def find_candidates(line, is_last_on_line=True, lone=()):
         elif ch == '「':
             if line[i + 1:].strip() == '' and is_last_on_line:
                 out.append((i, 'lbr', None))
+        elif L and ((L in '，、' and ch in '，、。') or (L == '：' and ch == '：')):
+            out.append((i, 'gap', None))   # 敬空處（頁圖為一段空白）多讀出的標點：一律刪去（#325「，，」、#748「，。」、#983「，、」）
+        elif ch in '！？；、，：。' and L and L in '。：？' and not (ch in '！？' and L == '！') and not (ch == '。' and L in '：？'):
+            out.append((i, 'pm', None))   # 句末、冒號之後多出的標點：上標註號讀成標點（「年。！」「大鑒：？」「何如？！」「定明。。」），配不上者刪去（2026-12-08）
+        elif ch == '？' and R in '，：。' and is_han(L):
+            out.append((i, 'qm', None))   # 「事？，弟意」：上標註號讀成「？」（#186、#245）；配不上照留
         elif ch in '*＊':
             if (L in '*＊' or R in '*＊' or R == '號'):
                 continue
@@ -102,7 +111,7 @@ def match_page(cands, ordinals):
     回傳 (配對 {候選序: 頁序號}, 刪除集合 {候選序})。
     1. 數字候選，其值在本頁本函的頁序號中者，配對。
     2. 其餘符號候選（sym、curly、lbr、star）與尚未配到的頁序號數目相等者，依序配對。
-    3. 數目不等者不配：sym、curly、lbr 一律刪除（原書正文不出現這些字形），star 與 digit 保留。
+    3. 數目不等者不配：sym、curly、lbr、pm 一律刪除（原書正文不出現這些字形），star 與 digit 保留。
     """
     pair, remove = {}, set()
     left = list(ordinals)
@@ -110,14 +119,14 @@ def match_page(cands, ordinals):
         if kind == 'digit' and d in left:
             pair[k] = d
             left.remove(d)
-    syms = [k for k, c in enumerate(cands) if c[1] != 'digit' and k not in pair]
+    syms = [k for k, c in enumerate(cands) if c[1] not in ('digit', 'gap') and k not in pair]
     if syms and len(syms) == len(left):
         for k, o in zip(syms, sorted(left)):
             pair[k] = o
     for k, c in enumerate(cands):
         if k in pair:
             remove.add(k)
-        elif c[1] in ('sym', 'curly', 'lbr'):
+        elif c[1] in ('sym', 'curly', 'lbr', 'pm', 'gap'):
             remove.add(k)
     return pair, remove
 
