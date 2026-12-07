@@ -1,0 +1,46 @@
+{
+  "sample": "1282",
+  "spec": "letter-markup/0.1 草案",
+  "note": "致朱家驊電報。電報首、韻目代日、稱謂含職務、編者註內三條批示成鏈（field 為 editorNotes）。",
+  "heading": "傅斯年致朱家驊",
+  "year": "1949",
+  "dateLabel": "6月13日",
+  "bookPage": 1869,
+  "body": [
+    {"t": "急。廣州。朱副院長騮先兄：台灣大學經費向不由中央撥發，偶有補助，爲數甚少。茲值騮先兄榮膺副揆，立武兄連任部長，似應有所表示，以懷在遠。半年來，台大力求進步，已成良好之大學，目前台灣生活高漲，教授收入不足買一石米，實萬分艱苦，敬懇照六月份標準，加發一個月全薪，以利同人。此次可由行政院決定，電台灣省政府轉飭台灣銀行墊發，由中央担保便可。佇候鈞命。弟傅斯年叩。已元。", "ann": [{"type": "pageBreak", "start": 0, "end": 0, "page": 1869}, {"type": "person", "start": 9, "end": 11, "form": "騮先", "id": "P0043"}, {"type": "noteRef", "start": 13, "end": 13, "note": 1}, {"type": "person", "start": 39, "end": 41, "form": "騮先", "id": "P0043"}, {"type": "person", "start": 173, "end": 176, "form": "傅斯年", "id": "P0705"}]}
+  ],
+  "editorNotes": [
+    {"kind": "source", "marker": "*", "page": 1869, "text": "取自「朱家驊檔案」（檔號：朱-07-012-P.114）。"},
+    {"kind": "footnote", "marker": "1", "page": 1869, "text": "頂首朱家驊批示：「詢杭部長意見後再復。朱。十五。」杭立武覆示：「發一個月薪津似難提出，擬俟查明一月薪確數再酌呈 院批發補助費。立武。六、十八。」及朱家驊再批示：「中央財政困難已極，弟當設法商請閣公籌撥一款補助也。朱。廿二。行。」", "n": 1}
+  ],
+  "markup": {
+    "schema": "letter-markup/0.1",
+    "status": "draft",
+    "coverage": ["struct", "address", "honor", "entity", "endorsement"],
+    "absent": [{"scope": "1282", "type": "ticheng"}, {"scope": "1282", "type": "wish"}, {"scope": "1282", "type": "openingFormula"}, {"scope": "1282", "type": "postscript"}],
+    "spans": [
+      {"type": "opener", "start": [0, 0], "end": [0, 13], "by": "human", "q": "急。廣州。朱副院長騮先兄：", "id": "s1"},
+      {"type": "telegramHead", "start": [0, 0], "end": [0, 5], "priority": "急", "toPlace": "廣州", "by": "human", "q": "急。廣州。", "id": "s2"},
+      {"type": "place", "start": [0, 2], "end": [0, 4], "norm": "廣州", "role": "destination", "by": "human", "q": "廣州", "id": "s3"},
+      {"type": "salute", "start": [0, 5], "end": [0, 13], "addressee": "P0043", "by": "human", "q": "朱副院長騮先兄：", "id": "s4"},
+      {"type": "appellation", "start": [0, 5], "end": [0, 12], "addressee": "P0043", "parts": {"surname": "朱", "post": "副院長", "name": "騮先", "term": "兄"}, "termClass": "brother", "by": "human", "q": "朱副院長騮先兄", "id": "s5"},
+      {"type": "post", "start": [0, 6], "end": [0, 9], "title": "副院長", "holder": "P0043", "org": "行政院", "cert": "依「榮膺副揆」推定", "by": "human", "q": "副院長", "id": "s6"},
+      {"type": "org", "start": [0, 13], "end": [0, 17], "norm": "國立臺灣大學", "by": "human", "q": "台灣大學", "id": "s7"},
+      {"type": "post", "start": [0, 44], "end": [0, 46], "title": "副揆", "holder": "P0043", "org": "行政院", "by": "human", "q": "副揆", "id": "s8"},
+      {"type": "post", "start": [0, 52], "end": [0, 54], "title": "部長", "holder": "P0116", "holderForm": "立武", "cert": "依「立武兄連任部長」", "by": "human", "q": "部長", "id": "s9"},
+      {"type": "org", "start": [0, 138], "end": [0, 141], "norm": "行政院", "by": "human", "q": "行政院", "id": "s10"},
+      {"type": "org", "start": [0, 145], "end": [0, 150], "norm": "臺灣省政府", "by": "human", "q": "台灣省政府", "id": "s11"},
+      {"type": "org", "start": [0, 152], "end": [0, 156], "norm": "臺灣銀行", "by": "human", "q": "台灣銀行", "id": "s12"},
+      {"type": "closer", "start": [0, 167], "end": [0, 181], "by": "human", "q": "佇候鈞命。弟傅斯年叩。已元。", "id": "s13"},
+      {"type": "closingFormula", "start": [0, 167], "end": [0, 171], "form": "佇候鈞命", "by": "human", "q": "佇候鈞命", "id": "s14"},
+      {"type": "signed", "start": [0, 172], "end": [0, 177], "signer": "P0705", "selfTerm": "弟", "endTerm": "叩", "by": "human", "q": "弟傅斯年叩", "id": "s15"},
+      {"type": "selfTerm", "start": [0, 172], "end": [0, 173], "position": "signed", "form": "弟", "sidewritten": false, "by": "human", "q": "弟", "id": "s16"},
+      {"type": "signature", "start": [0, 173], "end": [0, 176], "by": "human", "q": "傅斯年", "id": "s17"},
+      {"type": "endTerm", "start": [0, 176], "end": [0, 177], "position": "signed", "by": "human", "q": "叩", "id": "s18"},
+      {"type": "dateline", "start": [0, 178], "end": [0, 180], "printed": "已元", "when": "1949-06-13", "calendar": "telegraphic", "precision": "month-day", "yearBasis": "toc", "decode": {"month": "已＝巳，地支代月，第六位＝6月", "day": "元＝韻目代日，13日"}, "decodeCheck": "與函目所印 6月13日 相符", "by": "human", "q": "已元", "id": "s19"},
+      {"type": "endorsement", "start": [1, 9], "end": [1, 24], "field": "editorNotes", "id": "e1", "seq": 1, "hand": "P0043", "place": "head", "kind": "批示", "signature": "朱", "date": "十五", "dateBasis": "日；月取函月", "target": "letter", "by": "human", "q": "詢杭部長意見後再復。朱。十五。"},
+      {"type": "endorsement", "start": [1, 32], "end": [1, 71], "field": "editorNotes", "id": "e2", "seq": 2, "hand": "P0116", "kind": "覆示", "signature": "立武", "date": "六、十八", "when": "1949-06-18", "replyTo": "e1", "by": "human", "q": "發一個月薪津似難提出，擬俟查明一月薪確數再酌呈 院批發補助費。立武。六、十八。"},
+      {"type": "endorsement", "start": [1, 81], "end": [1, 113], "field": "editorNotes", "id": "e3", "seq": 3, "hand": "P0043", "kind": "批示", "signature": "朱", "date": "廿二", "mark": "行", "replyTo": "e2", "by": "human", "q": "中央財政困難已極，弟當設法商請閣公籌撥一款補助也。朱。廿二。行。"}
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "sample": "49",
+  "spec": "letter-markup/0.1 草案",
+  "note": "英文打字件。日期與地址在首、Sir 無名稱呼、結尾套語跨兩段、署名只寫職稱。",
+  "heading": "傅斯年致PaulPelliot",
+  "year": "1928",
+  "dateLabel": "10月8日",
+  "bookPage": 155,
+  "body": [
+    {"t": "Oct. 8th, 28.", "lang": "en", "ann": [{"type": "pageBreak", "start": 0, "end": 0, "page": 155}], "tr": {"zh": "1928 年 10 月 8 日。", "by": "本站譯"}},
+    {"t": "To Professor Paul Pettiot, Paris", "lang": "en", "ann": [{"type": "noteRef", "start": 25, "end": 25, "note": 0}], "tr": {"zh": "致巴黎伯希和教授", "by": "本站譯", "ann": [{"type": "noteRef", "start": 8, "end": 8, "note": 0}]}},
+    {"t": "Sir,", "lang": "en", "tr": {"zh": "先生：", "by": "本站譯"}},
+    {"t": "I have the honour to inform you that you were elected Foreign Correspondant of the Institute of History and Philology, which is a constituent part of the National Research Institute of China\". The letter of appointment from the President of the National Research Institute was posted to you on the 20th of September.", "lang": "en", "ann": [{"type": "pageBreak", "start": 54, "end": 54, "page": 156}], "tr": {"zh": "謹此奉告：先生已當選歷史語言研究所之外國通信員，該所為「中國國立研究院」之組成機構。國立研究院院長之聘書已於 9 月 20 日寄出。", "by": "本站譯"}},
+    {"t": "Each foreign correspondant may receive a monthly payment of one hundred dollars national currency (= Mex. $) if he so chooses. I venture to send you a cheque for the Sum of $400.00 in its equivalent in Pound Sterling which is the payment of the months September to December inclusive, 1928, without waiting your reply.", "lang": "en", "tr": {"zh": "外國通信員如願領取，每月可支國幣一百元（＝墨西哥銀元）。茲不待尊覆，冒昧寄上支票一紙，金額 400.00 元，折合英鎊，為 1928 年 9 月至 12 月（含）四個月之款。", "by": "本站譯"}},
+    {"t": "I am,", "lang": "en", "tr": {"zh": "謹此奉達，", "by": "本站譯"}},
+    {"t": "Sir", "lang": "en", "tr": {"zh": "先生", "by": "本站譯"}},
+    {"t": "Your Obedient Servant", "lang": "en", "tr": {"zh": "您恭順的僕人", "by": "本站譯"}},
+    {"t": "Secretary of the Institute", "lang": "en", "tr": {"zh": "歷史語言研究所", "by": "本站譯"}},
+    {"t": "of History and Philology", "lang": "en", "tr": {"zh": "秘書", "by": "本站譯"}}
+  ],
+  "editorNotes": [
+    {"kind": "footnote", "marker": "1", "page": 155, "text": "編按：「Pettiot」當作「Pelliot」。", "n": 1}
+  ],
+  "markup": {
+    "schema": "letter-markup/0.1",
+    "status": "draft",
+    "coverage": ["struct", "address", "honor", "entity"],
+    "absent": [{"scope": "49", "type": "ticheng"}, {"scope": "49", "type": "openingFormula"}, {"scope": "49", "type": "postscript"}, {"scope": "49", "type": "attachment"}],
+    "spans": [
+      {"type": "opener", "start": [0, 0], "end": [2, 4], "by": "human", "id": "s1"},
+      {"type": "dateline", "start": [0, 0], "end": [0, 13], "printed": "Oct. 8th, 28.", "when": "1928-10-08", "calendar": "gregorian", "precision": "day", "yearBasis": "printed-2digit", "position": "head", "by": "human", "q": "Oct. 8th, 28.", "id": "s2"},
+      {"type": "addressLine", "start": [1, 0], "end": [1, 32], "recipient": "P0378", "recipientBasis": "heading", "by": "human", "q": "To Professor Paul Pettiot, Paris", "id": "s3"},
+      {"type": "place", "start": [1, 27], "end": [1, 32], "norm": "巴黎", "by": "human", "q": "Paris", "id": "s4"},
+      {"type": "salute", "start": [2, 0], "end": [2, 4], "addressee": "P0378", "by": "human", "q": "Sir,", "id": "s5"},
+      {"type": "appellation", "start": [2, 0], "end": [2, 3], "addressee": "P0378", "parts": {"name": null, "term": "Sir"}, "termClass": "sir", "by": "human", "q": "Sir", "id": "s6"},
+      {"type": "org", "start": [3, 83], "end": [3, 117], "norm": "中央研究院歷史語言研究所", "by": "human", "q": "Institute of History and Philology", "id": "s7"},
+      {"type": "org", "start": [3, 154], "end": [3, 190], "norm": "中央研究院", "by": "human", "q": "National Research Institute of China", "id": "s8"},
+      {"type": "closer", "start": [5, 0], "end": [9, 24], "by": "human", "id": "s9"},
+      {"type": "closingFormula", "start": [5, 0], "end": [5, 5], "form": "I am", "by": "human", "q": "I am,", "id": "s10"},
+      {"type": "wish", "start": [6, 0], "end": [7, 21], "by": "human", "form": "Sir, Your Obedient Servant", "norm": "Your obedient servant", "id": "s11"},
+      {"type": "signed", "start": [8, 0], "end": [9, 24], "signer": "P0705", "signerBasis": "heading", "signedAs": "Secretary of the Institute of History and Philology", "by": "human", "id": "s12"}
+    ]
+  }
+}

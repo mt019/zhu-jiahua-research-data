@@ -1,0 +1,49 @@
+{
+  "sample": "38",
+  "spec": "letter-markup/0.1 草案",
+  "note": "致胡適。無提稱語、祝頌語在「早安」、署名與日期同行、辨讀稿空格預標為敬空、括號自註。",
+  "heading": "傅斯年致胡適",
+  "year": "1928",
+  "dateLabel": "8月15日",
+  "bookPage": 143,
+  "body": [
+    {"t": "適之先生：兩書均收到。但元任信並未附來，他住何處乞電示，便一訪之。我這兩天竟幾乎大病，今天好些了。前天大不得了，皆貴國寶導其源也，一笑。文化基金委員會事，恐怕我們的見解相差太遠，但有數點仍不得不舉明者。「當日曹錕政府所任命的名單，乃是官僚變更的，與孟祿何涉？在當日的情形之下，汪、蔡如何能舉出？我倘且不在內。」這就是最充分的應該改換的理由！「本不置高原，今日復何悔。」凡是沒有放下一個好根基的事，都該改改根基，而況改朝換代的時會！", "ann": [{"type": "pageBreak", "start": 0, "end": 0, "page": 143}, {"type": "person", "start": 0, "end": 2, "form": "適之", "id": "P0143"}, {"type": "person", "start": 124, "end": 126, "form": "孟祿", "id": "P0495"}]},
+    {"t": "我從未曾聽到杏佛談及孟祿一個字。先是我在歐洲時看到報上發表的那些人，覺得好奇，真可恨，問起人來，人人告我是孟祿與郭秉文合辦的，從未聽到第二種說法。故我這一說與楊杏佛一字無干。顏惠慶曾否下討伐令，待攷，此人本是操鮮卑語、彈琵琶之輩，不必褒貶。然其末節事曹事張，幾下子，即不下討伐令，亦應去之矣。（自然比顧維鈞之獻婦與張學良者猶高多多，像書生也。）", "ann": [{"type": "person", "start": 6, "end": 8, "form": "杏佛", "id": "P0284"}, {"type": "person", "start": 10, "end": 12, "form": "孟祿", "id": "P0495"}, {"type": "pageBreak", "start": 49, "end": 49, "page": 144}, {"type": "person", "start": 53, "end": 55, "form": "孟祿", "id": "P0495"}, {"type": "person", "start": 56, "end": 59, "form": "郭秉文", "id": "P0649"}, {"type": "person", "start": 79, "end": 82, "form": "楊杏佛", "id": "P0284"}, {"type": "person", "start": 87, "end": 90, "form": "顏惠慶", "id": "P0648"}, {"type": "person", "start": 150, "end": 153, "form": "顧維鈞", "id": "P0358"}, {"type": "person", "start": 157, "end": 160, "form": "張學良", "id": "P0610"}]},
+    {"t": "先生辭此事，有一點不可不先想及者，即 先生非此次始任此事。如係始任，如 先生做閑人之說，辭之可也。今並非始任，恰於此時不幹，所為者何故？所爭者何人？故無意之間，已表示自己感情之軒輊，然 先生實固非如此也。此事我所以一再言之者，一因從公事論，此舉大體可通，小可原。就私情論，此時有辭職之表示，則人謂感情偏于前矣。無論如何，請長思之。最好置之不問，廣州歸後再說可也。◎"},
+    {"t": "《全唐文》事，著實不妥。李君也太胡鬧了。我自己的交書包及此件均不寄來，我之不便，百倍 先生。（其中皆發表之文件）昨已電之矣，電費不在話下者也。專此，敬頌"},
+    {"t": "早安。餘面談！"},
+    {"t": "學生斯年八月-十五日"}
+  ],
+  "editorNotes": [
+    {"kind": "source", "marker": "•", "page": 143, "text": "取自中研院胡適紀念館。"}
+  ],
+  "markup": {
+    "schema": "letter-markup/0.1",
+    "status": "draft",
+    "coverage": ["struct", "address", "honor", "entity"],
+    "absent": [{"scope": "38", "type": "ticheng"}, {"scope": "38", "type": "openingFormula"}, {"scope": "38", "type": "postscript"}, {"scope": "38", "type": "attachment"}],
+    "spans": [
+      {"type": "opener", "start": [0, 0], "end": [0, 5], "by": "human", "q": "適之先生：", "id": "s1"},
+      {"type": "salute", "start": [0, 0], "end": [0, 5], "addressee": "P0143", "by": "human", "q": "適之先生：", "id": "s2"},
+      {"type": "appellation", "start": [0, 0], "end": [0, 4], "addressee": "P0143", "parts": {"name": "適之", "term": "先生"}, "termClass": "sir", "by": "human", "q": "適之先生", "id": "s3"},
+      {"type": "org", "start": [0, 68], "end": [0, 75], "norm": null, "cert": "low", "note": "待核：是否為中華教育文化基金董事會", "by": "human", "q": "文化基金委員會", "id": "s4"},
+      {"type": "place", "start": [1, 20], "end": [1, 22], "norm": "歐洲", "kind": "地名", "by": "human", "q": "歐洲", "id": "s5"},
+      {"type": "authorNote", "start": [1, 146], "end": [1, 172], "place": "parenthetical", "resp": "author", "by": "human", "q": "（自然比顧維鈞之獻婦與張學良者猶高多多，像書生也。）", "id": "s6"},
+      {"type": "honorSpace", "start": [2, 18], "end": [2, 19], "char": "U+0020", "print": "space1", "orig": "unchecked", "basis": "辨讀稿空格，待對頁圖", "honored": "先生", "honoredClass": "addressee", "honoredRef": "P0143", "by": "rule", "q": " ", "id": "s7"},
+      {"type": "honorSpace", "start": [2, 35], "end": [2, 36], "char": "U+0020", "print": "space1", "orig": "unchecked", "basis": "辨讀稿空格，待對頁圖", "honored": "先生", "honoredClass": "addressee", "honoredRef": "P0143", "by": "rule", "q": " ", "id": "s8"},
+      {"type": "honorSpace", "start": [2, 92], "end": [2, 93], "char": "U+0020", "print": "space1", "orig": "unchecked", "basis": "辨讀稿空格，待對頁圖", "honored": "先生", "honoredClass": "addressee", "honoredRef": "P0143", "by": "rule", "q": " ", "id": "s9"},
+      {"type": "place", "start": [2, 172], "end": [2, 174], "norm": "廣州", "by": "human", "q": "廣州", "id": "s10"},
+      {"type": "work", "start": [3, 0], "end": [3, 5], "kind": "book", "delim": "《》", "by": "human", "q": "《全唐文》", "id": "s11"},
+      {"type": "honorSpace", "start": [3, 42], "end": [3, 43], "char": "U+0020", "print": "space1", "orig": "unchecked", "basis": "辨讀稿空格，待對頁圖", "honored": "先生", "honoredClass": "addressee", "honoredRef": "P0143", "by": "rule", "q": " ", "id": "s12"},
+      {"type": "authorNote", "start": [3, 46], "end": [3, 56], "place": "parenthetical", "resp": "author", "by": "human", "q": "（其中皆發表之文件）", "id": "s13"},
+      {"type": "closer", "start": [3, 71], "end": [5, 10], "by": "human", "id": "s14"},
+      {"type": "closingFormula", "start": [3, 71], "end": [3, 76], "form": "專此，敬頌", "by": "human", "q": "專此，敬頌", "id": "s15"},
+      {"type": "wish", "start": [4, 0], "end": [4, 2], "form": "早安", "norm": "早安", "by": "human", "q": "早安", "id": "s16"},
+      {"type": "closingFormula", "start": [4, 3], "end": [4, 7], "form": "餘面談", "by": "human", "q": "餘面談！", "id": "s17"},
+      {"type": "signed", "start": [5, 0], "end": [5, 4], "signer": "P0705", "selfTerm": "學生", "endTerm": null, "by": "human", "q": "學生斯年", "id": "s18"},
+      {"type": "selfTerm", "start": [5, 0], "end": [5, 2], "position": "signed", "form": "學生", "sidewritten": false, "by": "human", "q": "學生", "id": "s19"},
+      {"type": "signature", "start": [5, 2], "end": [5, 4], "by": "human", "q": "斯年", "id": "s20"},
+      {"type": "dateline", "start": [5, 4], "end": [5, 10], "printed": "八月-十五日", "when": "1928-08-15", "calendar": "unstated", "precision": "month-day", "yearBasis": "toc", "by": "human", "q": "八月-十五日", "id": "s21"}
+    ]
+  }
+}
