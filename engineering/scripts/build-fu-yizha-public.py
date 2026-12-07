@@ -74,6 +74,14 @@ PUNCT_PAIR_OK = {
     '1279': '表格與雜訊', '891': '表格', '1118': '表格', '289': '表格', '545': '表格', '1117': '表格',
 }
 RE_PUNCT_PAIR = re.compile(r'[。，、；：！？][。，、；：！？]')
+# 漢字之間的冒號：稱謂、「如下：」、附件標號等是正常用法；原書空白（敬空、署名與日期之間）被 Vision 讀成冒號者，
+# 後接敬語（先生、兄、公、鈞座、賜、示、鑒⋯⋯）或日期，或前接請託與承受動詞（與、請、希、承、荷、經）。電報稿收件人之後的冒號、
+# 「答語：」類屬正常用法，逐函登記（2026-12-08，對頁圖）。
+RE_GAP_COLON = re.compile(r'(?:(?<=[\u4e00-\u9fff])(?<![兄鑒右生下席長座台嫂覽云曰說謂希])：(?=先生|兄|公之|鈞|尊|賜|示|鑒|察|酌|貴|惠|院備|大學院|蔡先生|到會|寄下|兩先生))'
+                          r'|(?:(?<=[與請承倘荷經敬包])：(?=[\u4e00-\u9fff]))'
+                          r'|(?:(?<=斯年)：(?=[\d一二三四五六七八九十廿卅]))|(?:(?<=[上啟])：(?=[\d一二三四五六七八九十廿卅]+[年月日]))')
+GAP_COLON_OK = {'93': '電報稿收件人之後', '319': '電報稿收件人之後', '583': '電報稿收件人之後', '808': '電報稿收件人之後',
+                '894': '「弟答語：」引述', '979': '「憶及：」引述', '1112': '電報稿收件人之後'}
 RE_TAIL_DIGIT = re.compile(r'[。，、；：！？」』）.,)]\s*\d{1,2}$')
 # 編者常用語中「頁」的辨讀錯：頁末、頁首、附頁等，頁讀作貢、真、直、頂、項、須，末首讀作求、未、本、木
 RE_PAGE_MISREAD = re.compile(
@@ -1142,6 +1150,8 @@ def check(out_dir=None, quiet=False, tr_dir=None):
             if para.get('lang') == 'en' and lid not in EN_APOS_OK and RE_EN_APOS_NOTE.search(t):
                 mm = RE_EN_APOS_NOTE.search(t)
                 errs.append(f'#{lid} 段 {i} 英文段撇號緊貼字詞而其後不是字母（註號殘形，未接成 noteRef）：{t[max(0, mm.start() - 14):mm.end() + 6]}')
+            if para.get('lang') != 'en' and lid not in GAP_COLON_OK and (mm := RE_GAP_COLON.search(t)):
+                errs.append(f'#{lid} 段 {i} 漢字之間的冒號不在白名單語境（原書為空白，被讀成冒號；敬空須為半形空格）：{t[max(0, mm.start() - 8):mm.end() + 6]}')
             if para.get('lang') != 'en' and lid not in PUNCT_PAIR_OK and RE_PUNCT_PAIR.search(t):
                 mm = RE_PUNCT_PAIR.search(t)
                 errs.append(f'#{lid} 段 {i} 連續兩個標點（註號讀成標點，或敬空處多讀）：{t[max(0, mm.start() - 8):mm.end() + 4]}')

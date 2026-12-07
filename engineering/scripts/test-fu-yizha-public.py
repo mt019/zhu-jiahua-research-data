@@ -114,6 +114,7 @@ eq('附件後備規則', T.display_title('DavidsonBlack致蔡元培', None, ['Da
 eq('署名補空格', T.space_sig_date('弟傅斯年敬上四月廿六日'), '弟傅斯年敬上 四月廿六日')
 eq('署名已有空格不動', T.space_sig_date('弟傅斯年敬上 四月廿六日'), '弟傅斯年敬上 四月廿六日')
 eq('帶問號', T.space_sig_date('傅斯年謹上十二月十九日？'), '傅斯年謹上 十二月十九日？')
+eq('署名與日期間的冒號改空格', T.space_sig_date('弟斯年：一月卅日'), '弟斯年 一月卅日')
 eq('正文句不動', T.space_sig_date('意彼能去北平之新環境中住上一年，亦有好處。'), '意彼能去北平之新環境中住上一年，亦有好處。')
 eq('署名行日期行併段', T.join_space('學生斯年謹上', '十二月十九日'), True)
 
@@ -516,6 +517,16 @@ def t_sig_date2(docs):
     b['body'].append({'t': '傅斯年謹上十二月十九日？'})
 
 
+def t_gap_colon(docs):
+    lid, b, p = first_body(docs)
+    b['body'].append({'t': '每以未得與：先生一商之為憾。'})
+
+
+def t_gap_colon_sig(docs):
+    lid, b, p = first_body(docs)
+    b['body'].append({'t': '弟斯年：廿一年九月十九日'})
+
+
 def t_en_apos_note(docs):
     for b in docs['v1.json'].values():
         for p in b['body']:
@@ -580,7 +591,7 @@ for name, fn in [('正文以註號加編者用語開段', t_note_para), ('正文
                  ('英文段含全形標點', t_en_fw), ('英文段引號緊貼字母', t_en_quote), ('英文段數低於下限', t_en_floor),
                  ('序數上標誤讀未改', t_en_ordinal),
                  ('段尾殘留註號數字', t_tail_digit), ('編按頁末辨讀成貢末', t_page_misread), ('編按頁首辨讀成真首', t_page_misread2),
-                 ('英文段撇號為註號殘形', t_en_apos_note), ('英文人名漏首字母縮寫', t_person_initials), ('連續兩個標點', t_punct_pair), ('敬空標註區間不是單一空格', t_space_ann), ('形近字见（兄）', t_confusable5), ('函題西文名黏連', t_title_glue), ('函題中文緊接西文', t_title_cjk_lat), ('署名緊接日期', t_sig_date), ('署名緊接日期（帶問號）', t_sig_date2), ('形近字叉誤讀自又', t_confusable), ('形近字句日', t_confusable2), ('形近字做所（敝所）', t_confusable3), ('續前頁註標頭混入註文', t_confusable4), ('補字【】未登記的新字', t_supplied_new), ('補字【】缺 supplied 標註', t_supplied_noann), ('電報日期 day 與韻目表不符', t_datecode_day)]:
+                 ('英文段撇號為註號殘形', t_en_apos_note), ('英文人名漏首字母縮寫', t_person_initials), ('連續兩個標點', t_punct_pair), ('敬空標註區間不是單一空格', t_space_ann), ('形近字见（兄）', t_confusable5), ('函題西文名黏連', t_title_glue), ('函題中文緊接西文', t_title_cjk_lat), ('署名緊接日期', t_sig_date), ('敬空讀成冒號（與：先生）', t_gap_colon), ('署名與日期間的冒號', t_gap_colon_sig), ('署名緊接日期（帶問號）', t_sig_date2), ('形近字叉誤讀自又', t_confusable), ('形近字句日', t_confusable2), ('形近字做所（敝所）', t_confusable3), ('續前頁註標頭混入註文', t_confusable4), ('補字【】未登記的新字', t_supplied_new), ('補字【】缺 supplied 標註', t_supplied_noann), ('電報日期 day 與韻目表不符', t_datecode_day)]:
     run_tampered(name, fn)
 
 for name, fn in [('校訂字未套上', t_glyph), ('incipit 缺', t_incipit), ('殘留撇號超上限', t_apos), ('引號不成對超上限', t_quotes),

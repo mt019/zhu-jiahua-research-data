@@ -66,14 +66,43 @@ PAGENO = re.compile(r'^[-—一\s]*\d{1,4}[-—一\s]*$')
 RUNHEAD = re.compile(r'傅斯年遺札|^[•·\s]*[一二三四五六七八九〇零]+年[•·\s]*$|勘誤')
 
 
+MARGIN_X1 = 0.115                                   # 版心左緣（正文行首 x0 約 0.12）
+SPECK_CHARS = set('：；。，、！？.,\'’"“”-—–•·…|/丶灬 ')
+
+
+def is_margin_speck(x1, text):
+    """版心左緣之外、只由標點與點畫構成的框：裝訂孔與頁邊污點被 Vision 讀成標點（2026-12-08，第 1 卷 PDF 190 的「：」使 #27「廣：東」）。
+    含漢字、字母、數字者不剔（腳註註號在左緣，「頌」「日安」是行外的祝頌語）。"""
+    t = text.strip()
+    return bool(t) and x1 <= MARGIN_X1 and all(c in SPECK_CHARS for c in t)
+
+
 def load_pages(v):
     pages = collections.defaultdict(list)
     for r in tsv(VIS / f'v{v}.boxes.tsv', raw=True):
+        if is_margin_speck(float(r['x1']), r['text']):
+            continue
         pages[int(r['pdf_page'])].append(dict(x0=float(r['x0']), y0=float(r['y0']), x1=float(r['x1']),
                                               y1=float(r['y1']), t=r['text']))
     for p in pages:
         pages[p].sort(key=lambda l: (round(l['y0'], 3), l['x0']))
+        fix_gap_colons(pages[p])
     return pages
+
+
+def is_han(c):
+    return bool(c) and '\u4e00' <= c[0] <= '\u9fff'
+
+
+def fix_gap_colons(boxes):
+    """框以「：」起頭、其後接漢字：原書該處是一段空白，Vision 把空白切成兩個框並讀成冒號。標點不落行首，行中框首的冒號
+    也沒有書寫對象。空白有三種位置：敬空（#29「與：先生」）、署名與日期之間（「學生斯年：五月十五日」）、行首抬頭（#63「薪數：示知」）。
+    換成半形空格，分類交給 classify_space。對頁圖抽核 12 處（第 1 卷 PDF 195、222、223、259、265、439、485、503，
+    第 2 卷 PDF 162、209，第 3 卷 PDF 152、507）皆為空白。"""
+    for b in boxes:
+        t = b['t']
+        if len(t) > 1 and t[0] == '：' and is_han(t[1]):
+            b['t'] = ' ' + t[1:]
 
 
 def split_page(lines):

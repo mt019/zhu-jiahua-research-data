@@ -65,8 +65,8 @@ letter	idx	src_sha1	zh	note
 1118	92	eb2d5d27fb	美金 929,190--	
 1118	97	b4a1585e65	美金 23,260.--	
 1118	103	74393fbe0d	/I!!//!! 4,735,400.00	表格殘形，原樣照錄。
-1118	105	ce93cc8107	!!/I1I	表格殘形，原樣照錄。
-1118	110	a42e796eff	//! I! I! I6,400.00	表格殘形，原樣照錄。
+1118	105	77a66e6979	!!/I1I	表格殘形，原樣照錄。
+1118	110	d3b5e9a828	//! I! I! I6,400.00	表格殘形，原樣照錄。
 1118	129	6e54786972	! I! I	表格殘形，原樣照錄。
 1118	131	6e54786972	! I! I	表格殘形，原樣照錄。
 1118	133	2f1cdc9c65	! I	表格殘形，原樣照錄。
@@ -217,17 +217,16 @@ letter	idx	src_sha1	zh	note
 1230	33	2fb1d48e83	11/ 薩繆爾·巴特勒（Samuel Butler）：《薩繆爾·巴特勒全集》什魯斯伯里版（The Shrewsbury Edition of the Works of Samuel Butler），瓊斯（H. F. Jones）與巴索羅繆（A. T. Bartholomew）編，共 20 卷	編者名原作 Bartholomow，照意思譯。
 1230	34	6e2070ea2d	12/ 本傑明（Benjamin）：《科學的邏輯結構》（Logical Structure of Science），Kegan Paul，1931	
 1230	35	221754fa85	13/ 玻爾（Bohr）：《原子論與自然的描述》（Atomic Theory and Description of Nature），劍橋大學出版社	
-1230	36	dd694620df	14/ 丁格爾（Dingle）：《經由科學通向哲學》（Through Science to Philosophy），牛津大學	
-1230	37	ea683ad616	出版社	
-1230	38	d51c7e48cb	15/ 愛丁頓（Eddington）：《基本理論》（Fundamental Theory）	
-1230	39	279997e645	四、除上列各書外，若能再供應下列各種，我將十分高興：	
-1230	40	a9538145bf	1/ 沃爾夫（A. Wolf）：《十六、十七世紀科學、技術與哲學史》（History of Science, Technology and Philosophy in the 16th and 17th Centuries）（只要這一卷）	
-1230	41	6535ff8e99	2/ 佩頓（H. J. Paton）：《定言令式》（Categorical Imperative）1946（？）	
-1230	42	53b1aeb54e	3/ 愛丁頓：《基本理論》（Fundamental Theory）	與第 15 項重複，照原文譯。
-1230	43	9edcaa0125	4/ 瓊斯（H. F. Jones）：《薩繆爾·巴特勒傳》（Life of Samuel Butler）	
-1230	44	776a381f8c	五、運往中國的方式，請參看我先前的信。我正準備返回中國，故請：1) 儘快將目前的帳單寄給我；2) 將截至 5 月底的帳單寄給我，使我可在本國付清餘額。其後由南京本所直接從中國付款給貴處。	
-1230	45	75136a4c67	謹上	
-1230	46	e51797cc45	傅斯年	
+1230	36	81c9a8fd66	14/ 丁格爾（Dingle）：《經由科學通向哲學》（Through Science to Philosophy），牛津大學出版社	
+1230	37	d51c7e48cb	15/ 愛丁頓（Eddington）：《基本理論》（Fundamental Theory）	
+1230	38	279997e645	四、除上列各書外，若能再供應下列各種，我將十分高興：	
+1230	39	a9538145bf	1/ 沃爾夫（A. Wolf）：《十六、十七世紀科學、技術與哲學史》（History of Science, Technology and Philosophy in the 16th and 17th Centuries）（只要這一卷）	
+1230	40	6535ff8e99	2/ 佩頓（H. J. Paton）：《定言令式》（Categorical Imperative）1946（？）	
+1230	41	53b1aeb54e	3/ 愛丁頓：《基本理論》（Fundamental Theory）	與第 15 項重複，照原文譯。
+1230	42	9edcaa0125	4/ 瓊斯（H. F. Jones）：《薩繆爾·巴特勒傳》（Life of Samuel Butler）	
+1230	43	776a381f8c	五、運往中國的方式，請參看我先前的信。我正準備返回中國，故請：1) 儘快將目前的帳單寄給我；2) 將截至 5 月底的帳單寄給我，使我可在本國付清餘額。其後由南京本所直接從中國付款給貴處。	
+1230	44	75136a4c67	謹上	
+1230	45	e51797cc45	傅斯年	
 1231	0	110a4b0718	克拉克街 69 號	
 1231	1	b96394fc58	康乃狄克州紐黑文 11 區　1948 年 4 月 27 日	
 1231	2	ee64b6fe13	韋里先生大鑒：	

@@ -547,9 +547,12 @@ RE_SIG_END_TAIL = re.compile(rf'[\u4e00-\u9fff{{2}}]{SIG_END}$|{SIG_END}$')
 RE_DATE_HEAD = re.compile(rf'^{DATE_START}')
 
 
+RE_SIG_COLON_DATE = re.compile(rf'^([^。，；：！？「」『』（）]{{1,16}}?(?:{SIG_END}|斯年上?))：((?:{DATE_START}|[二三]十)[^。；：！]*)$')
+
+
 def space_sig_date(line):
-    """單行署名緊接日期（「弟傅斯年敬上四月廿六日」）：補一個半形空格。"""
-    m = RE_SIG_DATE.match(line)
+    """單行署名緊接日期（「弟傅斯年敬上四月廿六日」）：補一個半形空格。署名與日期之間的空白被讀成「：」者（「弟斯年：一月卅日」，頁圖為空白）同樣改為空格。"""
+    m = RE_SIG_COLON_DATE.match(line) or RE_SIG_DATE.match(line)
     return f'{m.group(1)} {m.group(2)}' if m else line
 
 
