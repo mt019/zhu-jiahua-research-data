@@ -49,6 +49,9 @@ ANN_TYPES = {
     'noteRef': {'note': (int,)},                       # 零寬；註號插在此位置之前；note 為本函 editorNotes 序（0 起）
     'person': {'form': (str,)},                        # 人物稱呼區間；id（人物權威檔 P 號）或 candidates（未判定的候選），可帶 ambiguous: true
     'supplied': {},                                    # 編者補字：區間含【】括號（凡例十）；role 可為 cable（緊接電報號碼數字之後）、label（表圖標籤）
+    'honorificSpace': {},                              # 漢字間半形空格：敬空或抬頭（凡例第六條），區間為該空格
+    'separator': {},                                   # 漢字間半形空格：署名與日期、日期各段之間的分隔
+    'spaceUnclassified': {},                           # 漢字間半形空格：規則判不出
     'dateCode': {'day': (int,)},                       # 電報末單字日期（韻目代日），區間為該字，day 為日（1–31）
     'attachmentHeading': {'id': (str,)},               # 整段為附件題，id 為附件函號（如 624-1）
 }
@@ -87,6 +90,7 @@ CONFUSABLE_BAD = [
     (r'女化鬥爭', '應為文化鬥爭'), (r'原入》', '應為《原人》'), (r'先牛', '先牛應為先生'), (r'基少', '應為甚少'),
     (r'交化', '應為文化'), (r'(?<!問)題日', '應為題目'), (r'倚欲', '應為尚欲'), (r'丕生之', '應為平生之'), (r'白病發作', '應為自病發作'),
     (r'全侖所係', '應為生命所係'), (r'民爭愛緊', '應為此事要緊'), (r'囚口', '囚口為方框符號（☒）的辨讀錯'),
+    (r'见', '见（簡體）為兄的辨讀錯'), (r'(?<=[，。：、]) 兒', '敬空後的兒為兄的辨讀錯'),
     (r'[續讀境繽績賡]前頁[註主注性]', '續前頁註為跨頁續註的小字標頭，不屬註文'),
 ]
 
@@ -612,6 +616,10 @@ def mark_extra(paras, telegram, date_printed, stats, log, lid):
         o['extra'] = []
         if o.get('lang'):
             continue
+        for sm in T.RE_HAN_SPACE.finditer(o['t']):
+            kind = T.classify_space(o['t'], sm.start())
+            o['extra'].append((sm.start(), sm.end(), kind, {}))
+            stats['space_' + kind] += 1
         for a, b, inner, role in T.find_supplied(o['t']):
             o['extra'].append((a, b, 'supplied', {'role': role} if role else {}))
             stats['supplied_' + (role or 'plain')] += 1
@@ -1019,6 +1027,9 @@ def check_para(lid, i, para, n_notes, people_ids, errs, pids_all=frozenset()):
             ch = utf16_slice(t, s, e)
             if T.DAY_CODE.get(ch) != a.get('day') or set(a) - {'type', 'start', 'end', 'day'}:
                 errs.append(f'#{lid} 段 {i} dateCode「{ch}」與 day {a.get("day")} 不符（韻目代日表 {T.DAY_CODE.get(ch)}）')
+        if ty in ('honorificSpace', 'separator', 'spaceUnclassified'):
+            if utf16_slice(t, s, e) != ' ' or set(a) - {'type', 'start', 'end'}:
+                errs.append(f'#{lid} 段 {i} {ty} 區間不是單一半形空格')
         if ty == 'supplied':
             tx = utf16_slice(t, s, e)
             if not (tx.startswith('【') and tx.endswith('】')) or set(a) - {'type', 'start', 'end', 'role'} or a.get('role') not in (None, 'cable', 'label'):

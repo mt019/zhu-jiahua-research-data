@@ -540,7 +540,7 @@ def find_supplied(text):
 # ---------- 署名與日期（2026-12-08） ----------
 # 排印本署名與日期排在同一行，中間空一段（頁圖：第 1 卷 PDF 264、284、314 等）；Vision 有時吃掉這段空白，
 # 有時兩行（署名行、日期行）併段時沒補空白。全書多數寫法為一個半形空格（241 對 91），一律補成一個半形空格。
-SIG_END = r'(?:敬上|謹上|謹啟|敬啟|頓首|拜啟|謹呈|敬白|拜上|手啟|再拜|謹白|敬叩|叩上|[上啟叩白呈])'
+SIG_END = r'(?:敬上|謹上|謹啟|敬啟|頓首|拜啟|謹呈|敬白|拜上|手啟|再拜|謹白|敬叩|叩上|敬復|敬覆|謹復|[上啟叩白呈])'
 DATE_START = r'(?:(?:中華民國|民國)|[廿卅一二三四五六七八九十〇\d]{1,4}年|[一二三四五六七八九十廿卅〇\d]{1,3}月[一二三四五六七八九十廿卅〇\d]|\d{1,2}/\d{1,2}/\d{1,2})'
 RE_SIG_DATE = re.compile(rf'^([^。，；：！？「」『』（）]{{1,16}}?{SIG_END})({DATE_START}[^。；：！]*)$')
 RE_SIG_END_TAIL = re.compile(rf'[\u4e00-\u9fff{{2}}]{SIG_END}$|{SIG_END}$')
@@ -617,3 +617,47 @@ def extend_latin_name(t, a):
         s2 = s[first.end():]
         return a - len(s2)
     return m.start()
+
+
+# ---------- 漢字間的半形空格分類（2026-12-08） ----------
+# 凡例第六條：書信內的敬稱，空一字或抬頭者一律空一字。文字層保留空格，另以 standoff 標註分類，前端據以渲染，不刪空格也不改全形。
+RE_HAN_SPACE = re.compile(r'(?<=[一-鿿]) (?=[一-鿿])')
+HONOR_START = set('兄先貴尊惠示鈞公鑒賜命台師夫院部所蔣朱蔡胡委察閱覽裁酌教諒垂允准批執座鈞函電書諭意')
+RE_DATE_RIGHT = re.compile(r'^(?:[廿卅一二三四五六七八九十〇\d]{1,4}[年月日]|[一二三四五六七八九十廿卅〇]{1,3}[、，]|中華民國|民國|星期)')
+
+
+HONOR_LEFT = set('乞承請奉希盼祈敬煩懇望蒙俯惠賜荷叩懇拜敢謹感幸')   # 敬空常接在請託、承受、致謝的動詞之後
+HONOR2 = {'兩先', '諸先', '兩兄', '諸兄', '大駕', '大鑒', '大安', '大函', '大示', '大作', '大札', '大著', '大名', '大稿', '大教', '大白', '手書', '手示', '手教',
+          '手札', '清覽', '清誨', '清神', '清鑒', '清聽', '查照', '查核', '查閱', '查收', '左右', '興居', '亮察', '斟酌', '考慮', '同意', '日安', '長者', '主席'}
+
+
+_NAMES = None
+
+
+def person_names():
+    """人物權威檔的中文稱呼（2 到 4 字），供判斷敬空後接的人名。"""
+    global _NAMES
+    if _NAMES is None:
+        from pathlib import Path
+        p = Path(__file__).resolve().parents[2] / 'data/materials/register/person-names.tsv'
+        _NAMES = set()
+        if p.exists():
+            for line in p.read_text(encoding='utf-8').split('\n'):
+                f = line.split('\t')
+                if len(f) > 1 and re.fullmatch(r'[\u4e00-\u9fff]{2,4}', f[1]):
+                    _NAMES.add(f[1])
+    return _NAMES
+
+
+def classify_space(t, i):
+    """t[i] 為漢字間的半形空格。回傳 honorificSpace、separator 或 spaceUnclassified。
+    separator：署名（敬辭結尾）與日期之間，或日期各段之間；honorificSpace：後接指涉收信人或尊者的詞（兄、先生、貴、尊、鈞、示⋯⋯）；其餘不判。"""
+    left, right = t[:i], t[i + 1:]
+    if RE_DATE_RIGHT.match(right) and (re.search(SIG_END + '$', left) or re.search(r'[年月日]$', left)):
+        return 'separator'
+    if re.fullmatch(r'[一二三四五六七八九十廿卅]+', left):   # 條列序號與條文之間（「十四　徐炳昶先生」）
+        return 'separator'
+    names = person_names()
+    if right[:1] in HONOR_START or right[:2] in HONOR2 or right[:2] in names or right[:3] in names or (left[-1:] in HONOR_LEFT and not RE_DATE_RIGHT.match(right)):
+        return 'honorificSpace'
+    return 'spaceUnclassified'
