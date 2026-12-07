@@ -53,6 +53,8 @@ data/materials/speeches/*
 !data/materials/speeches/boundary-reviews.json
 # 索引的人名表與出現處判定表是人工判定，進版控
 !data/materials/register/
+# 市場品項（拍賣、書店）的結構化資料與轉錄進版控；原頁與圖片在 data/raw，不進。
+!data/materials/market/
 !data/materials/fu-sinian-chronology/
 # PDF 342–346 各有兩份辨讀結果，取哪一份是人工比對過的判定，讀稿建置與信心值分析共讀這一份。
 !data/materials/speeches/gcv-duplicate-pages.json
