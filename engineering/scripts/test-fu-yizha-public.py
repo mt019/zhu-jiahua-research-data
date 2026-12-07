@@ -470,11 +470,21 @@ def t_datecode_day(docs):
                         return
 
 
+def t_confusable(docs):
+    lid, b, p = first_body(docs)
+    b['body'].append({'t': '弟血壓叉高，不能起坐。'})
+
+
+def t_confusable2(docs):
+    lid, b, p = first_body(docs)
+    b['body'].append({'t': '得病至今已將句日，現已能起坐。'})
+
+
 for name, fn in [('正文以註號加編者用語開段', t_note_para), ('正文以註號加行首自註開段', t_note_para2), ('整段是頁碼', t_pageno_para),
                  ('英文段含全形標點', t_en_fw), ('英文段引號緊貼字母', t_en_quote), ('英文段數低於下限', t_en_floor),
                  ('序數上標誤讀未改', t_en_ordinal),
                  ('段尾殘留註號數字', t_tail_digit), ('編按頁末辨讀成貢末', t_page_misread), ('編按頁首辨讀成真首', t_page_misread2),
-                 ('補字【】未登記的新字', t_supplied_new), ('補字【】缺 supplied 標註', t_supplied_noann), ('電報日期 day 與韻目表不符', t_datecode_day)]:
+                 ('形近字叉誤讀自又', t_confusable), ('形近字句日', t_confusable2), ('補字【】未登記的新字', t_supplied_new), ('補字【】缺 supplied 標註', t_supplied_noann), ('電報日期 day 與韻目表不符', t_datecode_day)]:
     run_tampered(name, fn)
 
 for name, fn in [('校訂字未套上', t_glyph), ('incipit 缺', t_incipit), ('殘留撇號超上限', t_apos), ('引號不成對超上限', t_quotes),

@@ -66,6 +66,12 @@ RE_PAGE_MISREAD = re.compile(
     r'|(?<![\u4e00-\u9fff])頁[求未本木](?=[\u4e00-\u9fff]{0,4}(?:收發|自註|附註|批示|簽註|批註|註記))'
     r'|附[貢真直頂項須]註記')
 SUPPLIED_REG = MAT / 'supplied-registry.tsv'
+# 形近字辨讀錯（Vision 系統性誤讀，已對頁圖確認改過者）。正文與編按中不得再出現；原書即如此者（Potassiun、最消、措商）不在此表
+CONFUSABLE_BAD = [
+    (r'(?<!足)叉', '叉誤讀自又（全書唯一的叉是 #134「足叉」）'),
+    (r'句日', '句日應為旬日'), (r'量昏', '量昏應為暈昏'), (r'上月三十七日', '應為二十七日'),
+    (r'倚成問題', '倚成應為尚成'), (r'鑄躇', '鑄躇應為躊躇'), (r'司以角另', '應為可以用力'),
+]
 
 # 檢查上限：正規化後仍殘留者，以 2026-12-06 重建所量為上限，只准減不准增
 LIMITS = {'apos_cjk': 20, 'quote_unbalanced_letters': 90,
@@ -1055,6 +1061,7 @@ def check(out_dir=None, quiet=False, tr_dir=None):
                 if not all(T.balanced([txt], a, z) for a, z in ('「」', '『』')):
                     unbal += 1
     # 2026-12-08：段尾殘留註號數字、「頁」辨讀錯、補字【】登記
+    alltext_conf = '\n'.join(p['t'] for b in bodies.values() for p in b['body'] if p.get('lang') != 'en') + '\n' + '\n'.join(n['text'] for b in bodies.values() for n in b['editorNotes'])
     reg = {r['inner']: int(r['count']) for r in FP.tsv(SUPPLIED_REG)} if SUPPLIED_REG.exists() else {}
     got = collections.Counter()
     for lid, b in bodies.items():
@@ -1072,6 +1079,10 @@ def check(out_dir=None, quiet=False, tr_dir=None):
             mm = RE_PAGE_MISREAD.search(para.get('t', ''))
             if mm:
                 errs.append(f'#{lid} 段 {i} 正文有「頁」辨讀錯（{mm.group(0)}）')
+    for pat, why in CONFUSABLE_BAD:
+        hits = re.findall(f'.{{0,6}}(?:{pat}).{{0,4}}', alltext_conf)
+        if hits:
+            errs.append(f'形近字辨讀錯 {len(hits)} 處（{why}）：{hits[0]}')
     sup_ann = sum(1 for b in bodies.values() for para in b['body'] for a in para.get('ann', []) if a.get('type') == 'supplied')
     if sup_ann != sum(got.values()):
         errs.append(f'正文【】共 {sum(got.values())} 處，supplied 標註 {sup_ann} 個，兩者不符')
@@ -1094,7 +1105,7 @@ def check(out_dir=None, quiet=False, tr_dir=None):
         n['text'] for b in bodies.values() for n in b['editorNotes'])
     for r in GLYPH_FIXES:
         right = T.INLINE_NOTE.sub('', r['right'])   # 正字串可帶 [編按N]（補註號），比對時去掉；英文行另比對英文段正規化後的寫法
-        if r['wrong'] in alltext or not (right in alltext or T.normalize_en(right)[0] in alltext):
+        if (len(r['wrong']) > 1 and r['wrong'] in alltext) or not (right in alltext or T.normalize_en(right)[0] in alltext):
             errs.append(f'glyph-fixes 卷 {r["volume"]} PDF {r["pdf_page"]}「{r["wrong"]}」→「{r["right"]}」未套上')
     if not any(e['status'] == 'verified' for e in doc['letters']):
         errs.append('無任何校訂稿（#681 應為 verified）')
