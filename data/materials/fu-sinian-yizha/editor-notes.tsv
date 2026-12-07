@@ -23,7 +23,7 @@ id	kind	volume	pdf_page	marker	text	assign
 5	footnote	1	102	2	編按：「Mc Douyall」當作「McDougall」，即馬克孤（William McDougall，1871-1938。	page-order
 5	footnote	1	102	’	編接：「Frend」當作「Freud」，即伏奥伊特 （Sigmund Freud, 1856-1939）。	page-order
 5	footnote	1	104	1	傅文連載於《展報》1920年6月9-12日，第3版「倫敦特約通信」。	page-order
-5	footnote	1	104	2	編按：丁燮林（1893-1974），字巽甫，筆名西林，1919年獲英國伯明罕續前頁性 大學理科碩士學位。	page-order
+5	footnote	1	104	2	編按：丁燮林（1893-1974），字巽甫，筆名西林，1919年獲英國伯明罕大學理科碩士學位。	page-order
 5	footnote	1	105	「	編按：「學年」當作「學生」。	page-order
 5	supplied	1	101		外	in-body
 6	source	1	106	*	羅久芳女士提供，又載〈傅斯年留學時期的九封信〉第（一）信，《當代》127（1998）：112-113；羅久芳、羅久蓉編校，《羅家倫先生文存補遗》（台北：中研院近史所，2009），頁344，署「民國十二年（？）冬，柏林。」	page-order
@@ -613,7 +613,7 @@ id	kind	volume	pdf_page	marker	text	assign
 389	footnote	2	93		行首自註：「雪艇云，博物院、圖書館應該在市中心，而大學則不然也。」	page-order
 390	supplied	2	94		究	in-body
 392	footnote	2	95	1	行首自註：「三信稿看後及元任、莘田二兄看後乞即寄還。」	page-image
-392	footnote	2	95	”	行首自註：「未在前者，因須仲揆先見到 蔡先生，免有誤會也。境前頁主 仲揆幫我也不完全一貫，互上互下，然比在君好。在君似自始即underestimate弟之病態，弟告仲揆曰：此他要做總幹事之symptoms。仲揆說我看得聰明。」	page-image
+392	footnote	2	95	”	行首自註：「未在前者，因須仲揆先見到 蔡先生，免有誤會也。仲揆幫我也不完全一貫，互上互下，然比在君好。在君似自始即underestimate弟之病態，弟告仲揆曰：此他要做總幹事之symptoms。仲揆說我看得聰明。」	page-image
 392	footnote	2	96		編按：任鴻雋（1886-1961），字叔永，時任中基會董事兼幹事長；胡適（1891-1962），時任中基會董事。	page-order
 392	footnote	2	96	2	頁首自註：「日前上蔡先生信一段，抄乞 兄與元任、心田二兄一看。」	page-order
 392	footnote	2	96	’	編按：衍一「月」字。	page-order
@@ -855,7 +855,7 @@ id	kind	volume	pdf_page	marker	text	assign
 619	footnote	2	336	「	編按：傅斯年將本項圈起並註：「留下次」。	page-order
 619	footnote	2	339	1	編按：此項次相對於前段「一般考量」。	page-order
 623	footnote	2	343		行首自註：「此二件即以凡爾賽條約返之中國者。」	page-image
-623	footnote	2	343		：行首自註：「此事責任甚大，所謂『不盡人事』也。如政府後來追問，本院無詞以對。余對毅侯兄等云，古董不如新儀器要緊，蓋全不知此件繽前頁註之價值也。」	page-image
+623	footnote	2	343		：行首自註：「此事責任甚大，所謂『不盡人事』也。如政府後來追問，本院無詞以對。余對毅侯兄等云，古董不如新儀器要緊，蓋全不知此件之價值也。」	page-image
 624	source	2	345	*	取自「朱家驊檔案」（檔號：朱-07-002-p.101）。	page-order
 623	footnote	2	345	'	行首自註：「斯年曾以此信中各節面質李君，李謂彼有同感。」	page-image
 623	footnote	2	345	•	行首自註：「再，斯年請陳君來此，曾將此中各節面告之，陳君不能答。斯年當時曾大發脾氣，旋即謝過。然事實如此，終應有以明之。」	page-image
@@ -960,7 +960,7 @@ id	kind	volume	pdf_page	marker	text	assign
 701	footnote	2	480		編按：「progile」當作「fragile」。	page-order
 701	footnote	2	480		二編按：「刻」當作「裂」。	page-order
 703	footnote	2	483		編按：詹森（Nelson Trusler Johnson, 1887-1954），時任美國駐華特派全	page-image
-703	footnote	2	484		讀前頁註權大使。	page-image
+703	footnote	2	484		權大使。	page-image
 703	footnote	2	484	'	行首自註：「此事 思永兄以為如何？」	page-image
 706	source	2	486	•	本函著重號係傅斯年所加。	page-image
 706	footnote	2	486		行首自註：「弟將會議及政院決定全文思之又思，方知此事問題只在叔永。」	page-order

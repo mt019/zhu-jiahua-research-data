@@ -74,6 +74,11 @@ CONFUSABLE_BAD = [
     (r'(?<!足)叉', '叉誤讀自又（全書唯一的叉是 #134「足叉」）'),
     (r'句日', '句日應為旬日'), (r'量昏', '量昏應為暈昏'), (r'上月三十七日', '應為二十七日'),
     (r'倚成問題', '倚成應為尚成'), (r'鑄躇', '鑄躇應為躊躇'), (r'司以角另', '應為可以用力'),
+    (r'做(?:所|院|處|會)(?!長)', '做所、做院、做處、做會應為敝（偏書小字；做所長、做院長、做校長原書即作做）'),
+    (r'女化鬥爭', '應為文化鬥爭'), (r'原入》', '應為《原人》'), (r'先牛', '先牛應為先生'), (r'基少', '應為甚少'),
+    (r'交化', '應為文化'), (r'(?<!問)題日', '應為題目'), (r'倚欲', '應為尚欲'), (r'丕生之', '應為平生之'), (r'白病發作', '應為自病發作'),
+    (r'全侖所係', '應為生命所係'), (r'民爭愛緊', '應為此事要緊'), (r'囚口', '囚口為方框符號（☒）的辨讀錯'),
+    (r'[續讀境繽績賡]前頁[註主注性]', '續前頁註為跨頁續註的小字標頭，不屬註文'),
 ]
 
 # 檢查上限：正規化後仍殘留者，以 2026-12-06 重建所量為上限，只准減不准增
@@ -1117,9 +1122,10 @@ def check(out_dir=None, quiet=False, tr_dir=None):
         errs.append(f'引號不成對的函 {unbal}，超過上限 {LIMITS["quote_unbalanced_letters"]}')
     alltext = '\n'.join(p['t'] for b in bodies.values() for p in b['body']) + '\n'.join(
         n['text'] for b in bodies.values() for n in b['editorNotes'])
+    alltext_gf = alltext.replace('做所長', '').replace('做院長', '').replace('做校長', '')   # 這三詞原書即作做，不算誤字串殘留
     for r in GLYPH_FIXES:
         right = T.INLINE_NOTE.sub('', r['right'])   # 正字串可帶 [編按N]（補註號），比對時去掉；英文行另比對英文段正規化後的寫法
-        if (len(r['wrong']) > 1 and r['wrong'] in alltext) or not (right in alltext or T.normalize_en(right)[0] in alltext):
+        if (len(r['wrong']) > 1 and r['wrong'] in alltext_gf) or not (right in alltext or T.normalize_en(right)[0] in alltext):
             errs.append(f'glyph-fixes 卷 {r["volume"]} PDF {r["pdf_page"]}「{r["wrong"]}」→「{r["right"]}」未套上')
     if not any(e['status'] == 'verified' for e in doc['letters']):
         errs.append('無任何校訂稿（#681 應為 verified）')

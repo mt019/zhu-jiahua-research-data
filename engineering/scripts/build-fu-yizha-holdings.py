@@ -154,6 +154,7 @@ SRC = re.compile(r'^.{0,4}(原載|取自|本函|此函)|^.{0,12}提供')  # 星�
 HOLD_START = re.compile(r'^\s*([）)]|[（(]\s*(暫繫|\d{4})|[檔擋]?號\s*[:：]|(I{1,3}|IV|V)\s*[:：]|[元李昆補考京台雜]\d|朱\s*[-－])')
 BACKMATTER = re.compile(r'^\W{0,3}(書信關係人名稱對照表|收（發）信方及書信編號索引|收\(發\)信方及書信編號索引)')
 LONE_MARK = re.compile(r'^\s*\d{1,2}\s*[、，,.]?\s*$')
+CONT_HDR = re.compile(r'[續讀境繽績賡]前頁[註主注性]\s*')   # 跨頁續註的小字標頭「續前頁註」，Vision 讀成境前頁主、續前頁性、繽前頁註（2026-12-08，第 2 卷 PDF 96 頁圖）
 FN_START = re.compile(r'^\s*([*＊•·．.洫]+|\d{1,2}\s)')
 
 
@@ -388,7 +389,7 @@ def build():
             for n in s['notes']:
                 N.append(dict(id=r['id'], kind=n['kind'], volume=v, pdf_page=n['p'],
                               marker=(re.match(r'^\s*(\d{1,2}|[*＊•·．.洫，\'‘’"“”]+|[了丁^Il|丨](?=[頁貢真頂項須页編])|「(?=編按|[頁貢真首]|行首|行末|附|反頁|段首|此處|原稿))', n['text']) or [''])[0].strip(),
-                              text=re.sub(r'^\s*(\d{1,2}[、]?|[*＊•·．.洫，\'‘’"“”]+|[了丁^Il|丨](?=[頁貢真頂項須页編])|「(?=編按|[頁貢真首]|行首|行末|附|反頁|段首|此處|原稿))\s*', '', n['text']),
+                              text=CONT_HDR.sub('', re.sub(r'^\s*(\d{1,2}[、]?|[*＊•·．.洫，\'‘’"“”]+|[了丁^Il|丨](?=[頁貢真頂項須页編])|「(?=編按|[頁貢真首]|行首|行末|附|反頁|段首|此處|原稿))\s*', '', n['text'])),
                               assign='guess' if n.get('guess') else 'page-order'))
                 for m in re.finditer(r'（編按[：:](.*?)）', n['text']):
                     N.append(dict(id=r['id'], kind='inline', volume=v, pdf_page=n['p'], marker='',
