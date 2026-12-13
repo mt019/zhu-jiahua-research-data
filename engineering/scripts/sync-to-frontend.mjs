@@ -42,6 +42,27 @@ if (process.argv.includes('--dataset=fu-yizha')) {
   process.exit(0);
 }
 
+// 人物專題頁：data/processed/persons/*.json 一人一檔搬到 src/data/persons/，另寫對帳清單
+// persons.sync.json，不碰朱家驊主線與函電的清單（2026-12-13 加）。輸出隨第一個參數指到的
+// worktree 走，作法同 --dataset=fu-yizha。
+if (process.argv.includes('--dataset=persons')) {
+  const inDir = resolve(here, '../../data/processed/persons');
+  const outDir = resolve(dirname(target), 'persons');
+  const names = (await readdir(inDir)).filter((f) => /^P\d+\.json$/.test(f)).sort();
+  if (!names.length) throw new Error(`人物檔一個都沒找到：${inDir}`);
+  await rm(outDir, { recursive: true, force: true });
+  await mkdir(outDir, { recursive: true });
+  const m = { source: 'zhu-jiahua-research-data，sync-to-frontend.mjs --dataset=persons', generatedAt: new Date().toISOString().slice(0, 10), files: {} };
+  for (const f of names) {
+    const to = resolve(outDir, f);
+    await copyFile(resolve(inDir, f), to);
+    m.files[relative(frontendRoot, to)] = createHash('sha256').update(await readFile(to)).digest('hex');
+  }
+  await writeFile(resolve(dirname(target), 'persons.sync.json'), `${JSON.stringify(m, null, 2)}\n`);
+  console.log(`已同步人物專題 ${names.length} 檔：${outDir}`);
+  process.exit(0);
+}
+
 // 修復單篇時保留前端目前的研究收錄範圍；完整 sync 仍沿用原流程。
 if (pieceArg) {
   const id = pieceArg.slice('--piece='.length);
