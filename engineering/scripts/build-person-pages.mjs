@@ -66,6 +66,37 @@ const laiSpan = (printed) => [printed + 1, printed + 2].map((p) => laiPages[p] ?
 
 const drnhDir = join(root, 'data/raw/web/drnh')
 
+// 前後文：摘句所在的那一段（遺札、言論集）或摘句前後各兩句（年譜，原書不分段），
+// 段落過長時同樣只取前後各兩句。回傳 { text, start, end, cutBefore, cutAfter }，
+// start／end 是摘句在 text 中的位置，前端據以標出摘句。賴志偉、國史館不給前後文。
+const quoteRe = (q) =>
+  new RegExp([...squash(q)].map((c) => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[\\s\\u3000]*'))
+const SENT = /[。！？]/g
+function sentenceWindow(text, start, end, n = 2) {
+  const ends = [...text.matchAll(SENT)].map((m) => m.index + 1)
+  const before = ends.filter((e) => e <= start)
+  const after = ends.filter((e) => e >= end)
+  const from = before.length > n ? before[before.length - 1 - n] : 0
+  const to = after.length > n ? after[n] : text.length
+  return { from, to }
+}
+function contextOf(paras, quote, { maxLen = 360, joinLines = false } = {}) {
+  const re = quoteRe(quote)
+  const pool = joinLines ? [paras.join('')] : paras
+  for (const p of pool) {
+    const m = re.exec(p)
+    if (!m) continue
+    let from = 0
+    let to = p.length
+    if (joinLines || p.length > maxLen) ({ from, to } = sentenceWindow(p, m.index, m.index + m[0].length))
+    const text = p.slice(from, to).trim()
+    const lead = p.slice(from, to).length - p.slice(from, to).trimStart().length
+    const start = m.index - from - lead
+    return { text, start, end: start + m[0].length, cutBefore: from > 0, cutAfter: to < p.length }
+  }
+  return null
+}
+
 // ── 建置 ──
 const configs = readdirSync(cfgDir).filter((f) => f.endsWith('.json'))
 if (!configs.length) fail(`${cfgDir} 底下沒有任何人物設定`)
@@ -127,7 +158,11 @@ for (const cfgFile of configs) {
       : prevSection
     if (!section) { fail(`${where}：日期 ${r.date || '（未署）'} 不在任何分段內`); continue }
     prevSection = section
-    out.push({ seq: Number(r.seq), date: r.date || null, section: section.id, quote: r.quote, source: doc })
+    let context = null
+    if (r.source === 'fu' || r.source === 'zjh') context = contextOf(text.split('\n'), r.quote)
+    else if (r.source === 'chron') context = contextOf(text.split('\n').map((l) => l.trim()), r.quote, { joinLines: true })
+    if ((r.source === 'fu' || r.source === 'zjh' || r.source === 'chron') && !context) fail(`${where}：取不到前後文`)
+    out.push({ seq: Number(r.seq), date: r.date || null, section: section.id, quote: r.quote, source: doc, context })
   }
   const seqs = out.map((r) => r.seq)
   if (seqs.some((s, i) => i && s <= seqs[i - 1])) fail(`${id}.tsv 的 seq 未依序遞增`)
