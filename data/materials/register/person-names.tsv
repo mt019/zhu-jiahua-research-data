@@ -733,10 +733,15 @@ P0101	汪緝齋	稱號				由姓與字號組合（緝齋）		冠姓字號
 P0101	緝齋	稱號				《遺札》書末〈書信關係人名稱對照表〉（書頁 1888）；近史所近現代人物資訊整合系統（peopleId ybfhfhoouhedeib）		
 P0101	Chi-chai	外文名				近史所近現代人物資訊整合系統（peopleId ybfhfhoouhedeib）		
 P0101	Wang Ching-hsi	外文名				近史所近現代人物資訊整合系統（peopleId ybfhfhoouhedeib）		
-P0102	汪精衛	本名				《遺札》書末〈收（發）信方及書信編號索引〉（書頁 1899）；《遺札》書末〈書信關係人名稱對照表〉（書頁 1880）；《遺札》目次函題		
+P0102	汪兆銘	本名				本站編註 #681 第 1 條（confidence high；出處見 site-notes/681.tsv）；《遺札》書末〈書信關係人名稱對照表〉（書頁 1880）「兆銘見汪精衛」		
 P0102	兆銘	稱號				《遺札》書末〈書信關係人名稱對照表〉（書頁 1880）		
-P0102	汪兆銘	稱號				由姓與字號組合（兆銘）		冠姓字號
+P0102	汪逆	稱號			779	函文語境：#779「汪逆之至于此步」「汪逆之事，國家實蒙其大恥大害」，指 1940 年汪精衛主持南京偽政權		貶稱；限 #779
+P0102	汪精衛	號				《遺札》書末〈收（發）信方及書信編號索引〉（書頁 1899）；《遺札》書末〈書信關係人名稱對照表〉（書頁 1880）；《遺札》目次函題		類別依 《遺札》書末〈書信關係人名稱對照表〉（書頁 1880）「兆銘見汪精衛」；本站編註 #681 第 1 條
+P0102	精衛	號			420	函文語境：#420「奉書並精衛、鈞任二先生原信」，鈞任為羅文幹（P0344），二人並列		號精衛；限 #420。#6「精衛投海」為神話，不標
+P0102	汪先生	敬稱			619,620,649	函文語境：#619「汪先生對外交實在無定見……作外長時，留下之傷痕」、#620「Trautmann一晚請汪先生吃飯」、#649「汪先生已是一個裝飾品」；與 #681 同指汪兆銘		限此三函；#818「乞告汪先生，一切可賣之物都賣了」之汪先生另有其人，不標
 P0102	汪先生	敬稱			681	本站編註 #681 第 1 條（confidence high；出處見 site-notes/681.tsv）		限 #681；本名汪兆銘，號精衛，書末索引作汪精衛
+P0102	汪公	敬稱			616,681	函文語境：#616「蔣公興致甚佳……汪公似甚憂慮」，與蔣中正並列；#681 通函論「中央處置汪先生事」，汪公同指其人		限此二函
+P0102	精衛先生	敬稱			205,238,613,615,641	函文語境：#205 蔡元培函「同精衛先生等北上共赴國難」、#238 唐有壬函「乞轉謝精衛先生」、#613 與 #615 為致汪精衛函，函首稱「精衛先生賜鑒」、#641 同；書末索引收 #613、#615、#641		號精衛；限此五函
 P0103	谷霽光	本名				《遺札》書末〈收（發）信方及書信編號索引〉（書頁 1899）；《遺札》目次函題		
 P0103	Ku Chi-kuang	外文名				近史所近現代人物資訊整合系統（peopleId xbzwtzujseeustj）		
 P0104	辛樹幟	本名				《遺札》書末〈收（發）信方及書信編號索引〉（書頁 1899）；《遺札》書末〈書信關係人名稱對照表〉（書頁 1880）；《遺札》目次函題		
@@ -1598,7 +1603,7 @@ P0192	張道隆	稱號				由姓與字號組合（道隆）		冠姓字號
 P0192	余暇摩登夫	異名				近史所近現代人物資訊整合系統（peopleId ulimrmorojkxszk）		
 P0192	少川	異名				近史所近現代人物資訊整合系統（peopleId ulimrmorojkxszk）	multi:P0358	
 P0192	張振宗	異名				近史所近現代人物資訊整合系統（peopleId ulimrmorojkxszk）		
-P0192	衛之	異名				近史所近現代人物資訊整合系統（peopleId ulimrmorojkxszk）		
+P0192	衛之	異名				近史所近現代人物資訊整合系統（peopleId ulimrmorojkxszk）	homograph:2	
 P0192	道隆	異名				近史所近現代人物資訊整合系統（peopleId ulimrmorojkxszk）		
 P0192	Chan Tao-fan	外文名				近史所近現代人物資訊整合系統（peopleId ulimrmorojkxszk）		
 P0192	Chang Tao-fan	外文名				近史所近現代人物資訊整合系統（peopleId ulimrmorojkxszk）		
@@ -3782,6 +3787,7 @@ P0454	杰	異名				近史所近現代人物資訊整合系統（peopleId esqidi
 P0454	烟匏生	異名				近史所近現代人物資訊整合系統（peopleId esqidieheqhtjli）		
 P0454	艸艸	異名				近史所近現代人物資訊整合系統（peopleId esqidieheqhtjli）		
 P0454	草草	異名				近史所近現代人物資訊整合系統（peopleId esqidieheqhtjli）		
+P0454	乃光	簡稱			681	本站編註 #681 第 9 條（confidence 見 site-notes/681.tsv）：「致乃光、浩徐一信」之乃光為甘乃光		限 #681
 P0454	Kan Nai Kuang	外文名				近史所近現代人物資訊整合系統（peopleId esqidieheqhtjli）		
 P0454	Kan Nai-kuang	外文名				近史所近現代人物資訊整合系統（peopleId esqidieheqhtjli）		
 P0454	Tzu-ming	外文名				近史所近現代人物資訊整合系統（peopleId esqidieheqhtjli）		
@@ -4958,7 +4964,7 @@ P0609	漢章	稱號				《遺札》書末〈書信關係人名稱對照表〉（
 P0609	石文會	稱號				由姓與字號組合（文會）		冠姓字號
 P0609	石漢章	稱號				由姓與字號組合（漢章）		冠姓字號
 P0609	倒戈將軍	異名				近史所近現代人物資訊整合系統（peopleId ktvlwwkwwrxeerf）		
-P0609	文會	異名				近史所近現代人物資訊整合系統（peopleId ktvlwwkwwrxeerf）		
+P0609	文會	異名				近史所近現代人物資訊整合系統（peopleId ktvlwwkwwrxeerf）	homograph:0	
 P0609	石閻王	異名				近史所近現代人物資訊整合系統（peopleId ktvlwwkwwrxeerf）		
 P0609	Han-chang	外文名				近史所近現代人物資訊整合系統（peopleId ktvlwwkwwrxeerf）		
 P0609	Shih Yu-san	外文名				近史所近現代人物資訊整合系統（peopleId ktvlwwkwwrxeerf）		

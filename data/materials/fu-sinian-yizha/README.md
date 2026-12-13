@@ -318,6 +318,7 @@ Vision 把「又」系統性讀成「叉」。全書正文 287 處「叉」，Ac
 | `persons.tsv` | 一人一列：`id`（P 號）、`name`（本名，取書末索引或對照表的寫法；外國人取對照表的全名）、`kind`（中文、外文）、`mhpeople`（近史所人物系統 peopleId）、`cbdb`、`wikidata`、`viaf`、`sources`、`status`（ok、待核）、`note` | `engineering/scripts/build-persons.py` 產生；id 一經指派不改，重建時依本名比對沿用，新人接續編號 |
 | `person-names.tsv` | 一個稱呼一列：`person_id`、`form`、`type`、`from`、`to`、`scope`、`source`、`ambiguous`、`note` | 同上，不手改 |
 | `person-names-manual.tsv` | 人工增補：職務稱謂與任期、限某函的稱呼（如 #681「汪先生」）、類別更正 | 人工 |
+| `ann-exclusions.tsv` | 正文人物標註的逐處排除：稱呼與人名同形，在該函為一般詞（如 #681「對外交有所陳述」的陳述）。欄 letter、form、context（含 form 的原文片段）、basis；`build-fu-yizha-public.py` 重建時每列至少須排除一處，否則報錯 | 人工 |
 | `homograph-review.tsv` | 二字稱呼與常用詞同形與否的逐形判定 | 人工（主對話看言論集上下文） |
 | `mhpeople.tsv`、`mhpeople-offices.tsv` | 近史所人物系統以本名查得的 peopleId 與異名；《國民政府職官年表》細目 | `engineering/scripts/fetch-mhpeople.py`，原始回應在 `data/raw/web/mhpeople/`（不進版控） |
 | `wikidata.tsv` | Wikidata Q 號與其上的 VIAF（P214）、CBDB（P497） | `engineering/scripts/fetch-wikidata-persons.py` |

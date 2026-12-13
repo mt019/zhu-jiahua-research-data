@@ -510,13 +510,26 @@ def split_names(s):
     return out
 
 
+EXCLUSIONS = FP.tsv(REPO / 'data/materials/register/ann-exclusions.tsv')
+EXCLUSION_USED = set()
+for _x in EXCLUSIONS:
+    if _x['form'] not in _x['context']:
+        sys.exit(f'ann-exclusions.tsv：#{_x["letter"]}「{_x["form"]}」不在 context 裡')
+
+
 def find_persons(R, paras, letter_id, parties, dates):
     """逐段比對稱呼，判定所指。結果寫進各段 o['people'] = [(起, 迄, form, 判定)]，判定見 FP.resolve。"""
     hits = [(o, R.spans(o['t'], letter_id)) for o in paras]
+    excl = [x for x in EXCLUSIONS if x['letter'] == str(letter_id).split('-')[0]]
     named = {e['pid'] for _, hs in hits for _, _, _, es in hs for e in es if e['type'] in ('本名', '異寫')}
     for o, hs in hits:
         out = []
         for a, b, form, es in hs:
+            hit = next((x for x in excl if x['form'] == form and a >= x['context'].find(form) and
+                        o['t'][a - x['context'].find(form):][:len(x['context'])] == x['context']), None)
+            if hit:
+                EXCLUSION_USED.add(id(hit))
+                continue
             res = FP.resolve(o['t'], a, b, form, es, parties, dates, named)
             if res is not None:
                 res['_types'] = sorted({e['type'] + ('（冠姓）' if e.get('derived') else '') for e in es})
@@ -957,6 +970,9 @@ def build(seg_cache=None):
     if os.environ.get('FU_PERSON_AUDIT'):
         Path(os.environ['FU_PERSON_AUDIT']).write_text(json.dumps(audit, ensure_ascii=False, indent=0), encoding='utf-8')
     lm = sum(1 for e in index if any('mentioned' in x['roles'] and not x.get('ambiguous') for x in e['people']))
+    unused = [x for x in EXCLUSIONS if id(x) not in EXCLUSION_USED]
+    if unused:
+        sys.exit('ann-exclusions.tsv 有未排除任何一處者：' + '、'.join(f'#{x["letter"]}「{x["context"]}」' for x in unused))
     print(f'函目 {len(index)} 列；檢索 {len(records)} 筆、{corpus["stats"]["chars"]:,} 字；'
           f'人物比對 {stats["person_spans"]} 處（連結 {stats["person_linked"]}、ambiguous {stats["person_ambiguous"]}、'
           f'多人未判 {stats["person_unresolved_multi"]}），有 mentioned 的函 {lm}；關係網邊 '
