@@ -7,6 +7,13 @@
   "died": "1944",
   "lifeSource": "中央研究院近代史研究所，近現代人物資訊整合系統，〈汪兆銘〉條",
   "scope": "本頁收《朱家驊先生言論集》、胡頌平〈朱家驊先生年譜簡編〉、《傅斯年遺札》、賴志偉《書生從政：朱家驊在國民政府的政治活動（1927—1949）》與國史館檔案目錄中提及汪兆銘之處，依日期排列，摘句照錄原文。",
+  "epigraphs": [
+    {
+      "text": "打完一場勝仗之後，勝利者有失尊嚴地堅持自己有理，宣稱「我勝了，因為我有理」",
+      "original": "wenn nach irgendeinem siegreichen Krieg der Sieger in würdeloser Rechthaberei beansprucht: ich siegte, denn ich hatte recht.",
+      "source": "韋伯（Max Weber），〈以政治為志業〉（Politik als Beruf），Duncker & Humblot，1919，頁 53"
+    }
+  ],
   "formCounts": [
     {
       "form": "汪精衛先生",

@@ -179,6 +179,19 @@ for (const cfgFile of configs) {
     .map((f) => ({ form: f, ...tally[f], total: tally[f].fu + tally[f].zjh + tally[f].chron }))
     .filter((f) => f.total)
 
+  // 提醒句：中譯與原文各自回譯稿與底本逐字核（兩者在 ~/Documents/NTU/1142/ 底下的 Translation 倉；
+  // 不在本機時跳過並列出）。輸出不帶 verify 路徑。
+  const ntu = join(root, '..')
+  const epigraphs = (cfg.epigraphs ?? []).map((e, i) => {
+    for (const [field, path] of [['text', e.verifyText], ['original', e.verifyOriginal]]) {
+      const f = join(ntu, path)
+      if (!existsSync(f)) { console.log(`  提醒句 ${i + 1} 的 ${field} 未核：${path} 不在本機`); continue }
+      const src = squash(readFileSync(f, 'utf8').replace(/\\orig page(break|margin)\{\d+\}/g, '').replace(/\\origpage(break|margin)\{\d+\}/g, ''))
+      if (!src.includes(squash(e[field]))) fail(`${id} 提醒句 ${i + 1} 的 ${field} 在 ${path} 找不到——${e[field]}`)
+    }
+    return { text: e.text, original: e.original, source: e.source }
+  })
+
   const result = {
     personId: id,
     slug: cfg.slug,
@@ -188,6 +201,7 @@ for (const cfgFile of configs) {
     died: cfg.died,
     lifeSource: cfg.lifeSource,
     scope: cfg.scope,
+    epigraphs,
     formCounts,
     formDocs: { fu: [...docs.keys()].filter((k) => k.startsWith('fu:')).length, zjh: [...docs.keys()].filter((k) => k.startsWith('zjh:')).length, chron: [...docs.keys()].filter((k) => k.startsWith('chron:')).length },
     sections: cfg.sections.map(({ id: sid, label }) => ({ id: sid, label, rows: out.filter((r) => r.section === sid).map(({ section, ...r }) => r) })),
