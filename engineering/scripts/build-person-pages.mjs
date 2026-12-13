@@ -1,0 +1,173 @@
+// 人物專題頁：由 data/materials/register/person-pages/<id>.json（設定）與 <id>.tsv（時間軸各列）
+// 產生 data/processed/persons/<id>.json，前端只讀後者。
+//
+// 每列的摘句必須在所指原文中逐字找得到（比對前兩邊都去掉空白與換行）：
+//   fu     《傅斯年遺札》data/processed/fu-yizha/v{1,2,3}.json 該函全文（含附件）
+//   zjh    《言論集》data/processed/reading-drafts/<篇號>.json
+//   chron  年譜 data/derived/chronology/transcriptions/p<書頁>.md
+//   lai    賴志偉碩論文字層 data/raw/books/lai-zhiwei-2004/（gitignore；不在本機時跳過並列出條數）
+//   drnh   國史館目錄題名 data/raw/web/drnh/<典藏號>.txt（gitignore；同上）
+// 稱呼一覽只數 fu、zjh、chron 三種（朱家驊、傅斯年與年譜本身的稱呼），在本頁所收各件全文中計，
+// 長的稱呼先比，不重疊計數。
+//
+// 用法：node engineering/scripts/build-person-pages.mjs [--check]
+
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs'
+import { join, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '../..')
+const check = process.argv.includes('--check')
+const cfgDir = join(root, 'data/materials/register/person-pages')
+const outDir = join(root, 'data/processed/persons')
+const fail = (msg) => {
+  console.error(`✗ ${msg}`)
+  process.exitCode = 1
+}
+const squash = (s) => s.replace(/[\s　]+/g, '')
+
+// ── 原文 ──
+const letters = {}
+for (const v of ['v1', 'v2', 'v3']) {
+  const d = JSON.parse(readFileSync(join(root, `data/processed/fu-yizha/${v}.json`), 'utf8'))
+  for (const [id, rec] of Object.entries(d)) letters[id] = rec.body.map((p) => p.t).join('\n')
+}
+const letterMeta = Object.fromEntries(
+  JSON.parse(readFileSync(join(root, 'data/processed/fu-yizha/index.json'), 'utf8')).letters.map((l) => [l.id, l]),
+)
+
+const draftDir = join(root, 'data/processed/reading-drafts')
+const draft = (id) => {
+  const f = join(draftDir, `${id}.json`)
+  if (!existsSync(f)) return null
+  const d = JSON.parse(readFileSync(f, 'utf8'))
+  return { meta: d, text: (d.paragraphs ?? []).join('\n') }
+}
+
+const chronPage = (page) => {
+  const f = join(root, `data/derived/chronology/transcriptions/p${page}.md`)
+  if (!existsSync(f)) return null
+  return readFileSync(f, 'utf8')
+    .replace(/^---[\s\S]*?---/, '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/^#.*$/gm, '')
+}
+
+// 賴志偉文字層：按 PDF 頁切開；刊印頁＝PDF 頁 − 1（逐頁核過頁末頁碼）
+const laiFile = join(root, 'data/raw/books/lai-zhiwei-2004/賴志偉-書生從政-2004.textlayer.txt')
+const laiPages = {}
+if (existsSync(laiFile)) {
+  const parts = readFileSync(laiFile, 'utf8').split(/^===== \[PDF_PAGE_(\d+)\] =====$/m)
+  for (let i = 1; i < parts.length; i += 2) {
+    laiPages[Number(parts[i])] = parts[i + 1].replace(/^\s*\d+\s*$/gm, '')
+  }
+}
+const laiSpan = (printed) => [printed + 1, printed + 2].map((p) => laiPages[p] ?? '').join('')
+
+const drnhDir = join(root, 'data/raw/web/drnh')
+
+// ── 建置 ──
+const configs = readdirSync(cfgDir).filter((f) => f.endsWith('.json'))
+if (!configs.length) fail(`${cfgDir} 底下沒有任何人物設定`)
+
+for (const cfgFile of configs) {
+  const cfg = JSON.parse(readFileSync(join(cfgDir, cfgFile), 'utf8'))
+  const id = cfg.personId
+  const tsv = readFileSync(join(cfgDir, `${id}.tsv`), 'utf8').trim().split('\n')
+  const head = tsv.shift().split('\t')
+  const rows = tsv.map((line) => Object.fromEntries(line.split('\t').map((v, i) => [head[i], v])))
+  if (!rows.length) fail(`${id}.tsv 沒有任何列`)
+
+  const skipped = { lai: 0, drnh: 0 }
+  const docs = new Map() // 稱呼一覽所數的件：key → 全文
+  const out = []
+  let prevSection = null
+  let verified = 0
+  for (const r of rows) {
+    const where = `${id}.tsv 第 ${r.seq} 列`
+    let text = null
+    let doc = {}
+    if (r.source === 'fu') {
+      text = letters[r.ref]
+      const m = letterMeta[r.ref]
+      if (!text || !m) { fail(`${where}：遺札無第 ${r.ref} 函`); continue }
+      doc = { kind: 'fu', id: r.ref, heading: m.heading, year: m.year, date: m.date, volume: m.volume, page: m.page, status: m.status }
+      docs.set(`fu:${r.ref}`, text)
+    } else if (r.source === 'zjh') {
+      const d = draft(r.ref)
+      if (!d) { fail(`${where}：言論集無 ${r.ref}`); continue }
+      text = d.text
+      doc = { kind: 'zjh', id: r.ref, title: d.meta.title, dateOriginal: d.meta.dateOriginal ?? null, bookPages: d.meta.bookPages ?? null, status: d.meta.status ?? null }
+      docs.set(`zjh:${r.ref}`, text)
+    } else if (r.source === 'chron') {
+      text = chronPage(r.page)
+      if (!text) { fail(`${where}：年譜無第 ${r.page} 頁轉錄`); continue }
+      doc = { kind: 'chron', bookPage: Number(r.page) }
+      docs.set(`chron:${r.page}`, text)
+    } else if (r.source === 'lai') {
+      doc = { kind: 'lai', page: Number(r.page) }
+      if (Object.keys(laiPages).length) text = laiSpan(Number(r.page))
+      else skipped.lai++
+    } else if (r.source === 'drnh') {
+      doc = { kind: 'drnh', id: r.ref }
+      const f = join(drnhDir, `${r.ref}.txt`)
+      if (existsSync(f)) text = readFileSync(f, 'utf8')
+      else skipped.drnh++
+    } else {
+      fail(`${where}：來源「${r.source}」不在 fu、zjh、chron、lai、drnh 之內`)
+      continue
+    }
+    if (text !== null) {
+      if (squash(text).includes(squash(r.quote))) verified++
+      else fail(`${where}：摘句在原文中找不到——${r.quote}`)
+    }
+
+    const section = r.date
+      ? cfg.sections.find((s) => r.date.slice(0, s.from.length) >= s.from && r.date.slice(0, s.to.length) <= s.to)
+      : prevSection
+    if (!section) { fail(`${where}：日期 ${r.date || '（未署）'} 不在任何分段內`); continue }
+    prevSection = section
+    out.push({ seq: Number(r.seq), date: r.date || null, section: section.id, quote: r.quote, source: doc })
+  }
+  const seqs = out.map((r) => r.seq)
+  if (seqs.some((s, i) => i && s <= seqs[i - 1])) fail(`${id}.tsv 的 seq 未依序遞增`)
+
+  // 稱呼一覽
+  const forms = [...cfg.forms].sort((a, b) => b.length - a.length)
+  const re = new RegExp(forms.map((f) => f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g')
+  const tally = Object.fromEntries(cfg.forms.map((f) => [f, { fu: 0, zjh: 0, chron: 0 }]))
+  for (const [key, text] of docs) {
+    const kind = key.split(':')[0]
+    for (const m of squash(text).matchAll(re)) tally[m[0]][kind]++
+  }
+  const formCounts = cfg.forms
+    .map((f) => ({ form: f, ...tally[f], total: tally[f].fu + tally[f].zjh + tally[f].chron }))
+    .filter((f) => f.total)
+
+  const result = {
+    personId: id,
+    slug: cfg.slug,
+    name: cfg.name,
+    styleName: cfg.styleName,
+    born: cfg.born,
+    died: cfg.died,
+    lifeSource: cfg.lifeSource,
+    scope: cfg.scope,
+    formCounts,
+    formDocs: { fu: [...docs.keys()].filter((k) => k.startsWith('fu:')).length, zjh: [...docs.keys()].filter((k) => k.startsWith('zjh:')).length, chron: [...docs.keys()].filter((k) => k.startsWith('chron:')).length },
+    sections: cfg.sections.map(({ id: sid, label }) => ({ id: sid, label, rows: out.filter((r) => r.section === sid).map(({ section, ...r }) => r) })),
+    openQuestions: cfg.openQuestions,
+  }
+  for (const s of result.sections) if (!s.rows.length) fail(`${id} 分段「${s.label}」沒有任何列`)
+
+  const file = join(outDir, `${id}.json`)
+  const json = `${JSON.stringify(result, null, 2)}\n`
+  if (check) {
+    if (!existsSync(file) || readFileSync(file, 'utf8') !== json) fail(`${file} 與重建結果不同；跑 node engineering/scripts/build-person-pages.mjs`)
+  } else {
+    mkdirSync(outDir, { recursive: true })
+    writeFileSync(file, json)
+  }
+  console.log(`${id} ${cfg.name}：${out.length} 列，摘句逐字核過 ${verified} 列；賴志偉 ${skipped.lai} 列、國史館 ${skipped.drnh} 列因原件不在本機未核`)
+  console.log(`  稱呼一覽：${formCounts.map((f) => `${f.form} ${f.total}`).join('、')}`)
+}
