@@ -403,26 +403,8 @@ const doc = {
     note:
       '這批頁面經過書眉、頁碼與版面雜訊的結構性剔除，標點依鄰字歸位為全形（含彎引號轉「」『』、句號串與重出），引號成對與否照辨讀稿原樣。字形未正規化——換了辨讀引擎，既有的異體字誤讀比例未經核對，不套用校訂全文那組替換表；逐處核過原頁圖的錯字另收校訂表。未經逐頁人工校對，全書未抽樣量測字準確率；要引用請先自行核對原頁圖。',
   },
-  errata: {
-    official: {
-      note: '原書 419 末所附「本文勘誤表」三條，落在已校訂範圍內。',
-      items: [
-        { bookPage: 379, line: 4, wrong: '汴', right: '濮' },
-        { bookPage: 381, line: 23, wrong: '船', right: '全' },
-        { bookPage: 386, line: 26, wrong: '汴', right: '濮' },
-      ],
-    },
-    foundHere: {
-      note: '勘誤表未收，由本專案在已校訂範圍內核出。年目的兩處誤植已在下表標明，正文的三處一律照原書轉錄，不在正文改字。',
-      items: [
-        { bookPage: 384, text: '年目抬頭印作「三十三年（1954）」。民國三十三年是 1944 年；該年條目記「五十二歲」與十一月二十日發表教育部長，均合於 1944 年。' },
-        { bookPage: 413, text: '年目抬頭印作「五十一年（1964）」。民國五十一年是 1962 年；該年條目記二月二十四日胡適逝世，胡適逝於 1962 年。' },
-        { bookPage: 391, text: '「李宗任當選爲副總統」，應作李宗仁。放大原頁圖確認印的就是「任」，兩個辨識引擎也都讀作「任」。' },
-        { bookPage: 391, text: '「先生在四十四年注意的課程標準」出現在民國三十七年的條目裡。所指是原書 384 民國三十四年（1945）指定四校檢討課程標準那件事。' },
-        { bookPage: 393, text: '薩本棟「十一月三十一日去世」。十一月無三十一日。' },
-      ],
-    },
-  },
+  // 勘誤內容收在 data/materials/chronology/errata.json，本腳本不寫內容。
+  errata: (({ note, ...rest }) => rest)(JSON.parse(readFileSync(join(root, 'data/materials/chronology/errata.json'), 'utf8'))),
   stages: stages.map(({ id, label, from, to, basis }) => ({ id, label, from, to, basis })),
   groupings: [{ id: 'stage', label: '人生階段' }, { id: 'decade', label: '十年' }, { id: 'flat', label: '不分組' }],
   stats: {

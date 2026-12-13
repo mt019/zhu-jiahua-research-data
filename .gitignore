@@ -46,6 +46,8 @@ data/materials/chronology/*
 !data/materials/chronology/corrections/
 # 年表左欄的人生階段分組是編輯判斷，進版控
 !data/materials/chronology/stages.json
+# 年譜勘誤母本（原書勘誤表與本專案核出者）進版控
+!data/materials/chronology/errata.json
 !data/materials/speeches/
 data/materials/speeches/*
 !data/materials/speeches/corrections/
