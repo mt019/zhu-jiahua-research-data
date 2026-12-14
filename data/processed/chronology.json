@@ -1782,7 +1782,7 @@
         },
         {
           "id": "ZJR-018",
-          "title": "浙江毒況及煙禁之經過",
+          "title": "浙江毒況及烟禁之經過",
           "author": "朱家驊",
           "relation": "自撰",
           "dateIso": "1929",
@@ -1948,8 +1948,8 @@
           "title": "黨員努力之途徑",
           "author": "朱家驊",
           "relation": "自撰",
-          "dateIso": "1931",
-          "dateLabel": "1931 年",
+          "dateIso": "1931-03-02",
+          "dateLabel": "1931 年 3 月 2 日",
           "source": "《安徽半月刊》",
           "href": "/zhujiahua/part/supplement#1931-party-members-path"
         }
@@ -2393,11 +2393,21 @@
           "dateLabel": "1937 年",
           "source": "《浙江省建設月刊》",
           "href": "/zhujiahua/part/supplement#1937-zhejiang-finance"
+        },
+        {
+          "id": "ZJR-022",
+          "title": "戰時地方財政的一個參考",
+          "author": "朱家驊",
+          "relation": "自撰",
+          "dateIso": "1937-12-05",
+          "dateLabel": "1937 年 12 月 5 日",
+          "source": "《民意（漢口）》",
+          "href": "/zhujiahua/part/supplement#1938-wartime-local-finance"
         }
       ],
       "tree": {
         "title": "1937　民國 26 年",
-        "hint": "本年收入《言論集》1 篇，書外文獻 1 件",
+        "hint": "本年收入《言論集》1 篇，書外文獻 2 件",
         "mark": 0.2714285714285714
       },
       "text": {
@@ -2529,21 +2539,9 @@
           "bookStartPage": 723
         }
       ],
-      "external": [
-        {
-          "id": "ZJR-022",
-          "title": "戰時地方財政的一個參考",
-          "author": "朱家驊",
-          "relation": "自撰",
-          "dateIso": "1938",
-          "dateLabel": "1938 年",
-          "source": "《民意（漢口）》",
-          "href": "/zhujiahua/part/supplement#1938-wartime-local-finance"
-        }
-      ],
       "tree": {
         "title": "1938　民國 27 年",
-        "hint": "本年收入《言論集》8 篇，書外文獻 1 件",
+        "hint": "本年收入《言論集》8 篇",
         "mark": 0.4214285714285714
       },
       "text": {
@@ -2692,8 +2690,8 @@
           "title": "中德關係之感想",
           "author": "朱家驊",
           "relation": "自撰",
-          "dateIso": "1939",
-          "dateLabel": "1939 年",
+          "dateIso": "1939-01-03",
+          "dateLabel": "1939 年 1 月 3 日",
           "source": "《世界政治》",
           "href": "/zhujiahua/part/supplement#1939-sino-german-thoughts"
         }
@@ -3072,8 +3070,8 @@
           "title": "如何做婦女運動",
           "author": "朱家驊",
           "relation": "自撰",
-          "dateIso": "1941",
-          "dateLabel": "1941 年",
+          "dateIso": "1941-04",
+          "dateLabel": "1941 年 4 月",
           "source": "《婦女月刊》",
           "href": "/zhujiahua/part/supplement#1941-women-movement"
         }
