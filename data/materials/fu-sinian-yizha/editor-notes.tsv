@@ -655,7 +655,7 @@ id	kind	volume	pdf_page	marker	text	assign
 418	footnote	2	128	2	頁末收發註記：「中華民國廿三年九月廿六日」。	page-image
 419	footnote	2	129		頁末收發註記：「中華民國廿三年拾月八日發。」	page-image
 420	footnote	2	129	2	頁首自記：「回前信。」	page-image
-420	footnote	2	129		行首自註：「當時東北偽組織派人來北平拉人，應者不一，吳其一也。此語係彼拉而未往囚囗囗告斯年者。」	page-image
+420	footnote	2	129		行首自註：「當時東北偽組織派人來北平拉人，應者不一，吳其一也。此語係彼拉而未往☒☒☒告斯年者。」	page-image
 420	footnote	2	130		編按：湯玉麟（1871-1937），字閣臣，時任熱河省政府主席。	page-image
 421	footnote	2	130	2	頁首自註：「擬稿」，又註：「兩信均存在二十四年一月初句。」	page-image
 421	source	2	131	*	原載陳智超編，《陳垣來往書信集》（上海：上海古籍出版社，1990），頁556-557，署1933年。	page-image
@@ -847,7 +847,7 @@ id	kind	volume	pdf_page	marker	text	assign
 617	footnote	2	328	'	頁末陳鈍附註：「王獻唐先生原函于十月十八日交蕭綸徽先生寄梁思永先生。鈍。十、廿。」	page-image
 619	footnote	2	329		編按：徐謨（1893-1956），字叔謨，時任外交部政務次長。	page-order
 619	footnote	2	329		編按：王寵惠（1881-1958），字亮疇，時任外交部部長。	page-order
-619	footnote	2	332		編按：孔祥熙（1880-1967），字庸之，時任行政院副院長兼財政部部續衛員註長、中央銀行總裁等職。	page-order
+619	footnote	2	332		編按：孔祥熙（1880-1967），字庸之，時任行政院副院長兼財政部部長、中央銀行總裁等職。	page-order
 619	footnote	2	333		編按：張忠紱（1901-1977），字子纓，時與胡適、錢端升赴美國進行國民外交工作。	page-order
 619	footnote	2	333		編按：顧維鈞（1888-1985），字少川，時任中國駐法國全權大使。	page-order
 619	footnote	2	334		編按：「失望」當作「希望」。	page-order
@@ -898,8 +898,7 @@ id	kind	volume	pdf_page	marker	text	assign
 649	footnote	2	391		編按：郭秉文（1879-1969），字鴻聲。孔祥熙代理行政院院長時期，任財政部次長。	page-order
 649	footnote	2	391		編按：羅家倫（1897-1969），時任中央大學校長。	page-order
 649	footnote	2	392		編按：張君勱（1887-1969），原名嘉森，時任中國國家社會黨主席。	page-order
-649	footnote	2	392		編按：端納（William Henry Donald, 1875-1946），曾任蔣宋家族政治顧	page-order
-649	footnote	2	393		續所瓦謹 問。	page-image
+649	footnote	2	392		編按：端納（William Henry Donald, 1875-1946），曾任蔣宋家族政治顧問。	page-order
 650	footnote	2	393	'	編按：周文治（？-1940），任職中研院總辦事處文書處。	page-image
 652	source	2	395		取自「朱家驊檔案」（檔號：朱-07-011-Pp.18-20）	page-order
 652	footnote	2	395	2	編按：是項動物包括3隻熊貓（panda），1隻扭角羊（takin），1隻羊（sheep），以及14隻雉鷄（pheasant）。	page-order
