@@ -5,6 +5,8 @@
 // 產物的 paragraphs 不含頁界標記，頁界改記成 pageBreaks: [{page, para, offset}]，
 // 與言論集讀稿同一套寫法，呈現端再標。對校表（<id>.collation.md）是工程文件，不進產物。
 //
+// 校勘註（index.json 的 variants）：anchor 須在底本剛好出現一次，產物記其段落與字元位置。
+//
 // 用法：node engineering/scripts/build-articles.mjs [--check]
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs'
@@ -42,7 +44,15 @@ for (const [id, a] of Object.entries(reg)) {
   }
   if (!pageBreaks.length) fail(`${id} 沒有任何〔頁 N〕頁界`)
   const charCount = paragraphs.join('').replace(/\s/g, '').length
-  const doc = { id, ...a, paragraphs, pageBreaks, charCount }
+  // 校勘註：anchor 須在底本正文剛好出現一次，換算成 {para, start, end}；註文寫他本異文，底本照錄不改
+  const variants = (a.variants ?? []).map((v, i) => {
+    const hits = []
+    paragraphs.forEach((t, para) => { let k = t.indexOf(v.anchor); while (k >= 0) { hits.push({ para, start: k }); k = t.indexOf(v.anchor, k + 1) } })
+    if (hits.length !== 1) fail(`${id} 校勘註 ${i + 1}「${v.anchor}」在底本出現 ${hits.length} 次，須剛好一次`)
+    if (!v.note) fail(`${id} 校勘註 ${i + 1} 缺註文`)
+    return { n: i + 1, anchor: v.anchor, note: v.note, para: hits[0].para, start: hits[0].start, end: hits[0].start + v.anchor.length }
+  }).sort((x, y) => x.para - y.para || x.start - y.start).map((v, i) => ({ ...v, n: i + 1 }))
+  const doc = { id, ...a, paragraphs, pageBreaks, charCount, variants }
   outputs.set(`${id}.json`, JSON.stringify(doc, null, 2) + '\n')
   index.push({ id, slug: a.slug, author: a.author, title: a.title, periodical: a.periodical, issue: a.issue, pages: a.pages, year: a.year, charCount })
 }
