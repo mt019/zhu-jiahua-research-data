@@ -237,6 +237,7 @@ id	kind	volume	pdf_page	marker	text	assign
 84	footnote	1	298	2	行首自註：「歷史博物館籌備委員會：傅斯年、陳寅恪、李濟（exofficio），朱逷先（主任）、袋善元、董作賓、徐中舒。其中常務委員三人：朱（主任）、裘（管理）、傅（編輯）。」	page-image
 84	footnote	1	299	1	行首楊銓批示：「請發表（發聘書）。」	page-order
 84	footnote	1	299	2	行首楊銓批示：「（無異議）。」	page-order
+86	footnote	1	302	1	頁首自註：「對黃請決是否即用此，或逕自辭之亦一法也。請決之。」	page-order
 86	footnote	1	303	'	編按：黃著〈慧琳一切經音義反切聲類考〉，載《中央研究院歷史語言研究所集刊》，第1本第2分，1930。	page-order
 87	source	1	306		原載林慶彰編輯，《蔡元培張元濟往來書札》（台北，中研院文哲所等備處，1990）•附錄三，頁248-253。	page-order
 87	footnote	1	306	1	行首自註：「北大學生請 先生來，存望甚大，並非願 先生掛名而已。此一點斯年以為最須認清者。」	page-order
@@ -1365,7 +1366,8 @@ id	kind	volume	pdf_page	marker	text	assign
 1083	footnote	3	436	1	行首自註：「或者稍緩俟會後再補，因如『最少五千』之原則變更，尚有數人須退，故可稍待，如何？」	page-order
 1083	footnote	3	438	「	編按：此算法誤，得數當作「1760」，共數當作「7760」。	page-order
 1085	footnote	3	441	1	編按：衍一「中」字。	page-image
-1085	footnote	3	442	1	段首自註：「接洽事件。」𠄌行首自註：「歐戰將終時，最危險期到來。」又註：「多寄信。」	page-order
+1085	footnote	3	442	1	段首自註：「接洽事件。」	page-order
+1085	footnote	3	443	1	行首自註：「歐戰將終時，最危險期到來。」又註：「多寄信。」	page-order
 1085	footnote	3	443	2	編按：魯斯（Henry Robinson Luce, 1898-1967），創辦TINIE、Fortume、Life三大雜誌。	page-order
 1085	footnote	3	443	3	編按：「立立點」當作「立足點」。	page-order
 1085	footnote	3	443	4	編按：衍一「始」字。	page-order

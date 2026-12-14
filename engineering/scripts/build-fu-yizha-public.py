@@ -1286,8 +1286,9 @@ def check(out_dir=None, quiet=False, tr_dir=None):
         n['text'] for b in bodies.values() for n in b['editorNotes'])
     alltext_gf = alltext.replace('做所長', '').replace('做院長', '').replace('做校長', '')   # 這三詞原書即作做，不算誤字串殘留
     for r in GLYPH_FIXES:
+        # 只補註號的列（錯字串包含於去註號後的正字串，如「立立點發」→「立立點[編按3]發」）不查錯字串殘留，只查正字串在
         right = T.INLINE_NOTE.sub('', r['right'])   # 正字串可帶 [編按N]（補註號），比對時去掉；英文行另比對英文段正規化後的寫法
-        if (len(r['wrong']) > 1 and r['wrong'] in alltext_gf) or not (right in alltext or T.normalize_en(right)[0] in alltext):
+        if (len(r['wrong']) > 1 and r['wrong'] in alltext_gf and r['wrong'] not in right) or not (right in alltext or T.normalize_en(right)[0] in alltext):
             errs.append(f'glyph-fixes 卷 {r["volume"]} PDF {r["pdf_page"]}「{r["wrong"]}」→「{r["right"]}」未套上')
     if not any(e['status'] == 'verified' for e in doc['letters']):
         errs.append('無任何校訂稿（#681 應為 verified）')
