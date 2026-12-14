@@ -42,6 +42,23 @@ if (process.argv.includes('--dataset=fu-yizha')) {
   process.exit(0);
 }
 
+// 報刊文章全文頁：data/processed/articles/ 整個目錄搬到 src/data/articles/，另寫對帳清單
+// articles.sync.json（2026-12-14 加，作法同 --dataset=persons）。
+if (process.argv.includes('--dataset=articles')) {
+  const inDir = resolve(here, '../../data/processed/articles')
+  const outDir = resolve(dirname(target), 'articles')
+  await mkdir(outDir, { recursive: true })
+  const m = { source: 'zhu-jiahua-research-data，sync-to-frontend.mjs --dataset=articles', generatedAt: new Date().toISOString().slice(0, 10), files: {} }
+  for (const f of (await readdir(inDir)).filter((n) => n.endsWith('.json')).sort()) {
+    const to = resolve(outDir, f)
+    await copyFile(resolve(inDir, f), to)
+    m.files[relative(frontendRoot, to)] = createHash('sha256').update(await readFile(to)).digest('hex')
+  }
+  await writeFile(resolve(dirname(target), 'articles.sync.json'), `${JSON.stringify(m, null, 2)}\n`)
+  console.log(`已同步報刊文章 ${Object.keys(m.files).length} 檔：${outDir}`)
+  process.exit(0)
+}
+
 // 人物專題頁：data/processed/persons/*.json 一人一檔搬到 src/data/persons/，另寫對帳清單
 // persons.sync.json，不碰朱家驊主線與函電的清單（2026-12-13 加）。輸出隨第一個參數指到的
 // worktree 走，作法同 --dataset=fu-yizha。

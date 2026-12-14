@@ -158,7 +158,7 @@ for (const cfgFile of configs) {
       text = article(r.ref)
       if (!text) { fail(`${where}：報刊文章 ${r.ref} 未登記或無轉錄`); continue }
       const a = artIndex[r.ref]
-      doc = { kind: 'art', id: r.ref, author: a.author, byline: a.byline, title: a.title, periodical: a.periodical, issue: a.issue, pages: a.pages, year: a.year }
+      doc = { kind: 'art', id: r.ref, slug: a.slug, author: a.author, byline: a.byline, title: a.title, periodical: a.periodical, issue: a.issue, pages: a.pages, year: a.year }
     } else {
       fail(`${where}：來源「${r.source}」不在 fu、zjh、chron、lai、drnh、art 之內`)
       continue

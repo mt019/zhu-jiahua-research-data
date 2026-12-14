@@ -10,7 +10,31 @@
       "pages": "2–3",
       "year": 1938,
       "raw": "data/raw/articles/jiaotu-kangzhan/1938-wang-zhaoming-ruhe-shiyong-minli-minzheng.pdf",
-      "dateline": "一月十二日"
+      "dateline": "一月十二日",
+      "slug": "wang-zhaoming-ruhe-shiyong-minli",
+      "witnesses": [
+        {
+          "label": "《民意》（漢口）第 6 期，1938 年，頁 14–15"
+        },
+        {
+          "label": "《湖北省政府公報》第 352 期，1938 年，頁 39–41"
+        },
+        {
+          "label": "《汪精衛先生抗戰言論集》，上海：獨立出版社，1938 年，頁 50–51，署「二十七年一月十三日發表」"
+        }
+      ],
+      "related": [
+        {
+          "label": "胡頌平〈朱家驊先生年譜簡編〉頁 377 記此文為響應朱家驊漢口談話之作",
+          "kind": "chron",
+          "bookPage": 377
+        },
+        {
+          "label": "《朱家驊先生言論集》〈抗戰感想──關於焦土政策與游擊戰〉",
+          "kind": "zjh",
+          "id": "ZJH-117"
+        }
+      ]
     }
   }
 }
