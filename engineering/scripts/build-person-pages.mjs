@@ -6,7 +6,8 @@
 //   zjh    《言論集》data/processed/reading-drafts/<篇號>.json
 //   chron  年譜 data/derived/chronology/transcriptions/p<書頁>.md
 //   lai    賴志偉碩論文字層 data/raw/books/lai-zhiwei-2004/（gitignore；不在本機時跳過並列出條數）
-//   drnh   國史館目錄題名 data/raw/web/drnh/<典藏號>.txt（gitignore；同上）
+//   drnh   國史館檔案。有逐字轉錄者讀 data/materials/archives/drnh/<典藏號>.txt（# 行不計），
+//          取前後文，doc 加 transcribed: true；無轉錄者退回目錄題名 data/raw/web/drnh/<典藏號>.txt（gitignore；同上）
 //   art    報刊文章逐字轉錄 data/materials/articles/<id>.txt，著錄在同目錄 index.json；
 //          〔頁 N〕頁界標記比對與取前後文前先去掉
 // 稱呼一覽只數 fu、zjh、chron 三種（朱家驊、傅斯年與年譜本身的稱呼），在本頁所收各件全文中計，
@@ -75,6 +76,7 @@ if (existsSync(laiFile)) {
 const laiSpan = (printed) => [printed + 1, printed + 2].map((p) => laiPages[p] ?? '').join('')
 
 const drnhDir = join(root, 'data/raw/web/drnh')
+const drnhTranscriptDir = join(root, 'data/materials/archives/drnh')
 
 // 前後文：摘句所在的那一段（遺札、言論集）或摘句前後各兩句（年譜，原書不分段），
 // 段落過長時同樣只取前後各兩句。回傳 { text, start, end, cutBefore, cutAfter }，
@@ -154,8 +156,12 @@ for (const cfgFile of configs) {
       else skipped.lai++
     } else if (r.source === 'drnh') {
       doc = { kind: 'drnh', id: r.ref }
+      const tf = join(drnhTranscriptDir, `${r.ref}.txt`)
       const f = join(drnhDir, `${r.ref}.txt`)
-      if (existsSync(f)) text = readFileSync(f, 'utf8')
+      if (existsSync(tf)) {
+        doc.transcribed = true
+        text = readFileSync(tf, 'utf8').split('\n').filter((l) => !l.startsWith('#')).join('\n')
+      } else if (existsSync(f)) text = readFileSync(f, 'utf8')
       else skipped.drnh++
     } else if (r.source === 'art') {
       text = article(r.ref)
@@ -177,14 +183,14 @@ for (const cfgFile of configs) {
     if (!section) { fail(`${where}：日期 ${r.date || '（未署）'} 不在任何分段內`); continue }
     prevSection = section
     let context = null
-    if (r.source === 'fu' || r.source === 'zjh' || r.source === 'art') context = contextOf(text.split('\n'), r.quote)
+    if (r.source === 'fu' || r.source === 'zjh' || r.source === 'art' || (r.source === 'drnh' && doc.transcribed)) context = contextOf(text.split('\n'), r.quote)
     else if (r.source === 'chron') context = contextOf(text.split('\n').map((l) => l.trim()), r.quote, { joinLines: true })
     else if (r.source === 'lai') {
       // 賴志偉文字層只在本機（gitignore）：有就取摘句前後兩三句；沒有就沿用已提交產物裡的那段（--check 才不會因缺檔而報不同）
       if (text) context = contextOf(text.split('\n').map((l) => l.trim()).filter((l) => !/^\d+$/.test(l)), r.quote, { joinLines: true })
       else context = prevContext.get(`${r.seq}|${r.quote}`) ?? null
     }
-    if (['fu', 'zjh', 'chron', 'art'].includes(r.source) && !context) fail(`${where}：取不到前後文`)
+    if ((['fu', 'zjh', 'chron', 'art'].includes(r.source) || doc.transcribed) && !context) fail(`${where}：取不到前後文`)
     out.push({ seq: Number(r.seq), date: r.date || null, section: section.id, quote: r.quote, source: doc, context })
   }
   const seqs = out.map((r) => r.seq)
