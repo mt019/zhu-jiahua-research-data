@@ -6098,6 +6098,30 @@
    "count": 1
   },
   {
+   "work": "xu-guansan-1984",
+   "target": "work:hu-songping-1969",
+   "targetKind": "work",
+   "locator": "n2",
+   "item": "1926 年條（中山大學聘周樹人、傅斯年）",
+   "date": "",
+   "printedId": "",
+   "printedOld": "",
+   "how": "manual",
+   "count": 1
+  },
+  {
+   "work": "xu-guansan-1984",
+   "target": "work:hu-songping-1969",
+   "targetKind": "work",
+   "locator": "n75 p73-74",
+   "item": "史語所遷臺初期",
+   "date": "",
+   "printedId": "",
+   "printedOld": "",
+   "how": "manual",
+   "count": 1
+  },
+  {
    "work": "yuan-jingwei-2022",
    "target": "arc:301-01-07-012",
    "targetKind": "unit",

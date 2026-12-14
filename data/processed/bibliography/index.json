@@ -1,11 +1,11 @@
 {
  "schemaVersion": 1,
- "registeredCitingWorks": 7,
+ "registeredCitingWorks": 8,
  "counts": {
-  "works": 173,
-  "primary": 102,
-  "secondary": 71,
-  "citations": 611
+  "works": 177,
+  "primary": 105,
+  "secondary": 72,
+  "citations": 613
  },
  "works": [
   {
@@ -996,6 +996,39 @@
    "citationCount": 0
   },
   {
+   "id": "bksy-261687232c9314ee11437cb1de221789",
+   "type": "article-newspaper",
+   "title": "黨員努力之途徑:三月二日在上海市黨部紀念週講演",
+   "x-titleOrig": "党员努力之途径:三月二日在上海市党部纪念周讲演",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "安徽半月刊",
+   "issue": "5",
+   "page": "1-7页",
+   "issued": {
+    "date-parts": [
+     [
+      1931
+     ]
+    ]
+   },
+   "genre": "文體待判",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "fulltext",
+   "x-bksy": "261687232c9314ee11437cb1de221789",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1931",
+   "citationChecked": false,
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
    "id": "bksy-34174526579e6d5267a02cb01d7170c9",
    "type": "article-newspaper",
    "title": "精勤慎廉:[題詞]",
@@ -1189,6 +1222,40 @@
    "x-kind": "報刊",
    "x-readstatus": "biblio",
    "x-bksy": "2a0ea0d14fe9650b462b542a95d65bce",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1933",
+   "citationChecked": false,
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-e8259459d2660c675f64ff64325101a5",
+   "type": "article-newspaper",
+   "title": "一年來國內交通事業的整理與發展",
+   "x-titleOrig": "一年来国内交通事业的整理与发展",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "交通雜誌",
+   "volume": "1",
+   "issue": "12",
+   "page": "141-145页",
+   "issued": {
+    "date-parts": [
+     [
+      1933
+     ]
+    ]
+   },
+   "genre": "文體待判",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "fulltext",
+   "x-bksy": "e8259459d2660c675f64ff64325101a5",
    "x-projected": "bksy",
    "x-sortKey": "0-06067311005bb62009a4a-1933",
    "citationChecked": false,
@@ -1624,6 +1691,40 @@
    "x-bksy": "e06043cd7c0c36326a1518e8db05ddf5",
    "x-projected": "bksy",
    "x-sortKey": "0-06067311005bb62009a4a-1940",
+   "citationChecked": false,
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-6dd7ea44e8cc0accc67748bf04a9b4d5",
+   "type": "article-newspaper",
+   "title": "如何做婦女運動",
+   "x-titleOrig": "如何做妇女运动",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "婦女月刊",
+   "volume": "1",
+   "issue": "2",
+   "page": "1-18页",
+   "issued": {
+    "date-parts": [
+     [
+      1941
+     ]
+    ]
+   },
+   "genre": "文體待判",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "fulltext",
+   "x-bksy": "6dd7ea44e8cc0accc67748bf04a9b4d5",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1941",
    "citationChecked": false,
    "citedBy": [],
    "citationCount": 0
@@ -3567,6 +3668,7 @@
    "citationChecked": true,
    "citedBy": [
     "huang-lian-2010",
+    "xu-guansan-1984",
     "yuan-jingwei-2022",
     "zhou-donghua-2023"
    ],
@@ -4245,6 +4347,34 @@
    "citationChecked": false,
    "citedBy": [],
    "citationCount": 0
+  },
+  {
+   "id": "xu-guansan-1984",
+   "type": "article-journal",
+   "title": "傅斯年與史料學派",
+   "author": [
+    {
+     "literal": "許冠三"
+    }
+   ],
+   "container-title": "中國文化研究所學報",
+   "volume": "15",
+   "issued": {
+    "date-parts": [
+     [
+      1984
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "URL": "https://www.cuhk.edu.hk/ics/journal/articles/v24p049.pdf",
+   "x-layer": "secondary",
+   "x-kind": "期刊論文",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-1108a3109051a00304e09-1984",
+   "citationChecked": false,
+   "citedBy": [],
+   "citationCount": 2
   },
   {
    "id": "bksy-ec56b0560af6e96842dbf9f2f954137a",
