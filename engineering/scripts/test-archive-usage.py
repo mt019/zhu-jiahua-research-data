@@ -22,10 +22,13 @@ def run(mutate):
     with tempfile.TemporaryDirectory() as t:
         d = Path(t) / 'archive-usage'
         shutil.copytree(SRC, d)
+        raw_saved = usage.RAW_DETAILS
+        usage.RAW_DETAILS = d / 'no-raw-details.jsonl.gz'  # 不讀本機原始檔，個別測試自己造
         mutate(d)
         usage.D = d
         problems, _, summary = usage.build()
         usage.D = SRC
+        usage.RAW_DETAILS = raw_saved
         return problems, summary
 
 
@@ -77,6 +80,42 @@ def malformed_unregistered(d):
     f.write_text('\n'.join(keep) + '\n')
 
 
+def old_ids_short(d):
+    f = d / 'old-ids-301.tsv'
+    lines = f.read_text().splitlines()
+    f.write_text('\n'.join(lines[:-5]) + '\n')
+
+
+def old_id_unknown(d):
+    # 一篇以舊檔號引檔的假文獻，號碼 999-9 不在對照裡
+    p = d / 'old-id-probe.txt'
+    p.write_text('〈測試件〉1942年4月8日，《朱檔》函號999-9。' + '測試正文。' * 120)
+    w = works(d)
+    w['works'].append({'id': 'old-id-probe', 'cite': '測試', 'text': str(p)})
+    put_works(d, w)
+
+
+def stale_old_exception(d):
+    # 例外表登了一個沒有任何文獻引用的舊函號
+    with open(d / 'unmatched-ids.tsv', 'a') as f:
+        f.write('函號998-8\t\t測試：沒有文獻引用\n')
+
+
+def old_exception_now_mapped(d):
+    # 例外表登了一個對照表其實有的舊函號（130-2 即 301-01-07-002）
+    with open(d / 'unmatched-ids.tsv', 'a') as f:
+        f.write('函號130-2\t\t測試：對照表有\n')
+
+
+def raw_details_truncated(d):
+    # 詳目原始檔只有兩冊、且末段沒有收尾（兩支同時追加或抓取被殺都是這個長相）
+    import gzip
+    p = d / 'details.jsonl.gz'
+    blob = gzip.compress(b'{"id": "301-01-01-001"}\n{"id": "301-01-01-002"}\n')
+    p.write_bytes(blob[:-12])
+    usage.RAW_DETAILS = p
+
+
 CASES = [
     ('全文檔不存在', missing_text, '全文檔不存在'),
     ('引用了目錄沒有的館藏號', unknown_id, '301-01-99-999'),
@@ -85,6 +124,11 @@ CASES = [
     ('一篇文獻都沒讀到', no_works, '看到 0 篇文獻'),
     ('目錄少了幾冊', short_catalog, 'meta 記'),
     ('形似館藏號而未登記', malformed_unregistered, '301-07-001-132'),
+    ('舊檔號對照少了幾冊', old_ids_short, 'old-ids-301.tsv 有'),
+    ('引用的舊檔號對不到冊', old_id_unknown, '舊檔號 999-9'),
+    ('例外表的舊函號已無引用', stale_old_exception, '函號998-8 已沒有文獻引用'),
+    ('例外表的舊函號對照表已有', old_exception_now_mapped, '函號130-2 現在對照表裡有了'),
+    ('詳目原始檔截斷', raw_details_truncated, 'details.jsonl.gz 讀到第'),
 ]
 
 

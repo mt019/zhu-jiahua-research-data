@@ -12,7 +12,8 @@
     "build:register-index": "node engineering/scripts/build-register-index.mjs",
     "build:search-corpus": "node engineering/scripts/build-search-corpus.mjs",
     "build:archive-usage": "/usr/bin/python3 engineering/scripts/build-archive-usage.py",
-    "fetch:imh-catalog": "/usr/bin/python3 engineering/scripts/fetch-imh-catalog.py"
+    "fetch:imh-catalog": "/usr/bin/python3 engineering/scripts/fetch-imh-catalog.py",
+    "fetch:imh-old-ids": "/usr/bin/python3 engineering/scripts/fetch-imh-old-ids.py"
   },
   "dependencies": {
     "@phenomcanvas/prose-rules": "file:../phenom-ops/packages/prose-rules"
