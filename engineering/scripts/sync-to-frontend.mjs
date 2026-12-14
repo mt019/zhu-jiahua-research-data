@@ -74,6 +74,10 @@ if (process.argv.includes('--dataset=bibliography')) {
     await copyFile(resolve(inDir, f), to)
     m.files[relative(frontendRoot, to)] = createHash('sha256').update(await readFile(to)).digest('hex')
   }
+  // 頁首與側欄只要條數；另寫一份小檔，免得全站共用模組為了幾個數字載入整份 index.json。
+  const counts = resolve(outDir, 'counts.json')
+  await writeFile(counts, JSON.stringify(JSON.parse(await readFile(resolve(inDir, 'index.json'), 'utf8')).counts) + '\n')
+  m.files[relative(frontendRoot, counts)] = createHash('sha256').update(await readFile(counts)).digest('hex')
   await writeFile(resolve(dirname(target), 'bibliography.sync.json'), `${JSON.stringify(m, null, 2)}\n`)
   console.log(`已同步書目 ${Object.keys(m.files).length} 檔（資料倉 ${dataCommit.slice(0, 7)}）：${outDir}`)
   process.exit(0)
