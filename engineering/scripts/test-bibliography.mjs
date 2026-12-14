@@ -93,6 +93,23 @@ const cases = [
   ['母本被 .gitignore 排除', '被 .gitignore 排除', () => {}, { BIB_TEST_GITIGNORE: path.join(ROOT, 'data/materials/speeches/gcv/probe.json') }],
 ];
 
+// 第二期抽取的寬鬆比對：書名後有頁碼、規則卻抽不出，要報出來。假全文放在沙盒自己的目錄（data/raw 是連結，不能寫）。
+function extractMiss() {
+  const d = sandbox();
+  fs.mkdirSync(path.join(d, 'probe'), { recursive: true });
+  fs.writeFileSync(path.join(d, 'probe/fake.txt'), '見《朱家驊先生言論集》《另一書》頁12。');
+  const p = path.join(d, 'data/derived/archive-usage/citing-works.json');
+  const j = JSON.parse(fs.readFileSync(p, 'utf8'));
+  j.works.push({ id: 'probe-2099', cite: '測試', text: 'probe/fake.txt', foundBy: '' });
+  fs.writeFileSync(p, JSON.stringify(j));
+  let out = '';
+  try {
+    execFileSync('node', [path.join(ROOT, 'engineering/scripts/extract-bibliography-citations.mjs'), '--check'], { env: { ...process.env, BIB_ROOT: d }, stdio: 'pipe', encoding: 'utf8' });
+  } catch (e) { out = (e.stdout || '') + (e.stderr || ''); }
+  fs.rmSync(d, { recursive: true, force: true });
+  return out.includes('抽不出') ? '' : `引用抽取的寬鬆比對：預期報「抽不出」，實際：${out.trim().split('\n').slice(0, 2).join(' / ') || '通過'}`;
+}
+
 const base = sandbox();
 const baseOut = check(base);
 fs.rmSync(base, { recursive: true, force: true });
@@ -108,8 +125,10 @@ for (const [name, expect, mutate, env] of cases) {
   if (!out.includes(expect)) failed.push(`${name}：預期報「${expect}」，實際：${out.trim().split('\n').slice(0, 3).join(' / ') || '通過'}`);
   fs.rmSync(d, { recursive: true, force: true });
 }
+const miss = extractMiss();
+if (miss) failed.push(miss);
 if (failed.length) {
   console.error(`書目負向測試 ${failed.length}/${cases.length} 項沒有被報出：\n- ${failed.join('\n- ')}`);
   process.exit(1);
 }
-console.log(`書目負向測試：${cases.length} 項都被報出來`);
+console.log(`書目負向測試：${cases.length + 1} 項都被報出來`);

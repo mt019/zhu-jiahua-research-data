@@ -232,6 +232,15 @@ for (const c of archiveCites) {
   else archiveRows.set(k, { ...row, count: 1 });
 }
 citations.push(...archiveRows.values());
+// 第二期：extract-bibliography-citations.mjs 從論著全文抽出的言論集、遺札、年譜引用
+const extractedFile = path.join(ROOT, 'data/derived/bibliography/citations-extracted.jsonl');
+if (fs.existsSync(extractedFile)) for (const l of fs.readFileSync(extractedFile, 'utf8').split('\n').filter(Boolean)) {
+  const r = JSON.parse(l);
+  citations.push({
+    work: r.work, target: r.target, targetKind: r.target.startsWith('work:') ? 'work' : 'unit', locator: r.locator,
+    item: '', date: '', printedId: '', printedOld: '', how: 'extract', count: r.count,
+  });
+}
 const manualFile = path.join(M, 'citations-manual.tsv');
 if (fs.existsSync(manualFile)) for (const r of readTsv(manualFile)) {
   citations.push({

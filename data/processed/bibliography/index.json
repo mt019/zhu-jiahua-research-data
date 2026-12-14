@@ -2,10 +2,10 @@
  "schemaVersion": 1,
  "registeredCitingWorks": 7,
  "counts": {
-  "works": 186,
+  "works": 187,
   "primary": 116,
-  "secondary": 70,
-  "citations": 405
+  "secondary": 71,
+  "citations": 611
  },
  "works": [
   {
@@ -208,7 +208,10 @@
     "fu"
    ],
    "x-sortKey": "0-040738b0606c4e12068ee-2011",
-   "citedBy": [],
+   "citedBy": [
+    "li-dingrong-2021",
+    "yuan-jingwei-2022"
+   ],
    "citationCount": 0
   },
   {
@@ -240,7 +243,10 @@
     "zjh"
    ],
    "x-sortKey": "0-040738b060807f0705747-1977",
-   "citedBy": [],
+   "citedBy": [
+    "huang-lian-2010",
+    "li-dingrong-2021"
+   ],
    "citationCount": 0
   },
   {
@@ -2847,7 +2853,7 @@
    "x-readstatus": "fulltext",
    "x-sortKey": "0-070674e0805b9a14069ae-2021",
    "citedBy": [],
-   "citationCount": 91
+   "citationCount": 111
   },
   {
    "id": "li-shouyong-1976",
@@ -3134,7 +3140,7 @@
    "x-readstatus": "fulltext",
    "x-sortKey": "0-0805468080677112083ef-2023",
    "citedBy": [],
-   "citationCount": 17
+   "citationCount": 18
   },
   {
    "id": "zhou-shukai-1976",
@@ -3389,6 +3395,37 @@
    "citationCount": 0
   },
   {
+   "id": "hu-songping-1969",
+   "type": "book",
+   "title": "朱家驊年譜",
+   "author": [
+    {
+     "literal": "胡頌平"
+    }
+   ],
+   "publisher": "傳記文學出版社",
+   "publisher-place": "臺北",
+   "issued": {
+    "date-parts": [
+     [
+      1969,
+      10
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "年譜",
+   "x-readstatus": "biblio",
+   "x-sortKey": "0-09080e1130980c0505e73-1969",
+   "citedBy": [
+    "huang-lian-2010",
+    "yuan-jingwei-2022",
+    "zhou-donghua-2023"
+   ],
+   "citationCount": 0
+  },
+  {
    "id": "hu-songping-1976",
    "type": "article-journal",
    "title": "我所知道的朱先生",
@@ -3531,7 +3568,7 @@
    "x-readstatus": "fulltext",
    "x-sortKey": "0-10088811307d931507def-2022",
    "citedBy": [],
-   "citationCount": 16
+   "citationCount": 31
   },
   {
    "id": "bksy-365f92f7bff7b024354e0d9c7c779d61",
@@ -4449,7 +4486,7 @@
    "x-readstatus": "fulltext",
    "x-sortKey": "0-1209ec31909e970605b89-2010",
    "citedBy": [],
-   "citationCount": 251
+   "citationCount": 421
   },
   {
    "id": "huang-lian-2018",

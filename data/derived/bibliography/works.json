@@ -3559,6 +3559,33 @@
    "x-sortKey": "0-09080e1130980c0505e73-1964"
   },
   {
+   "id": "hu-songping-1969",
+   "type": "book",
+   "title": "朱家驊年譜",
+   "author": [
+    {
+     "literal": "胡頌平"
+    }
+   ],
+   "publisher": "傳記文學出版社",
+   "publisher-place": "臺北",
+   "issued": {
+    "date-parts": [
+     [
+      1969,
+      10
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "年譜",
+   "x-readstatus": "biblio",
+   "x-privateNote": "出版項依黃麗安 2010 與袁經緯 2022 注文所記（傳記文學雜誌社／出版社，1969 年 10 月），原書未取得；與 1964 年〈年譜簡編〉的關係未核，x-relation 暫不設",
+   "x-foundBy": "黃麗安 2010、袁經緯 2022、周東華 2023 注文，2026-12-14",
+   "x-sortKey": "0-09080e1130980c0505e73-1969"
+  },
+  {
    "id": "hu-songping-1976",
    "type": "article-journal",
    "title": "我所知道的朱先生",

@@ -49,6 +49,16 @@
 
 被引對象寫成 `前綴:id`，前綴登記在 `id-schemes.json`。二手條目也可以是被引對象，寫 `work:<條目 id>`。
 
+全宗 301 以外的引用由 `extract-bibliography-citations.mjs` 從各論著的本機全文抽出，落在進版控的 `data/derived/bibliography/citations-extracted.jsonl`：
+
+| 被引 | 規則 | 對到哪裡 |
+|---|---|---|
+| 《朱家驊先生言論集》 | 書名後 40 字內的「頁 N」「第 N 頁」 | 書名前 60 字內有〈篇名〉者，以篇名相似度（字二元組重合 0.6 以上）對 ZJH 篇號；沒有篇名才依 `toc_index.json` 的起頁推 |
+| 《傅斯年遺札》 | 「第 N 卷／冊」再接「頁 N」 | 依 `letters.tsv` 的卷與起頁，取起頁不大於所引頁的那一函，所引為頁區間時連區間內起頁的各函 |
+| 胡頌平《朱家驊年譜》 | 書名後的頁碼 | `work:hu-songping-1969`，頁碼記在 locator |
+
+書名之後 30 字內有頁碼、規則卻抽不出者報錯，改規則或登進 `extract-exceptions.tsv`（欄：work、contains、reason）。黃麗安 2010 引言論集的頁碼與篇名，以起頁推得的篇有 23 處與注文篇名不合，所以篇名優先。
+
 引用表一列：`work`（引用者的條目 id）、`target`、`targetKind`（`unit` 或 `work`）、`locator`（注號、頁碼，如 `n37`、`p123`）、`item`、`date`、`printedId`、`printedOld`、`how`（`auto` 或 `manual`）。全宗 301 的部分由 `citations.jsonl` 轉入；注裡只寫件名與日期而歸不到冊的，`target` 寫 `arc:301`。
 
 ## 排序
