@@ -17,6 +17,8 @@ const edit = (id, fn) => text.split('\n').map((l) => (l.startsWith(`${id}\t`) ? 
 
 const cases = [
   ['代擬證據清空', edit('ZJH-111', (c) => { c[4] = ''; return c })],
+  ['代擬依文體推定', edit('ZJH-005', (c) => { c[2] = '代擬'; c[5] = '推定'; c[4] = '依文體推定（講詞）'; return c })],
+  ['記錄推定', edit('ZJH-060', (c) => { c[5] = '推定'; return c })],
   ['講詞推定親撰', edit('ZJH-005', (c) => { c[2] = '親撰'; c[5] = '推定'; c[4] = '依文體推定（講詞）'; return c })],
   ['未明無證據改代擬', edit('ZJH-164', (c) => { c[2] = '代擬'; c[5] = '確證'; c[4] = ''; return c })],
   ['記錄缺記錄者', edit('ZJH-060', (c) => { c[3] = ''; return c })],

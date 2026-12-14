@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // 撰稿情形母本 data/materials/speeches/authorship.tsv 的固定檢查。
-// 母本一篇一列，category 標親撰、記錄、代擬或未明；代擬與記錄必須有直接證據，
-// 文體推定只准用在書信與詩作的親撰。
+// 母本一篇一列，category 標親撰、記錄、代擬或未明；記錄必須有直接證據（確證）；
+// 代擬可標推定，但 evidence 須是文獻證據（2026-12-14 站主「標代擬（推定），放寬規則」）；
+// 文體推定只准用在詩作的親撰。
 // 篇單取 data/processed/reading-drafts/ZJH-NNN.json（不含 ZJH-FM-*），母本與它逐篇相等；
 // 篇單讀到 0 篇即失敗，不當作全部合格。
 // 負向測試：第一個參數指到另一份 tsv 即檢查那一份（見 test-authorship.mjs）。
@@ -50,7 +51,8 @@ lines.forEach((line, n) => {
   if (confidence === '') fail(`${where}：${category}須填 confidence`)
   if (category === '代擬' || category === '記錄') {
     if (evidence.trim() === '') fail(`${where}：${category}的 evidence 不得空`)
-    if (confidence === '推定') fail(`${where}：${category}須有直接證據，confidence 不得為推定`)
+    if (category === '記錄' && confidence === '推定') fail(`${where}：記錄須有直接證據，confidence 不得為推定`)
+    if (category === '代擬' && confidence === '推定' && evidence.startsWith('依文體推定')) fail(`${where}：代擬推定須依文獻證據，不得依文體推定`)
   }
   if (category === '記錄' && drafter.trim() === '') fail(`${where}：記錄須填記錄者姓名`)
   if (category === '親撰') {
