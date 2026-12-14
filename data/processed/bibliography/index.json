@@ -2,8 +2,8 @@
  "schemaVersion": 1,
  "registeredCitingWorks": 7,
  "counts": {
-  "works": 172,
-  "primary": 101,
+  "works": 173,
+  "primary": 102,
   "secondary": 71,
   "citations": 611
  },
@@ -764,6 +764,40 @@
    "citationCount": 0
   },
   {
+   "id": "bksy-2fb7f6ae6f2e31dd5c16d4db99b9a194",
+   "type": "article-newspaper",
+   "title": "關於中德關係的討論(附照片)",
+   "x-titleOrig": "关于中德关系的讨论(附照片)",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "國聞週報",
+   "volume": "3",
+   "issue": "15",
+   "page": "12-15页",
+   "issued": {
+    "date-parts": [
+     [
+      1926
+     ]
+    ]
+   },
+   "genre": "文體待判",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "fulltext",
+   "x-bksy": "2fb7f6ae6f2e31dd5c16d4db99b9a194",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1926",
+   "citationChecked": false,
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
    "id": "bksy-389068872415fa3d02ee9177a8883036",
    "type": "article-newspaper",
    "title": "對考取縣長給憑訓詞",
@@ -1387,7 +1421,7 @@
    "x-script": "hans-index",
    "x-layer": "primary",
    "x-kind": "報刊",
-   "x-readstatus": "biblio",
+   "x-readstatus": "fulltext",
    "x-bksy": "b57c48518237083a61ee640f36771db5",
    "x-projected": "bksy",
    "x-sortKey": "0-06067311005bb62009a4a-1937",
@@ -1453,7 +1487,7 @@
    "x-script": "hans-index",
    "x-layer": "primary",
    "x-kind": "報刊",
-   "x-readstatus": "biblio",
+   "x-readstatus": "fulltext",
    "x-bksy": "d48a176b429747f4bd0bf7b150d92d03",
    "x-projected": "bksy",
    "x-sortKey": "0-06067311005bb62009a4a-1938",
@@ -1520,7 +1554,7 @@
    "x-script": "hans-index",
    "x-layer": "primary",
    "x-kind": "報刊",
-   "x-readstatus": "biblio",
+   "x-readstatus": "fulltext",
    "x-bksy": "e0d5637e52d10604e7cf2de99bdc0bc3",
    "x-projected": "bksy",
    "x-sortKey": "0-06067311005bb62009a4a-1939",
@@ -3527,6 +3561,8 @@
    "x-layer": "secondary",
    "x-kind": "年譜",
    "x-readstatus": "biblio",
+   "collection-title": "傳記文學叢書",
+   "collection-number": "42",
    "x-sortKey": "0-09080e1130980c0505e73-1969",
    "citationChecked": true,
    "citedBy": [

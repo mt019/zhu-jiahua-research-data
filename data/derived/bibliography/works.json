@@ -719,6 +719,38 @@
    "x-sortKey": "0-06067311005bb62009a4a-1925"
   },
   {
+   "id": "bksy-2fb7f6ae6f2e31dd5c16d4db99b9a194",
+   "type": "article-newspaper",
+   "title": "關於中德關係的討論(附照片)",
+   "x-titleOrig": "关于中德关系的讨论(附照片)",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "國聞週報",
+   "volume": "3",
+   "issue": "15",
+   "page": "12-15页",
+   "issued": {
+    "date-parts": [
+     [
+      1926
+     ]
+    ]
+   },
+   "genre": "文體待判",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "fulltext",
+   "x-bksy": "2fb7f6ae6f2e31dd5c16d4db99b9a194",
+   "x-projected": "bksy",
+   "x-localText": "data/raw/articles/zhu-bksy-uncollected/1926-zhu-jiahua-zhongde-taolun-guowen.pdf",
+   "x-sortKey": "0-06067311005bb62009a4a-1926"
+  },
+  {
    "id": "bksy-389068872415fa3d02ee9177a8883036",
    "type": "article-newspaper",
    "title": "對考取縣長給憑訓詞",
@@ -1290,9 +1322,10 @@
    "x-script": "hans-index",
    "x-layer": "primary",
    "x-kind": "報刊",
-   "x-readstatus": "biblio",
+   "x-readstatus": "fulltext",
    "x-bksy": "b57c48518237083a61ee640f36771db5",
    "x-projected": "bksy",
+   "x-localText": "data/raw/articles/zhu-bksy-uncollected/1937-zhu-jiahua-zhejiang-caizheng.pdf",
    "x-sortKey": "0-06067311005bb62009a4a-1937"
   },
   {
@@ -1350,9 +1383,10 @@
    "x-script": "hans-index",
    "x-layer": "primary",
    "x-kind": "報刊",
-   "x-readstatus": "biblio",
+   "x-readstatus": "fulltext",
    "x-bksy": "d48a176b429747f4bd0bf7b150d92d03",
    "x-projected": "bksy",
+   "x-localText": "data/raw/articles/zhu-bksy-uncollected/1938-zhu-jiahua-zhanshi-difang-caizheng-minyi.pdf",
    "x-sortKey": "0-06067311005bb62009a4a-1938"
   },
   {
@@ -1412,9 +1446,10 @@
    "x-script": "hans-index",
    "x-layer": "primary",
    "x-kind": "報刊",
-   "x-readstatus": "biblio",
+   "x-readstatus": "fulltext",
    "x-bksy": "e0d5637e52d10604e7cf2de99bdc0bc3",
    "x-projected": "bksy",
+   "x-localText": "data/raw/articles/zhu-bksy-uncollected/1939-zhu-jiahua-zhongde-ganxiang.pdf",
    "x-sortKey": "0-06067311005bb62009a4a-1939"
   },
   {
@@ -3583,8 +3618,10 @@
    "x-layer": "secondary",
    "x-kind": "年譜",
    "x-readstatus": "biblio",
-   "x-privateNote": "出版項依黃麗安 2010 與袁經緯 2022 注文所記（傳記文學雜誌社／出版社，1969 年 10 月），原書未取得；與 1964 年〈年譜簡編〉的關係未核，x-relation 暫不設",
+   "x-privateNote": "出版項經臺大圖書館目錄核（胡頌平著，臺北市：傳記文學出版社，民國 58 年，傳記文學叢書 42；索書號 782.986 2537.4，辜振甫圖書館 1F 開架、自動化書庫、總圖 B1 白先勇專藏各一冊，2026-12-14 查）；出版月份 10 月依黃麗安 2010 注文，未核版權頁；原書未取得，與 1964 年〈年譜簡編〉的關係未核",
    "x-foundBy": "黃麗安 2010、袁經緯 2022、周東華 2023 注文，2026-12-14",
+   "collection-title": "傳記文學叢書",
+   "collection-number": "42",
    "x-sortKey": "0-09080e1130980c0505e73-1969"
   },
   {
