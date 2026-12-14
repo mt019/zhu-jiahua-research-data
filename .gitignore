@@ -74,6 +74,8 @@ data/materials/speeches/*
 !data/materials/speeches/heads.tsv
 # 撰稿情形（親撰、記錄、代擬）依文體與直接證據逐篇判定的母本
 !data/materials/speeches/authorship.tsv
+# 同文異本母本：言論集各篇在民國報刊上的原刊、重刊、轉載各筆
+!data/materials/speeches/printings.tsv
 !data/materials/speeches/editor-notes.tsv
 # 圖版的圖說是逐頁核過原頁圖抄下來的，裁切框與轉向也是人工判定；圖檔本身由
 # build-plates.mjs 從頁圖再生，不進版控（見下方 data/derived/plates）。
