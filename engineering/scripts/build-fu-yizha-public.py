@@ -458,15 +458,18 @@ def draft_body(m, v, body, book_page_of, G, fn_by_page, stats, sample):
 
 
 def verified_body(no, footnote_idx):
-    """校訂稿：一行一段；〔頁N〕行記為下一段的換頁點；[編按N] 轉為本函第 N 條腳註的註號。"""
+    """校訂稿：一行一段；〔頁N〕行記為下一段的換頁點；[編按N] 轉為本函第 N 條腳註的註號。
+    〔頁N續〕表示原書該頁首行不低格、接續上一頁末段（2026-12-14 加：上一段剛好以句號收在頁末時，
+    單看文字分不出是否另起一段，由對頁圖轉錄的人標明）。"""
     p = MAT / 'texts' / f'{no}.txt'
     if not p.exists():
         return None
-    out, pending = [], None
+    out, pending, cont = [], None, False
     for line in p.read_text(encoding='utf-8').splitlines():
-        mm = re.match(r'^#?\s*〔頁(\d+)〕\s*$', line)
+        mm = re.match(r'^#?\s*〔頁(\d+)(續)?〕\s*$', line)
         if mm:
             pending = int(mm.group(1))
+            cont = bool(mm.group(2))
             continue
         if line.startswith('#') or not line.strip():
             continue
@@ -480,15 +483,15 @@ def verified_body(no, footnote_idx):
             t = t[:mk.start()] + t[mk.end():]
             if 0 <= k < len(footnote_idx):
                 marks.append((mk.start(), footnote_idx[k]))
-        if pending and out and not re.search(r'[。」』）！？：]$', out[-1]['t']):   # 換頁處段未完，接回上一段
+        if pending and out and (cont or not re.search(r'[。」』）！？：]$', out[-1]['t'])):   # 換頁處段未完或標〔頁N續〕，接回上一段
             off = len(out[-1]['t'])
             out[-1]['breaks'].append((off, pending))
             out[-1]['marks'] += [(off + a, b) for a, b in marks]
             out[-1]['t'] += t
-            pending = None
+            pending, cont = None, False
             continue
         out.append({'t': t, 'breaks': [(0, pending)] if pending else [], 'marks': marks})
-        pending = None
+        pending, cont = None, False
     return out
 
 
