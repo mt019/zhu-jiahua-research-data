@@ -88,6 +88,37 @@
 
 年表快照 `years[].groups` 的每一種分組自同日起是 `{ lead?, name }`：人生階段的 `lead` 是起訖年、`name` 是階段名，十年只有 `name`。左欄樹把 `lead` 與 `name` 排成兩行、各自不折。
 
+## 敬空與標註型別（2026-12-14）
+
+原書在敬稱之前空一格（挪抬）。產物照原書保留那個空格，另以 standoff 標註區間，與《傅斯年遺札》同一套做法（`data/materials/fu-sinian-yizha/README.md`「正文段落的 standoff 標註」）。程式正本是 `engineering/scripts/lib/honorific-space.mjs`，固定檢查是 `validate-processed.mjs` 的「敬空標註」段，清點是 `engineering/scripts/census-spaces.mjs`（結果在 `data/derived/space-census.json`）。
+
+欄位：
+
+| 位置 | 純文字欄（列表、搜尋、SEO，不含敬空） | 照原書的欄（顯示用） | 標註 |
+|---|---|---|---|
+| 篇名 | `title` | `titleOriginal`（確有敬空才有） | `titleAnn` |
+| 場合 | `occasion` | `occasionOriginal` | `occasionAnn` |
+| 讀稿正文 `reading-drafts/*.json`、校訂稿 `verifiedTexts[]` | 無 | `paragraphs`（空格留在文字裡） | `ann` |
+| 檢索語料 `search-corpus.json` | 一律去空格 | 無 | 無 |
+
+標註項為 `{ type, start, end }`，正文的另帶 `para`（段序）；`start`、`end` 是 JavaScript 字串索引，`text.slice(start, end)` 即標註範圍，篇名與場合的區間指向 `*Original`。年表篇目同篇名，帶 `titleOriginal`、`titleAnn`。人物頁摘句是純文字欄，不含敬空。
+
+型別是封閉集合（`ANN_TYPES`，`validate-processed.mjs` 拒收未登記者；新增型別只改 `lib/honorific-space.mjs` 與本節）：
+
+| type | 屬性 | 意義 |
+|---|---|---|
+| `honorificSpace` | `style?` | 敬空，區間為那個空格；`style: 'line'` 為平抬（敬稱另起一行頂格），區間零寬。前端以 TextMark 標示，滑過說明「敬空」 |
+| `separator` | 無 | 署名與日期、地點之間，條列序號與正文之間，篇題、小標與正文之間 |
+| `nameAlign` | 無 | 兩字人名中間的排版對齊空格 |
+| `spaceUnclassified` | 無 | 判不出者 |
+| `dateCode` | `day`（1 至 31） | 電報末單字日期（韻目代日），區間為該字；表同《遺札》README「電報日期（韻目代日）」 |
+
+敬稱的判準：空格之後接 `HONOR_TERMS` 所列詞，才標 `honorificSpace`。原有九個是蔣、總裁、主席、國父、總理、委員長、中山先生、先總統、元首。2026-12-14 以辨讀底稿清點，新增總統、領袖（含最高領袖、賢明領袖）、鈞座、委座、孫中山先生、孫先生、孫總理、貴國，以及蔣公的「公」（後接之、於、除、賦、致、訓、年、立大志、「）與「兄者」。
+
+讀稿正文的空格來源：敬空在辨讀結果裡沒有字元，建置（`build-reading-drafts.mjs`）依版面補回。同一欄相鄰兩字的中心距落在欄字距的 1.5 倍至 3.2 倍、而後面接的是上列敬稱時，補一個全形空格；掉字的空位字距相同，後面不接敬稱者一律不補。人工校訂表的第一欄寫不含空格的字面，建置在套用校訂之前把空格抽成位置記號，校訂後放回，改字時記號隨之挪動。含敬空的篇，`textVersion` 全部更新，`charCount` 不計補回的空格。
+
+驗收：有空格必有標註，有標註的位置必是空格（讀稿與校訂稿正文的非敬稱空格也須標註）；純文字欄與檢索語料不得含敬稱前的空格；`dateCode` 的字與 `day` 須相符。檢查自帶反例：有空格沒標註、標註落在非空格、未登記型別、韻目與日數不符。
+
 ## `data/processed/register-index.json`（2026-11-06）
 
 人名索引，由 `engineering/scripts/build-register-index.mjs` 自 `names.tsv` 與 `name-occurrences.tsv` 產生，不手改。只收判定為「是」的出現處，判定表上的待判與否不進此檔。頂層為 `schemaVersion`、`kind`（`persons`）、`stats` 與 `entries`，條目依筆畫排序。

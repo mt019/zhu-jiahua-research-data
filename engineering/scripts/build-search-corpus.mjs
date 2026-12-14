@@ -127,7 +127,7 @@ export function buildSearchCorpus() {
       dateIso: toc?.dateIso ?? null,
       dateLabel: dateLabel(toc?.dateIso, UNDATED_BOOK),
       bookPages: draft.bookPages ?? front?.bookPages ?? null,
-      text: body(draft.paragraphs),
+      text: dropHonorificSpace(body(draft.paragraphs)),
     })
   }
 
@@ -162,7 +162,7 @@ export function buildSearchCorpus() {
       dateIso: doc.dateIso ?? null,
       dateLabel: dateLabel(doc.dateIso, UNDATED_PRINT),
       sourcePages: doc.sourcePages ?? null,
-      text: body(draft.paragraphs),
+      text: dropHonorificSpace(body(draft.paragraphs)),
     })
   }
 

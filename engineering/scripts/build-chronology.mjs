@@ -21,7 +21,7 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { widen, dots, cornerQuotes } from './lib/punctuation.mjs'
 import { dateLabel, UNDATED_BOOK, UNDATED_PRINT } from './lib/date-label.mjs'
-import { dropHonorificSpace } from './lib/honorific-space.mjs'
+import { setHonorField } from './lib/honorific-space.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const txDir = join(root, 'data/derived/chronology/transcriptions')
@@ -239,14 +239,14 @@ for (const item of toc) {
   if (!item.dateIso) continue
   const ce = Number(item.dateIso.slice(0, 4))
   if (!Number.isInteger(ce)) continue
-  piecesByCe.set(ce, [...(piecesByCe.get(ce) ?? []), {
+  piecesByCe.set(ce, [...(piecesByCe.get(ce) ?? []), setHonorField({
     id: item.id,
-    title: dropHonorificSpace(item.title),
+    title: '',
     part: item.part,
     dateIso: item.dateIso,
     dateLabel: dateLabel(item.dateIso, UNDATED_BOOK),
     bookStartPage: item.bookStartPage,
-  }])
+  }, 'title', item.title)])
 }
 // 年內的篇按原文日期排，同日再按原書頁次；目次的順序是部次，讀年表的人要的是這一年裡的先後
 // （站主 2026-09-21 指出年內篇目沒按時間排）。dateIso 有只到年或月的，字串比較讓短的排在前。

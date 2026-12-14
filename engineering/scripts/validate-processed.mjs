@@ -39,22 +39,90 @@ if ('note' in data.rights) throw new Error('rights.note 是寫給維護的人的
     || labelOk('1942-07-28') || labelOk('民國三十一年七月二十八日') || dateLabelMatches('1942 年', '1942-07-28')) {
     throw new Error('日期標示的判準自測沒過——看 lib/date-label.mjs');
   }
-  // 挪抬（敬稱前空一格）站上不照排（站主 2026-09-29），母本留著，產物裡一處都不准有
+  // 敬空（敬稱前空一格）：產物照原書保留，另以 standoff 標出（docs/data-contract.md「敬空與標註型別」）。
+  // 判準：有空格必有標註，有標註的位置必是空格；型別是封閉集合；列表、搜尋、SEO 用的純文字欄與
+  // 檢索語料一律不含敬空。判準自己先拿記憶體裡的反例驗過，才去看真產物。
   {
-    const { HONORIFIC_SPACE } = await import('./lib/honorific-space.mjs');
+    const { checkAnn, honorSpans, dropHonorificSpace: plain, ANN_TYPES, dateCodeAnnOfParagraphs } = await import('./lib/honorific-space.mjs');
     const { readdirSync } = await import('node:fs');
-    const dirs = ['reading-drafts', 'external-drafts'];
-    const paths = [
-      'zhu-jiahua-app.json', 'chronology.json', 'related-documents.json', 'search-corpus.json',
-      ...dirs.flatMap((d) => readdirSync(new URL(`../../data/processed/${d}`, import.meta.url)).filter((f) => f.endsWith('.json')).map((f) => `${d}/${f}`)),
-    ];
-    const left = [];
-    for (const rel of paths) {
-      const raw = await readFile(new URL(`../../data/processed/${rel}`, import.meta.url), 'utf8');
-      for (const m of raw.matchAll(HONORIFIC_SPACE)) left.push(`${rel}「${raw.slice(Math.max(0, m.index - 8), m.index + 4)}」`);
+    const expect = (name, got, want) => {
+      if (got !== want) throw new Error(`敬空判準自測沒過：${name}，錯誤數 ${got}，應為 ${want}`);
+    };
+    expect('有空格沒標註', checkAnn('t', '與　蔣主席', []).length, 1);
+    expect('標註落在非空格上', checkAnn('t', '與　蔣主席', [{ type: 'honorificSpace', start: 0, end: 1 }, { type: 'honorificSpace', start: 1, end: 2 }]).length, 1);
+    expect('標註與空格都對', checkAnn('t', '與　蔣主席', [{ type: 'honorificSpace', start: 1, end: 2 }]).length, 0);
+    expect('未登記的型別', checkAnn('t', '與　蔣主席', [{ type: 'honorificSpace', start: 1, end: 2 }, { type: 'bogus', start: 0, end: 1 }]).length, 1);
+    expect('區間超出文字', checkAnn('t', '與　蔣主席', [{ type: 'honorificSpace', start: 1, end: 2 }, { type: 'separator', start: 9, end: 10 }]).length, 1);
+    expect('韻目與日數不符', checkAnn('t', '朱家驊午儉印。', [{ type: 'dateCode', start: 4, end: 5, day: 19 }]).length, 1);
+    expect('韻目與日數相符', checkAnn('t', '朱家驊午儉印。', [{ type: 'dateCode', start: 4, end: 5, day: 28 }]).length, 0);
+    expect('strict：非敬稱的空格也要標', checkAnn('t', '王聿均　中華民國', [], { strict: true }).length, 1);
+    expect('strict：標了就過', checkAnn('t', '王聿均　中華民國', [{ type: 'separator', start: 3, end: 4 }], { strict: true }).length, 0);
+    expect('韻目抽取', dateCodeAnnOfParagraphs(['朱家驊午儉印。']).length, 1);
+    if (Object.keys(ANN_TYPES).length !== 5) throw new Error('ANN_TYPES 應為封閉的五個型別，與 docs/data-contract.md 對照');
+
+    const errors = [];
+    const tally = { honorificSpace: 0, titles: 0, dateCode: 0, verified: 0, drafts: 0 };
+    const checkParagraphs = (where, paragraphs, ann = []) => {
+      const byPara = new Map();
+      for (const a of ann) {
+        if (!Number.isInteger(a.para) || a.para < 0 || a.para >= paragraphs.length) { errors.push(`${where}：標註 para ${a.para} 不在段落範圍內`); continue }
+        byPara.set(a.para, [...(byPara.get(a.para) ?? []), a]);
+        if (a.type === 'honorificSpace') tally.honorificSpace += 1;
+        if (a.type === 'dateCode') tally.dateCode += 1;
+      }
+      paragraphs.forEach((t, k) => errors.push(...checkAnn(`${where} 段 ${k}`, t, byPara.get(k) ?? [], { strict: true })));
+    };
+    // 純文字欄不含敬空；X + 'Original' 與 X + 'Ann' 成對，Original 去空格必須等於 X
+    const PAIRED = new Set(['title', 'occasion']);
+    const walk = (node, where) => {
+      if (Array.isArray(node)) return node.forEach((v, i) => walk(v, `${where}[${i}]`));
+      if (!node || typeof node !== 'object') return;
+      for (const [key, value] of Object.entries(node)) {
+        if (typeof value === 'string') {
+          if (key.endsWith('Original') && PAIRED.has(key.slice(0, -8))) {
+            const base = key.slice(0, -8);
+            tally.titles += 1;
+            errors.push(...checkAnn(`${where}.${key}`, value, node[`${base}Ann`]));
+            if (plain(value) !== node[base]) errors.push(`${where}.${base} 與 ${key} 去敬空後不一致`);
+            if (!honorSpans(value).length) errors.push(`${where}.${key} 沒有敬空卻帶了 Original`);
+          } else if (honorSpans(value).length) errors.push(`${where}.${key}：純文字欄裡有敬稱前的空格「${value.slice(0, 20)}」`);
+        } else walk(value, `${where}.${key}`);
+      }
+    };
+    for (const rel of ['zhu-jiahua-app.json', 'chronology.json', 'related-documents.json']) {
+      const root = JSON.parse(await readFile(new URL(`../../data/processed/${rel}`, import.meta.url), 'utf8'));
+      const { verifiedTexts, ...rest } = root;
+      walk(rest, rel);
+      for (const v of verifiedTexts ?? []) {
+        tally.verified += 1;
+        checkParagraphs(`verifiedTexts ${v.id}`, v.paragraphs, v.ann);
+        const { paragraphs, ann, ...others } = v;
+        walk(others, `verifiedTexts ${v.id}`);
+      }
     }
-    if (paths.length < 200) throw new Error(`挪抬檢查只看到 ${paths.length} 個產物檔，讀稿目錄可能改名了`);
-    if (left.length) throw new Error(`產物裡還有敬稱前的空格（${left.length} 處）：${left.slice(0, 5).join('；')}——建置時應經 lib/honorific-space.mjs`);
+    const corpus = await readFile(new URL('../../data/processed/search-corpus.json', import.meta.url), 'utf8');
+    if (honorSpans(corpus).length) errors.push(`search-corpus 的篇名或正文還有敬稱前的空格（${honorSpans(corpus).length} 處）`);
+    let files = 0;
+    for (const d of ['reading-drafts', 'external-drafts']) {
+      for (const f of readdirSync(new URL(`../../data/processed/${d}`, import.meta.url)).filter((x) => x.endsWith('.json'))) {
+        const doc = JSON.parse(await readFile(new URL(`../../data/processed/${d}/${f}`, import.meta.url), 'utf8'));
+        if (!Array.isArray(doc.paragraphs)) continue;
+        files += 1;
+        tally.drafts += 1;
+        const { paragraphs, ann, ...others } = doc;
+        if (d === 'reading-drafts') {
+          checkParagraphs(`${d}/${f}`, paragraphs, ann);
+          walk(others, `${d}/${f}`);
+        } else if (paragraphs.some((t) => honorSpans(t).length)) errors.push(`${d}/${f}：書外文獻的正文有敬稱前的空格，產線沒有標註它`);
+      }
+    }
+    if (files < 200) throw new Error(`敬空檢查只看到 ${files} 個讀稿檔，讀稿目錄可能改名了`);
+    // 看到的東西不能是 0：欄位改名或結構變了，檢查就等於沒跑
+    if (tally.honorificSpace < 200 || tally.titles < 3 || tally.verified < 7 || tally.dateCode < 1) {
+      throw new Error(`敬空檢查看到的東西太少（${JSON.stringify(tally)}），標註欄位可能改名了`);
+    }
+    if (errors.length) throw new Error(`敬空標註有 ${errors.length} 處不符：${errors.slice(0, 6).join('；')}`);
+    console.log(`敬空標註 ok：讀稿 ${tally.honorificSpace} 處、篇名與場合 ${tally.titles} 處、韻目代日 ${tally.dateCode} 處，校訂稿 ${tally.verified} 篇`);
   }
   const files = ['zhu-jiahua-app.json', 'chronology.json', 'related-documents.json', 'search-corpus.json'];
   for (const name of files) {
@@ -735,7 +803,8 @@ const FRONTEND_FORBIDDEN = [
     const record = recordById[verified.id];
     if (!record) { missing.push(`${verified.id} 不在語料裡`); continue; }
     for (const para of verified.paragraphs) {
-      if (!record.text.includes(para.trim())) missing.push(`${verified.id}「${para.trim().slice(0, 16)}⋯」`);
+      // 語料一律不含敬空，校訂稿正文則照原書帶著，比對前先去掉
+      if (!record.text.includes(dropHonorificSpace(para).trim())) missing.push(`${verified.id}「${para.trim().slice(0, 16)}⋯」`);
     }
   }
   for (const record of stored.records.filter((row) => row.type === 'external')) {

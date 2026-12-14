@@ -7,7 +7,7 @@
 // 校訂記錄（`## 校訂記錄` 一節）與 frontmatter 的字形紀錄留在資料倉，不進快照。
 
 import { readFileSync, writeFileSync } from 'node:fs'
-import { dropHonorificSpace } from './lib/honorific-space.mjs'
+import { setHonorField, honorAnnOfParagraphs } from './lib/honorific-space.mjs'
 
 const APP = 'data/processed/zhu-jiahua-app.json'
 const DIR = 'data/derived/transcriptions'
@@ -46,12 +46,14 @@ app.verifiedTexts = FILES.map((id) => {
   if (meta.occasion && lines[0] === meta.occasion) lines.shift()
   const entry = {
     id,
-    title: dropHonorificSpace(meta.title),
     dateLine,
     bookPages: pageRange(meta.book_pages),
     status: meta.transcription_status,
-    paragraphs: lines.map(dropHonorificSpace),
+    // 正文照原書，敬稱前的空格留在文字裡，ann 標出（lib/honorific-space.mjs）
+    paragraphs: lines,
+    ann: honorAnnOfParagraphs(lines),
   }
+  setHonorField(entry, 'title', meta.title)
   if (meta.verification_note) {
     entry.statusNote = meta.verification_note
     // 前端印的是 correctionNote：statusNote 開頭那一句寫的是怎麼核的（辨讀引擎、dpi、對齊

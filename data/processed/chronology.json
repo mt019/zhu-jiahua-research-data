@@ -3279,7 +3279,15 @@
           "part": "伍、中英庚款基金董事會",
           "dateIso": "1943-01-21",
           "dateLabel": "1943 年 1 月 21 日",
-          "bookStartPage": 395
+          "bookStartPage": 395,
+          "titleOriginal": "簽呈　總裁報告中國地理研究所概況",
+          "titleAnn": [
+            {
+              "type": "honorificSpace",
+              "start": 2,
+              "end": 3
+            }
+          ]
         },
         {
           "id": "ZJH-012",
@@ -3303,7 +3311,15 @@
           "part": "伍、中英庚款基金董事會",
           "dateIso": "1943-03-09",
           "dateLabel": "1943 年 3 月 9 日",
-          "bookStartPage": 397
+          "bookStartPage": 397,
+          "titleOriginal": "簽呈　總裁報告測量事業聯繫計劃乞裁察施行",
+          "titleAnn": [
+            {
+              "type": "honorificSpace",
+              "start": 2,
+              "end": 3
+            }
+          ]
         },
         {
           "id": "ZJH-158",
@@ -3748,7 +3764,15 @@
           "part": "叁、教育言論",
           "dateIso": "1946-10-28",
           "dateLabel": "1946 年 10 月 28 日",
-          "bookStartPage": 333
+          "bookStartPage": 333,
+          "titleOriginal": "六十年來中國教育與　蔣主席",
+          "titleAnn": [
+            {
+              "type": "honorificSpace",
+              "start": 9,
+              "end": 10
+            }
+          ]
         },
         {
           "id": "ZJH-047",

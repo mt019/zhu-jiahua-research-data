@@ -15,6 +15,7 @@
 //
 // 用法：node engineering/scripts/build-person-pages.mjs [--check]
 
+import { dropHonorificSpace } from './lib/honorific-space.mjs'
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -44,7 +45,8 @@ const draft = (id) => {
   const f = join(draftDir, `${id}.json`)
   if (!existsSync(f)) return null
   const d = JSON.parse(readFileSync(f, 'utf8'))
-  return { meta: d, text: (d.paragraphs ?? []).join('\n') }
+  // 人物頁的摘句是純文字欄，不帶敬空（讀稿正文照原書保留，標註在 ann）
+  return { meta: d, text: (d.paragraphs ?? []).map(dropHonorificSpace).join('\n') }
 }
 
 const chronPage = (page) => {

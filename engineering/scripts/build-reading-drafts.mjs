@@ -14,7 +14,7 @@
 // 逐頁人工校訂完成的篇另存 data/derived/transcriptions/，前端以那一份為準。
 
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync } from 'node:fs'
-import { dropHonorificSpace } from './lib/honorific-space.mjs'
+import { HONOR_HEAD, dropHonorificSpace, setHonorField, honorAnnOfParagraphs, dateCodeAnnOfParagraphs } from './lib/honorific-space.mjs'
 import { createHash } from 'node:crypto'
 import { join } from 'node:path'
 import { widen, dots } from './lib/punctuation.mjs'
@@ -213,17 +213,52 @@ const dropMarginColumns = (syms) => {
 // 詞距只補在拉丁字母、數字與它們的標點之間：直排的漢字之間辨識結果也常標 SPACE，
 // 照補就會把整段中文拆成一個字一個空格。
 const LATINISH = /[A-Za-z0-9À-ɏ.,;:'’\-]/
-const joinSyms = (list) => {
+// honor 為真時（只在 shapeParagraph 出最後的正文時），敬稱之前的空位補一個全形空格。原書在敬稱前空一格
+// （挪抬），那一格在辨讀結果裡不是字元，只在版面上：同一欄內相鄰兩個符號的中心距落在欄字距的 HONOR_GAP_MIN 到
+// HONOR_GAP_MAX 倍，而後面接的是 HONOR_HEAD 的敬稱。其餘的空位（字距同樣大）可能是掉字，不補。
+// 其他呼叫端拿字串索引去對符號序，不能插字，所以預設不補。
+const HONOR_GAP_MIN = 1.5
+const HONOR_GAP_MAX = 3.2
+const HAN = /[\u3400-\u9fff\uf900-\ufaff]/
+const honorGapAt = (list, i) => {
+  const s = list[i]
+  const next = list[i + 1]
+  if (!next || s.nextSym !== next || !(s.gapNext >= HONOR_GAP_MIN && s.gapNext < HONOR_GAP_MAX)) return false
+  if (!HAN.test(s.text.slice(-1)) && !/[」』）)，。、；：！？]/.test(s.text.slice(-1))) return false
+  return HAN.test(next.text[0]) && HONOR_HEAD.test(list.slice(i + 1, i + 7).map((x) => x.text).join(''))
+}
+const joinSyms = (list, honor = false) => {
   let out = ''
   for (let i = 0; i < list.length; i += 1) {
     out += list[i].text
     const next = list[i + 1]
     if (list[i].space && next && LATINISH.test(list[i].text.slice(-1)) && LATINISH.test(next.text[0])) out += ' '
+    else if (honor && honorGapAt(list, i)) out += '\u3000'
   }
   return out
 }
 
-const symbolsOf = (par) =>
+const symbolsOf = (par) => {
+  const list = symbolsRaw(par)
+  // 同一欄內相鄰兩個符號的中心距除以該段的欄字距（中位數），就是兩字之間隔了幾格；
+  // 敬稱前的空位（見 joinSyms）靠它認。換欄、倒著走的不算。
+  const steps = []
+  for (let i = 0; i + 1 < list.length; i += 1) {
+    const dy = list[i + 1].cy - list[i].cy
+    if (Math.abs(list[i + 1].cx - list[i].cx) < 30 && dy > 0) steps.push(dy)
+  }
+  steps.sort((a, b) => a - b)
+  const pitch = steps.length >= 3 ? steps[Math.floor(steps.length / 2)] : 0
+  for (let i = 0; i + 1 < list.length; i += 1) {
+    const dy = list[i + 1].cy - list[i].cy
+    if (pitch > 0 && Math.abs(list[i + 1].cx - list[i].cx) < pitch * 0.5 && dy > 0) {
+      list[i].gapNext = dy / pitch
+      list[i].nextSym = list[i + 1]
+    }
+  }
+  return list
+}
+const symbolsRaw = (par) =>
   par.words.flatMap((w) =>
     w.symbols.map((sym) => {
       const v = sym.boundingBox?.vertices ?? []
@@ -231,6 +266,7 @@ const symbolsOf = (par) =>
       const ys = v.map((q) => q.y ?? 0)
       return {
         text: sym.text,
+        cy: ys.length ? (Math.min(...ys) + Math.max(...ys)) / 2 : 0,
         // 拉丁文的詞距在辨識結果裡不是一個字元，是這個符號的 detectedBreak；只取符號的
         // 文字就會把「Academia Sinica」黏成一個詞（歌德那首詩整行黏成一串也是這個原因）。
         space: ['SPACE', 'EOL_SURE_SPACE'].includes(sym.property?.detectedBreak?.type ?? ''),
@@ -334,7 +370,7 @@ const readParagraph = (syms, banned) => {
 const shapeParagraph = (kept) => {
   const tops = kept.map((s) => s.top).filter((y) => y !== null)
   return {
-    text: joinSyms(kept).trim(),
+    text: joinSyms(kept, true).trim(),
     firstTop: tops.length ? tops[0] : null,
     minTop: tops.length ? Math.min(...tops) : null,
     headX: kept.length ? Math.max(...kept.map((s) => s.cx)) : 0,
@@ -538,6 +574,19 @@ const textVersion = (paragraphs) =>
 // 一個字串再改，接段與切段都在那個字串上完成。
 const PARA_MARK = '¶'
 
+// 校訂範圍內的敬空（gap）位置怎麼挪：r 是它到範圍起點的距離。落在沒改的前綴裡就不動，落在沒改的後綴裡
+// 隨長度差平移，落在改過的中段則貼到中段起點。
+const moveGap = (r, wrong, right) => {
+  let pre = 0
+  while (pre < wrong.length && pre < right.length && wrong[pre] === right[pre]) pre += 1
+  let suf = 0
+  while (suf < wrong.length - pre && suf < right.length - pre && wrong.at(-1 - suf) === right.at(-1 - suf)) suf += 1
+  // 敬空在敬稱之前：正好落在前綴與後綴交界時，歸後綴（跟著敬稱走）
+  if (r >= wrong.length - suf) return r + right.length - wrong.length
+  if (r <= pre) return r
+  return pre
+}
+
 // 一條校訂在該篇的哪一段、哪個字元位置。命中零次或多次都中止：安靜地改錯地方，
 // 比不改更難發現。
 const locate = (paragraphs, wrong) => {
@@ -558,6 +607,7 @@ const locate = (paragraphs, wrong) => {
 const pageAt = (pageBreaks, para, offset) => {
   let cur = null
   for (const b of pageBreaks) {
+    if (b.gap) continue
     if (b.para < para || (b.para === para && b.offset <= offset)) cur = b
   }
   return cur?.bookPage ?? null
@@ -783,6 +833,24 @@ for (let i = 0; i < heads.length; i += 1) {
 
   // 人工校訂表最後套用，套在自動清理之後：表裡第一欄寫的是站上讀得到的那個樣子。
   const corrections = readCorrections(h.id)
+  // 校訂表第一欄寫的是不含敬空的字面（「忘記總理」），而正文此時已帶補回的全形空格。套用校訂前先把空格
+  // 抽出來，記成與頁碼同一種的位置記號（gap），校訂改字時一起挪，改完再放回去。
+  const gapMarks = []
+  paragraphs.forEach((t, k) => {
+    if (!t.includes('\u3000')) return
+    let out = ''
+    const own = []
+    for (const ch of t) {
+      if (ch === '\u3000') own.push({ gap: true, para: k, offset: out.length, was: out.length + own.length })
+      else out += ch
+    }
+    for (const b of pageBreaks) {
+      if (b.para === k) b.offset -= own.filter((g) => g.was < b.offset).length
+    }
+    paragraphs[k] = out
+    gapMarks.push(...own)
+  })
+  pageBreaks.push(...gapMarks)
   const reviewedHere = reviewed.get(h.id) ?? null
   const applied = []
   for (const c of corrections) {
@@ -822,7 +890,7 @@ for (let i = 0; i < heads.length; i += 1) {
       for (const { b, at } of marks) {
         let moved = at
         if (at >= pos + c.wrong.length) moved = at + delta
-        else if (at > pos) moved = pos
+        else if (at > pos) moved = b.gap ? pos + moveGap(at - pos, c.wrong, c.right) : pos
         let acc = 0
         let k = 0
         while (k < rebuilt.length - 1 && acc + rebuilt[k].length < moved) {
@@ -858,7 +926,9 @@ for (let i = 0; i < heads.length; i += 1) {
     for (const b of pageBreaks) {
       if (b.para !== para) continue
       if (b.offset >= offset + c.wrong.length) b.offset += delta
-      else if (b.offset > offset) b.offset = offset
+      else if (b.offset > offset) {
+        b.offset = b.gap ? offset + moveGap(b.offset - offset, c.wrong, c.right) : offset
+      }
     }
     applied.push({
       para,
@@ -870,11 +940,22 @@ for (let i = 0; i < heads.length; i += 1) {
     corrected += 1
   }
 
-  const chars = paragraphs.reduce((n, t) => n + t.length, 0)
+  // 敬空放回去：由後往前插，同段的位置才不互相位移；頁碼記號在空格之後的往後挪一格
+  const gapsBack = pageBreaks.filter((b) => b.gap)
+  pageBreaks.splice(0, pageBreaks.length, ...pageBreaks.filter((b) => !b.gap))
+  for (const g of gapsBack.sort((a, b) => b.para - a.para || b.offset - a.offset)) {
+    const t = paragraphs[g.para]
+    if (t === undefined) continue
+    paragraphs[g.para] = `${t.slice(0, g.offset)}\u3000${t.slice(g.offset)}`
+    for (const b of pageBreaks) if (b.para === g.para && b.offset > g.offset) b.offset += 1
+  }
+
+  // 字數不計補回的敬空（與檢索語料同一算法：語料去掉敬空再數）
+  const chars = paragraphs.reduce((n, t) => n + dropHonorificSpace(t).length, 0)
   totalChars += chars
   const draft = {
     id: h.id,
-    title: dropHonorificSpace(meta?.title ?? h.title),
+    title: '',
     part: meta?.part ?? null,
     dateOriginal: meta?.dateOriginal ?? null,
     // 卷首兩篇才有這兩欄；198 篇的作者都是朱家驊，不逐篇重寫一次
@@ -900,8 +981,10 @@ for (let i = 0; i < heads.length; i += 1) {
     verseParas: verseParagraphs(h.id, paragraphs),
     notes: EDITOR_NOTES.has(h.id) ? editorNotesFor(h.id, paragraphs) : undefined,
     paragraphs,
+    ann: [...honorAnnOfParagraphs(paragraphs), ...dateCodeAnnOfParagraphs(paragraphs)],
     pageBreaks,
   }
+  setHonorField(draft, 'title', meta?.title ?? h.title)
   if (draft.missingBookPages.length) {
     draft.missingNote = `掃描件缺原書第 ${draft.missingBookPages.join('、')} 頁，該頁正文不在本稿內。`
   }

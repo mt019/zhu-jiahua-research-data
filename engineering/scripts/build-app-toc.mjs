@@ -7,7 +7,7 @@
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dateLabel, UNDATED_BOOK } from './lib/date-label.mjs'
-import { dropHonorificSpace } from './lib/honorific-space.mjs'
+import { dropHonorificSpace, setHonorField } from './lib/honorific-space.mjs'
 
 const TOC = 'data/derived/toc_index.json'
 const APP = 'data/processed/zhu-jiahua-app.json'
@@ -49,6 +49,7 @@ app.tableOfContents.items = toc.items.map((item) => {
     part: item.part,
     bookStartPage: item.bookStartPage,
   }
+  setHonorField(out, 'title', item.title)
   if (item.section) out.section = item.section
   // dateOriginal 是目次照錄的紀年，前端只在篇頭印一行；列表與右欄一律印 dateLabel（lib/date-label.mjs）
   if (item.dateOriginal) out.dateOriginal = item.dateOriginal
@@ -71,9 +72,9 @@ app.tableOfContents.items = toc.items.map((item) => {
     out.dateInText ? `篇端署：${out.dateInText}　${out.dateInTextStatus}` : null,
   ].filter(Boolean)
   if (dateSources.length) out.dateSources = dateSources
-  const occasion = dropHonorificSpace(rh ? rh.occasion : head?.occasion)
-  if (occasion) {
-    out.occasion = occasion
+  const occasionRaw = rh ? rh.occasion : head?.occasion
+  if (occasionRaw) {
+    setHonorField(out, 'occasion', occasionRaw)
     out.occasionStatus = rh ? '已核' : '待核'
   }
   // 本站標注：會議與場合用統一格式（「教育部法律教育委員會第三次會議」），篇端的原文照錄在 occasion；
