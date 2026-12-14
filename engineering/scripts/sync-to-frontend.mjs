@@ -1,5 +1,6 @@
 import { copyFile, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -56,6 +57,25 @@ if (process.argv.includes('--dataset=articles')) {
   }
   await writeFile(resolve(dirname(target), 'articles.sync.json'), `${JSON.stringify(m, null, 2)}\n`)
   console.log(`已同步報刊文章 ${Object.keys(m.files).length} 檔：${outDir}`)
+  process.exit(0)
+}
+
+// 書目頁：data/processed/bibliography/ 的四個公開投影搬到 src/data/bibliography/，另寫對帳清單
+// bibliography.sync.json（2026-12-14 加，作法同 --dataset=articles）。清單另記 dataCommit，
+// 即搬運當下資料倉的 HEAD，前端對帳時可回查資料出自哪一版。
+if (process.argv.includes('--dataset=bibliography')) {
+  const inDir = resolve(here, '../../data/processed/bibliography')
+  const outDir = resolve(dirname(target), 'bibliography')
+  await mkdir(outDir, { recursive: true })
+  const dataCommit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: resolve(here, '../..'), encoding: 'utf8' }).trim()
+  const m = { source: 'zhu-jiahua-research-data，sync-to-frontend.mjs --dataset=bibliography', generatedAt: new Date().toISOString().slice(0, 10), dataCommit, files: {} }
+  for (const f of ['index.json', 'citations.json', 'archive-301.json', 'bksy-official.json']) {
+    const to = resolve(outDir, f)
+    await copyFile(resolve(inDir, f), to)
+    m.files[relative(frontendRoot, to)] = createHash('sha256').update(await readFile(to)).digest('hex')
+  }
+  await writeFile(resolve(dirname(target), 'bibliography.sync.json'), `${JSON.stringify(m, null, 2)}\n`)
+  console.log(`已同步書目 ${Object.keys(m.files).length} 檔（資料倉 ${dataCommit.slice(0, 7)}）：${outDir}`)
   process.exit(0)
 }
 

@@ -833,9 +833,10 @@
    "x-script": "hans-index",
    "x-layer": "primary",
    "x-kind": "報刊",
-   "x-readstatus": "biblio",
+   "x-readstatus": "fulltext",
    "x-bksy": "2c6aa8f094a83823b9111f18bd8a1b32",
    "x-projected": "bksy",
+   "x-localText": "data/raw/articles/zhu-bksy-uncollected/1929-zhu-jiahua-zhejiang-duzhuang.pdf",
    "x-sortKey": "0-06067311005bb62009a4a-1929"
   },
   {
@@ -863,9 +864,10 @@
    "x-script": "hans-index",
    "x-layer": "primary",
    "x-kind": "報刊",
-   "x-readstatus": "biblio",
+   "x-readstatus": "fulltext",
    "x-bksy": "6ec2def24d76127246b20a22ba38428a",
    "x-projected": "bksy",
+   "x-localText": "data/raw/articles/zhu-bksy-uncollected/1929-zhu-jiahua-weisheng-xingzheng.pdf",
    "x-sortKey": "0-06067311005bb62009a4a-1929"
   },
   {

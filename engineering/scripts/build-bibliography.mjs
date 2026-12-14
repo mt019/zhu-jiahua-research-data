@@ -332,17 +332,23 @@ for (const c of citations) {
   cites.set(c.work, (cites.get(c.work) || 0) + c.count);
 }
 const registeredCiting = new Set(citations.map((c) => c.work)).size;
+// 「所登記 N 種論著中未見引用」只對做過引用抽取的對象成立：全宗 301（archive-usage）、言論集、遺札、
+// 胡頌平《朱家驊年譜》（extract-bibliography-citations.mjs 的三條規則）。其餘條目沒抽過，前端不下這句。
+const CHECKED = new Set(['zhu-jiahua-archive-301', 'zhu-jiahua-speeches-1977', 'fu-sinian-yizha-2011', 'hu-songping-1969']);
+for (const id of CHECKED) if (!byId.has(id)) report(`citationChecked 名單的 ${id} 不在母本`);
+const publicWorks = works.filter((w) => !w['x-status'] || w['x-status'] === 'active');
 const indexOut = {
   schemaVersion: SCHEMA_VERSION,
   registeredCitingWorks: registeredCiting,
   counts: {
-    works: works.length,
-    primary: works.filter((w) => w['x-layer'] === 'primary').length,
-    secondary: works.filter((w) => w['x-layer'] === 'secondary').length,
+    works: publicWorks.length,
+    primary: publicWorks.filter((w) => w['x-layer'] === 'primary').length,
+    secondary: publicWorks.filter((w) => w['x-layer'] === 'secondary').length,
     citations: citations.reduce((n, c) => n + c.count, 0),
   },
-  works: works.filter((w) => !w['x-status'] || w['x-status'] === 'active').map((w) => ({
+  works: publicWorks.map((w) => ({
     ...publicWork(w),
+    citationChecked: CHECKED.has(w.id),
     citedBy: [...(citedBy.get(w.id) || [])].sort(),
     citationCount: cites.get(w.id) || 0,
   })),
