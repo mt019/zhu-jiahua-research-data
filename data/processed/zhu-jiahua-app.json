@@ -442,7 +442,7 @@
           "原書目次：民國十六年五月"
         ],
         "occasion": "於廣州",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 1,
         "bookEndPageStatus": "待核",
         "sharesEndPage": false,
@@ -510,13 +510,13 @@
         "dateLabel": "1941 年 3 月 21 日",
         "note": "正文題下作「民國三十年三月廿一日談話」",
         "dateInText": "民國三十年三月廿一日",
-        "dateInTextStatus": "待核",
+        "dateInTextStatus": "已核",
         "dateSources": [
           "原書目次：民國三十年三月二十一日",
-          "篇端署：民國三十年三月廿一日　待核"
+          "篇端署：民國三十年三月廿一日　已核"
         ],
         "occasion": "談話",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 6,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -552,7 +552,7 @@
           "原書目次：民國三十年十一月三十日"
         ],
         "occasion": "在自然科學社第十四屆年會講",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 12,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -585,8 +585,11 @@
         "dateIso": "1942-10-01",
         "dateLabel": "1942 年 10 月 1 日",
         "note": "本篇收函兩件：原書 12 頁篇名旁題下日期作「（一）民國三十一年十月一日（二）民國三十一年十月十九日」，第一件為致黃思基函，第二件為接黃思基十月十六日復函後的再復。目次只載十月一日。",
+        "dateInText": "（一）民國三十一年十月一日（二）民國三十一年十月十九日",
+        "dateInTextStatus": "已核",
         "dateSources": [
-          "原書目次：民國三十一年十月一日"
+          "原書目次：民國三十一年十月一日",
+          "篇端署：（一）民國三十一年十月一日（二）民國三十一年十月十九日　已核"
         ],
         "bookEndPage": 14,
         "bookEndPageStatus": "待核",
@@ -620,13 +623,13 @@
         "dateIso": "1943-01-05",
         "dateLabel": "1943 年 1 月 5 日",
         "dateInText": "一九四三年一月五日",
-        "dateInTextStatus": "待核",
+        "dateInTextStatus": "已核",
         "dateSources": [
           "原書目次：民國三十二年一月五日",
-          "篇端署：一九四三年一月五日　待核"
+          "篇端署：一九四三年一月五日　已核"
         ],
         "occasion": "牛頓三百年紀念日廣播講演",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 25,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -645,7 +648,7 @@
           "原書目次：民國三十二年三月五日"
         ],
         "occasion": "於重慶",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 29,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -664,7 +667,7 @@
           "原書目次：民國三十二年四月八日"
         ],
         "occasion": "在青年團第一次全國代表大會講演",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 37,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -683,7 +686,7 @@
           "原書目次：民國三十二年七月十九日"
         ],
         "occasion": "在三民主義青年團南嶽夏令營講",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 47,
         "bookEndPageStatus": "待核",
         "sharesEndPage": false,
@@ -702,7 +705,7 @@
           "原書目次：民國三十二年八月二十六日"
         ],
         "occasion": "在重慶北碚三民主義青年團夏令營講",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 56,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -721,7 +724,7 @@
           "原書目次：民國三十三年三月二十七日"
         ],
         "occasion": "於重慶陪都",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 60,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -740,7 +743,7 @@
           "原書目次：民國三十四年六月六日"
         ],
         "occasion": "於重慶復興關",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 62,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -759,7 +762,7 @@
           "原書目次：民國三十四年八月十八日"
         ],
         "occasion": "於北碚",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 67,
         "bookEndPageStatus": "待核",
         "sharesEndPage": false,
@@ -778,7 +781,7 @@
           "原書目次：民國三十四年十月十七日"
         ],
         "occasion": "中華自然科學社十九屆年會致詞",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 71,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -797,7 +800,7 @@
           "原書目次：民國三十七年十月九日"
         ],
         "occasion": "在中央大學大禮堂講",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 72,
         "bookEndPageStatus": "待核",
         "sharesEndPage": false,
@@ -867,6 +870,8 @@
         "dateSources": [
           "原書目次：民國三十二年四月十日"
         ],
+        "occasion": "——陶、尼兩氏任本院通訊研究員並建議中英科學合作辦法",
+        "occasionStatus": "已核",
         "bookEndPage": 85,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -937,7 +942,7 @@
           "原書目次：民國三十七年七月二十六日"
         ],
         "occasion": "在中國國民黨中央黨部紀念週報告",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 95,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -956,7 +961,7 @@
           "原書目次：民國三十七年九月二十三日"
         ],
         "occasion": "於南京",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 98,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -974,6 +979,8 @@
         "dateSources": [
           "原書目次：民國四十六年四月二日"
         ],
+        "occasion": "學術研究工作的簡說——在南港中央研究院第二次院士會議報告",
+        "occasionStatus": "已核",
         "bookEndPage": 103,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -1009,7 +1016,7 @@
           "原書目次：民國四十七年六月九日"
         ],
         "occasion": "在中央研究院三十週年紀念致詞",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 120,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -1029,7 +1036,7 @@
           "原書目次：民國十九年十一月十日"
         ],
         "occasion": "在中央第八十五次紀念週報告",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 125,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -1047,13 +1054,13 @@
         "dateLabel": "1931 年",
         "note": "原書月份欄空白",
         "dateInText": "民國二十年春",
-        "dateInTextStatus": "待核",
+        "dateInTextStatus": "已核",
         "dateSources": [
           "原書目次：民國二十年　月",
-          "篇端署：民國二十年春　待核"
+          "篇端署：民國二十年春　已核"
         ],
         "occasion": "在中央紀念週講",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 131,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -1091,7 +1098,7 @@
           "原書目次：民國二十二年四月二十八日"
         ],
         "occasion": "於南京",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 156,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -1111,7 +1118,7 @@
           "原書目次：民國二十四年一月一日"
         ],
         "occasion": "於南京",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 159,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -1184,6 +1191,8 @@
         "dateSources": [
           "原書目次：民國三十四年七月七日"
         ],
+        "occasion": "「七七」第八週年廣播詞",
+        "occasionStatus": "已核",
         "bookEndPage": 173,
         "bookEndPageStatus": "待核",
         "sharesEndPage": false,
@@ -1220,6 +1229,8 @@
         "dateSources": [
           "原書目次：民國三十四年九月二十日"
         ],
+        "occasion": "教育的復員與善後",
+        "occasionStatus": "已核",
         "bookEndPage": 180,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -1383,7 +1394,7 @@
           "原書目次：民國三十七年一月十八日"
         ],
         "occasion": "在臺中",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 213,
         "bookEndPageStatus": "待核",
         "sharesEndPage": false,
@@ -1403,7 +1414,7 @@
           "原書目次：民國三十七年二月二日"
         ],
         "occasion": "在教育部月會講",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 217,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -1423,7 +1434,7 @@
           "原書目次：民國三十四年四月二十三日"
         ],
         "occasion": "在中央紀念週報告",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 222,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -1443,7 +1454,7 @@
           "原書目次：民國三十四年七月九日"
         ],
         "occasion": "第四屆參政會第一次大會報告",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 232,
         "bookEndPageStatus": "待核",
         "sharesEndPage": false,
@@ -1463,7 +1474,7 @@
           "原書目次：民國三十五年六月二十四日"
         ],
         "occasion": "在國民政府中央紀念週報告",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 236,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -1501,7 +1512,7 @@
           "原書目次：民國三十七年四月十四日"
         ],
         "occasion": "在國民大會報告",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 246,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -1521,7 +1532,7 @@
           "原書目次：民國三十七年六月三十日"
         ],
         "occasion": "於立法院教育文化委員會報告",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 249,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -1541,7 +1552,7 @@
           "原書目次：民國十六年四月一日"
         ],
         "occasion": "在本校開學典禮日講演詞",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 260,
         "bookEndPageStatus": "待核",
         "sharesEndPage": false,
@@ -1561,7 +1572,7 @@
           "原書目次：民國十七年十月一日"
         ],
         "occasion": "在廣州中山大學",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 263,
         "bookEndPageStatus": "待核",
         "sharesEndPage": false,
@@ -1578,13 +1589,13 @@
         "dateIso": "1929-06-29",
         "dateLabel": "1929 年 6 月 29 日",
         "dateInText": "民國十八年六月廿九日",
-        "dateInTextStatus": "待核",
+        "dateInTextStatus": "已核",
         "dateSources": [
           "原書目次：民國十八年六月二十九日",
-          "篇端署：民國十八年六月廿九日　待核"
+          "篇端署：民國十八年六月廿九日　已核"
         ],
         "occasion": "在廣州中山大學",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 267,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -1618,12 +1629,14 @@
         "dateOriginal": "民國十九年十月六日",
         "dateIso": "1930-10-06",
         "dateLabel": "1930 年 10 月 6 日",
-        "dateInText": "十九年十月六日",
-        "dateInTextStatus": "待核",
+        "dateInText": "國民十九年十月六日",
+        "dateInTextStatus": "已核",
         "dateSources": [
           "原書目次：民國十九年十月六日",
-          "篇端署：十九年十月六日　待核"
+          "篇端署：國民十九年十月六日　已核"
         ],
+        "occasion": "在廣州中山大學",
+        "occasionStatus": "已核",
         "bookEndPage": 276,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -1643,7 +1656,7 @@
           "原書目次：民國十九年十二月九日"
         ],
         "occasion": "在廣州中山大學",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 277,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -1663,7 +1676,7 @@
           "原書目次：民國十九年十二月九日"
         ],
         "occasion": "在廣州中山大學",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 282,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -1683,7 +1696,7 @@
           "原書目次：民國三十一年七月四日"
         ],
         "occasion": "在中山大學同學會歡迎會致詞",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 284,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -1700,10 +1713,10 @@
         "dateIso": "1948-10-20",
         "dateLabel": "1948 年 10 月 20 日",
         "dateInText": "民國三十七年十月廿日",
-        "dateInTextStatus": "待核",
+        "dateInTextStatus": "已核",
         "dateSources": [
           "原書目次：民國三十七年十月二十日",
-          "篇端署：民國三十七年十月廿日　待核"
+          "篇端署：民國三十七年十月廿日　已核"
         ],
         "bookEndPage": 286,
         "bookEndPageStatus": "待核",
@@ -1724,6 +1737,8 @@
         "dateSources": [
           "原書目次：民國三十七年十一月五日"
         ],
+        "occasion": "爲中山大學校友會編印特刋作",
+        "occasionStatus": "已核",
         "bookEndPage": 288,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -1758,13 +1773,13 @@
         "dateIso": "1944-12-25",
         "dateLabel": "1944 年 12 月 25 日",
         "dateInText": "民國三十三年十二月廿五日",
-        "dateInTextStatus": "待核",
+        "dateInTextStatus": "已核",
         "dateSources": [
           "原書目次：民國三十三年十二月二十五日",
-          "篇端署：民國三十三年十二月廿五日　待核"
+          "篇端署：民國三十三年十二月廿五日　已核"
         ],
         "occasion": "在中央大學紀念週講",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 296,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -1784,6 +1799,8 @@
         "dateSources": [
           "原書目次：民國三十一年五月十日"
         ],
+        "occasion": "賀同濟大學三十五週年校慶",
+        "occasionStatus": "已核",
         "bookEndPage": 298,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -1822,6 +1839,8 @@
         "dateSources": [
           "原書目次：民國三十四年四月十八日"
         ],
+        "occasion": "在教育部法律教育委員會致詞",
+        "occasionStatus": "已核",
         "siteOccasion": "教育部法律教育委員會第一次會議",
         "firstPrinting": {
           "publication": "《國風》（重慶）",
@@ -1852,7 +1871,7 @@
           "原書目次：民國三十六年六月二十七日"
         ],
         "occasion": "第三次法律教育會議講詞",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "siteOccasion": "教育部法律教育委員會第三次會議",
         "firstPrinting": {
           "publication": "《教育通訊》",
@@ -1883,7 +1902,7 @@
           "原書目次：民國三十七年二月四日"
         ],
         "occasion": "在教育部會議室講",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "siteOccasion": "教育部法律教育委員會第五次會議",
         "firstPrinting": {
           "publication": "《教育通訊》",
@@ -1913,6 +1932,8 @@
         "dateSources": [
           "原書目次：民國三十七年七月一日"
         ],
+        "occasion": "在教育部會議室講",
+        "occasionStatus": "已核",
         "siteOccasion": "教育部法律教育委員會第六次會議",
         "firstPrinting": {
           "publication": "《教育通訊》",
@@ -1972,7 +1993,7 @@
           "原書目次：民國三十九年九月十二日"
         ],
         "occasion": "在臺灣省青年服務團講",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "siteOccasion": "臺灣省青年服務團",
         "bookEndPage": 330,
         "bookEndPageStatus": "待核",
@@ -1994,7 +2015,7 @@
           "原書目次：民國三十四年九月二十八日"
         ],
         "occasion": "教師節",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 333,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -2033,7 +2054,7 @@
           "原書目次：民國四十年三月三十日"
         ],
         "occasion": "在臺灣師範學院國父紀念週講",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 345,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -2071,7 +2092,7 @@
           "原書目次：民國二十六年"
         ],
         "occasion": "在廬山講演",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 354,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -2090,6 +2111,8 @@
         "dateSources": [
           "原書目次：民國三十一年七月一日"
         ],
+        "occasion": "爲三青團成立四週年紀念而作",
+        "occasionStatus": "已核",
         "bookEndPage": 358,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -2180,7 +2203,7 @@
           "原書目次：民國二十三年三月十六日"
         ],
         "occasion": "於南京",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 374,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -2199,7 +2222,7 @@
           "原書目次：民國二十三年三月十九日"
         ],
         "occasion": "在中央紀念週講",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 376,
         "bookEndPageStatus": "待核",
         "sharesEndPage": false,
@@ -2269,7 +2292,7 @@
           "原書目次：民國三十六年二月十六日"
         ],
         "occasion": "於南京",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 385,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -2287,6 +2310,8 @@
         "dateSources": [
           "原書目次：民國二十二年八月二十九日"
         ],
+        "occasion": "於南京",
+        "occasionStatus": "已核",
         "bookEndPage": 386,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -2305,7 +2330,7 @@
           "原書目次：民國二十三年八月十八日"
         ],
         "occasion": "於上海",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 388,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -2324,7 +2349,7 @@
           "原書目次：民國三十年十二月四日"
         ],
         "occasion": "於重慶",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 390,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -2426,12 +2451,12 @@
         "dateLabel": "原書未載日期",
         "note": "原書無日期",
         "dateInText": "民國二十三年十月",
-        "dateInTextStatus": "待核",
+        "dateInTextStatus": "已核",
         "dateSources": [
-          "篇端署：民國二十三年十月　待核"
+          "篇端署：民國二十三年十月　已核"
         ],
         "occasion": "於南京",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 413,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -2480,7 +2505,7 @@
           "原書目次：民國二十五年十二月二十一日"
         ],
         "occasion": "在省府紀念週報告詞",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 428,
         "bookEndPageStatus": "待核",
         "sharesEndPage": false,
@@ -2495,12 +2520,12 @@
         "dateLabel": "原書未載日期",
         "note": "原書無日期",
         "dateInText": "民國二十六年一月四日",
-        "dateInTextStatus": "待核",
+        "dateInTextStatus": "已核",
         "dateSources": [
-          "篇端署：民國二十六年一月四日　待核"
+          "篇端署：民國二十六年一月四日　已核"
         ],
         "occasion": "黨政擴大紀念週報告",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 433,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -2519,7 +2544,7 @@
           "原書目次：民國十六年一月十五日"
         ],
         "occasion": "於廣州",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 437,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -2555,7 +2580,7 @@
           "原書目次：民國二十九年五月七日"
         ],
         "occasion": "對新運婦女高級幹部訓練班講詞",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 444,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -2574,7 +2599,7 @@
           "原書目次：民國二十九年六月二十二日"
         ],
         "occasion": "在中央電臺廣播講詞",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 446,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -2646,7 +2671,7 @@
           "原書目次：民國二十一年四月四日"
         ],
         "occasion": "在中央留京辦事處總理紀念週講演",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 462,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -2666,7 +2691,7 @@
           "原書目次：民國二十七年一月十一日"
         ],
         "occasion": "到漢口時對記者談話",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 463,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -2686,7 +2711,7 @@
           "原書目次：民國二十七年八月十三日"
         ],
         "occasion": "於漢口",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 465,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -2707,7 +2732,7 @@
           "原書目次：民國二十七年九月二十日"
         ],
         "occasion": "於漢口",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 467,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -2728,7 +2753,7 @@
           "原書目次：民國二十八年七月九日"
         ],
         "occasion": "廣播",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 469,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -2766,6 +2791,8 @@
         "dateSources": [
           "原書目次：民國二十九年三月二十八日"
         ],
+        "occasion": "在重慶廣播",
+        "occasionStatus": "已核",
         "bookEndPage": 476,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -2784,6 +2811,8 @@
         "dateSources": [
           "原書目次：民國二十九年六月二十日"
         ],
+        "occasion": "爲中國月刊社作",
+        "occasionStatus": "已核",
         "bookEndPage": 479,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -2821,6 +2850,8 @@
         "dateSources": [
           "原書目次：民國三十年一月一日"
         ],
+        "occasion": "刋上海大美晚報",
+        "occasionStatus": "已核",
         "bookEndPage": 485,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -2840,7 +2871,7 @@
           "原書目次：民國三十三年五月一日"
         ],
         "occasion": "在中央廣播電臺播講",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 487,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -2860,7 +2891,7 @@
           "原書目次：民國三十三年六月一日"
         ],
         "occasion": "向淪陷區播講",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 491,
         "bookEndPageStatus": "待核",
         "sharesEndPage": false,
@@ -2898,7 +2929,7 @@
           "原書目次：民國二十七年九月十五日"
         ],
         "occasion": "於漢口",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 496,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -2918,7 +2949,7 @@
           "原書目次：民國二十八年八月十五日"
         ],
         "occasion": "在重慶青年夏令營講演",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 502,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -2938,7 +2969,7 @@
           "原書目次：民國二十八年十一月二十八日"
         ],
         "occasion": "在外交問題研究會講",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 510,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -2990,7 +3021,7 @@
           "原書目次：民國三十年二月十七日"
         ],
         "occasion": "在陸軍大學講演",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 523,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -3009,6 +3040,8 @@
         "dateSources": [
           "原書目次：民國三十年五月五日"
         ],
+        "occasion": "在中央組織部講",
+        "occasionStatus": "已核",
         "bookEndPage": 528,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -3046,7 +3079,7 @@
           "原書目次：民國三十一年一月十四日"
         ],
         "occasion": "廣播",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 535,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -3066,7 +3099,7 @@
           "原書目次：民國三十一年二月九日"
         ],
         "occasion": "在中央組織部總理紀念週講",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 540,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -3086,7 +3119,7 @@
           "原書目次：民國三十一年九月六日"
         ],
         "occasion": "在宜賓中央軍校特別訓練班講",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 548,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -3106,7 +3139,7 @@
           "原書目次：民國三十三年五月五日"
         ],
         "occasion": "在中央組織部講",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 553,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -3126,7 +3159,7 @@
           "原書目次：民國三十四年二月十二日"
         ],
         "occasion": "在教育部講演",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 557,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -3145,7 +3178,7 @@
           "原書目次：民國二十七年一月二十九日"
         ],
         "occasion": "於漢口",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 559,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -3215,7 +3248,7 @@
           "原書目次：民國四十年三月二十五日"
         ],
         "occasion": "在聯合國中國同志會會員大會講",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 569,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -3233,8 +3266,8 @@
         "dateSources": [
           "原書目次：民國四十年十月二十四日"
         ],
-        "occasion": "在自由中國各界慶祝聯合國日大會開幕致詞",
-        "occasionStatus": "待核",
+        "occasion": "在自由中國各界慶祝「聯合國日」大會開幕致詞",
+        "occasionStatus": "已核",
         "bookEndPage": 572,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -3253,7 +3286,7 @@
           "原書目次：民國四十二年十月二十四日"
         ],
         "occasion": "在臺北全國各界慶祝第八屆聯合國大會開會致詞",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 574,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -3289,7 +3322,7 @@
           "原書目次：民國四十六年五月五日"
         ],
         "occasion": "在聯合國中國同志會會員大會講",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 580,
         "bookEndPageStatus": "待核",
         "sharesEndPage": false,
@@ -3308,7 +3341,7 @@
           "原書目次：民國三十年九月十五日"
         ],
         "occasion": "在中央紀念週報告",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 583,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -3327,7 +3360,7 @@
           "原書目次：民國三十年九月二十五日"
         ],
         "occasion": "在中央廣播電臺播講",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 585,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -3346,7 +3379,7 @@
           "原書目次：民國三十年十月十二日"
         ],
         "occasion": "在中央廣播電臺播講",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 587,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -3365,7 +3398,7 @@
           "原書目次：民國三十年十月十三日"
         ],
         "occasion": "在資源委員會講",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 593,
         "bookEndPageStatus": "待核",
         "sharesEndPage": false,
@@ -3384,7 +3417,7 @@
           "原書目次：民國三十一年十月二十一日"
         ],
         "occasion": "在招待邊疆人士茶話會席上講",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 605,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -3403,7 +3436,7 @@
           "原書目次：民國三十一年十月二十五日"
         ],
         "occasion": "在邊務工作會報席上致詞",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 614,
         "bookEndPageStatus": "待核",
         "sharesEndPage": false,
@@ -3422,7 +3455,7 @@
           "原書目次：民國三十一年十二月二十九日"
         ],
         "occasion": "在中央組織部招待赴新疆工作同志茶會席上講",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 620,
         "bookEndPageStatus": "待核",
         "sharesEndPage": false,
@@ -3441,7 +3474,7 @@
           "原書目次：民國三十二年三月二十三日"
         ],
         "occasion": "在中央組織部招待第二次赴新疆工作同志茶會席上講",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 627,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -3460,7 +3493,7 @@
           "原書目次：民國三十二年四月二十八日"
         ],
         "occasion": "在第二次邊疆會報席上講",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 637,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -3478,6 +3511,8 @@
         "dateSources": [
           "原書目次：民國十四年十月三日"
         ],
+        "occasion": "錄自現代評論二卷四十三期",
+        "occasionStatus": "已核",
         "bookEndPage": 640,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -3496,7 +3531,7 @@
           "原書目次：民國二十年一月十九日"
         ],
         "occasion": "在中央大學紀念週講演",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 643,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -3532,7 +3567,7 @@
           "原書目次：民國三十年八月"
         ],
         "occasion": "在中央陸軍軍官學校第七分校講詞",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 652,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -3551,7 +3586,7 @@
           "原書目次：民國三十六年一月四日"
         ],
         "occasion": "於南京",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 654,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -3570,7 +3605,7 @@
           "原書目次：民國三十六年三月"
         ],
         "occasion": "於南京",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 657,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -3637,6 +3672,8 @@
         "bookStartPage": 661,
         "dateLabel": "原書未載日期",
         "note": "附錄，與前篇同頁接排；原書無日期",
+        "occasion": "（譯文）",
+        "occasionStatus": "已核",
         "bookEndPage": 662,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -3656,7 +3693,7 @@
           "原書目次：民國三十七年十一月十九日"
         ],
         "occasion": "於南京",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 663,
         "bookEndPageStatus": "待核",
         "sharesEndPage": false,
@@ -3707,10 +3744,10 @@
         "dateLabel": "1952 年 2 月 23 日",
         "note": "目次的副題「論所謂「新疆問題」」不見於正文，原書 668 頁篇端只排「復穆罕默德伊敏函」一行。",
         "dateInText": "民國四十一年二月廿三日",
-        "dateInTextStatus": "待核",
+        "dateInTextStatus": "已核",
         "dateSources": [
           "原書目次：民國四十一年二月二十三日",
-          "篇端署：民國四十一年二月廿三日　待核"
+          "篇端署：民國四十一年二月廿三日　已核"
         ],
         "bookEndPage": 675,
         "bookEndPageStatus": "待核",
@@ -3765,7 +3802,7 @@
           "原書目次：民國二十二年十月"
         ],
         "occasion": "於南京",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 698,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -3801,7 +3838,7 @@
           "原書目次：民國三十一年四月二十六日"
         ],
         "occasion": "於重慶",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 704,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -3820,7 +3857,7 @@
           "原書目次：民國三十一年六月"
         ],
         "occasion": "於重慶",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 707,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -3839,7 +3876,7 @@
           "原書目次：民國三十一年八月"
         ],
         "occasion": "於重慶",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 709,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -3859,7 +3896,7 @@
           "原書目次：民國三十一年九月十九日"
         ],
         "occasion": "於重慶",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 710,
         "bookEndPageStatus": "待核",
         "sharesEndPage": false,
@@ -3913,7 +3950,7 @@
           "原書目次：民國三十三年四月"
         ],
         "occasion": "於重慶",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 716,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -3983,7 +4020,7 @@
           "原書目次：民國二十七年十二月二十八日"
         ],
         "occasion": "重慶大公報",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 723,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -4003,7 +4040,7 @@
           "原書目次：民國二十九年三月二十四日"
         ],
         "occasion": "重慶中央日報",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 725,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -4040,7 +4077,7 @@
           "原書目次：民國三十一年八月十一日"
         ],
         "occasion": "於重慶",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 729,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -4112,7 +4149,7 @@
           "原書目次：民國四十年二月十二日"
         ],
         "occasion": "於臺北",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 741,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -4131,7 +4168,7 @@
           "原書目次：民國三十九年十二月二十九日"
         ],
         "occasion": "於臺北",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 744,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
@@ -4146,12 +4183,12 @@
         "dateLabel": "原書未載日期",
         "note": "附錄；原書無日期",
         "dateInText": "民國四十年三月十日",
-        "dateInTextStatus": "待核",
+        "dateInTextStatus": "已核",
         "dateSources": [
-          "篇端署：民國四十年三月十日　待核"
+          "篇端署：民國四十年三月十日　已核"
         ],
         "occasion": "於臺北",
-        "occasionStatus": "待核",
+        "occasionStatus": "已核",
         "bookEndPage": 745,
         "bookEndPageStatus": "待核",
         "sharesEndPage": true,
