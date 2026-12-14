@@ -5,7 +5,7 @@
 // 其餘欄位（textPath 這類前端用的）原樣留著。篇目的單一事實來源是 toc_index.json，
 // 先前兩邊各存一份，起頁更正之後快照沒有跟著動，validate-processed.mjs 現在會查這件事。
 
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dateLabel, UNDATED_BOOK } from './lib/date-label.mjs'
 import { dropHonorificSpace } from './lib/honorific-space.mjs'
 
@@ -24,6 +24,19 @@ const anchorOf = (item) => {
   const n = (seenStart.get(item.bookStartPage) ?? 0) + 1
   seenStart.set(item.bookStartPage, n)
   return n === 1 ? `p${item.bookStartPage}` : `p${item.bookStartPage}-${n}`
+}
+
+// 篇端題下資訊的人工核定母本（data/materials/speeches/heads.tsv）：有列者以它為準、標已核；
+// 欄位留空表示原頁無此項。未列的篇沿用 piece_heads.json 的機器抽取並標待核。
+const headsPath = 'data/materials/speeches/heads.tsv'
+const reviewedHeads = new Map()
+if (existsSync(headsPath)) {
+  const lines = readFileSync(headsPath, 'utf8').split('\n').filter((l) => l && !l.startsWith('#'))
+  const cols = lines.shift().split('\t')
+  for (const l of lines) {
+    const r = Object.fromEntries(cols.map((c, i) => [c, (l.split('\t')[i] ?? '').trim()]))
+    reviewedHeads.set(r.pieceId, r)
+  }
 }
 
 app.tableOfContents.items = toc.items.map((item) => {
@@ -46,19 +59,22 @@ app.tableOfContents.items = toc.items.map((item) => {
   // 屬工程痕跡，讀者要的是對的那個頁碼。
   if (item.note) out.note = item.note
   // 正文題下的日期比目次細（目次「民國二十年　月」，正文「民國二十年春」）時一併印出來
-  if (head?.dateInText && head.dateInText !== item.dateOriginal?.replace(/\s/g, '')) {
-    out.dateInText = head.dateInText
-    out.dateInTextStatus = '待核'
+  const rh = reviewedHeads.get(item.id)
+  const dateInText = rh ? rh.dateInText : head?.dateInText
+  if (dateInText && dateInText.replace(/\s/g, '') !== item.dateOriginal?.replace(/\s/g, '')) {
+    out.dateInText = dateInText
+    out.dateInTextStatus = rh ? '已核' : '待核'
   }
   // 篇頭在 dateLabel 底下另起一行照錄原書的紀年，標明是目次的還是篇端的；前端照印不再組字
   const dateSources = [
     item.dateOriginal ? `原書目次：${item.dateOriginal}` : null,
-    out.dateInText ? `篇端署：${out.dateInText}　待核` : null,
+    out.dateInText ? `篇端署：${out.dateInText}　${out.dateInTextStatus}` : null,
   ].filter(Boolean)
   if (dateSources.length) out.dateSources = dateSources
-  if (head?.occasion) {
-    out.occasion = head.occasion
-    out.occasionStatus = '待核'
+  const occasion = dropHonorificSpace(rh ? rh.occasion : head?.occasion)
+  if (occasion) {
+    out.occasion = occasion
+    out.occasionStatus = rh ? '已核' : '待核'
   }
   // 本站標注：會議與場合用統一格式（「教育部法律教育委員會第三次會議」），篇端的原文照錄在 occasion；
   // firstPrinting 記首刊的刊物、卷期、頁碼與原刊題名。兩欄都是本站所加，母本在 toc_index.json。

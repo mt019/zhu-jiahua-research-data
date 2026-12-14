@@ -792,4 +792,37 @@ for (const forbidden of ['/Users/', 'Documents/NTU', 'z-library', '1lib.sk', 'z-
   if (serialized.includes(forbidden)) throw new Error(`公開資料含禁止字串：${forbidden}`);
 }
 
+// 篇端題下資訊母本（data/materials/speeches/heads.tsv）：2026-12-14 加。機器抽的「場合」靠辨讀稿的行格式猜，
+// ZJH-074、077 的副題被當成正文第一段，078 的整個不見。人工依頁圖核定的寫在母本，這道檢查擋三件事：
+// 母本列了目次沒有的篇；核定的副題仍留在正文首段；母本宣告「# coverage: complete」後還有篇未列。
+{
+  const headsText = await readFile(new URL('../../data/materials/speeches/heads.tsv', import.meta.url), 'utf8');
+  const lines = headsText.split('\n').filter((l) => l.trim());
+  const complete = lines.some((l) => /^#\s*coverage:\s*complete\s*$/.test(l));
+  const rows = lines.filter((l) => !l.startsWith('#'));
+  const cols = rows.shift()?.split('\t') ?? [];
+  if (cols.join(',') !== 'pieceId,occasion,dateInText,bookPage,how') throw new Error(`heads.tsv 欄位應為 pieceId、occasion、dateInText、bookPage、how，實為 ${cols.join('、')}`);
+  const tocIds = new Set(tocIndex.items.map((it) => it.id));
+  const seen = new Set();
+  const sq = (t) => String(t ?? '').replace(/\s/g, '');
+  for (const l of rows) {
+    const r = Object.fromEntries(cols.map((c, i) => [c, (l.split('\t')[i] ?? '').trim()]));
+    if (!tocIds.has(r.pieceId)) throw new Error(`heads.tsv 的 ${r.pieceId} 不在目次`);
+    if (seen.has(r.pieceId)) throw new Error(`heads.tsv 的 ${r.pieceId} 重複`);
+    seen.add(r.pieceId);
+    if (!/^\d+$/.test(r.bookPage)) throw new Error(`heads.tsv 的 ${r.pieceId} 缺核對所依的原書頁`);
+    if (r.occasion) {
+      const draft = JSON.parse(await readFile(new URL(`../../data/processed/reading-drafts/${r.pieceId}.json`, import.meta.url), 'utf8'));
+      if (sq(draft.paragraphs?.[0]) === sq(r.occasion)) {
+        throw new Error(`${r.pieceId} 的題下副題「${r.occasion}」仍是正文第一段；在 corrections/${r.pieceId}.tsv 刪去`);
+      }
+    }
+  }
+  if (complete) {
+    const missing = [...tocIds].filter((id) => !seen.has(id));
+    if (missing.length) throw new Error(`heads.tsv 宣告全數核定，但有 ${missing.length} 篇未列：${missing.slice(0, 8).join('、')}`);
+  }
+  console.log(`篇端題下資訊：${seen.size}/${tocIds.size} 篇已依頁圖核定${complete ? '（全數）' : ''}`);
+}
+
 console.log('公開資料驗證通過。');
