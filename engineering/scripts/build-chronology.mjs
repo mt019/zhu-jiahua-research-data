@@ -22,6 +22,7 @@ import { fileURLToPath } from 'node:url'
 import { widen, dots, cornerQuotes } from './lib/punctuation.mjs'
 import { dateLabel, UNDATED_BOOK, UNDATED_PRINT } from './lib/date-label.mjs'
 import { setHonorField } from './lib/honorific-space.mjs'
+import { resolveErrataNotes } from './lib/errata-notes.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const txDir = join(root, 'data/derived/chronology/transcriptions')
@@ -307,6 +308,10 @@ stages.forEach((s, i) => {
 })
 if (stages.at(-1).to !== last) fail(`最後一個階段止於 ${stages.at(-1).to}，年目到 ${last}`)
 
+// ── 勘誤掛到正文：anchor 找不到或不唯一即中止 ────────────────────────────────
+const errataSource = JSON.parse(readFileSync(join(root, 'data/materials/chronology/errata.json'), 'utf8'))
+const errataNotesByCe = resolveErrataNotes(textByCe, errataSource)
+
 // ── 組出年目 ────────────────────────────────────────────────────────────────
 const transcribedFirst = 353 // PDF 1，全書年目正文的起點
 const transcribedLast = 417 // PDF 65；418 頁起是後記，不算年目正文
@@ -354,6 +359,7 @@ const years = index.map((entry, i) => {
       transcriptionStatus: text.transcriptionStatus,
       transcriptionStatusLabel: STATUS_LABEL[text.transcriptionStatus],
     }
+    if (errataNotesByCe.has(entry.ce)) out.text.notes = errataNotesByCe.get(entry.ce)
     if (tailCut) out.text.coverageNote = `本年的條目續至原書第 ${transcribedLast + 1} 頁以後（後記與附錄），本站的年目正文止於第 ${transcribedLast} 頁。`
     if (text.transcriptionStatus === 'mixed') {
       out.text.coverageNote = `${out.text.coverageNote ?? ''} 本年條目橫跨已校訂與未校訂的頁面，各段的來源逐段標明，引用前請先看清楚該段屬於哪一種。`.trim()
@@ -404,7 +410,7 @@ const doc = {
       '這批頁面經過書眉、頁碼與版面雜訊的結構性剔除，標點依鄰字歸位為全形（含彎引號轉「」『』、句號串與重出），引號成對與否照辨讀稿原樣。字形未正規化——換了辨讀引擎，既有的異體字誤讀比例未經核對，不套用校訂全文那組替換表；逐處核過原頁圖的錯字另收校訂表。未經逐頁人工校對，全書未抽樣量測字準確率；要引用請先自行核對原頁圖。',
   },
   // 勘誤內容收在 data/materials/chronology/errata.json，本腳本不寫內容。
-  errata: (({ note, ...rest }) => rest)(JSON.parse(readFileSync(join(root, 'data/materials/chronology/errata.json'), 'utf8'))),
+  errata: (({ note, ...rest }) => rest)(errataSource),
   stages: stages.map(({ id, label, from, to, basis }) => ({ id, label, from, to, basis })),
   groupings: [{ id: 'stage', label: '人生階段' }, { id: 'decade', label: '十年' }, { id: 'flat', label: '不分組' }],
   stats: {

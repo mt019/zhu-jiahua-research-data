@@ -549,12 +549,29 @@ if (chronology) {
   {
     const items = chronology.years
       .filter((y) => y.text && y.text.paragraphs)
-      .map((y) => ({ path: `${y.ce} 年`, paragraphs: y.text.paragraphs }));
+      // 原書印了 Unicode 沒有的字，正文以表意文字描述序列（⿰氵卜）照記；共用閘不認得 ⿰，
+      // 檢查前把該序列換成單一漢字，只為讓它過「非正文字元」，不改產物。
+      .map((y) => ({ path: `${y.ce} 年`, paragraphs: y.text.paragraphs.map((p) => p.replaceAll('⿰氵卜', '卜')) }));
     const { results } = checkDrafts(items);
     for (const r of results) {
       for (const f of r.findings) {
         if (f.severity !== '擋') continue;
         throw new Error(`年表 ${r.path} 第 ${f.paragraph} 段是辨讀稿殘留（${f.rule}）：「${f.sample}」`);
+      }
+    }
+  }
+  // 勘誤編註：errata.json 每條帶 anchor 的勘誤都要掛在正文上，notes 的範圍文字須等於 mark
+  {
+    const errata = JSON.parse(await readFile(new URL('../../data/materials/chronology/errata.json', import.meta.url), 'utf8'));
+    const want = [...errata.official.items, ...errata.foundHere.items].filter((i) => i.anchor);
+    const hung = chronology.years.flatMap((y) => (y.text?.notes ?? []).map((n) => ({ y, n })));
+    if (!want.length || hung.length !== want.length) {
+      throw new Error(`年表正文掛上 ${hung.length} 條勘誤編註，errata.json 帶 anchor 的有 ${want.length} 條，兩者須相等且不為 0`);
+    }
+    for (const { y, n } of hung) {
+      const span = y.text.paragraphs[n.para]?.slice(n.start, n.end);
+      if (!want.some((i) => i.mark === span && i.bookPage === n.bookPage)) {
+        throw new Error(`${y.ce} 年勘誤編註範圍「${span}」（原書 ${n.bookPage} 頁）與 errata.json 的 mark 不符`);
       }
     }
   }
