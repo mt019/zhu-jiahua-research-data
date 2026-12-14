@@ -70,6 +70,7 @@ data/materials/speeches/*
 !data/materials/speeches/verse.json
 # 篇端題下資訊（副題、場合、篇端署日）依原頁圖逐篇核定的母本
 !data/materials/speeches/heads.tsv
+!data/materials/speeches/editor-notes.tsv
 # 圖版的圖說是逐頁核過原頁圖抄下來的，裁切框與轉向也是人工判定；圖檔本身由
 # build-plates.mjs 從頁圖再生，不進版控（見下方 data/derived/plates）。
 !data/materials/plates/

@@ -463,6 +463,28 @@ const reviewed = new Map(
 // 原書排成詩行的段落：ZJH-160 半篇是譯詩，每一行在原書各起一欄，接排下去就成了散文。
 // 哪幾段是詩行記在 verse.json，一組記第一行的原文與行數；這裡換算成段號寫進讀稿。
 // 用原文而不用段號當鑰匙：校訂表切段會改變段號，原文不會。
+// 編者註：data/materials/speeches/editor-notes.tsv，一條一列（pieceId、anchor、note、basis）。原書文字照錄不改，
+// 疑誤處以編者註說明（2026-12-14 起，首條為 ZJH-196「章習齋」）。anchor 須在校訂後的讀稿剛好出現一次，
+// 換算成 {n, para, start, end, note} 寫進讀稿的 notes，前端照校勘註的同一套標記顯示。basis 不上站。
+const EDITOR_NOTES = new Map()
+{
+  const lines = readFileSync('data/materials/speeches/editor-notes.tsv', 'utf8').split('\n').filter((l) => l.trim() && !l.startsWith('#'))
+  const cols = lines.shift().split('\t')
+  for (const l of lines) {
+    const r = Object.fromEntries(cols.map((c, i) => [c, (l.split('\t')[i] ?? '').trim()]))
+    if (!r.anchor || !r.note) throw new Error(`editor-notes.tsv：${r.pieceId} 缺 anchor 或 note`)
+    if (!EDITOR_NOTES.has(r.pieceId)) EDITOR_NOTES.set(r.pieceId, [])
+    EDITOR_NOTES.get(r.pieceId).push(r)
+  }
+}
+const editorNotesFor = (id, paragraphs) =>
+  (EDITOR_NOTES.get(id) ?? []).map((r) => {
+    const hits = []
+    paragraphs.forEach((t, para) => { let k = t.indexOf(r.anchor); while (k >= 0) { hits.push({ para, start: k }); k = t.indexOf(r.anchor, k + 1) } })
+    if (hits.length !== 1) throw new Error(`editor-notes.tsv：${id}「${r.anchor}」在讀稿出現 ${hits.length} 次，須剛好一次`)
+    return { para: hits[0].para, start: hits[0].start, end: hits[0].start + r.anchor.length, anchor: r.anchor, note: r.note, kind: 'editor' }
+  }).sort((a, b) => a.para - b.para || a.start - b.start).map((x, i) => ({ n: i + 1, ...x }))
+
 const verseGroups = new Map(
   JSON.parse(readFileSync(VERSE, 'utf8')).items.map((v) => [v.pieceId, v.stanzas]),
 )
@@ -876,6 +898,7 @@ for (let i = 0; i < heads.length; i += 1) {
     missingBookPages: missingByPiece.get(h.id) ?? [],
     // 詩行的段號：前端照它把一組行排成一節，行與行之間不留段距，也不左右對齊
     verseParas: verseParagraphs(h.id, paragraphs),
+    notes: EDITOR_NOTES.has(h.id) ? editorNotesFor(h.id, paragraphs) : undefined,
     paragraphs,
     pageBreaks,
   }
