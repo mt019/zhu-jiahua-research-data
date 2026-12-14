@@ -549,9 +549,9 @@ if (chronology) {
   {
     const items = chronology.years
       .filter((y) => y.text && y.text.paragraphs)
-      // 原書印了 Unicode 沒有的字，正文以表意文字描述序列（⿰氵卜）照記；共用閘不認得 ⿰，
-      // 檢查前把該序列換成單一漢字，只為讓它過「非正文字元」，不改產物。
-      .map((y) => ({ path: `${y.ce} 年`, paragraphs: y.text.paragraphs.map((p) => p.replaceAll('⿰氵卜', '卜')) }));
+      // 原書 379、386 頁印了 U+23C76「𣱶」（擴充 B 區），共用閘的正文字元表不含擴充區；
+      // 檢查前把它換成單一漢字，只為讓它過「非正文字元」，不改產物。字型是否畫得出由 phenom-ui 的缺字對照表與檢查負責。
+      .map((y) => ({ path: `${y.ce} 年`, paragraphs: y.text.paragraphs.map((p) => p.replaceAll('𣱶', '卜')) }));
     const { results } = checkDrafts(items);
     for (const r of results) {
       for (const f of r.findings) {
@@ -617,7 +617,7 @@ if (chronology) {
     }
     if (!y.text) continue;
     const joined = y.text.paragraphs.join('');
-    if (joined.length !== y.text.charCount) throw new Error(`${y.ce} 年的字數與正文不符`);
+    if ([...joined].length !== y.text.charCount) throw new Error(`${y.ce} 年的字數與正文不符`);
     if (!joined.length) throw new Error(`${y.ce} 年有 text 卻沒有正文`);
     for (const brk of y.text.pageBreaks) {
       const para = y.text.paragraphs[brk.para];

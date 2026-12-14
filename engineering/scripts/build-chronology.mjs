@@ -230,7 +230,7 @@ for (const run of runsArr) {
   })
   const sources = new Set(run.marks.map((m) => m.source))
   const transcriptionStatus = sources.size > 1 ? 'mixed' : [...sources][0]
-  textByCe.set(run.ce, { paragraphs, pageBreaks, charCount: run.text.length, transcriptionStatus, run })
+  textByCe.set(run.ce, { paragraphs, pageBreaks, charCount: [...run.text].length, transcriptionStatus, run })
 }
 
 // ── 《言論集》的篇目掛到年上 ────────────────────────────────────────────────
