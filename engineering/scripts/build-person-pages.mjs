@@ -183,12 +183,14 @@ for (const cfgFile of configs) {
   if (seqs.some((s, i) => i && s <= seqs[i - 1])) fail(`${id}.tsv 的 seq 未依序遞增`)
 
   // 稱呼一覽
+  const foldForms = (t) => t.replace(/衞/g, '衛')
   const forms = [...cfg.forms].sort((a, b) => b.length - a.length)
   const re = new RegExp(forms.map((f) => f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g')
   const tally = Object.fromEntries(cfg.forms.map((f) => [f, { fu: 0, zjh: 0, chron: 0 }]))
   for (const [key, text] of docs) {
     const kind = key.split(':')[0]
-    for (const m of squash(text).matchAll(re)) tally[m[0]][kind]++
+    // 稱呼按字形歸併後計數：原書排「衞」，稱呼表寫「衛」（2026-12-14 言論集逐頁校訂後改照原書字形）
+    for (const m of foldForms(squash(text)).matchAll(re)) tally[m[0]][kind]++
   }
   const formCounts = cfg.forms
     .map((f) => ({ form: f, ...tally[f], total: tally[f].fu + tally[f].zjh + tally[f].chron }))
