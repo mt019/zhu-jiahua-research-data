@@ -1,0 +1,29 @@
+{
+ "id": "yang-shuren-1964",
+ "type": "article-journal",
+ "title": "懷念朱騮先先生",
+ "author": [
+  {
+   "literal": "楊樹人"
+  }
+ ],
+ "issued": {
+  "date-parts": [
+   [
+    1964,
+    1
+   ]
+  ]
+ },
+ "container-title": "傳記文學",
+ "volume": "4",
+ "issue": "1",
+ "page": "23–26",
+ "language": "zh-Hant",
+ "x-layer": "secondary",
+ "x-kind": "回憶",
+ "x-readstatus": "fulltext",
+ "x-localText": "data/raw/articles/reminiscences-biolit/1964_傳記文學_4-1_楊樹人-懷念朱騮先先生.txt",
+ "x-foundBy": "聯合百科「台灣學術經典」（p.udpweb.com），臺大 IP 取件，2026-10-11",
+ "x-privateNote": "bio0040010005；總第 20 期"
+}

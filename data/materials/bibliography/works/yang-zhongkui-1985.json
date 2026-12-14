@@ -1,0 +1,27 @@
+{
+ "id": "yang-zhongkui-1985",
+ "type": "article-journal",
+ "title": "朱家驊先生的風範與事功",
+ "author": [
+  {
+   "literal": "楊仲揆"
+  }
+ ],
+ "issued": {
+  "date-parts": [
+   [
+    1985,
+    8
+   ]
+  ]
+ },
+ "container-title": "近代中國",
+ "issue": "48",
+ "language": "zh-Hant",
+ "x-layer": "secondary",
+ "x-kind": "回憶",
+ "x-readstatus": "fulltext",
+ "x-localText": "data/raw/articles/reminiscences-biolit/1985_近代中國_48_楊仲揆-朱家驊先生的風範與事功.txt",
+ "x-foundBy": "聯合百科「台灣學術經典」（p.udpweb.com），臺大 IP 取件，2026-10-11",
+ "x-privateNote": "mdn0000480026；作者為《中國現代化先驅：朱家驊傳》作者，類別待核"
+}

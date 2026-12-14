@@ -1,0 +1,32 @@
+{
+ "id": "zhu-jiahua-speeches-1977",
+ "type": "book",
+ "title": "朱家驊先生言論集",
+ "editor": [
+  {
+   "literal": "王聿均"
+  },
+  {
+   "literal": "孫斌"
+  }
+ ],
+ "issued": {
+  "date-parts": [
+   [
+    1977
+   ]
+  ]
+ },
+ "publisher": "中央研究院近代史研究所",
+ "publisher-place": "臺北",
+ "language": "zh-Hant",
+ "x-layer": "primary",
+ "x-kind": "著作",
+ "x-readstatus": "fulltext",
+ "x-units": [
+  "zjh"
+ ],
+ "x-foundBy": "站主藏書掃描本，data/materials/source_manifest.json",
+ "x-privateNote": "出版者與年份依引用盤點文件所記與通行著錄，版權頁尚未對頁圖核",
+ "x-localText": "data/materials/speeches/gcv"
+}

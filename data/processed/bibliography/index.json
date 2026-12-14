@@ -1,0 +1,4309 @@
+{
+ "schemaVersion": 1,
+ "registeredCitingWorks": 7,
+ "counts": {
+  "works": 153,
+  "primary": 91,
+  "secondary": 62,
+  "citations": 405
+ },
+ "works": [
+  {
+   "id": "zhu-jiahua-xiansheng-jinian-ce",
+   "type": "collection",
+   "title": "朱家驊先生紀念冊",
+   "editor": [
+    {
+     "literal": "大陸雜誌社編委會"
+    }
+   ],
+   "issued": {
+    "literal": "年份未詳"
+   },
+   "collection-title": "近代中國史料叢刊三編",
+   "volume": "第十一輯第 109–110 種",
+   "publisher": "文海出版社有限公司",
+   "publisher-place": "臺北",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-note": "沈雲龍主編。",
+   "x-sortKey": "0-0305927110967818096dc1408a8c080793e1507de808059d41306703-9999",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "SRC-jacar-c13050247000",
+   "type": "periodical",
+   "title": "工程学会に対する朱家驊の祝電　華文放送　昭和一七年七月三一日",
+   "issue": "重慶側資料第一四〇號「西北經濟」日華文資料合訂本　技術者（工程師）學會　昭和一七年一〇月",
+   "page": "1-2",
+   "issued": {
+    "date-parts": [
+     [
+      1942,
+      7,
+      31
+     ]
+    ]
+   },
+   "language": "ja",
+   "x-layer": "primary",
+   "x-kind": "書外文獻",
+   "x-readstatus": "fulltext",
+   "x-units": [
+    "zjr"
+   ],
+   "x-projected": "sources.json",
+   "x-sortKey": "0-0305de51207a0b0805b660604f1a0705bfe06067311005bb62009a4a100795d13096fb12083ef0406587080653e1009001090662d080548c0104e000204e030605e740204e0304067080304e090104e0004065e5-1942",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "zhu-jiahua-jinian-lunwenji-1964",
+   "type": "collection",
+   "title": "故院長朱家驊先生紀念論文集",
+   "editor": [
+    {
+     "literal": "中央研究院歷史語言研究所集刊編輯委員會"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1964,
+      9
+     ]
+    ]
+   },
+   "collection-title": "中央研究院歷史語言研究所集刊",
+   "volume": "35",
+   "publisher": "中央研究院歷史語言研究所",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "專書",
+   "x-readstatus": "fulltext",
+   "x-note": "《中央研究院歷史語言研究所集刊》第 35 本。",
+   "x-sortKey": "0-0404e2d050592e09078140707a7610096621606b7705053f21408a9e0708a0009078140707a76080624012096c6050520a1507de81608f2f08059d410054e11306703-1964",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "SRC-zhonghua-faxue-xinbian-5-8",
+   "type": "periodical",
+   "title": "中華法學雜誌",
+   "issue": "新編第五卷第八期",
+   "volume": "5",
+   "number": "8",
+   "page": "67-92",
+   "issued": {
+    "date-parts": [
+     [
+      1947
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-layer": "primary",
+   "x-kind": "書外文獻",
+   "x-readstatus": "fulltext",
+   "x-units": [
+    "zjr"
+   ],
+   "x-projected": "sources.json",
+   "x-sortKey": "0-0404e2d12083ef0806cd51605b7818096dc1408a8c-1947",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "fang-yige-2004",
+   "type": "article-journal",
+   "title": "1937：朱家驊力阻「焦土」杭州",
+   "author": [
+    {
+     "literal": "方一戈"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2004
+     ]
+    ]
+   },
+   "container-title": "文史春秋",
+   "issue": "2",
+   "page": "44–45",
+   "language": "zh-Hans",
+   "x-layer": "secondary",
+   "x-kind": "期刊論文",
+   "x-readstatus": "fulltext",
+   "x-titleOrig": "1937：朱家骅力阻“焦土”杭州",
+   "x-sortKey": "0-04065b90104e000406208-2004",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "fang-zhimao-1976",
+   "type": "article-journal",
+   "title": "朱騮先先生的蘊蓄與事功",
+   "author": [
+    {
+     "literal": "方志懋"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1976,
+      12
+     ]
+    ]
+   },
+   "container-title": "傳記文學",
+   "volume": "29",
+   "issue": "6",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-authorOrig": "方志懋先生發言",
+   "x-note": "《傳記文學》第 29 卷第 6 期（1976 年 12 月）朱家驊先生座談會紀錄所收的發言。",
+   "x-sortKey": "0-04065b90705fd717061cb-1976",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "fu-sinian-yizha-2011",
+   "type": "book",
+   "title": "傅斯年遺札",
+   "editor": [
+    {
+     "literal": "王汎森"
+    },
+    {
+     "literal": "潘光哲"
+    },
+    {
+     "literal": "吳政上"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2011,
+      10
+     ]
+    ]
+   },
+   "publisher": "中央研究院歷史語言研究所",
+   "publisher-place": "臺北",
+   "number-of-volumes": "3",
+   "language": "zh-Hant",
+   "x-layer": "primary",
+   "x-kind": "函電",
+   "x-readstatus": "fulltext",
+   "x-units": [
+    "fu"
+   ],
+   "x-sortKey": "0-040738b0606c4e12068ee-2011",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "zhu-jiahua-speeches-1977",
+   "type": "book",
+   "title": "朱家驊先生言論集",
+   "editor": [
+    {
+     "literal": "王聿均"
+    },
+    {
+     "literal": "孫斌"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1977
+     ]
+    ]
+   },
+   "publisher": "中央研究院近代史研究所",
+   "publisher-place": "臺北",
+   "language": "zh-Hant",
+   "x-layer": "primary",
+   "x-kind": "著作",
+   "x-readstatus": "fulltext",
+   "x-units": [
+    "zjh"
+   ],
+   "x-sortKey": "0-040738b060807f0705747-1977",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "wang-jiacheng-2003",
+   "type": "article-journal",
+   "title": "張大千傳（三十）——湖山之思",
+   "author": [
+    {
+     "literal": "王家誠"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2003
+     ]
+    ]
+   },
+   "container-title": "故宮文物月刊",
+   "page": "114–123",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "期刊論文",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-040738b1005bb61308aa0-2003",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "si-kaiguo-2022",
+   "type": "article-journal",
+   "title": "徐悲鴻擬參加民國第四屆全國美展考釋——兼論抗戰勝利後「中國美術學院」的建設",
+   "author": [
+    {
+     "literal": "司開國"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2022
+     ]
+    ]
+   },
+   "container-title": "美術研究",
+   "issue": "5",
+   "page": "6–12",
+   "language": "zh-Hans",
+   "x-layer": "secondary",
+   "x-kind": "期刊論文",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-05053f8120958b110570b-2022",
+   "citedBy": [],
+   "citationCount": 9
+  },
+  {
+   "id": "zuo-xiaokang-2019",
+   "type": "article-journal",
+   "title": "抗戰時期中國美術學院的若干史實考證",
+   "author": [
+    {
+     "literal": "左小康"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2019
+     ]
+    ]
+   },
+   "container-title": "美術研究",
+   "issue": "2",
+   "page": "78–83",
+   "language": "zh-Hans",
+   "x-layer": "secondary",
+   "x-kind": "期刊論文",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-0505de60305c0f1105eb7-2019",
+   "citedBy": [],
+   "citationCount": 9
+  },
+  {
+   "id": "ben-she-1981",
+   "type": "article-journal",
+   "title": "革命先烈先進甯調元、陳天華、林森、朱家驊、狄君武、田桐六先生嘉言選錄",
+   "author": [
+    {
+     "literal": "本社"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1981,
+      12
+     ]
+    ]
+   },
+   "container-title": "近代中國",
+   "issue": "26",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-050672c080793e-1981",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "gan-jiaxin-1976",
+   "type": "article-journal",
+   "title": "給國民黨帶來新觀念新作風的朱先生",
+   "author": [
+    {
+     "literal": "甘家馨"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1976,
+      12
+     ]
+    ]
+   },
+   "container-title": "傳記文學",
+   "volume": "29",
+   "issue": "6",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-authorOrig": "甘家馨先生發言",
+   "x-note": "《傳記文學》第 29 卷第 6 期（1976 年 12 月）朱家驊先生座談會紀錄所收的發言。",
+   "x-sortKey": "0-05075181005bb620099a8-1976",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bai-yu-1982",
+   "type": "article-journal",
+   "title": "懷念從政學人朱家驊與王世杰",
+   "author": [
+    {
+     "literal": "白瑜"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1982,
+      1
+     ]
+    ]
+   },
+   "container-title": "傳記文學",
+   "volume": "40",
+   "issue": "1",
+   "page": "113–118",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-050767d130745c-1982",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-official-documents",
+   "type": "collection",
+   "title": "全國報刊索引所收朱家驊署名公文",
+   "language": "zh-Hans",
+   "issued": {
+    "literal": "年份未詳"
+   },
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-units": [
+    "bksy"
+   ],
+   "x-note": "全國報刊索引以「朱家骅」為作者檢索所得、依篇名初判為公文者（訓令、指令、命令、公函等），多為教育部長、中央研究院院長任內刊於各機關公報的署名文書；分類依篇名，未讀全文。",
+   "x-sortKey": "0-0605168110570b1205831050520a1007d220405f150806240060653606067311005bb62009a4a1307f72060540d040516c0406587-9999",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "zhu-ping-2021",
+   "type": "article-journal",
+   "title": "徐悲鴻任中央大學藝術科教授及科主任等相關問題新探",
+   "author": [
+    {
+     "literal": "朱平"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2021
+     ]
+    ]
+   },
+   "container-title": "美術學報",
+   "language": "zh-Hans",
+   "x-layer": "secondary",
+   "x-kind": "期刊論文",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-06067310505e73-2021",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-0254b536dbea39f5b61c5a21dae5c12d",
+   "type": "article-newspaper",
+   "title": "感逝集:吳東園鮑桂蓀黃師魯三君各贈亡室挽章賦此答贈",
+   "x-titleOrig": "感逝集:吴东园鲍桂荪黄师鲁三君各赠亡室挽章赋此答赠",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "希社叢編",
+   "issue": "3",
+   "page": "6-7页",
+   "issued": {
+    "date-parts": [
+     [
+      1914
+     ]
+    ]
+   },
+   "genre": "詩作候選（酬答／悼亡）",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "0254b536dbea39f5b61c5a21dae5c12d",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1914",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-bad557a0d90edcbfb5af7b5353cb0771",
+   "type": "article-newspaper",
+   "title": "同人詩文鈔:題太痴小像用問梅原韻(西江月):詞二首",
+   "x-titleOrig": "同人诗文钞:题太癡小像用问梅原韵(西江月):词二首",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "希社叢編",
+   "issue": "2",
+   "page": "66页",
+   "issued": {
+    "date-parts": [
+     [
+      1914
+     ]
+    ]
+   },
+   "genre": "詞作",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "bad557a0d90edcbfb5af7b5353cb0771",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1914",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-c1b2b5d16a964e97dd4c92e9a3bd055d",
+   "type": "article-newspaper",
+   "title": "感逝集:悼先室金安人詩求社內外諸君賜挽",
+   "x-titleOrig": "感逝集:悼先室金安人诗求社内外诸君赐挽",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "希社叢編",
+   "issue": "2",
+   "page": "3-5页",
+   "issued": {
+    "date-parts": [
+     [
+      1914
+     ]
+    ]
+   },
+   "genre": "詩作",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "c1b2b5d16a964e97dd4c92e9a3bd055d",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1914",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-29308717dafd5fc4b856cf5413c838d3",
+   "type": "article-newspaper",
+   "title": "同人詩文鈔:次韻和雲海秋知事:詩七首",
+   "x-titleOrig": "同人诗文钞:次韵和云海秋知事:诗七首",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "希社叢編",
+   "issue": "4",
+   "page": "67-69页",
+   "issued": {
+    "date-parts": [
+     [
+      1915
+     ]
+    ]
+   },
+   "genre": "詩作",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "29308717dafd5fc4b856cf5413c838d3",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1915",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-d0a451a4c7f261e554b63d654a19be65",
+   "type": "article-newspaper",
+   "title": "青溪謁聖唱和詩錄(一):和子梁姚先生至青浦孔宅謁至聖墓原韻",
+   "x-titleOrig": "青溪谒圣唱和诗录(一):和子梁姚先生至青浦孔宅谒至圣墓原韵",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "希社叢編",
+   "issue": "4",
+   "page": "4-5页",
+   "issued": {
+    "date-parts": [
+     [
+      1915
+     ]
+    ]
+   },
+   "genre": "詩作",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "d0a451a4c7f261e554b63d654a19be65",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1915",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-dc03199d712407b007fc5c067d9abee8",
+   "type": "article-newspaper",
+   "title": "同人詩文鈔:讀同社上國會請定國教書感題寄高子太痴:詩二首",
+   "x-titleOrig": "同人诗文钞:读同社上国会请定国教书感题寄高子太痴:诗二首",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "希社叢編",
+   "issue": "6",
+   "page": "28页",
+   "issued": {
+    "date-parts": [
+     [
+      1916
+     ]
+    ]
+   },
+   "genre": "詩作",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "dc03199d712407b007fc5c067d9abee8",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1916",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-a9ea8202ad7444f2841112cc439ef9c1",
+   "type": "article-newspaper",
+   "title": "關於一個譯詩問題的批評",
+   "x-titleOrig": "关于一个译诗问题的批评",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "現代評論",
+   "volume": "2",
+   "issue": "43",
+   "page": "19-20页",
+   "issued": {
+    "date-parts": [
+     [
+      1925
+     ]
+    ]
+   },
+   "genre": "文學評論",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "a9ea8202ad7444f2841112cc439ef9c1",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1925",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-389068872415fa3d02ee9177a8883036",
+   "type": "article-newspaper",
+   "title": "對考取縣長給憑訓詞",
+   "x-titleOrig": "对考取县长给凭训词",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "浙江民政月刊",
+   "issue": "6",
+   "page": "5-7页",
+   "issued": {
+    "date-parts": [
+     [
+      1928
+     ]
+    ]
+   },
+   "genre": "訓詞",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "389068872415fa3d02ee9177a8883036",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1928",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-46ad5a96d63e340612cbf611197f9f08",
+   "type": "article-newspaper",
+   "title": "在省府紀念週時對此次日本出兵山東演講",
+   "x-titleOrig": "在省府纪念周时对此次日本出兵山东演讲",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "浙江民政月刊",
+   "issue": "7",
+   "page": "1-3页",
+   "issued": {
+    "date-parts": [
+     [
+      1928
+     ]
+    ]
+   },
+   "genre": "演說",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "46ad5a96d63e340612cbf611197f9f08",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1928",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-e1edccaa79fc18b85a1af31c2f2dd793",
+   "type": "article-newspaper",
+   "title": "對考取縣長談話會致詞",
+   "x-titleOrig": "对考取县长谈话会致词",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "浙江民政月刊",
+   "issue": "6",
+   "page": "1-5页",
+   "issued": {
+    "date-parts": [
+     [
+      1928
+     ]
+    ]
+   },
+   "genre": "致詞",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "e1edccaa79fc18b85a1af31c2f2dd793",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1928",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-2c6aa8f094a83823b9111f18bd8a1b32",
+   "type": "article-newspaper",
+   "title": "浙江毒況及菸禁之經過:浙江民政廳長朱家驊在杭州各界拒毒運動周演講",
+   "x-titleOrig": "浙江毒况及烟禁之经过:浙江民政厅长朱家骅在杭州各界拒毒运动周演讲",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "拒毒月刊",
+   "issue": "35",
+   "page": "19-20页",
+   "issued": {
+    "date-parts": [
+     [
+      1929
+     ]
+    ]
+   },
+   "genre": "演說",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "2c6aa8f094a83823b9111f18bd8a1b32",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1929",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-6ec2def24d76127246b20a22ba38428a",
+   "type": "article-newspaper",
+   "title": "浙省最近衛生行政實施概況:在歡迎國際聯盟會衛生部部長拉西門博士席上演說辭",
+   "x-titleOrig": "浙省最近卫生行政实施概况:在欢迎国际联盟会卫生部部长拉西门博士席上演说辞",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "浙江民政旬刊",
+   "issue": "8",
+   "page": "1-6页",
+   "issued": {
+    "date-parts": [
+     [
+      1929
+     ]
+    ]
+   },
+   "genre": "演說",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "6ec2def24d76127246b20a22ba38428a",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1929",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-f170357ed1c3f7c18fffea074d27ddf6",
+   "type": "article-newspaper",
+   "title": "選錄:今後要加緊教育工作:十九年十一月十日在中央黨部總理紀念週講",
+   "x-titleOrig": "选录:今后要加紧教育工作:十九年十一月十日在中央党部总理纪念周讲",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "中央黨務月刊",
+   "issue": "29",
+   "page": "249-252页",
+   "issued": {
+    "date-parts": [
+     [
+      1930
+     ]
+    ]
+   },
+   "genre": "講話",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "f170357ed1c3f7c18fffea074d27ddf6",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1930",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-34174526579e6d5267a02cb01d7170c9",
+   "type": "article-newspaper",
+   "title": "精勤慎廉:[題詞]",
+   "x-titleOrig": "精勤慎廉:[题词]",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "自治月刊",
+   "volume": "1",
+   "issue": "1",
+   "page": "1页",
+   "issued": {
+    "date-parts": [
+     [
+      1931
+     ]
+    ]
+   },
+   "genre": "題詞",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "34174526579e6d5267a02cb01d7170c9",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1931",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-64cf3772e56c7dfdc4314e590f79bb65",
+   "type": "article-newspaper",
+   "title": "選錄:中國大學教育的現狀及應行注意各點:二十年八月三十一日在中央黨部總理紀念週講",
+   "x-titleOrig": "选录:中国大学教育的现状及应行注意各点:二十年八月三十一日在中央党部总理纪念周讲",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "中央黨務月刊",
+   "issue": "38",
+   "page": "472-478页",
+   "issued": {
+    "date-parts": [
+     [
+      1931
+     ]
+    ]
+   },
+   "genre": "講話",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "64cf3772e56c7dfdc4314e590f79bb65",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1931",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-8e7d7301044fcf35471eedb7aa006b65",
+   "type": "article-newspaper",
+   "title": "選錄:甲:中央委員分區視察黨務述評:江蘇省及京滬兩市之黨務:二十年四月六日在中央黨部總理紀念週講",
+   "x-titleOrig": "选录:甲:中央委员分区视察党务述评:江苏省及京沪两市之党务:二十年四月六日在中央党部总理纪念周讲",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "中央黨務月刊",
+   "issue": "33",
+   "page": "181-184页",
+   "issued": {
+    "date-parts": [
+     [
+      1931
+     ]
+    ]
+   },
+   "genre": "講話",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "8e7d7301044fcf35471eedb7aa006b65",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1931",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-aeb9342f50f9fa83a6ad30cc4b21dfed",
+   "type": "article-newspaper",
+   "title": "選錄:一心一德為國犧牲:二十一年二月八日在中央黨部留京辦事處總理紀念週講",
+   "x-titleOrig": "选录:一心一德为国牺牲:二十一年二月八日在中央党部留京办事处总理纪念周讲",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "中央黨務月刊",
+   "issue": "42/43/44",
+   "page": "340-341页",
+   "issued": {
+    "date-parts": [
+     [
+      1932
+     ]
+    ]
+   },
+   "genre": "講話",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "aeb9342f50f9fa83a6ad30cc4b21dfed",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1932",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-e962fd41f605cdf8fcb7f8724381d2f7",
+   "type": "article-newspaper",
+   "title": "選錄:暴日對華侵略真相:二十一年四月四日在中央留京辦事處總理紀念週講",
+   "x-titleOrig": "选录:暴日对华侵略真相:二十一年四月四日在中央留京办事处总理纪念周讲",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "中央黨務月刊",
+   "issue": "45/46",
+   "page": "454-459页",
+   "issued": {
+    "date-parts": [
+     [
+      1932
+     ]
+    ]
+   },
+   "genre": "講話",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "e962fd41f605cdf8fcb7f8724381d2f7",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1932",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-2a0ea0d14fe9650b462b542a95d65bce",
+   "type": "article-newspaper",
+   "title": "自疆不息:[題詞]",
+   "x-titleOrig": "自疆不息:[题词]",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "康健雜誌(上海1933)",
+   "volume": "1",
+   "issue": "6",
+   "page": "1页",
+   "issued": {
+    "date-parts": [
+     [
+      1933
+     ]
+    ]
+   },
+   "genre": "題詞",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "2a0ea0d14fe9650b462b542a95d65bce",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1933",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-00bb97a23544816e0c50fe28178ea56a",
+   "type": "article-newspaper",
+   "title": "選錄:新生活運動與教育:二十三年三月十九日在中央紀念週講",
+   "x-titleOrig": "选录:新生活运动与教育:二十三年三月十九日在中央纪念周讲",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "中央黨務月刊",
+   "issue": "68",
+   "page": "279-281页",
+   "issued": {
+    "date-parts": [
+     [
+      1934
+     ]
+    ]
+   },
+   "genre": "講話",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "00bb97a23544816e0c50fe28178ea56a",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1934",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-4a5d127e93555c8d84d07633b3182990",
+   "type": "article-newspaper",
+   "title": "新生活運動與教育:三月十九中央紀念週演講",
+   "x-titleOrig": "新生活运动与教育:三月十九中央纪念周演讲",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "海外月刊",
+   "issue": "18",
+   "page": "3-4页",
+   "issued": {
+    "date-parts": [
+     [
+      1934
+     ]
+    ]
+   },
+   "genre": "演說",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "4a5d127e93555c8d84d07633b3182990",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1934",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-4b6be3d45034a5615ef76787335d4d50",
+   "type": "article-newspaper",
+   "title": "題詞",
+   "x-titleOrig": "题词",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "人壽",
+   "issue": "7",
+   "page": "2页",
+   "issued": {
+    "date-parts": [
+     [
+      1934
+     ]
+    ]
+   },
+   "genre": "題詞",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "4b6be3d45034a5615ef76787335d4d50",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1934",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-93423804b0fda27e77b09013a49fac7f",
+   "type": "article-newspaper",
+   "title": "咬得菜根,百事可做:[題詞]",
+   "x-titleOrig": "咬得菜根,百事可做:[题词]",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "素食特刊",
+   "issue": "6月",
+   "page": "1页",
+   "issued": {
+    "date-parts": [
+     [
+      1935
+     ]
+    ]
+   },
+   "genre": "題詞",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "93423804b0fda27e77b09013a49fac7f",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1935",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-297b424d9b6e6d7ed4239c642bd63079",
+   "type": "article-newspaper",
+   "title": "浙省財政的前瞻:第一次預決算委員會報告詞",
+   "x-titleOrig": "浙省财政的前瞻:第一次预决算委员会报告词",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "浙江財政月刊",
+   "volume": "10",
+   "issue": "6",
+   "page": "1-9页",
+   "issued": {
+    "date-parts": [
+     [
+      1937
+     ]
+    ]
+   },
+   "genre": "口頭報告",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "297b424d9b6e6d7ed4239c642bd63079",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1937",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-61c4482b8bc6e8e5a2506fd587ccdfac",
+   "type": "article-newspaper",
+   "title": "浙省財政的前瞻:第一次預決算委員會報告詞",
+   "x-titleOrig": "浙省财政的前瞻:第一次预决算委员会报告词",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "社會經濟月報",
+   "volume": "4",
+   "issue": "6",
+   "page": "58-64页",
+   "issued": {
+    "date-parts": [
+     [
+      1937
+     ]
+    ]
+   },
+   "genre": "口頭報告",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "61c4482b8bc6e8e5a2506fd587ccdfac",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1937",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-b57c48518237083a61ee640f36771db5",
+   "type": "article-newspaper",
+   "title": "從浙江財政說到發展生產建設:第一次預決算委員會報告詞",
+   "x-titleOrig": "从浙江财政说到发展生产建设:第一次预决算委员会报告词",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "浙江省建設月刊",
+   "volume": "10",
+   "issue": "10",
+   "page": "1-8页",
+   "issued": {
+    "date-parts": [
+     [
+      1937
+     ]
+    ]
+   },
+   "genre": "口頭報告",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "b57c48518237083a61ee640f36771db5",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1937",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-e09ee9f27371675e8d0ef51d83d67a4f",
+   "type": "article-newspaper",
+   "title": "國立同濟大學卅周紀念刊題詞",
+   "x-titleOrig": "国立同济大学卅周纪念刊题词",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "同濟旬刊",
+   "issue": "136",
+   "page": "6-9页",
+   "issued": {
+    "date-parts": [
+     [
+      1937
+     ]
+    ]
+   },
+   "genre": "題詞",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "e09ee9f27371675e8d0ef51d83d67a4f",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1937",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-d48a176b429747f4bd0bf7b150d92d03",
+   "type": "article-newspaper",
+   "title": "戰時地方財政的一個參考:二十六年十二月五日在浙省黨政聯合紀念週報告",
+   "x-titleOrig": "战时地方财政的一个参考:二十六年十二月五日在浙省党政联合纪念周报告",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "民意(漢口)",
+   "issue": "12",
+   "page": "14-15页",
+   "issued": {
+    "date-parts": [
+     [
+      1938
+     ]
+    ]
+   },
+   "genre": "口頭報告",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "d48a176b429747f4bd0bf7b150d92d03",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1938",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-e0d5637e52d10604e7cf2de99bdc0bc3",
+   "type": "article-newspaper",
+   "title": "中德關係之感想:二十八年一月三日應海通社記者訪問談話",
+   "x-titleOrig": "中德关系之感想:二十八年一月三日应海通社记者访问谈话",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "世界政治",
+   "volume": "4",
+   "issue": "2",
+   "page": "111-112页",
+   "issued": {
+    "date-parts": [
+     [
+      1939
+     ]
+    ]
+   },
+   "genre": "訪談",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "e0d5637e52d10604e7cf2de99bdc0bc3",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1939",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-192d020eb686117c66fe632b6789d7e2",
+   "type": "article-newspaper",
+   "title": "致全國教育學術界同人書",
+   "x-titleOrig": "致全国教育学术界同人书",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "江西地方教育",
+   "issue": "189/190",
+   "page": "21页",
+   "issued": {
+    "date-parts": [
+     [
+      1940
+     ]
+    ]
+   },
+   "genre": "書信",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "192d020eb686117c66fe632b6789d7e2",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1940",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-e06043cd7c0c36326a1518e8db05ddf5",
+   "type": "article-newspaper",
+   "title": "商標彙刊出版……:[題詞]",
+   "x-titleOrig": "商标汇刊出版……:[题词]",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "國貨商標彙刊(上海)",
+   "issue": "2",
+   "page": "210页",
+   "issued": {
+    "date-parts": [
+     [
+      1940
+     ]
+    ]
+   },
+   "genre": "題詞",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "e06043cd7c0c36326a1518e8db05ddf5",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1940",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-91669e2f19dd18dfedfcadd045e9426c",
+   "type": "article-newspaper",
+   "title": "專著:世界和平組織的將來",
+   "x-titleOrig": "专著:世界和平组织的将来",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "世界政治",
+   "volume": "7",
+   "issue": "1",
+   "page": "1-2页",
+   "issued": {
+    "date-parts": [
+     [
+      1942
+     ]
+    ]
+   },
+   "genre": "論說文章",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "91669e2f19dd18dfedfcadd045e9426c",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1942",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-a48a0ba5cb7bc33db276327f74efb622",
+   "type": "article-newspaper",
+   "title": "民國三十三年一月為浙江工業月刊題:器周世資:[題詞]",
+   "x-titleOrig": "民国三十三年一月为浙江工业月刊题:器周世资:[题词]",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "浙江工業",
+   "volume": "3",
+   "issue": "9/10",
+   "page": "1页",
+   "issued": {
+    "date-parts": [
+     [
+      1942
+     ]
+    ]
+   },
+   "genre": "題詞",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "a48a0ba5cb7bc33db276327f74efb622",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1942",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-f22bd03f3c11fc5dabcf36045c82bb73",
+   "type": "article-newspaper",
+   "title": "科學研究之意見:在中華自然科學社第十四屆年會講(三十年十一月三十日)",
+   "x-titleOrig": "科学研究之意见:在中华自然科学社第十四届年会讲(三十年十一月三十日)",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "科學世界(南京)",
+   "volume": "11",
+   "issue": "1",
+   "page": "1-4页",
+   "issued": {
+    "date-parts": [
+     [
+      1942
+     ]
+    ]
+   },
+   "genre": "講話",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "f22bd03f3c11fc5dabcf36045c82bb73",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1942",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-27f1fd71229e3d12ff381915724cb7b8",
+   "type": "article-newspaper",
+   "title": "自強始可以自由,自由始可以獨立:[題詞]",
+   "x-titleOrig": "自强始可以自由,自由始可以独立:[题词]",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "中國青年(重慶)",
+   "volume": "8",
+   "issue": "4",
+   "page": "1页",
+   "issued": {
+    "date-parts": [
+     [
+      1943
+     ]
+    ]
+   },
+   "genre": "題詞",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "27f1fd71229e3d12ff381915724cb7b8",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1943",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-3ab62ab3d70f5bbbfb6737d3b21f1934",
+   "type": "article-newspaper",
+   "title": "中國地質學會第十九屆年會致詞",
+   "x-titleOrig": "中国地质学会第十九届年会致词",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "地質論評",
+   "volume": "8",
+   "issue": "1-6",
+   "page": "1-5页",
+   "issued": {
+    "date-parts": [
+     [
+      1943
+     ]
+    ]
+   },
+   "genre": "致詞",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "3ab62ab3d70f5bbbfb6737d3b21f1934",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1943",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-409cb3dfb161d1cccb9fe060e59401e5",
+   "type": "article-newspaper",
+   "title": "科學世界與建國前途(三十二年四月八日在青年團第一次全國代表大會講)(附題詞)",
+   "x-titleOrig": "科学世界与建国前途(三十二年四月八日在青年团第一次全国代表大会讲)(附题词)",
+   "author": [
+    {
+     "literal": "朱家驊"
+    },
+    {
+     "literal": "曹浩森"
+    }
+   ],
+   "container-title": "從奮鬥到勝利",
+   "issue": "纪念刊",
+   "page": "1-4页",
+   "issued": {
+    "date-parts": [
+     [
+      1943
+     ]
+    ]
+   },
+   "genre": "講話",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "409cb3dfb161d1cccb9fe060e59401e5",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1943",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-53001db8a739853a9be8b3909eb5470f",
+   "type": "article-newspaper",
+   "title": "如何迎頭趕上西洋文化:中國民國三十二年五月,在中央文化運動委員會講",
+   "x-titleOrig": "如何迎头赶上西洋文化:中国民国三十二年五月,在中央文化运动委员会讲",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "文化先鋒",
+   "volume": "2",
+   "issue": "13",
+   "page": "3-7页",
+   "issued": {
+    "date-parts": [
+     [
+      1943
+     ]
+    ]
+   },
+   "genre": "講話",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "53001db8a739853a9be8b3909eb5470f",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1943",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-88cdf6a48d421882b3e29bc6b3eec77f",
+   "type": "article-newspaper",
+   "title": "開發大西北的言論集:新疆壯行詞(在中央組織部招待新疆工作同志茶會席上講)",
+   "x-titleOrig": "开发大西北的言论集:新疆壮行词(在中央组织部招待新疆工作同志茶会席上讲)",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "時兆月報",
+   "volume": "1",
+   "issue": "5",
+   "page": "30-32页",
+   "issued": {
+    "date-parts": [
+     [
+      1943
+     ]
+    ]
+   },
+   "genre": "講話",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "88cdf6a48d421882b3e29bc6b3eec77f",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1943",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-b63e3957ecabc309288fababbd797595",
+   "type": "article-newspaper",
+   "title": "中國國民黨的農工政策(中國勞動協會第四屆年會訓詞)",
+   "x-titleOrig": "中国国民党的农工政策(中国劳动协会第四届年会训词)",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "中國勞動",
+   "volume": "4",
+   "issue": "1",
+   "page": "11-15页",
+   "issued": {
+    "date-parts": [
+     [
+      1943
+     ]
+    ]
+   },
+   "genre": "訓詞",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "b63e3957ecabc309288fababbd797595",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1943",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-c38863f8fbc3b90b791730bea34a48e7",
+   "type": "article-newspaper",
+   "title": "專論:邊疆問題與邊疆工作",
+   "x-titleOrig": "专论:边疆问题与边疆工作",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "川康建設",
+   "volume": "1",
+   "issue": "2/3",
+   "page": "5-10页",
+   "issued": {
+    "date-parts": [
+     [
+      1943
+     ]
+    ]
+   },
+   "genre": "論說文章",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "c38863f8fbc3b90b791730bea34a48e7",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1943",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-7908abf542b160dcb2582c39a82f08c3",
+   "type": "article-newspaper",
+   "title": "特載:科學之路:三十二年七月十九日在三民主義青年團南嶽夏令營講",
+   "x-titleOrig": "特载:科学之路:三十二年七月十九日在三民主义青年团南岳夏令营讲",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "科學與技術",
+   "volume": "1",
+   "issue": "3",
+   "page": "68-75页",
+   "issued": {
+    "date-parts": [
+     [
+      1944
+     ]
+    ]
+   },
+   "genre": "講話",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "7908abf542b160dcb2582c39a82f08c3",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1944",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-33acc23aca411a9f1408505943810271",
+   "type": "article-newspaper",
+   "title": "最近之教育工作:三十五年一月十四日在參政會駐會委員會報告",
+   "x-titleOrig": "最近之教育工作:三十五年一月十四日在参政会驻会委员会报告",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "教育通訊(漢口)",
+   "volume": "复刊1",
+   "issue": "1",
+   "page": "1-3页",
+   "issued": {
+    "date-parts": [
+     [
+      1946
+     ]
+    ]
+   },
+   "genre": "口頭報告",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "33acc23aca411a9f1408505943810271",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1946",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-a27cac8a57ce7cd514b6c1b9c5640788",
+   "type": "article-newspaper",
+   "title": "教育行政工作現狀:三十五年六月二十四日在國民政府中央紀念週報告",
+   "x-titleOrig": "教育行政工作现状:三十五年六月二十四日在国民政府中央纪念周报告",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "教育通訊(漢口)",
+   "volume": "复刊1",
+   "issue": "10",
+   "page": "1-2页",
+   "issued": {
+    "date-parts": [
+     [
+      1946
+     ]
+    ]
+   },
+   "genre": "口頭報告",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "a27cac8a57ce7cd514b6c1b9c5640788",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1946",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-dd62a4ab8cf4f3940dbf0d31fecc72b0",
+   "type": "article-newspaper",
+   "title": "教育施政報告:三十五年三月廿六日在第四屆參政會第二次大會報告",
+   "x-titleOrig": "教育施政报告:三十五年三月廿六日在第四届参政会第二次大会报告",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "教育通訊(漢口)",
+   "volume": "复刊1",
+   "issue": "3",
+   "page": "1-3页",
+   "issued": {
+    "date-parts": [
+     [
+      1946
+     ]
+    ]
+   },
+   "genre": "口頭報告",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "dd62a4ab8cf4f3940dbf0d31fecc72b0",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1946",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-285c7a21a8c89545d0b9f4f9e6e1fcd6",
+   "type": "article-newspaper",
+   "title": "社會教育的意義:卅四年六月廿日在國立社會教育學院畢業典禮講",
+   "x-titleOrig": "社会教育的意义:卅四年六月廿日在国立社会教育学院毕业典礼讲",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "教育通訊(漢口)",
+   "volume": "复刊3",
+   "issue": "1",
+   "page": "1-2页",
+   "issued": {
+    "date-parts": [
+     [
+      1947
+     ]
+    ]
+   },
+   "genre": "講話",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "285c7a21a8c89545d0b9f4f9e6e1fcd6",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1947",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-41bad619ea666c915b7e9e53a3eb0d18",
+   "type": "article-newspaper",
+   "title": "通訊選錄:各方致本社社長書:朱家驊部長來書(針孔月十一日):太虛法師惠鑒:接奉去年十二月廿六日……",
+   "x-titleOrig": "通讯选录:各方致本社社长书:朱家骅部长来书(针孔月十一日):太虚法师惠鉴:接奉去年十二月廿六日……",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "海潮音",
+   "volume": "28",
+   "issue": "3",
+   "page": "37页",
+   "issued": {
+    "date-parts": [
+     [
+      1947
+     ]
+    ]
+   },
+   "genre": "書信",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "41bad619ea666c915b7e9e53a3eb0d18",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1947",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-523ecc39bac1b4587226929837340e8c",
+   "type": "article-newspaper",
+   "title": "國立中央研究院評議會第二屆第四次年會開幕詞:民國卅六年十月十五日在中央研究院",
+   "x-titleOrig": "国立中央研究院评议会第二届第四次年会开幕词:民国卅六年十月十五日在中央研究院",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "教育通訊(漢口)",
+   "volume": "复刊4",
+   "issue": "5",
+   "page": "1页",
+   "issued": {
+    "date-parts": [
+     [
+      1947
+     ]
+    ]
+   },
+   "genre": "開幕／閉幕詞",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "523ecc39bac1b4587226929837340e8c",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1947",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-75c560880e018f75287c8be3c5824375",
+   "type": "article-newspaper",
+   "title": "利涉大川:[題詞]、背景:本局上海第七碼頭:[照片]",
+   "x-titleOrig": "利涉大川:[题词]、背景:本局上海第七码头:[照片]",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "國營招商局七十五週年紀念刊",
+   "issue": "纪念刊",
+   "page": "1页",
+   "issued": {
+    "date-parts": [
+     [
+      1947
+     ]
+    ]
+   },
+   "genre": "題詞",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "75c560880e018f75287c8be3c5824375",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1947",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-c8dc1464c4d7a2da61f09a52527f80fe",
+   "type": "article-newspaper",
+   "title": "最近教育工作述要:三十六年五月二十五日在四屆國民參政會三次大會中口頭報告",
+   "x-titleOrig": "最近教育工作述要:三十六年五月二十五日在四届国民参政会三次大会中口头报告",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "教育通訊(漢口)",
+   "volume": "复刊3",
+   "issue": "8",
+   "page": "1-3页",
+   "issued": {
+    "date-parts": [
+     [
+      1947
+     ]
+    ]
+   },
+   "genre": "口頭報告",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "c8dc1464c4d7a2da61f09a52527f80fe",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1947",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-20700722a6c841f655f11e11f16cb099",
+   "type": "article-newspaper",
+   "title": "最近教育設施(三十七年四月十四日在國民大會報告)",
+   "x-titleOrig": "最近教育设施(三十七年四月十四日在国民大会报告)",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "教育通訊(漢口)",
+   "volume": "复刊5",
+   "issue": "5",
+   "page": "1-3页",
+   "issued": {
+    "date-parts": [
+     [
+      1948
+     ]
+    ]
+   },
+   "genre": "口頭報告",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "20700722a6c841f655f11e11f16cb099",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1948",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-2862d2db3e6b0988dba6d8eea86060b4",
+   "type": "article-newspaper",
+   "title": "教育施政意見(三十七年六月卅日在立法院教育委員會報告)",
+   "x-titleOrig": "教育施政意见(三十七年六月卅日在立法院教育委员会报告)",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "教育通訊(漢口)",
+   "volume": "复刊5",
+   "issue": "10",
+   "page": "1-3页",
+   "issued": {
+    "date-parts": [
+     [
+      1948
+     ]
+    ]
+   },
+   "genre": "口頭報告",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "2862d2db3e6b0988dba6d8eea86060b4",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1948",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-2ac81cd2a8574834c23a7d214f728957",
+   "type": "article-newspaper",
+   "title": "知類通達:[題詞]",
+   "x-titleOrig": "知类通达:[题词]",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "國立江蘇醫學院十週年紀念特刊",
+   "issue": "特刊",
+   "page": "1页",
+   "issued": {
+    "date-parts": [
+     [
+      1948
+     ]
+    ]
+   },
+   "genre": "題詞",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "2ac81cd2a8574834c23a7d214f728957",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1948",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-3e405192d9b215a2207ed038381e0935",
+   "type": "article-newspaper",
+   "title": "維持和平的道路:三十七年聯合國日(十月二十四日)廣播詞",
+   "x-titleOrig": "维持和平的道路:三十七年联合国日(十月二十四日)广播词",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "教育通訊(漢口)",
+   "volume": "复刊6",
+   "issue": "6",
+   "page": "1页",
+   "issued": {
+    "date-parts": [
+     [
+      1948
+     ]
+    ]
+   },
+   "genre": "廣播詞",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "3e405192d9b215a2207ed038381e0935",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1948",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-6aaa555e3db078e98387c2ac5ddd8398",
+   "type": "article-newspaper",
+   "title": "政府扶植童子軍事業的意義和目標:五月十九日下午六時在大華餐廳招待宴中之訓詞",
+   "x-titleOrig": "政府扶植童子军事业的意义和目标:五月十九日下午六时在大华餐厅招待宴中之训词",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "童子軍教學做",
+   "volume": "3",
+   "issue": "12",
+   "page": "7页",
+   "issued": {
+    "date-parts": [
+     [
+      1948
+     ]
+    ]
+   },
+   "genre": "訓詞",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "6aaa555e3db078e98387c2ac5ddd8398",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1948",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-9b44ee553f8097682a22732424d8dd51",
+   "type": "article-newspaper",
+   "title": "法律教育設施:法律教育委員會第五次會議致詞",
+   "x-titleOrig": "法律教育设施:法律教育委员会第五次会议致词",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "教育通訊(漢口)",
+   "volume": "复刊5",
+   "issue": "3",
+   "page": "1-2页",
+   "issued": {
+    "date-parts": [
+     [
+      1948
+     ]
+    ]
+   },
+   "genre": "致詞",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "9b44ee553f8097682a22732424d8dd51",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1948",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-a8c6edc6d3e95595fd8ade8576b591f1",
+   "type": "article-newspaper",
+   "title": "臺灣省第一屆全省教育會議致詞(民國卅七年一月十八日在臺中)",
+   "x-titleOrig": "台湾省第一届全省教育会议致词(民国卅七年一月十八日在台中)",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "教育通訊(漢口)",
+   "volume": "复刊5",
+   "issue": "2",
+   "page": "1-3页",
+   "issued": {
+    "date-parts": [
+     [
+      1948
+     ]
+    ]
+   },
+   "genre": "致詞",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "a8c6edc6d3e95595fd8ade8576b591f1",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1948",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-b7022140d182a6a3b059ee6be80cb085",
+   "type": "article-newspaper",
+   "title": "院士的設置與任務:三十七年九月廿三日中央研究院院士會議開幕詞",
+   "x-titleOrig": "院士的设置与任务:三十七年九月廿三日中央研究院院士会议开幕词",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "教育通訊(漢口)",
+   "volume": "复刊6",
+   "issue": "4",
+   "page": "1-2页",
+   "issued": {
+    "date-parts": [
+     [
+      1948
+     ]
+    ]
+   },
+   "genre": "開幕／閉幕詞",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "b7022140d182a6a3b059ee6be80cb085",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1948",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-c662b08d8313ae41a7fa920a7665779d",
+   "type": "article-newspaper",
+   "title": "法律教育的幾個問題:民國三十七年七月一日在法律教育委員會第六次會議致詞",
+   "x-titleOrig": "法律教育的几个问题:民国三十七年七月一日在法律教育委员会第六次会议致词",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "教育通訊(漢口)",
+   "volume": "复刊6",
+   "issue": "7",
+   "page": "1-2页",
+   "issued": {
+    "date-parts": [
+     [
+      1948
+     ]
+    ]
+   },
+   "genre": "致詞",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "c662b08d8313ae41a7fa920a7665779d",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1948",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-c8ecaf9d2532fde61f1462a799e458e0",
+   "type": "article-newspaper",
+   "title": "對聯教組織中國委員會之意見:三十七年九月廿六日聯教組織中國委員會二屆年會開幕詞",
+   "x-titleOrig": "对联教组织中国委员会之意见:三十七年九月廿六日联教组织中国委员会二届年会开幕词",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "教育通訊(漢口)",
+   "volume": "复刊6",
+   "issue": "6",
+   "page": "26-27页",
+   "issued": {
+    "date-parts": [
+     [
+      1948
+     ]
+    ]
+   },
+   "genre": "開幕／閉幕詞",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "c8ecaf9d2532fde61f1462a799e458e0",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1948",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-e8bc748fb8a5afda81b90442c44e37bd",
+   "type": "article-newspaper",
+   "title": "法律教育與法制:民國卅七年十二月二日在法律教育委員會講",
+   "x-titleOrig": "法律教育与法制:民国卅七年十二月二日在法律教育委员会讲",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "教育通訊(漢口)",
+   "volume": "复刊6",
+   "issue": "8",
+   "page": "1-3页",
+   "issued": {
+    "date-parts": [
+     [
+      1948
+     ]
+    ]
+   },
+   "genre": "講話",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "e8bc748fb8a5afda81b90442c44e37bd",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1948",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-e94d45c051fbb6ed64313459b90ba491",
+   "type": "article-newspaper",
+   "title": "隆化作新:[題詞]",
+   "x-titleOrig": "隆化作新:[题词]",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "浙江民眾教育",
+   "volume": "复1",
+   "issue": "3",
+   "page": "封2页",
+   "issued": {
+    "date-parts": [
+     [
+      1948
+     ]
+    ]
+   },
+   "genre": "題詞",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "e94d45c051fbb6ed64313459b90ba491",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1948",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-f4a8bdea243ae46c28235297b77381a6",
+   "type": "article-newspaper",
+   "title": "對十科學團體聯合年會的希望:三十七年十月九日在中央大學禮堂講",
+   "x-titleOrig": "对十科学团体联合年会的希望:三十七年十月九日在中央大学礼堂讲",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "教育通訊(漢口)",
+   "volume": "复刊6",
+   "issue": "5",
+   "page": "34页",
+   "issued": {
+    "date-parts": [
+     [
+      1948
+     ]
+    ]
+   },
+   "genre": "講話",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "f4a8bdea243ae46c28235297b77381a6",
+   "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1948",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "zhu-jiahua-xueshu-lixiang-qq",
+   "type": "webpage",
+   "title": "朱家驊學術理想及其實踐：第一節　教育學成",
+   "issued": {
+    "literal": "年份未詳"
+   },
+   "container-title": "QQ 閱讀",
+   "URL": "https://m.fwdebook.qq.com/read/1023508649/11",
+   "language": "zh-Hans",
+   "x-layer": "secondary",
+   "x-kind": "專書論文",
+   "x-readstatus": "fulltext",
+   "x-note": "QQ 閱讀的書籍章節頁。",
+   "x-sortKey": "0-06067311005bb62009a4a1605b781108853110740613060f303053ca08051761405be61508e101107b2c0104e001307bc0110655908080b21605b780606210-9999",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "zhu-jiahua-archive-301",
+   "type": "collection",
+   "title": "朱家驊檔案",
+   "archive": "中央研究院近代史研究所檔案館",
+   "archive_location": "全宗 301",
+   "language": "zh-Hant",
+   "issued": {
+    "literal": "年份未詳"
+   },
+   "x-layer": "primary",
+   "x-kind": "檔案",
+   "x-readstatus": "biblio",
+   "x-units": [
+    "arc"
+   ],
+   "x-note": "紙質檔案 2,354 冊，冊目錄取自檔案館線上目錄；冊內各件線上未著錄。",
+   "x-sortKey": "0-06067311005bb62009a4a1706a941006848-9999",
+   "citedBy": [
+    "huang-lian-2010",
+    "li-dingrong-2021",
+    "pang-guifen-2009",
+    "si-kaiguo-2022",
+    "yuan-jingwei-2022",
+    "zhou-donghua-2023",
+    "zuo-xiaokang-2019"
+   ],
+   "citationCount": 0
+  },
+  {
+   "id": "zhu-guoxun-1976",
+   "type": "article-journal",
+   "title": "追念先君騮先公",
+   "author": [
+    {
+     "literal": "朱國勳"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1976,
+      12
+     ]
+    ]
+   },
+   "container-title": "傳記文學",
+   "volume": "29",
+   "issue": "6",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-authorOrig": "朱國勳先生發言",
+   "x-note": "《傳記文學》第 29 卷第 6 期（1976 年 12 月）朱家驊先生座談會紀錄所收的發言。",
+   "x-sortKey": "0-0606731110570b16052f3-1976",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-d9e4976916ec9a0997a5f5e14703f639",
+   "type": "article-newspaper",
+   "title": "舉后稷公……:[題詞]",
+   "x-titleOrig": "举后稷公……:[题词]",
+   "author": [
+    {
+     "literal": "吳亟恆"
+    },
+    {
+     "literal": "朱家驊"
+    },
+    {
+     "literal": "王世傑"
+    }
+   ],
+   "container-title": "西北農林",
+   "issue": "创刊号",
+   "page": "11页",
+   "issued": {
+    "date-parts": [
+     [
+      1936
+     ]
+    ]
+   },
+   "genre": "題詞",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "d9e4976916ec9a0997a5f5e14703f639",
+   "x-projected": "bksy",
+   "x-sortKey": "0-07054330804e9f0906046-1936",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "SRC-gaizheng-tiaoyue-hui-fukan",
+   "type": "periodical",
+   "title": "改正條約會附刊",
+   "issue": "關於中德關係的討論",
+   "page": "34-36",
+   "issued": {
+    "literal": "年份未詳"
+   },
+   "language": "zh-Hant",
+   "x-layer": "primary",
+   "x-kind": "書外文獻",
+   "x-readstatus": "fulltext",
+   "x-units": [
+    "zjr"
+   ],
+   "x-projected": "sources.json",
+   "x-sortKey": "0-07065390506b63100689d0907d0413067030809644050520a-9999",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "li-zongtong-1964",
+   "type": "article-journal",
+   "title": "朱家驊傅斯年致李石曾吳稚暉書",
+   "author": [
+    {
+     "literal": "李宗侗"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1964,
+      12
+     ]
+    ]
+   },
+   "container-title": "傳記文學",
+   "volume": "5",
+   "issue": "6",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "期刊論文",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-070674e0805b970804f97-1964",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "li-dingrong-2021",
+   "type": "thesis",
+   "title": "搶救平津學人之研究（1948─1949）",
+   "author": [
+    {
+     "literal": "李定榮"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2021,
+      10
+     ]
+    ]
+   },
+   "publisher": "國立臺灣大學歷史學系",
+   "genre": "碩士論文",
+   "DOI": "10.6342/NTU202103772",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "學位論文",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-070674e0805b9a14069ae-2021",
+   "citedBy": [],
+   "citationCount": 91
+  },
+  {
+   "id": "li-shouyong-1976",
+   "type": "article-journal",
+   "title": "深念朱騮先先生",
+   "author": [
+    {
+     "literal": "李壽雍"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1976,
+      12
+     ]
+    ]
+   },
+   "container-title": "傳記文學",
+   "volume": "29",
+   "issue": "6",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-authorOrig": "李壽雍先生發言",
+   "x-note": "《傳記文學》第 29 卷第 6 期（1976 年 12 月）朱家驊先生座談會紀錄所收的發言。",
+   "x-sortKey": "0-070674e14058fd13096cd-1976",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "shen-gangbo-1963",
+   "type": "article-journal",
+   "title": "朱騮先先生的二三事",
+   "author": [
+    {
+     "literal": "沈剛伯"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1963,
+      2
+     ]
+    ]
+   },
+   "container-title": "傳記文學",
+   "volume": "2",
+   "issue": "2",
+   "page": "19–20",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-0706c88100525b0704f2f-1963",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "shen-gangbo-1976",
+   "type": "article-journal",
+   "title": "朱騮先先生的成就與修養",
+   "author": [
+    {
+     "literal": "沈剛伯"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1976,
+      12
+     ]
+    ]
+   },
+   "container-title": "傳記文學",
+   "volume": "29",
+   "issue": "6",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-authorOrig": "主講人：沈剛伯先生",
+   "x-note": "《傳記文學》第 29 卷第 6 期（1976 年 12 月）朱家驊先生座談會紀錄所收的主講。",
+   "x-sortKey": "0-0706c88100525b0704f2f-1976",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "che-shoutong-2018",
+   "type": "article-journal",
+   "title": "國立敦煌藝術研究所由「裁撤」到「改隸」的經過",
+   "author": [
+    {
+     "literal": "車守同"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2018,
+      9
+     ]
+    ]
+   },
+   "container-title": "絲路文明",
+   "volume": "3",
+   "page": "223–238",
+   "language": "zh-Hans",
+   "x-layer": "secondary",
+   "x-kind": "期刊論文",
+   "x-readstatus": "fulltext",
+   "x-titleOrig": "国立敦煌艺术研究所由“裁撤”到“改隶”的经过",
+   "x-sortKey": "0-0708eca0605b88060540c-2018",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "ruan-weizhou-1976",
+   "type": "article-journal",
+   "title": "朱騮先先生與地質學教育",
+   "author": [
+    {
+     "literal": "阮維周"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1976,
+      12
+     ]
+    ]
+   },
+   "container-title": "傳記文學",
+   "volume": "29",
+   "issue": "6",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-authorOrig": "阮維周先生發言",
+   "x-note": "《傳記文學》第 29 卷第 6 期（1976 年 12 月）朱家驊先生座談會紀錄所收的發言。",
+   "x-sortKey": "0-070962e1407dad0805468-1976",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "zhou-donghua-2023",
+   "type": "article-journal",
+   "title": "全面抗戰初期國民黨高層對「焦土抗戰」之認知與分歧——以朱家驊為中心",
+   "author": [
+    {
+     "literal": "周東華"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2023
+     ]
+    ]
+   },
+   "container-title": "近代史研究",
+   "issue": "3",
+   "language": "zh-Hans",
+   "x-layer": "secondary",
+   "x-kind": "期刊論文",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-0805468080677112083ef-2023",
+   "citedBy": [],
+   "citationCount": 17
+  },
+  {
+   "id": "zhou-shukai-1976",
+   "type": "article-journal",
+   "title": "騮先先生所具有的領袖人才的四種品德",
+   "author": [
+    {
+     "literal": "周書楷"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1976,
+      12
+     ]
+    ]
+   },
+   "container-title": "傳記文學",
+   "volume": "29",
+   "issue": "6",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-authorOrig": "主講人：周書楷先生",
+   "x-note": "《傳記文學》第 29 卷第 6 期（1976 年 12 月）朱家驊先生座談會紀錄所收的主講。",
+   "x-sortKey": "0-080546810066f81306977-1976",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "hang-liwu-1976",
+   "type": "article-journal",
+   "title": "追憶朱騮先先生",
+   "author": [
+    {
+     "literal": "杭立武"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1976,
+      12
+     ]
+    ]
+   },
+   "container-title": "傳記文學",
+   "volume": "29",
+   "issue": "6",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-authorOrig": "杭立武先生發言",
+   "x-note": "《傳記文學》第 29 卷第 6 期（1976 年 12 月）朱家驊先生座談會紀錄所收的發言。",
+   "x-sortKey": "0-080676d0507acb0806b66-1976",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "hang-chunxiao-2021",
+   "type": "article-journal",
+   "title": "福爾達輪歸來的徐悲鴻與林風眠——1920 年代政治場域中的「藝術家」",
+   "author": [
+    {
+     "literal": "杭春曉"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2021
+     ]
+    ]
+   },
+   "container-title": "美術觀察",
+   "language": "zh-Hans",
+   "x-layer": "secondary",
+   "x-kind": "期刊論文",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-080676d090662516066c9-2021",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "yu-shuping-1976",
+   "type": "article-journal",
+   "title": "騮先先生的兩封信影響了我畢生的命運",
+   "author": [
+    {
+     "literal": "俞叔平"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1976,
+      12
+     ]
+    ]
+   },
+   "container-title": "傳記文學",
+   "volume": "29",
+   "issue": "6",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-authorOrig": "俞叔平先生發言",
+   "x-note": "《傳記文學》第 29 卷第 6 期（1976 年 12 月）朱家驊先生座談會紀錄所收的發言。",
+   "x-sortKey": "0-0904fde08053d40505e73-1976",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "hong-mei-2018",
+   "type": "webpage",
+   "title": "徐君傾膽與傾膽徐君",
+   "author": [
+    {
+     "literal": "紅梅"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2018
+     ]
+    ]
+   },
+   "container-title": "中央美術學院美術館",
+   "URL": "https://www.cafamuseum.org/en/exhibit/newsdetail/2116",
+   "language": "zh-Hans",
+   "x-layer": "secondary",
+   "x-kind": "期刊論文",
+   "x-readstatus": "fulltext",
+   "x-note": "中央美術學院百年校慶特展「悲鴻生命」配套文章。",
+   "x-sortKey": "0-0907d051106885-2018",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "hu-songping-1964",
+   "type": "chapter",
+   "title": "附載：朱家驊先生年譜簡編",
+   "author": [
+    {
+     "literal": "胡頌平"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1964
+     ]
+    ]
+   },
+   "container-title": "中央研究院歷史語言研究所集刊",
+   "volume": "35",
+   "page": "353–419",
+   "publisher": "中央研究院歷史語言研究所",
+   "URL": "https://www1.ihp.sinica.edu.tw/Publications/Bulletin/888",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "年譜",
+   "x-readstatus": "fulltext",
+   "x-note": "收於該集刊第 35 本（故院長朱家驊先生紀念論文集）。",
+   "x-sortKey": "0-09080e1130980c0505e73-1964",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "hu-songping-1976",
+   "type": "article-journal",
+   "title": "我所知道的朱先生",
+   "author": [
+    {
+     "literal": "胡頌平"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1976,
+      12
+     ]
+    ]
+   },
+   "container-title": "傳記文學",
+   "volume": "29",
+   "issue": "6",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-authorOrig": "胡頌平先生發言",
+   "x-note": "《傳記文學》第 29 卷第 6 期（1976 年 12 月）朱家驊先生座談會紀錄所收的發言。",
+   "x-sortKey": "0-09080e1130980c0505e73-1976",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "mo-shang-hua-kai-2017",
+   "type": "webpage",
+   "title": "四吉圖",
+   "author": [
+    {
+     "literal": "陌上花開GYZ"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2017,
+      6,
+      14
+     ]
+    ]
+   },
+   "container-title": "讀壹",
+   "URL": "https://read01.com/BREyP3.html",
+   "language": "zh-Hans",
+   "x-layer": "secondary",
+   "x-kind": "期刊論文",
+   "x-readstatus": "fulltext",
+   "x-note": "讀壹轉載，拍賣說明性質。",
+   "x-sortKey": "0-090964c0304e0a08082b1120958b-2017",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "xu-kebiao-1976",
+   "type": "article-journal",
+   "title": "談庚款　憶騮公",
+   "author": [
+    {
+     "literal": "徐可熛"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1976,
+      12
+     ]
+    ]
+   },
+   "container-title": "傳記文學",
+   "volume": "29",
+   "issue": "6",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-authorOrig": "徐可熛先生發言",
+   "x-note": "《傳記文學》第 29 卷第 6 期（1976 年 12 月）朱家驊先生座談會紀錄所收的發言。",
+   "x-sortKey": "0-1005f9005053ef150719b-1976",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "xu-bofeng-2004",
+   "type": "article-journal",
+   "title": "舊中國的教育家——朱家驊",
+   "author": [
+    {
+     "literal": "徐伯鳳"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2004
+     ]
+    ]
+   },
+   "container-title": "浙江檔案",
+   "issue": "6",
+   "page": "36",
+   "language": "zh-Hans",
+   "x-layer": "secondary",
+   "x-kind": "期刊論文",
+   "x-readstatus": "fulltext",
+   "x-titleOrig": "旧中国的教育家——朱家骅",
+   "x-sortKey": "0-1005f900704f2f1409cf3-2004",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "yuan-jingwei-2022",
+   "type": "article-journal",
+   "title": "朱家驊、傅斯年與北京大學的復員（1944–1946）",
+   "author": [
+    {
+     "literal": "袁經緯"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2022,
+      12
+     ]
+    ]
+   },
+   "container-title": "國史館館刊",
+   "issue": "74",
+   "page": "123–166",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "期刊論文",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-10088811307d931507def-2022",
+   "citedBy": [],
+   "citationCount": 16
+  },
+  {
+   "id": "ma-cunkun-1971",
+   "type": "article-journal",
+   "title": "朱騮先先生二三事",
+   "author": [
+    {
+     "literal": "馬存坤"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1971,
+      11
+     ]
+    ]
+   },
+   "container-title": "傳記文學",
+   "volume": "19",
+   "issue": "5",
+   "page": "71–75",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-10099ac0605b580805764-1971",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "gao-tingzi-1976",
+   "type": "article-journal",
+   "title": "對朱騮先先生的片斷回憶",
+   "author": [
+    {
+     "literal": "高廷梓"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1976,
+      12
+     ]
+    ]
+   },
+   "container-title": "傳記文學",
+   "volume": "29",
+   "issue": "6",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-authorOrig": "高廷梓先生發言",
+   "x-note": "《傳記文學》第 29 卷第 6 期（1976 年 12 月）朱家驊先生座談會紀錄所收的發言。",
+   "x-sortKey": "0-1009ad80605ef71106893-1976",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "zhang-wen-2003",
+   "type": "article-journal",
+   "title": "朱家驊與 CC 系在中統局的較量",
+   "author": [
+    {
+     "literal": "張文"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2003
+     ]
+    ]
+   },
+   "container-title": "鐘山風雨",
+   "language": "zh-Hans",
+   "x-layer": "secondary",
+   "x-kind": "期刊論文",
+   "x-readstatus": "fulltext",
+   "x-titleOrig": "朱家骅与CC系在中统局的较量",
+   "x-sortKey": "0-1105f350406587-2003",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "zhang-jian-1985",
+   "type": "article-journal",
+   "title": "中國文化界的「常人」——讀「朱家驊傳」",
+   "author": [
+    {
+     "literal": "張健"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1985,
+      8
+     ]
+    ]
+   },
+   "container-title": "近代中國",
+   "issue": "48",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "期刊論文",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-1105f351005065-1985",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "zhang-qizong-1998",
+   "type": "article-journal",
+   "title": "許壽裳先生在台被害五十年記",
+   "author": [
+    {
+     "literal": "張啟宗"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1998
+     ]
+    ]
+   },
+   "container-title": "魯迅研究月刊",
+   "issue": "1",
+   "language": "zh-Hans",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-titleOrig": "许寿裳先生在台被害五十年记",
+   "x-sortKey": "0-1105f35110555f0805b97-1998",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "zhang-li-2015",
+   "type": "article-journal",
+   "title": "1933–1934 年間徐悲鴻赴歐巡展探析",
+   "author": [
+    {
+     "literal": "張黎"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2015
+     ]
+    ]
+   },
+   "container-title": "美術學報",
+   "language": "zh-Hans",
+   "x-layer": "secondary",
+   "x-kind": "期刊論文",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-1105f351509ece-2015",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "SRC-jiaoyu-tongxun-fukan-5-7",
+   "type": "periodical",
+   "title": "教育通訊",
+   "issue": "復刊第五卷第七期",
+   "volume": "5",
+   "number": "7",
+   "page": "10-17",
+   "issued": {
+    "date-parts": [
+     [
+      1948
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-layer": "primary",
+   "x-kind": "書外文獻",
+   "x-readstatus": "fulltext",
+   "x-units": [
+    "zjr"
+   ],
+   "x-projected": "sources.json",
+   "x-sortKey": "0-110655908080b2110901a1008a0a-1948",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "SRC-jiaoyu-tongxun-fukan-6-2",
+   "type": "periodical",
+   "title": "教育通訊",
+   "issue": "復刊第六卷第二期",
+   "volume": "6",
+   "number": "2",
+   "page": "1",
+   "issued": {
+    "date-parts": [
+     [
+      1948
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-layer": "primary",
+   "x-kind": "書外文獻",
+   "x-readstatus": "fulltext",
+   "x-units": [
+    "zjr"
+   ],
+   "x-projected": "sources.json",
+   "x-sortKey": "0-110655908080b2110901a1008a0a-1948",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "SRC-jiaoyu-bu-gongbao-20-11",
+   "type": "periodical",
+   "title": "教育部公報",
+   "issue": "第二十卷第十一期",
+   "volume": "20",
+   "number": "11",
+   "page": "18",
+   "issued": {
+    "date-parts": [
+     [
+      1948
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-layer": "primary",
+   "x-kind": "書外文獻",
+   "x-readstatus": "fulltext",
+   "x-units": [
+    "zjr"
+   ],
+   "x-projected": "sources.json",
+   "x-sortKey": "0-110655908080b211090e8040516c1205831-1948",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "SRC-jiaoyu-bu-gongbao-20-4",
+   "type": "periodical",
+   "title": "教育部公報",
+   "issue": "第二十卷第四期",
+   "volume": "20",
+   "number": "4",
+   "page": "16-17",
+   "issued": {
+    "date-parts": [
+     [
+      1948
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-layer": "primary",
+   "x-kind": "書外文獻",
+   "x-readstatus": "fulltext",
+   "x-units": [
+    "zjr"
+   ],
+   "x-projected": "sources.json",
+   "x-sortKey": "0-110655908080b211090e8040516c1205831-1948",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "SRC-xiandai-pinglun-2-38",
+   "type": "periodical",
+   "title": "現代評論",
+   "issue": "第二卷第三十八期",
+   "volume": "2",
+   "number": "38",
+   "issued": {
+    "literal": "年份未詳"
+   },
+   "language": "zh-Hant",
+   "x-layer": "primary",
+   "x-kind": "書外文獻",
+   "x-readstatus": "fulltext",
+   "x-units": [
+    "zjr"
+   ],
+   "x-projected": "sources.json",
+   "x-sortKey": "0-11073fe0504ee31208a551508ad6-9999",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "SRC-xiandai-pinglun-2-43",
+   "type": "periodical",
+   "title": "現代評論",
+   "issue": "第二卷第四十三期",
+   "volume": "2",
+   "number": "43",
+   "issued": {
+    "literal": "年份未詳"
+   },
+   "language": "zh-Hant",
+   "x-layer": "primary",
+   "x-kind": "書外文獻",
+   "x-readstatus": "fulltext",
+   "x-units": [
+    "zjr"
+   ],
+   "x-projected": "sources.json",
+   "x-sortKey": "0-11073fe0504ee31208a551508ad6-9999",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "SRC-xiandai-pinglun-2-50",
+   "type": "periodical",
+   "title": "現代評論",
+   "issue": "第二卷第五十期",
+   "volume": "2",
+   "number": "50",
+   "page": "15-17",
+   "issued": {
+    "literal": "年份未詳"
+   },
+   "language": "zh-Hant",
+   "x-layer": "primary",
+   "x-kind": "書外文獻",
+   "x-readstatus": "fulltext",
+   "x-units": [
+    "zjr"
+   ],
+   "x-projected": "sources.json",
+   "x-sortKey": "0-11073fe0504ee31208a551508ad6-9999",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "chen-zhuo-2013",
+   "type": "webpage",
+   "title": "廖靜文憶徐悲鴻從重慶到北京",
+   "author": [
+    {
+     "literal": "陳卓"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2013
+     ]
+    ]
+   },
+   "container-title": "中央美術學院美術館",
+   "URL": "https://www.cafamuseum.org/exhibit/newsdetail/2325",
+   "language": "zh-Hans",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-note": "陳卓採訪，秦建平、趙晶整理，採訪時間 2013 年 6 月；頁面註原文發表於《美術研究》2018 年第 2 期。",
+   "x-sortKey": "0-11096730805353-2013",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "chen-guiqing-1992",
+   "type": "article-journal",
+   "title": "蔣公怒斥朱家驊獻鼎：書簡",
+   "author": [
+    {
+     "literal": "陳桂清"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1992,
+      1
+     ]
+    ]
+   },
+   "container-title": "傳記文學",
+   "volume": "60",
+   "issue": "1",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-110967310068421106e05-1992",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "chen-shaoxian-1976",
+   "type": "article-journal",
+   "title": "憶念朱騮公的風範",
+   "author": [
+    {
+     "literal": "陳紹賢"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1976,
+      12
+     ]
+    ]
+   },
+   "container-title": "傳記文學",
+   "volume": "29",
+   "issue": "6",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-authorOrig": "陳紹賢先生書面意見",
+   "x-note": "《傳記文學》第 29 卷第 6 期（1976 年 12 月）朱家驊先生座談會紀錄所收的書面意見。",
+   "x-sortKey": "0-11096731107d391508ce2-1976",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "lu-hongjiang-2021",
+   "type": "article-journal",
+   "title": "戰後中國參加聯合國教科文組織相關史料一組",
+   "author": [
+    {
+     "literal": "陸泓江"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2021
+     ]
+    ]
+   },
+   "container-title": "民國檔案",
+   "issue": "2",
+   "language": "zh-Hans",
+   "x-layer": "secondary",
+   "x-kind": "期刊論文",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-11096780806cd30606c5f-2021",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "lu-yi-1991",
+   "type": "article-journal",
+   "title": "馮玉祥笑談朱家驊獻鼎",
+   "author": [
+    {
+     "literal": "陸詒"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1991
+     ]
+    ]
+   },
+   "container-title": "新聞記者",
+   "language": "zh-Hans",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-titleOrig": "冯玉祥笑谈朱家骅献鼎",
+   "x-sortKey": "0-11096781208a52-1991",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "fu-qixue-1976",
+   "type": "article-journal",
+   "title": "我與騮先先生有關的幾件事",
+   "author": [
+    {
+     "literal": "傅啟學"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1976,
+      12
+     ]
+    ]
+   },
+   "container-title": "傳記文學",
+   "volume": "29",
+   "issue": "6",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-authorOrig": "傅啟學先生書面意見",
+   "x-note": "《傳記文學》第 29 卷第 6 期（1976 年 12 月）朱家驊先生座談會紀錄所收的書面意見。",
+   "x-sortKey": "0-1205085110555f1605b78-1976",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "fu-sinian-archive-ihp",
+   "type": "collection",
+   "title": "傅斯年檔案",
+   "archive": "中央研究院歷史語言研究所傅斯年圖書館",
+   "language": "zh-Hant",
+   "issued": {
+    "literal": "年份未詳"
+   },
+   "x-layer": "primary",
+   "x-kind": "函電",
+   "x-readstatus": "biblio",
+   "x-note": "收傅斯年所存的往來函電，含朱家驊致傅斯年各件；檔號與《傅斯年遺札》函號的對照尚未建立。",
+   "x-sortKey": "0-120508512065af0605e741706a941006848-9999",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "ji-fagen-2003",
+   "type": "article-journal",
+   "title": "朱家驊和湖州的兩所學校",
+   "author": [
+    {
+     "literal": "嵇發根"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2003
+     ]
+    ]
+   },
+   "container-title": "湖州職業技術學院學報",
+   "issue": "2",
+   "language": "zh-Hans",
+   "x-layer": "secondary",
+   "x-kind": "期刊論文",
+   "x-readstatus": "fulltext",
+   "x-titleOrig": "朱家骅和湖州的两所学校",
+   "x-sortKey": "0-1205d47120767c1006839-2003",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "zeng-yanxiu-2005",
+   "type": "article-journal",
+   "title": "對陳獨秀接受朱家驊贈款事釋疑",
+   "author": [
+    {
+     "literal": "曾彥修"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2005
+     ]
+    ]
+   },
+   "container-title": "炎黃春秋",
+   "issue": "6",
+   "page": "11",
+   "language": "zh-Hans",
+   "x-layer": "secondary",
+   "x-kind": "期刊論文",
+   "x-readstatus": "fulltext",
+   "x-titleOrig": "对陈独秀接受朱家骅赠款事释疑",
+   "x-sortKey": "0-12066fe0905f650904fee-2005",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "hua-tianxue-2019",
+   "type": "article-journal",
+   "title": "以柏林和巴黎為「戰場」的又一次角逐——20 世紀 30 年代劉海粟、徐悲鴻的赴歐巡展",
+   "author": [
+    {
+     "literal": "華天雪"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2019
+     ]
+    ]
+   },
+   "container-title": "中國美術",
+   "language": "zh-Hans",
+   "x-layer": "secondary",
+   "x-kind": "期刊論文",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-12083ef040592911096ea-2019",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "huang-lian-2010",
+   "type": "book",
+   "title": "朱家驊與中央研究院",
+   "author": [
+    {
+     "literal": "黃麗安"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2010,
+      11
+     ]
+    ]
+   },
+   "publisher": "國史館",
+   "publisher-place": "臺北",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "專書",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-1209ec31909e970605b89-2010",
+   "citedBy": [],
+   "citationCount": 251
+  },
+  {
+   "id": "huang-lian-2018",
+   "type": "book",
+   "title": "朱家驊學術理想及其實踐",
+   "author": [
+    {
+     "literal": "黃麗安"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2018,
+      1
+     ]
+    ]
+   },
+   "collection-title": "東方歷史學術文庫",
+   "publisher": "社會科學文獻出版社",
+   "publisher-place": "北京",
+   "language": "zh-Hans",
+   "x-layer": "secondary",
+   "x-kind": "專書",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-1209ec31909e970605b89-2018",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "SRC-xinyun-daobao-14-4",
+   "type": "periodical",
+   "title": "新運導報",
+   "issue": "第十四卷第四期",
+   "volume": "14",
+   "number": "4",
+   "page": "24",
+   "issued": {
+    "date-parts": [
+     [
+      1947
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-layer": "primary",
+   "x-kind": "書外文獻",
+   "x-readstatus": "fulltext",
+   "x-units": [
+    "zjr"
+   ],
+   "x-projected": "sources.json",
+   "x-sortKey": "0-13065b0130904b1505c0e1205831-1947",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "yang-zhongkui-1984",
+   "type": "book",
+   "title": "中國現代化先驅：朱家驊傳",
+   "author": [
+    {
+     "literal": "楊仲揆"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1984
+     ]
+    ]
+   },
+   "collection-title": "近代中國叢書．先烈先賢傳記叢刊",
+   "publisher": "近代中國出版社",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "專書",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-130694a0604ef212063c6-1984",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "yang-zhongkui-1985",
+   "type": "article-journal",
+   "title": "朱家驊先生的風範與事功",
+   "author": [
+    {
+     "literal": "楊仲揆"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1985,
+      8
+     ]
+    ]
+   },
+   "container-title": "近代中國",
+   "issue": "48",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-130694a0604ef212063c6-1985",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "yang-shuren-1964",
+   "type": "article-journal",
+   "title": "懷念朱騮先先生",
+   "author": [
+    {
+     "literal": "楊樹人"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1964,
+      1
+     ]
+    ]
+   },
+   "container-title": "傳記文學",
+   "volume": "4",
+   "issue": "1",
+   "page": "23–26",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-130694a1606a390204eba-1964",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bksy-952c43b8067f8b5e6f88d762dce1dc9b",
+   "type": "article-newspaper",
+   "title": "殫思竭慮,晨鐘暮鼓,樂育菁莪,澤溥彼土……:[題詞多幅]",
+   "x-titleOrig": "殚思竭虑,晨钟暮鼓,乐育菁莪,泽溥彼土……:[题词多幅]",
+   "author": [
+    {
+     "literal": "劉維熾"
+    },
+    {
+     "literal": "翁文灝"
+    },
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "教育夜市紀念特刊",
+   "issue": "特刊",
+   "page": "8页",
+   "issued": {
+    "date-parts": [
+     [
+      1948
+     ]
+    ]
+   },
+   "genre": "題詞",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "biblio",
+   "x-bksy": "952c43b8067f8b5e6f88d762dce1dc9b",
+   "x-projected": "bksy",
+   "x-sortKey": "0-15052891407dad16071be-1948",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "jiang-fucong-1963",
+   "type": "article-journal",
+   "title": "朱騮先先生的追憶",
+   "author": [
+    {
+     "literal": "蔣復璁"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1963,
+      2
+     ]
+    ]
+   },
+   "container-title": "傳記文學",
+   "volume": "2",
+   "issue": "2",
+   "page": "27–28",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-15085231205fa91507481-1963",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "jiang-fucong-1976",
+   "type": "article-journal",
+   "title": "朱騮先先生對中國文化教育之貢獻",
+   "author": [
+    {
+     "literal": "蔣復璁"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1976,
+      12
+     ]
+    ]
+   },
+   "container-title": "傳記文學",
+   "volume": "29",
+   "issue": "6",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-authorOrig": "蔣復璁先生發言",
+   "x-note": "《傳記文學》第 29 卷第 6 期（1976 年 12 月）朱家驊先生座談會紀錄所收的發言。",
+   "x-sortKey": "0-15085231205fa91507481-1976",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "deng-chuankai-1976",
+   "type": "article-journal",
+   "title": "騮公行誼二三事",
+   "author": [
+    {
+     "literal": "鄧傳楷"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1976,
+      12
+     ]
+    ]
+   },
+   "container-title": "傳記文學",
+   "volume": "29",
+   "issue": "6",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-authorOrig": "鄧傳楷先生發言",
+   "x-note": "《傳記文學》第 29 卷第 6 期（1976 年 12 月）朱家驊先生座談會紀錄所收的發言。",
+   "x-sortKey": "0-150912713050b31306977-1976",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "lai-zhiwei-2004",
+   "type": "thesis",
+   "title": "書生從政：朱家驊在國民政府的政治活動（1927—1949）",
+   "author": [
+    {
+     "literal": "賴志偉"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2004,
+      7
+     ]
+    ]
+   },
+   "publisher": "國立臺灣大學歷史學研究所",
+   "genre": "碩士論文",
+   "DOI": "10.6342/NTU.2004.02068",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "學位論文",
+   "x-readstatus": "fulltext",
+   "x-note": "指導教授陳永發。",
+   "x-sortKey": "0-1608cf40705fd71105049-2004",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "bao-xueqian-1999",
+   "type": "article-journal",
+   "title": "朱家驊其人其事",
+   "author": [
+    {
+     "literal": "鮑學謙"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1999
+     ]
+    ]
+   },
+   "container-title": "文史春秋",
+   "issue": "2",
+   "page": "76–78",
+   "language": "zh-Hans",
+   "x-layer": "secondary",
+   "x-kind": "期刊論文",
+   "x-readstatus": "fulltext",
+   "x-titleOrig": "朱家骅其人其事",
+   "x-sortKey": "0-1609b911605b781708b19-1999",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "han-jing-2019",
+   "type": "article-journal",
+   "title": "抗戰時期徐悲鴻的寫實主義團隊和重慶中國美術學院",
+   "author": [
+    {
+     "literal": "韓靖"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2019
+     ]
+    ]
+   },
+   "container-title": "藝術生活—福州大學學報（藝術版）",
+   "language": "zh-Hans",
+   "x-layer": "secondary",
+   "x-kind": "期刊論文",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-17097d31309756-2019",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "wei-bangliang-2008",
+   "type": "article-journal",
+   "title": "在魯迅與顧頡剛夾縫中的朱家驊",
+   "author": [
+    {
+     "literal": "魏邦良"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2008
+     ]
+    ]
+   },
+   "container-title": "文史天地",
+   "page": "31–34",
+   "language": "zh-Hans",
+   "x-layer": "secondary",
+   "x-kind": "期刊論文",
+   "x-readstatus": "fulltext",
+   "x-titleOrig": "在鲁迅与顾颉刚夹缝中的朱家骅",
+   "x-sortKey": "0-1709b4f07090a6070826f-2008",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "guan-guoxuan-1983",
+   "type": "article-journal",
+   "title": "朱家驊先生與中國地質學",
+   "author": [
+    {
+     "literal": "關國煊"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      1983,
+      8
+     ]
+    ]
+   },
+   "container-title": "傳記文學",
+   "volume": "43",
+   "issue": "2",
+   "page": "86–88",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-19095dc110570b130714a-1983",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "pang-guifen-2009",
+   "type": "article-journal",
+   "title": "中央研究院院長檔案——以朱家驊、王世杰、錢思亮為例",
+   "author": [
+    {
+     "literal": "龐桂芬"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2009,
+      6
+     ]
+    ]
+   },
+   "container-title": "檔案季刊",
+   "volume": "8",
+   "issue": "2",
+   "page": "34–45",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "期刊論文",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-1909f90100684208082ac-2009",
+   "citedBy": [],
+   "citationCount": 12
+  },
+  {
+   "id": "pang-jingtang-2000",
+   "type": "article-journal",
+   "title": "朱家驊向蔣介石獻九鼎的一幕丑劇",
+   "author": [
+    {
+     "literal": "龐鏡塘"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2000
+     ]
+    ]
+   },
+   "container-title": "世紀行",
+   "issue": "2",
+   "language": "zh-Hans",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-titleOrig": "朱家骅向蒋介石献九鼎的一幕丑剧",
+   "x-sortKey": "0-1909f9019093e11305858-2000",
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "SRC-nlc-dang-de-zuzhi-yu-lingdao-1944",
+   "type": "periodical",
+   "title": "黨的組織與領導",
+   "issue": "中央訓練團黨政訓練班講演錄",
+   "page": "1-74",
+   "issued": {
+    "date-parts": [
+     [
+      1944,
+      2
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-layer": "primary",
+   "x-kind": "書外文獻",
+   "x-readstatus": "fulltext",
+   "x-units": [
+    "zjr"
+   ],
+   "x-projected": "sources.json",
+   "x-sortKey": "0-2009ee808076841107d441807e54130820714098181505c0e-1944",
+   "citedBy": [],
+   "citationCount": 0
+  }
+ ]
+}

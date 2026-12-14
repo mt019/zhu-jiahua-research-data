@@ -1,0 +1,28 @@
+{
+ "id": "zhu-jiahua-jinian-lunwenji-1964",
+ "type": "collection",
+ "title": "故院長朱家驊先生紀念論文集",
+ "editor": [
+  {
+   "literal": "中央研究院歷史語言研究所集刊編輯委員會"
+  }
+ ],
+ "issued": {
+  "date-parts": [
+   [
+    1964,
+    9
+   ]
+  ]
+ },
+ "collection-title": "中央研究院歷史語言研究所集刊",
+ "volume": "35",
+ "publisher": "中央研究院歷史語言研究所",
+ "language": "zh-Hant",
+ "x-layer": "secondary",
+ "x-kind": "專書",
+ "x-readstatus": "fulltext",
+ "x-localText": "data/raw/books/jikan-35-1964/史語所集刊第35本-故院長朱家驊先生紀念論文集-1964.ocr.txt",
+ "x-note": "《中央研究院歷史語言研究所集刊》第 35 本。",
+ "x-privateNote": "本機為辨讀稿，未校。"
+}

@@ -1,0 +1,30 @@
+{
+ "id": "zhu-jiahua-1948c",
+ "type": "article-journal",
+ "title": "修訂法律學系必修科目表",
+ "author": [
+  {
+   "literal": "朱家驊"
+  }
+ ],
+ "issued": {
+  "date-parts": [
+   [
+    1948
+   ]
+  ]
+ },
+ "container-title": "教育部公報",
+ "volume": "20",
+ "issue": "11",
+ "page": "19",
+ "genre": "訓令",
+ "language": "zh-Hant",
+ "x-layer": "primary",
+ "x-kind": "報刊",
+ "x-readstatus": "fulltext",
+ "x-note": "教育部訓令高字第 58006 號，朱家驊署。",
+ "x-localText": "data/raw/articles/修訂法律學系必修科目表_教育部訓令高字第五八〇〇六號_朱家驊_教育部公報20卷11期_1948.pdf",
+ "x-status": "merged",
+ "x-mergedInto": "SRC-jiaoyu-bu-gongbao-20-11"
+}

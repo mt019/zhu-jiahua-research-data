@@ -1,0 +1,27 @@
+{
+ "id": "hong-mei-2018",
+ "type": "webpage",
+ "title": "徐君傾膽與傾膽徐君",
+ "author": [
+  {
+   "literal": "紅梅"
+  }
+ ],
+ "issued": {
+  "date-parts": [
+   [
+    2018
+   ]
+  ]
+ },
+ "container-title": "中央美術學院美術館",
+ "URL": "https://www.cafamuseum.org/en/exhibit/newsdetail/2116",
+ "language": "zh-Hans",
+ "x-layer": "secondary",
+ "x-kind": "期刊論文",
+ "x-readstatus": "fulltext",
+ "x-localText": "data/raw/articles/xu-beihong/web/2018_CAFA美術館_紅梅-徐君傾膽與傾膽徐君.txt",
+ "x-foundBy": "網頁抓取，2026-10-09",
+ "x-note": "中央美術學院百年校慶特展「悲鴻生命」配套文章。",
+ "x-privateNote": "網頁文章，類別待核"
+}

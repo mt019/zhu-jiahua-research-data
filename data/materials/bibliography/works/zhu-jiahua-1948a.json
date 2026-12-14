@@ -1,0 +1,27 @@
+{
+ "id": "zhu-jiahua-1948a",
+ "type": "article-journal",
+ "title": "紀念孔子與教師救國",
+ "author": [
+  {
+   "literal": "朱家驊"
+  }
+ ],
+ "issued": {
+  "date-parts": [
+   [
+    1948
+   ]
+  ]
+ },
+ "container-title": "教育通訊復刊",
+ "volume": "6",
+ "issue": "2",
+ "language": "zh-Hant",
+ "x-layer": "primary",
+ "x-kind": "報刊",
+ "x-readstatus": "fulltext",
+ "x-localText": "data/raw/articles/紀念孔子與教師救國_朱家驊_教育通訊復刊6卷2期_1948.pdf",
+ "x-status": "merged",
+ "x-mergedInto": "SRC-jiaoyu-tongxun-fukan-6-2"
+}

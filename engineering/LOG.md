@@ -1,5 +1,23 @@
 # 工程紀錄
 
+## 2026-12-14｜朱家驊書目第一期：母本、統一引用表、全宗 301 冊目錄投影
+
+站主要一手二手合一的書目與「論著 × 一手材料」引用表，側欄開「書目」頁；另由人物頁 session 轉達：301 冊目錄要依系列分層、可檢索、連近史所詳目頁。大綱與審查採納事項在 `engineering/leads/bibliography-plan.md`，契約在 `docs/bibliography.md`。
+
+| 項 | 內容 |
+|---|---|
+| 母本 | `data/materials/bibliography/works/` 76 檔，一筆一檔，CSL-JSON 欄名加 `x-` 自訂欄；5 檔主對話寫（言論集、全宗 301、遺札、傅斯年檔案、報刊索引公文），71 檔 sonnet agent 依各原件登記檔起草，主對話抽核沈剛伯 1963、陸詒 1991、楊仲揆與 7 篇論著的書目字串 |
+| 投影條目 | `sources.json` 12 種刊物；全國報刊索引講話、題辭、書信、文章、文藝作品 65 筆（篇名經 opencc-js 轉正體，原題存 `x-titleOrig`）。agent 另寫的 9 筆單篇與刊物投影為同一件，標 `merged` 併入對應 SRC |
+| 更正 agent 稿 | 6 筆知網條目的 `x-titleOrig` 是 agent 自正體轉回簡體所填，不是原題，刪去；座談會 16 筆附註原寫資料庫欄名，改寫為發言或書面意見 |
+| 引用表 | `citations.jsonl` 405 筆轉為 `arc:` 前綴，未歸冊 31 筆寫 `arc:301`；固定排序，不隨 archive-usage 的列序改變 |
+| citing-works.json | 改由母本產生（`x-archiveUsage`）；7 篇的 id、text、foundBy、noIdReason 與 HEAD 版相同，`cite` 改由欄位組出。重建後 `citations.jsonl` 只有列序改變，逐列內容相同 |
+| 公開投影 | `data/processed/bibliography/`：index（條目與被引）、citations（不帶 snippet）、archive-301（26 系列 2,354 冊，含舊檔號、頁數、詳目頁網址、見引論著）、bksy-official（公文 5,045 筆，一筆一行，按需載入） |
+| 排序 | 筆畫表 `strokes.tsv` 218 字，`bib-strokes.py` 依 Trust_Thesis `make-bib-sortkeys.py` 的教育部計法自 Unihan 補字；建置只讀表 |
+| 檢查 | `build-bibliography.mjs --check` 與 `test-bibliography.mjs`（15 項負向測試皆報出）串進 validate，接在 archive-usage 之後；新增依賴 opencc-js 1.4.2 |
+| 已取件未登記 | 檢查報出原件目錄 43 件；3 件為重複檔、6 個目錄待登記，列在 `unregistered-ok.tsv` 並寫明理由 |
+| package.json | 工作樹版落後 HEAD（缺 validate-authorship 兩道），改以 HEAD 版為底加本案三處 |
+| 待做 | 前端書目頁；第二期抽言論集、年譜、遺札引用；`unregistered-ok.tsv` 的六個「待登記」；`npm run validate` 仍停在別線的 `SRC-nlc-dang-de-zuzhi-yu-lingdao-1944` pg-13 |
+
 ## 2026-12-13｜《傅斯年遺札》人物標記：汪兆銘（P0102）稱呼補標與四處誤標更正
 
 | 項 | 內容 |

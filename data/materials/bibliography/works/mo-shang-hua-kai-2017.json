@@ -1,0 +1,29 @@
+{
+ "id": "mo-shang-hua-kai-2017",
+ "type": "webpage",
+ "title": "四吉圖",
+ "author": [
+  {
+   "literal": "陌上花開GYZ"
+  }
+ ],
+ "issued": {
+  "date-parts": [
+   [
+    2017,
+    6,
+    14
+   ]
+  ]
+ },
+ "container-title": "讀壹",
+ "URL": "https://read01.com/BREyP3.html",
+ "language": "zh-Hans",
+ "x-layer": "secondary",
+ "x-kind": "期刊論文",
+ "x-readstatus": "fulltext",
+ "x-localText": "data/raw/articles/xu-beihong/web/2017_讀壹_陌上花開GYZ-四吉圖.txt",
+ "x-foundBy": "網頁抓取，2026-10-09",
+ "x-note": "讀壹轉載，拍賣說明性質。",
+ "x-privateNote": "原作者與原出版處不明；網頁，類別待核；引用前須回畫作圖錄核題識"
+}

@@ -1,0 +1,68 @@
+{
+ "about": "被引對象的 id 前綴。每個前綴指一個主檔與其 id 欄；build-bibliography.py 讀這份解析 target，不在程式裡寫死。",
+ "schemes": [
+  {
+   "prefix": "arc",
+   "label": "近史所朱家驊檔（全宗 301）的全宗、系列、冊",
+   "file": "data/derived/archive-usage/catalog-301.jsonl",
+   "format": "jsonl",
+   "idField": "id",
+   "titleField": "title",
+   "work": "zhu-jiahua-archive-301"
+  },
+  {
+   "prefix": "zjh",
+   "label": "《朱家驊先生言論集》的篇",
+   "file": "data/derived/toc_index.json",
+   "format": "json",
+   "path": "items",
+   "idField": "id",
+   "titleField": "title",
+   "work": "zhu-jiahua-speeches-1977"
+  },
+  {
+   "prefix": "fu",
+   "label": "《傅斯年遺札》的函",
+   "file": "data/materials/fu-sinian-yizha/letters.tsv",
+   "format": "tsv",
+   "idField": "id",
+   "titleField": "heading",
+   "work": "fu-sinian-yizha-2011"
+  },
+  {
+   "prefix": "zjr",
+   "label": "書外文獻的件",
+   "file": "data/derived/related_index.json",
+   "format": "json",
+   "path": "documents",
+   "idField": "id",
+   "titleField": "title"
+  },
+  {
+   "prefix": "src",
+   "label": "書外文獻的刊物",
+   "file": "data/derived/sources.json",
+   "format": "json",
+   "path": "sources",
+   "idField": "id",
+   "titleField": "title"
+  },
+  {
+   "prefix": "bksy",
+   "label": "全國報刊索引朱家驊作者檢索的條目",
+   "file": "data/derived/bksy-author-zhu-jiahua/latest-complete.json",
+   "format": "bksy-latest",
+   "idField": "id",
+   "titleField": "title",
+   "work": "bksy-official-documents"
+  },
+  {
+   "prefix": "work",
+   "label": "書目條目本身（二手被引時用）",
+   "file": "data/derived/bibliography/works.json",
+   "format": "self",
+   "idField": "id",
+   "titleField": "title"
+  }
+ ]
+}

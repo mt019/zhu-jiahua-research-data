@@ -1,0 +1,27 @@
+{
+ "id": "huang-lian-2010",
+ "type": "book",
+ "title": "朱家驊與中央研究院",
+ "author": [
+  {
+   "literal": "黃麗安"
+  }
+ ],
+ "issued": {
+  "date-parts": [
+   [
+    2010,
+    11
+   ]
+  ]
+ },
+ "publisher": "國史館",
+ "publisher-place": "臺北",
+ "language": "zh-Hant",
+ "x-layer": "secondary",
+ "x-kind": "專書",
+ "x-readstatus": "fulltext",
+ "x-localText": "data/raw/books/huang-lian-2010/黃麗安-朱家驊與中央研究院-2010.ocr.txt",
+ "x-foundBy": "電子書站全文檢索（黃克武書引），本機掃描本，2026-10-25 全書辨讀",
+ "x-archiveUsage": true
+}

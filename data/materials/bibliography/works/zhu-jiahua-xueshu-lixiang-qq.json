@@ -1,0 +1,18 @@
+{
+ "id": "zhu-jiahua-xueshu-lixiang-qq",
+ "type": "webpage",
+ "title": "朱家驊學術理想及其實踐：第一節　教育學成",
+ "issued": {
+  "literal": "年份未詳"
+ },
+ "container-title": "QQ 閱讀",
+ "URL": "https://m.fwdebook.qq.com/read/1023508649/11",
+ "language": "zh-Hans",
+ "x-layer": "secondary",
+ "x-kind": "專書論文",
+ "x-readstatus": "fulltext",
+ "x-localText": "data/raw/articles/xu-beihong/web/nd_QQ閱讀_朱家驊學術理想及其實踐-第一節教育學成.txt",
+ "x-foundBy": "網頁抓取，2026-10-09",
+ "x-note": "QQ 閱讀的書籍章節頁。",
+ "x-privateNote": "頁面未標作者與出版年；與 huang-lian-2018 是否同一書未核，故未設 x-sameAs"
+}

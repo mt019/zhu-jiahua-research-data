@@ -1,0 +1,30 @@
+{
+ "id": "gao-tingzi-1976",
+ "type": "article-journal",
+ "title": "對朱騮先先生的片斷回憶",
+ "author": [
+  {
+   "literal": "高廷梓"
+  }
+ ],
+ "issued": {
+  "date-parts": [
+   [
+    1976,
+    12
+   ]
+  ]
+ },
+ "container-title": "傳記文學",
+ "volume": "29",
+ "issue": "6",
+ "language": "zh-Hant",
+ "x-layer": "secondary",
+ "x-kind": "回憶",
+ "x-readstatus": "fulltext",
+ "x-localText": "data/raw/articles/reminiscences-biolit/1976_傳記文學_29-6_高廷梓-對朱騮先先生的片斷回憶.txt",
+ "x-foundBy": "聯合百科「台灣學術經典」（p.udpweb.com），臺大 IP 取件，2026-10-11",
+ "x-authorOrig": "高廷梓先生發言",
+ "x-note": "《傳記文學》第 29 卷第 6 期（1976 年 12 月）朱家驊先生座談會紀錄所收的發言。",
+ "x-privateNote": "bio0290060008；總第 175 期"
+}

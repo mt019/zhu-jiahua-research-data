@@ -1,0 +1,24 @@
+{
+ "id": "zhu-jiahua-zhongde-guanxi",
+ "type": "article-journal",
+ "title": "關於中德關係的討論",
+ "author": [
+  {
+   "literal": "朱家驊"
+  }
+ ],
+ "issued": {
+  "literal": "年份未詳"
+ },
+ "container-title": "改正條約會附刊",
+ "page": "34–36",
+ "language": "zh-Hant",
+ "x-layer": "primary",
+ "x-kind": "報刊",
+ "x-readstatus": "fulltext",
+ "x-localText": "data/raw/articles/改正條約會附刊_關於中德關係的討論_頁34-36.pdf",
+ "x-note": "三頁連載朱家驊 1926 年 1 月 28 日與 3 月 4 日兩函、米松林（Dr. Herbert Mueller）來書，附按語兩則。",
+ "x-privateNote": "刊期與卷次未印；PDF 無可用文字層，正文需辨讀",
+ "x-status": "merged",
+ "x-mergedInto": "SRC-gaizheng-tiaoyue-hui-fukan"
+}

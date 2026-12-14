@@ -1,0 +1,17 @@
+{
+ "id": "bksy-official-documents",
+ "type": "collection",
+ "title": "全國報刊索引所收朱家驊署名公文",
+ "language": "zh-Hans",
+ "issued": {
+  "literal": "年份未詳"
+ },
+ "x-layer": "primary",
+ "x-kind": "報刊",
+ "x-readstatus": "biblio",
+ "x-units": [
+  "bksy"
+ ],
+ "x-note": "全國報刊索引以「朱家骅」為作者檢索所得、依篇名初判為公文者（訓令、指令、命令、公函等），多為教育部長、中央研究院院長任內刊於各機關公報的署名文書；分類依篇名，未讀全文。",
+ "x-foundBy": "全國報刊索引臺大鏡像站作者檢索，2026-09-13，見 bksy-index 文件"
+}

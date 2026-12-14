@@ -1,0 +1,29 @@
+{
+ "id": "ma-cunkun-1971",
+ "type": "article-journal",
+ "title": "朱騮先先生二三事",
+ "author": [
+  {
+   "literal": "馬存坤"
+  }
+ ],
+ "issued": {
+  "date-parts": [
+   [
+    1971,
+    11
+   ]
+  ]
+ },
+ "container-title": "傳記文學",
+ "volume": "19",
+ "issue": "5",
+ "page": "71–75",
+ "language": "zh-Hant",
+ "x-layer": "secondary",
+ "x-kind": "回憶",
+ "x-readstatus": "fulltext",
+ "x-localText": "data/raw/articles/reminiscences-biolit/1971_傳記文學_19-5_馬存坤-朱騮先先生二三事.txt",
+ "x-foundBy": "聯合百科「台灣學術經典」（p.udpweb.com），臺大 IP 取件，2026-10-11",
+ "x-privateNote": "bio0190050012；總第 114 期"
+}

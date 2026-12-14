@@ -1,0 +1,31 @@
+{
+ "id": "zhu-jiahua-1948b",
+ "type": "article-journal",
+ "title": "抄發法律教育委員會決議",
+ "author": [
+  {
+   "literal": "朱家驊"
+  }
+ ],
+ "issued": {
+  "date-parts": [
+   [
+    1948
+   ]
+  ]
+ },
+ "container-title": "教育部公報",
+ "volume": "20",
+ "issue": "4",
+ "page": "17–18",
+ "genre": "訓令",
+ "language": "zh-Hant",
+ "x-layer": "primary",
+ "x-kind": "報刊",
+ "x-readstatus": "fulltext",
+ "x-localText": "data/raw/articles/抄發法律教育委員會決議_教育部訓令法字第一一九七六號_教育部公報20卷4期_1948.pdf",
+ "x-note": "教育部訓令法字第 11976 號。",
+ "x-privateNote": "署名者待核（登記檔未載）",
+ "x-status": "merged",
+ "x-mergedInto": "SRC-jiaoyu-bu-gongbao-20-4"
+}

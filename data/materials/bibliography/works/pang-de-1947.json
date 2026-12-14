@@ -1,0 +1,34 @@
+{
+ "id": "pang-de-1947",
+ "type": "article-journal",
+ "title": "法律教育第一次報告書",
+ "author": [
+  {
+   "literal": "龐德"
+  }
+ ],
+ "translator": [
+  {
+   "literal": "張企泰"
+  }
+ ],
+ "issued": {
+  "date-parts": [
+   [
+    1947
+   ]
+  ]
+ },
+ "container-title": "中華法學雜誌新編",
+ "volume": "5",
+ "issue": "8",
+ "page": "67–92",
+ "language": "zh-Hant",
+ "x-layer": "primary",
+ "x-kind": "報刊",
+ "x-readstatus": "fulltext",
+ "x-localText": "data/raw/articles/法律教育第一次報告書_龐德_張企泰譯_中華法學雜誌新編5卷8期_1947.pdf",
+ "x-privateNote": "頁碼取自 legal-education-bksy 索引",
+ "x-status": "merged",
+ "x-mergedInto": "SRC-zhonghua-faxue-xinbian-5-8"
+}

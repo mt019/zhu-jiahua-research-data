@@ -1,0 +1,27 @@
+{
+ "id": "zhu-jiahua-1947",
+ "type": "article-journal",
+ "title": "孔子的精神與教師的責任",
+ "author": [
+  {
+   "literal": "朱家驊"
+  }
+ ],
+ "issued": {
+  "date-parts": [
+   [
+    1947
+   ]
+  ]
+ },
+ "container-title": "新運導報",
+ "volume": "14",
+ "issue": "4",
+ "language": "zh-Hant",
+ "x-layer": "primary",
+ "x-kind": "報刊",
+ "x-readstatus": "fulltext",
+ "x-localText": "data/raw/articles/孔子的精神與教師的責任_朱家驊_新運導報14卷4期_1947.pdf",
+ "x-status": "merged",
+ "x-mergedInto": "SRC-xinyun-daobao-14-4"
+}

@@ -1,0 +1,27 @@
+{
+ "id": "li-jinghe-nd",
+ "type": "article-journal",
+ "title": "關於哥德四行詩問題的商榷",
+ "author": [
+  {
+   "literal": "李競何"
+  }
+ ],
+ "issued": {
+  "literal": "年份未詳"
+ },
+ "container-title": "現代評論",
+ "volume": "2",
+ "issue": "50",
+ "page": "15–17",
+ "language": "zh-Hant",
+ "x-layer": "primary",
+ "x-kind": "報刊",
+ "x-readstatus": "fulltext",
+ "x-localText": "data/raw/articles/關於哥德四行詩問題的商榷_李競何_現代評論2卷50期.pdf",
+ "x-foundBy": "站主 2026-08-31 提供",
+ "x-note": "總頁 423–425。",
+ "x-privateNote": "出版年份未載於登記；PDF 無文字層，正文需辨讀",
+ "x-status": "merged",
+ "x-mergedInto": "SRC-xiandai-pinglun-2-50"
+}

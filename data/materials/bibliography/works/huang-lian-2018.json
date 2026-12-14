@@ -1,0 +1,27 @@
+{
+ "id": "huang-lian-2018",
+ "type": "book",
+ "title": "朱家驊學術理想及其實踐",
+ "author": [
+  {
+   "literal": "黃麗安"
+  }
+ ],
+ "issued": {
+  "date-parts": [
+   [
+    2018,
+    1
+   ]
+  ]
+ },
+ "collection-title": "東方歷史學術文庫",
+ "publisher": "社會科學文獻出版社",
+ "publisher-place": "北京",
+ "language": "zh-Hans",
+ "x-layer": "secondary",
+ "x-kind": "專書",
+ "x-readstatus": "fulltext",
+ "x-localText": "data/raw/books/huang-lian-2018/黃麗安-朱家驊學術理想及其實踐-2018.ocr.txt",
+ "x-privateNote": "ISBN 978-7-5201-1704-3；本機為辨讀稿，未校；與國史館 2010 年版（huang-lian-2010）的關係未核。"
+}

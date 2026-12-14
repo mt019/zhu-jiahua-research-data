@@ -1,0 +1,36 @@
+{
+ "id": "fu-sinian-yizha-2011",
+ "type": "book",
+ "title": "傅斯年遺札",
+ "editor": [
+  {
+   "literal": "王汎森"
+  },
+  {
+   "literal": "潘光哲"
+  },
+  {
+   "literal": "吳政上"
+  }
+ ],
+ "issued": {
+  "date-parts": [
+   [
+    2011,
+    10
+   ]
+  ]
+ },
+ "publisher": "中央研究院歷史語言研究所",
+ "publisher-place": "臺北",
+ "number-of-volumes": "3",
+ "language": "zh-Hant",
+ "x-layer": "primary",
+ "x-kind": "函電",
+ "x-readstatus": "fulltext",
+ "x-units": [
+  "fu"
+ ],
+ "x-localText": "data/raw/books/fu-sinian-yizha-2011",
+ "x-foundBy": "站主藏書掃描本，見 data/raw/books 的索引一節"
+}

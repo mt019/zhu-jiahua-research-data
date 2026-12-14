@@ -1,0 +1,30 @@
+{
+ "id": "zhu-jiahua-1942",
+ "type": "report",
+ "title": "工程學會祝電（日本陸軍放送記錄）",
+ "author": [
+  {
+   "literal": "朱家驊"
+  }
+ ],
+ "issued": {
+  "date-parts": [
+   [
+    1942,
+    7,
+    31
+   ]
+  ]
+ },
+ "archive": "防衛省防衛研究所",
+ "archive_location": "JACAR C13050247000",
+ "language": "ja",
+ "x-layer": "primary",
+ "x-kind": "報刊",
+ "x-readstatus": "fulltext",
+ "x-localText": "data/raw/articles/工程學會祝電_日本陸軍放送記錄_JACAR-C13050247000_1942.pdf",
+ "x-note": "中國工程師學會年會賀電，經日方監聽記錄，所存為日文轉述，中文原文另待查；請求番號「支那-參考資料-99」。",
+ "x-privateNote": "PDF 無文字層；author 欄記電文署名者，非記錄作成者",
+ "x-status": "merged",
+ "x-mergedInto": "SRC-jacar-c13050247000"
+}

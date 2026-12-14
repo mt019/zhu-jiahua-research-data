@@ -9,7 +9,7 @@
 | 1. 抓全宗冊目錄 | `data/derived/archive-usage/catalog-301.jsonl`、`.meta.json` | `npm run fetch:imh-catalog`（加 `-- --refresh` 全部重抓） |
 | 1a. 逐冊取舊檔號 | `old-ids-301.tsv`；原始詳目頁 `data/raw/web/imh-catalog/301/details.jsonl.gz`（不進版控，兼作續跑進度） | `npm run fetch:imh-old-ids`，每秒一冊，全宗約 70 分鐘，中斷重跑即續取；耗時長，用 `~/.claude/bin/runlog` 起在背景 |
 | 2. 找引用文獻 | `data/derived/archive-usage/candidates/*.jsonl` | 知網全文檢索，見下方「候選文獻」 |
-| 3. 登記讀過全文的文獻 | `citing-works.json`；不寫館藏號者逐件記進 `citations-manual.tsv` | 人工 |
+| 3. 登記讀過全文的文獻 | 書目母本 `data/materials/bibliography/works/<id>.json` 加 `"x-archiveUsage": true`，`npm run build:bibliography` 產生 `citing-works.json`（自 2026-12-14 起不手改，見 `docs/bibliography.md`）；不寫館藏號者逐件記進 `citations-manual.tsv` | 人工 |
 | 4. 抽注、對冊、計數 | `citations.jsonl`、`usage-301.csv`、`summary.json` | `npm run build:archive-usage` |
 | 5. 檢查 | 產物過期、覆蓋為零、例外表失效都 exit 1 | `npm run validate`（含 `build-archive-usage.py --check` 與 `test-archive-usage.py`） |
 
@@ -54,7 +54,7 @@
 
 只寫《朱家驊檔案》而不寫號碼的引用，抽取規則一律漏掉。寫舊檔號的引用自 2026-10-25 起由 `OLD_RE` 抽取：詳目頁另記一欄舊檔號（301-01-23-298 為 379-1、301-01-06-331〈入黨函件〉為 93-1），逐冊各自編，從館藏號推不出來，對照由 `fetch-imh-old-ids.py` 逐冊取。黃麗安《朱家驊與中央研究院》（國史館，2010）一律寫「《朱檔》函號 133-3」，件名放在〈〉裡、後接日期，與臺灣刊物以〈〉標冊名的寫法相反，抽取時另走一條規則。抽到的引用記 `printedOld`。`OLD_RE` 只認「函號」「舊檔號」兩個字頭，其他寫法（只寫「朱檔 93-1」）仍會漏掉。
 
-書信有兩端。朱家驊與傅斯年、胡適、蔣介石往來的函電，另一端收在史語所傅斯年檔案、胡適紀念館、國史館蔣中正總統文物；研究者引用另一端，朱家驊檔這一冊在統計裡就是零，而那封信的內容早已刊出。判斷某冊「沒人用過」之前，要把對方的檔案也查一次。胡頌平《朱家驊先生年譜》與 1977 年的言論集同樣直接取材於這批文書而不注館藏號。
+朱家驊與傅斯年、胡適、蔣介石往來的函電，對方所存的一份收在史語所傅斯年檔案、胡適紀念館、國史館蔣中正總統文物；研究者引用的是對方所存的那一份時，朱家驊檔這一冊在統計裡就是零，而那封信的內容早已刊出。判斷某冊「沒人用過」之前，要把對方的檔案也查一次。胡頌平《朱家驊先生年譜》與 1977 年的言論集同樣直接取材於這批文書而不注館藏號。
 
 近史所檔案館的全宗介紹頁（<https://archives.sinica.edu.tw/collectionDetail/25/69>，2026-10-10 讀）記這批文書在朱家驊卸任中研院院長後由本院總辦事處陸續移轉，數量 2,354 冊，與本倉抓到的冊數相同；同頁另列照片一件，館藏號 301-02-07-02-016-01，屬副全宗 02，`catalog-301.jsonl` 只收了副全宗 01 紙質檔案，照片不在統計裡。該頁也寫「中央組織部長」與「人才人事」兩個系列最受讀者使用，這是檔案館唯一公開的使用情形。
 

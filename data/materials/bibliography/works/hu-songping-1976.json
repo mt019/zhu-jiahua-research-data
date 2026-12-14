@@ -1,0 +1,30 @@
+{
+ "id": "hu-songping-1976",
+ "type": "article-journal",
+ "title": "我所知道的朱先生",
+ "author": [
+  {
+   "literal": "胡頌平"
+  }
+ ],
+ "issued": {
+  "date-parts": [
+   [
+    1976,
+    12
+   ]
+  ]
+ },
+ "container-title": "傳記文學",
+ "volume": "29",
+ "issue": "6",
+ "language": "zh-Hant",
+ "x-layer": "secondary",
+ "x-kind": "回憶",
+ "x-readstatus": "fulltext",
+ "x-localText": "data/raw/articles/reminiscences-biolit/1976_傳記文學_29-6_胡頌平-我所知道的朱先生.txt",
+ "x-foundBy": "聯合百科「台灣學術經典」（p.udpweb.com），臺大 IP 取件，2026-10-11",
+ "x-authorOrig": "胡頌平先生發言",
+ "x-note": "《傳記文學》第 29 卷第 6 期（1976 年 12 月）朱家驊先生座談會紀錄所收的發言。",
+ "x-privateNote": "bio0290060014；總第 175 期"
+}

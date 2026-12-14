@@ -1,0 +1,25 @@
+{
+ "id": "yang-zhongkui-1984",
+ "type": "book",
+ "title": "中國現代化先驅：朱家驊傳",
+ "author": [
+  {
+   "literal": "楊仲揆"
+  }
+ ],
+ "issued": {
+  "date-parts": [
+   [
+    1984
+   ]
+  ]
+ },
+ "collection-title": "近代中國叢書．先烈先賢傳記叢刊",
+ "publisher": "近代中國出版社",
+ "language": "zh-Hant",
+ "x-layer": "secondary",
+ "x-kind": "專書",
+ "x-readstatus": "fulltext",
+ "x-localText": "data/raw/books/yang-zhongkui/楊仲揆-中國現代化先驅朱家驊傳.ocr.txt",
+ "x-privateNote": "出版項待核：版權頁不在掃描本內，1984 年據臺大 Primo 所記民國 73 年；下載站檔名另署陳鵬仁譯，書內未見譯者。本機為辨讀稿，未校。"
+}

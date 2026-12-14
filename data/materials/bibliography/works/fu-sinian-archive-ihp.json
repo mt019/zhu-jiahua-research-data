@@ -1,0 +1,15 @@
+{
+ "id": "fu-sinian-archive-ihp",
+ "type": "collection",
+ "title": "傅斯年檔案",
+ "archive": "中央研究院歷史語言研究所傅斯年圖書館",
+ "language": "zh-Hant",
+ "issued": {
+  "literal": "年份未詳"
+ },
+ "x-layer": "primary",
+ "x-kind": "函電",
+ "x-readstatus": "biblio",
+ "x-note": "收傅斯年所存的往來函電，含朱家驊致傅斯年各件；檔號與《傅斯年遺札》函號的對照尚未建立。",
+ "x-privateNote": "李定榮 2021 引 25 處、黃麗安 2010 引 4 處（2026-12-14 全文計數）"
+}

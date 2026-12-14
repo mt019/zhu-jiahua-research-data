@@ -1,0 +1,30 @@
+{
+ "id": "pang-de-1948",
+ "type": "article-journal",
+ "title": "從歐美法律教育的經驗談到中國法律教育",
+ "author": [
+  {
+   "literal": "龐德"
+  }
+ ],
+ "issued": {
+  "date-parts": [
+   [
+    1948
+   ]
+  ]
+ },
+ "container-title": "教育通訊復刊",
+ "volume": "5",
+ "issue": "7",
+ "page": "10–17",
+ "genre": "演講",
+ "language": "zh-Hant",
+ "x-layer": "primary",
+ "x-kind": "報刊",
+ "x-readstatus": "fulltext",
+ "x-localText": "data/raw/articles/從歐美法律教育的經驗談到中國法律教育_龐德_教育通訊復刊5卷7期_1948.pdf",
+ "x-privateNote": "頁碼取自 legal-education-bksy 索引；genre 依檔名「pound-lecture」",
+ "x-status": "merged",
+ "x-mergedInto": "SRC-jiaoyu-tongxun-fukan-5-7"
+}
