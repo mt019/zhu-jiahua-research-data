@@ -7,6 +7,8 @@
 //   chron  年譜 data/derived/chronology/transcriptions/p<書頁>.md
 //   lai    賴志偉碩論文字層 data/raw/books/lai-zhiwei-2004/（gitignore；不在本機時跳過並列出條數）
 //   drnh   國史館目錄題名 data/raw/web/drnh/<典藏號>.txt（gitignore；同上）
+//   art    報刊文章逐字轉錄 data/materials/articles/<id>.txt，著錄在同目錄 index.json；
+//          〔頁 N〕頁界標記比對與取前後文前先去掉
 // 稱呼一覽只數 fu、zjh、chron 三種（朱家驊、傅斯年與年譜本身的稱呼），在本頁所收各件全文中計，
 // 長的稱呼先比，不重疊計數。
 //
@@ -51,6 +53,14 @@ const chronPage = (page) => {
     .replace(/^---[\s\S]*?---/, '')
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/^#.*$/gm, '')
+}
+
+const artDir = join(root, 'data/materials/articles')
+const artIndex = existsSync(join(artDir, 'index.json')) ? JSON.parse(readFileSync(join(artDir, 'index.json'), 'utf8')).items : {}
+const article = (id) => {
+  const f = join(artDir, `${id}.txt`)
+  if (!artIndex[id] || !existsSync(f)) return null
+  return readFileSync(f, 'utf8').replace(/〔頁 [^〕]*〕/g, '')
 }
 
 // 賴志偉文字層：按 PDF 頁切開；刊印頁＝PDF 頁 − 1（逐頁核過頁末頁碼）
@@ -144,8 +154,13 @@ for (const cfgFile of configs) {
       const f = join(drnhDir, `${r.ref}.txt`)
       if (existsSync(f)) text = readFileSync(f, 'utf8')
       else skipped.drnh++
+    } else if (r.source === 'art') {
+      text = article(r.ref)
+      if (!text) { fail(`${where}：報刊文章 ${r.ref} 未登記或無轉錄`); continue }
+      const a = artIndex[r.ref]
+      doc = { kind: 'art', id: r.ref, author: a.author, byline: a.byline, title: a.title, periodical: a.periodical, issue: a.issue, pages: a.pages, year: a.year }
     } else {
-      fail(`${where}：來源「${r.source}」不在 fu、zjh、chron、lai、drnh 之內`)
+      fail(`${where}：來源「${r.source}」不在 fu、zjh、chron、lai、drnh、art 之內`)
       continue
     }
     if (text !== null) {
@@ -159,9 +174,9 @@ for (const cfgFile of configs) {
     if (!section) { fail(`${where}：日期 ${r.date || '（未署）'} 不在任何分段內`); continue }
     prevSection = section
     let context = null
-    if (r.source === 'fu' || r.source === 'zjh') context = contextOf(text.split('\n'), r.quote)
+    if (r.source === 'fu' || r.source === 'zjh' || r.source === 'art') context = contextOf(text.split('\n'), r.quote)
     else if (r.source === 'chron') context = contextOf(text.split('\n').map((l) => l.trim()), r.quote, { joinLines: true })
-    if ((r.source === 'fu' || r.source === 'zjh' || r.source === 'chron') && !context) fail(`${where}：取不到前後文`)
+    if (['fu', 'zjh', 'chron', 'art'].includes(r.source) && !context) fail(`${where}：取不到前後文`)
     out.push({ seq: Number(r.seq), date: r.date || null, section: section.id, quote: r.quote, source: doc, context })
   }
   const seqs = out.map((r) => r.seq)

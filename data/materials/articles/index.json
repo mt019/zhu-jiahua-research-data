@@ -1,0 +1,16 @@
+{
+  "note": "人物專題等處引用的報刊文章：一篇一筆，正文在同目錄 <id>.txt（依底本頁圖逐字轉錄，〔頁 N〕為刊物頁界），對校表在 <id>.collation.md；原件 PDF 在 data/raw/articles/（gitignore）。",
+  "items": {
+    "1938-wang-zhaoming-ruhe-shiyong-minli": {
+      "author": "汪兆銘",
+      "byline": "汪精衛",
+      "title": "如何使用民力",
+      "periodical": "閩政與公餘非常時期合刊",
+      "issue": "第 15 期",
+      "pages": "2–3",
+      "year": 1938,
+      "raw": "data/raw/articles/jiaotu-kangzhan/1938-wang-zhaoming-ruhe-shiyong-minli-minzheng.pdf",
+      "dateline": "一月十二日"
+    }
+  }
+}

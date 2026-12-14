@@ -48,6 +48,8 @@ data/materials/chronology/*
 !data/materials/chronology/stages.json
 # 年譜勘誤母本（原書勘誤表與本專案核出者）進版控
 !data/materials/chronology/errata.json
+# 報刊文章的逐字轉錄、對校表與登記（人工依頁圖做成），進版控；原件 PDF 在 data/raw/articles/
+!data/materials/articles/
 !data/materials/speeches/
 data/materials/speeches/*
 !data/materials/speeches/corrections/
