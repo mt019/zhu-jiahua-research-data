@@ -2,8 +2,8 @@
   "generatedAt": "2026-12-14",
   "status": "未校辨讀稿",
   "count": 200,
-  "reviewedCount": 10,
-  "totalChars": 543972,
+  "reviewedCount": 15,
+  "totalChars": 543983,
   "items": [
     {
       "id": "ZJH-FM-001",
@@ -964,6 +964,7 @@
     },
     {
       "id": "ZJH-117",
+      "reviewed": true,
       "charCount": 746,
       "noiseRemoved": 0,
       "pageCount": 2,
@@ -1004,7 +1005,8 @@
     },
     {
       "id": "ZJH-122",
-      "charCount": 1734,
+      "reviewed": true,
+      "charCount": 1739,
       "noiseRemoved": 2,
       "pageCount": 4,
       "paragraphCount": 7,
@@ -1020,10 +1022,11 @@
     },
     {
       "id": "ZJH-124",
-      "charCount": 3134,
+      "reviewed": true,
+      "charCount": 3137,
       "noiseRemoved": 0,
       "pageCount": 4,
-      "paragraphCount": 10,
+      "paragraphCount": 11,
       "missingBookPages": []
     },
     {
@@ -1084,6 +1087,7 @@
     },
     {
       "id": "ZJH-132",
+      "reviewed": true,
       "charCount": 1741,
       "noiseRemoved": 0,
       "pageCount": 3,
@@ -1092,7 +1096,8 @@
     },
     {
       "id": "ZJH-133",
-      "charCount": 1363,
+      "reviewed": true,
+      "charCount": 1366,
       "noiseRemoved": 1,
       "pageCount": 2,
       "paragraphCount": 7,
