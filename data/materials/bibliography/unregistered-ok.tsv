@@ -3,9 +3,5 @@ path	reason
 data/raw/articles/jiaotu-kangzhan/2023_近代史研究_周东华-全面抗战初期国民党高层对焦土抗战之认知与分歧.pdf	重複：zhou-donghua-2023 的另一份檔
 data/raw/articles/reminiscences-biolit/1964_史語所集刊_35-1_胡頌平-附載-朱家驊先生年譜簡編.pdf	重複：hu-songping-1964 的另一份檔
 data/raw/books/pang-guifen-2009	重複：pang-guifen-2009 的另一份檔
-data/raw/articles/jiaotu-kangzhan	待登記：汪兆銘〈如何使用民力〉三種刊本已登在 data/materials/articles/，書目要加 art 前綴投影；朱家驊〈焦土戰與游擊戰〉未登
-data/raw/articles/legal-education-bksy	待登記：法律教育材料 17 件，與全國報刊索引條目及 SRC-jiaoyu-* 部分重疊，逐件對過再登
-data/raw/books/fu-quanji-hunan-2003	待登記：傅斯年書信集，《傅斯年遺札》第二見證本，要另立一手條目
-data/raw/books/fu-quanji-lianjing-1980	待登記：只辨讀傅樂成年譜部分，二手年譜
-data/raw/books/fu-wenji-sanlian-2018	待登記：傅斯年文集
-data/raw/books/reminiscences	待登記：湖州文史、浙江文史資料選輯與紀念冊共七篇回憶，逐篇登記
+data/raw/books/fu-wenji-sanlian-2018	不收：傅斯年本人的學術著作（文學史講義、東北史綱等），與朱家驊無涉，供傅斯年語料用
+data/raw/books/reminiscences/20261011_jiniance_mulu_pdf4-9.pdf	不收：紀念冊目錄頁，條目為 zhu-jiahua-xiansheng-jinian-ce

@@ -1,0 +1,28 @@
+{
+ "id": "fu-sinian-quanji-hunan-2003-7",
+ "type": "book",
+ "title": "傅斯年全集 第七卷",
+ "editor": [
+  {
+   "literal": "歐陽哲生"
+  }
+ ],
+ "publisher": "湖南教育出版社",
+ "publisher-place": "長沙",
+ "issued": {
+  "date-parts": [
+   [
+    2003,
+    9
+   ]
+  ]
+ },
+ "language": "zh-Hans",
+ "x-layer": "primary",
+ "x-kind": "函電",
+ "x-readstatus": "fulltext",
+ "x-localText": "data/raw/books/fu-quanji-hunan-2003",
+ "x-note": "書信集（1918–1950），附〈傅斯年先生年譜簡編〉。",
+ "x-privateNote": "作為《傅斯年遺札》的第二見證本，所收函多與遺札重出，逐封對齊未做",
+ "x-foundBy": "站主藏書掃描本，2026-12-06 收"
+}

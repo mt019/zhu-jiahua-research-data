@@ -1,0 +1,29 @@
+{
+ "type": "chapter",
+ "language": "zh-Hant",
+ "x-layer": "secondary",
+ "x-kind": "回憶",
+ "x-readstatus": "fulltext",
+ "x-foundBy": "站主藏書，2026-10-11 抽出，見 raw/books/reminiscences 的索引",
+ "container-title": "浙江文史資料選輯",
+ "collection-number": "2",
+ "publisher": "中國人民政治協商會議浙江省委員會文史資料研究委員會",
+ "publisher-place": "杭州",
+ "issued": {
+  "date-parts": [
+   [
+    1962,
+    4
+   ]
+  ]
+ },
+ "id": "guo-zishao-1962",
+ "title": "阮毅成學步朱家驊",
+ "author": [
+  {
+   "literal": "郭子韶"
+  }
+ ],
+ "page": "100–104",
+ "x-localText": "data/raw/books/reminiscences/20261011_zhejiangwenshi2_guozishao-ruanyicheng-xuebu-zhujiahua_p100-104.txt"
+}

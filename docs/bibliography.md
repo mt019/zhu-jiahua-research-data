@@ -10,6 +10,8 @@
 | `data/materials/bibliography/id-schemes.json` | 被引對象的 id 前綴、主檔路徑、id 欄 | 人工 |
 | `data/materials/bibliography/bksy-decisions.tsv` | 全國報刊索引逐筆的收錄判定 | 人工 |
 | `data/materials/bibliography/strokes.tsv` | 條目排序用的筆畫表（只收用到的字） | `bib-strokes.py` 產生 |
+| `data/materials/bibliography/bksy-fetched.tsv` | 全國報刊索引已取全文的紀錄，自各處 `bksy-records.json`（原件目錄，不進版控）匯入 | `bib-import-bksy-fetched.py` 產生 |
+| `data/materials/bibliography/unregistered-ok.tsv` | 原件目錄裡不收的檔與重複檔，每列寫理由 | 人工 |
 | `data/derived/bibliography/works.json` | 手寫條目加上投影條目的彙整 | `build-bibliography.py` |
 | `data/derived/bibliography/citations.json` | 統一引用表 | `build-bibliography.py` |
 | `data/derived/archive-usage/citing-works.json` | archive-usage 讀的論著登記 | `build-bibliography.py` 由母本產生，勿手改 |
@@ -41,7 +43,7 @@
 | `x-note` | 否 | 公開的書目附註 |
 | `x-privateNote` | 否 | 不公開 |
 
-投影條目不手寫：`sources.json` 的 12 種刊物以 `SRC-…` 為 id；全國報刊索引中講話、題辭、書信、文章、文藝作品，以及 `bksy-decisions.tsv` 判為收錄者，以 `bksy-<32 位 hex>` 為 id。
+投影條目不手寫：`sources.json` 的 12 種刊物以 `SRC-…` 為 id；全國報刊索引中講話、題辭、書信、文章、文藝作品、`bksy-decisions.tsv` 判為收錄者，以及 `bksy-fetched.tsv` 所列已取全文者（含不在朱家驊作者檢索裡的同時期報導），以 `bksy-<32 位 hex>` 為 id。已取全文的檔與某件書外文獻原件的 SHA-256 相同時，該條標 `merged` 併入對應的 `SRC-…`。
 
 ## 被引對象與引用表
 
@@ -70,6 +72,8 @@
 | 中文姓名的字不在 `strokes.tsv` | 筆畫表缺字 |
 | 原件目錄有全文而沒有條目指向它，也不在例外表 | 已取件未登記 |
 | 全國報刊索引換批次後，書目用到的 hex id 不在新批 | bksy 條目已不在最新批 |
+| 本機某份 `bksy-records.json` 的紀錄沒有匯進 `bksy-fetched.tsv` | 報刊索引取件未匯入 |
+| 母本落在 `.gitignore` 的排除範圍 | 書目母本被 .gitignore 排除 |
 
 `test-bibliography.py` 逐項造一次這些情形，每項都要報出來。
 

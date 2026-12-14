@@ -428,6 +428,30 @@
    "x-sortKey": "0-0605168110570b1205831050520a1007d220405f150806240060653606067311005bb62009a4a1307f72060540d040516c0406587-9999"
   },
   {
+   "id": "bksy-41987e18c859ef9b57d09664e2ec3f23",
+   "type": "article-newspaper",
+   "title": "如何使用民力：汪主席發表論文",
+   "container-title": "湖北省政府公報",
+   "collection-number": "第352期",
+   "page": "39-41页",
+   "issued": {
+    "date-parts": [
+     [
+      1938
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-bksy": "41987e18c859ef9b57d09664e2ec3f23",
+   "x-projected": "bksy-fetched",
+   "x-localText": "data/raw/articles/jiaotu-kangzhan/1938-wang-zhaoming-ruhe-shiyong-minli-hubei-gongbao.pdf",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-06059820704f550804f7f05075280506c11020529b0706c6a0504e3b1005e2d120767c08088681508ad60406587-1938"
+  },
+  {
    "id": "zhu-ping-2021",
    "type": "article-journal",
    "title": "徐悲鴻任中央大學藝術科教授及科主任等相關問題新探",
@@ -452,6 +476,36 @@
    "x-foundBy": "知網經書童卡，2026-10-09",
    "x-privateNote": "原題簡體未錄；期號、頁碼未載於登記",
    "x-sortKey": "0-06067310505e73-2021"
+  },
+  {
+   "type": "chapter",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-foundBy": "站主藏書，2026-10-11 抽出，見 raw/books/reminiscences 的索引",
+   "container-title": "湖州文史",
+   "collection-number": "5",
+   "publisher": "中國人民政治協商會議浙江省湖州市委員會文史資料研究委員會",
+   "issued": {
+    "date-parts": [
+     [
+      1987,
+      8
+     ]
+    ]
+   },
+   "id": "zhu-tinghua-1987",
+   "title": "朱家驊與鶴和小學",
+   "author": [
+    {
+     "literal": "朱廷華"
+    }
+   ],
+   "page": "102–103",
+   "x-localText": "data/raw/books/reminiscences/20261011_huzhouwenshi5_zhutinghua-zhujiahua-yu-hehe-xiaoxue_p102-103.txt",
+   "x-privateNote": "目錄印作朱延华，內文作朱廷华",
+   "x-sortKey": "0-06067310605ef712083ef-1987"
   },
   {
    "id": "bksy-0254b536dbea39f5b61c5a21dae5c12d",
@@ -1300,6 +1354,37 @@
    "x-sortKey": "0-06067311005bb62009a4a-1938"
   },
   {
+   "id": "bksy-dac5f1aec3b9a5bddfe224b60a17a65c",
+   "type": "article-newspaper",
+   "title": "焦土戰與游擊戰",
+   "x-titleOrig": "焦土战与游击战",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "民意(漢口)",
+   "issue": "6",
+   "page": "7-8页",
+   "issued": {
+    "date-parts": [
+     [
+      1938
+     ]
+    ]
+   },
+   "genre": "文體待判",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "fulltext",
+   "x-bksy": "dac5f1aec3b9a5bddfe224b60a17a65c",
+   "x-projected": "bksy",
+   "x-localText": "data/raw/articles/jiaotu-kangzhan/1938-zhu-jiahua-jiaotuzhan-youjizhan-minyi.pdf",
+   "x-sortKey": "0-06067311005bb62009a4a-1938"
+  },
+  {
    "id": "bksy-e0d5637e52d10604e7cf2de99bdc0bc3",
    "type": "article-newspaper",
    "title": "中德關係之感想:二十八年一月三日應海通社記者訪問談話",
@@ -1765,6 +1850,35 @@
    "x-sortKey": "0-06067311005bb62009a4a-1944"
   },
   {
+   "id": "bksy-ce838fbe979cc70be7957d46ca0889f5",
+   "type": "article-newspaper",
+   "title": "中國之法律教育問題",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "國風(重慶)",
+   "collection-number": "第48期",
+   "page": "12-14页",
+   "issued": {
+    "date-parts": [
+     [
+      1945
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-bksy": "ce838fbe979cc70be7957d46ca0889f5",
+   "x-projected": "bksy-fetched",
+   "x-localText": "data/raw/articles/legal-education-bksy/1945-guofeng-48-zhongguo-zhi-falv-jiaoyu-wenti.pdf",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-06067311005bb62009a4a-1945"
+  },
+  {
    "id": "bksy-33acc23aca411a9f1408505943810271",
    "type": "article-newspaper",
    "title": "最近之教育工作:三十五年一月十四日在參政會駐會委員會報告",
@@ -1920,6 +2034,37 @@
    "x-sortKey": "0-06067311005bb62009a4a-1947"
   },
   {
+   "id": "bksy-48a43f305e7edde9073612002c61d084",
+   "type": "article-newspaper",
+   "title": "新運論壇：教師節紀念文獻：孔子的精神與教師的賣任：或生而知之，或學而知之，或因而知之一，及其知之一也（附照片）",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "新運導報",
+   "collection-number": "第14卷 第4期",
+   "page": "25页",
+   "issued": {
+    "date-parts": [
+     [
+      1947
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-bksy": "48a43f305e7edde9073612002c61d084",
+   "x-projected": "bksy-fetched",
+   "x-localText": "data/raw/web/teachers-day-dates/bksy/1947-zhu-jiahua-kongzi-jingshen.pdf",
+   "x-readstatus": "fulltext",
+   "x-status": "merged",
+   "x-mergedInto": "SRC-xinyun-daobao-14-4",
+   "x-sortKey": "0-06067311005bb62009a4a-1947"
+  },
+  {
    "id": "bksy-523ecc39bac1b4587226929837340e8c",
    "type": "article-newspaper",
    "title": "國立中央研究院評議會第二屆第四次年會開幕詞:民國卅六年十月十五日在中央研究院",
@@ -1948,6 +2093,38 @@
    "x-readstatus": "biblio",
    "x-bksy": "523ecc39bac1b4587226929837340e8c",
    "x-projected": "bksy",
+   "x-sortKey": "0-06067311005bb62009a4a-1947"
+  },
+  {
+   "id": "bksy-5a124fcac4561b12db40ecb6b74a9b20",
+   "type": "article-newspaper",
+   "title": "法律教育的一種看法",
+   "x-titleOrig": "法律教育的一种看法",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "教育通訊(漢口)",
+   "volume": "复刊3",
+   "issue": "7",
+   "page": "8-9页",
+   "issued": {
+    "date-parts": [
+     [
+      1947
+     ]
+    ]
+   },
+   "genre": "文體待判",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "fulltext",
+   "x-bksy": "5a124fcac4561b12db40ecb6b74a9b20",
+   "x-projected": "bksy",
+   "x-localText": "data/raw/articles/legal-education-bksy/1947-jiaoyu-tongxun-3-7-falv-jiaoyu-de-yizhong-kanfa.pdf",
    "x-sortKey": "0-06067311005bb62009a4a-1947"
   },
   {
@@ -2038,6 +2215,40 @@
    "x-status": "merged",
    "x-mergedInto": "SRC-xinyun-daobao-14-4",
    "x-sortKey": "0-06067311005bb62009a4a-1947"
+  },
+  {
+   "id": "bksy-112353aa332f688c11cc484414d6b37d",
+   "type": "article-newspaper",
+   "title": "紀念孔子與教師救國:三十七年教師節志感",
+   "x-titleOrig": "纪念孔子与教师救国:三十七年教师节志感",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "教育通訊(漢口)",
+   "volume": "复刊6",
+   "issue": "2",
+   "page": "1页",
+   "issued": {
+    "date-parts": [
+     [
+      1948
+     ]
+    ]
+   },
+   "genre": "文體待判",
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-readstatus": "fulltext",
+   "x-bksy": "112353aa332f688c11cc484414d6b37d",
+   "x-projected": "bksy",
+   "x-localText": "data/raw/web/teachers-day-dates/bksy/1948-zhu-jiahua-jinian-kongzi.pdf",
+   "x-status": "merged",
+   "x-mergedInto": "SRC-jiaoyu-tongxun-fukan-6-2",
+   "x-sortKey": "0-06067311005bb62009a4a-1948"
   },
   {
    "id": "bksy-20700722a6c841f655f11e11f16cb099",
@@ -2163,6 +2374,37 @@
    "x-sortKey": "0-06067311005bb62009a4a-1948"
   },
   {
+   "id": "bksy-650175b268420418db8abec22ea38045",
+   "type": "article-newspaper",
+   "title": "高等教育類：敎育部訓令：高字第五八〇〇六號（卅七年十月廿二日）：令國，私立大及獨立學院沒有法律系者：為修訂法律學系必修種目表由",
+   "author": [
+    {
+     "literal": "朱家驊"
+    }
+   ],
+   "container-title": "教育部公報",
+   "collection-number": "第20卷 第11期",
+   "page": "19页",
+   "issued": {
+    "date-parts": [
+     [
+      1948
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-bksy": "650175b268420418db8abec22ea38045",
+   "x-projected": "bksy-fetched",
+   "x-localText": "data/raw/articles/legal-education-bksy/1948-jiaoyu-bu-gongbao-20-11-order-58006.pdf",
+   "x-readstatus": "fulltext",
+   "x-status": "merged",
+   "x-mergedInto": "SRC-jiaoyu-bu-gongbao-20-11",
+   "x-sortKey": "0-06067311005bb62009a4a-1948"
+  },
+  {
    "id": "bksy-6aaa555e3db078e98387c2ac5ddd8398",
    "type": "article-newspaper",
    "title": "政府扶植童子軍事業的意義和目標:五月十九日下午六時在大華餐廳招待宴中之訓詞",
@@ -2219,9 +2461,10 @@
    "x-script": "hans-index",
    "x-layer": "primary",
    "x-kind": "報刊",
-   "x-readstatus": "biblio",
+   "x-readstatus": "fulltext",
    "x-bksy": "9b44ee553f8097682a22732424d8dd51",
    "x-projected": "bksy",
+   "x-localText": "data/raw/articles/legal-education-bksy/1948-jiaoyu-tongxun-5-3-falv-jiaoyu-sheshi.pdf",
    "x-sortKey": "0-06067311005bb62009a4a-1948"
   },
   {
@@ -2312,9 +2555,10 @@
    "x-script": "hans-index",
    "x-layer": "primary",
    "x-kind": "報刊",
-   "x-readstatus": "biblio",
+   "x-readstatus": "fulltext",
    "x-bksy": "c662b08d8313ae41a7fa920a7665779d",
    "x-projected": "bksy",
+   "x-localText": "data/raw/articles/legal-education-bksy/1948-jiaoyu-tongxun-6-7-falv-jiaoyu-de-jige-wenti.pdf",
    "x-sortKey": "0-06067311005bb62009a4a-1948"
   },
   {
@@ -2374,9 +2618,10 @@
    "x-script": "hans-index",
    "x-layer": "primary",
    "x-kind": "報刊",
-   "x-readstatus": "biblio",
+   "x-readstatus": "fulltext",
    "x-bksy": "e8bc748fb8a5afda81b90442c44e37bd",
    "x-projected": "bksy",
+   "x-localText": "data/raw/articles/legal-education-bksy/1948-jiaoyu-tongxun-6-8-falv-jiaoyu-yu-fazhi.pdf",
    "x-sortKey": "0-06067311005bb62009a4a-1948"
   },
   {
@@ -2800,6 +3045,94 @@
    "x-sortKey": "0-070674e2007af60704f55-9999"
   },
   {
+   "type": "chapter",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-foundBy": "站主藏書，2026-10-11 抽出，見 raw/books/reminiscences 的索引",
+   "container-title": "浙江文史資料選輯",
+   "collection-number": "2",
+   "publisher": "中國人民政治協商會議浙江省委員會文史資料研究委員會",
+   "publisher-place": "杭州",
+   "issued": {
+    "date-parts": [
+     [
+      1962,
+      4
+     ]
+    ]
+   },
+   "id": "du-wei-1962",
+   "title": "我所知道的朱家驊",
+   "author": [
+    {
+     "literal": "杜偉"
+    }
+   ],
+   "page": "89–99",
+   "x-localText": "data/raw/books/reminiscences/20261011_zhejiangwenshi2_duwei-woshisuozhidao-de-zhujiahua_p89-99.txt",
+   "x-sortKey": "0-070675c1105049-1962"
+  },
+  {
+   "id": "bksy-64c6f3c118d1f68ceac265cde90ab321",
+   "type": "article-newspaper",
+   "title": "如何使用民力",
+   "author": [
+    {
+     "literal": "汪精衛"
+    }
+   ],
+   "container-title": "閩政與公餘非常時期合刊",
+   "collection-number": "第15期",
+   "page": "3-4页",
+   "issued": {
+    "date-parts": [
+     [
+      1938
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-bksy": "64c6f3c118d1f68ceac265cde90ab321",
+   "x-projected": "bksy-fetched",
+   "x-localText": "data/raw/articles/jiaotu-kangzhan/1938-wang-zhaoming-ruhe-shiyong-minli-minzheng.pdf",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-0706c6a1407cbe150885b-1938"
+  },
+  {
+   "id": "bksy-ac6784da2f4539cfb9969c2b4d997971",
+   "type": "article-newspaper",
+   "title": "如何使用民力",
+   "author": [
+    {
+     "literal": "汪精衛"
+    }
+   ],
+   "container-title": "民意(漢口)",
+   "collection-number": "第6期",
+   "page": "14-15页",
+   "issued": {
+    "date-parts": [
+     [
+      1938
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-bksy": "ac6784da2f4539cfb9969c2b4d997971",
+   "x-projected": "bksy-fetched",
+   "x-localText": "data/raw/articles/jiaotu-kangzhan/1938-wang-zhaoming-ruhe-shiyong-minli-minyi.pdf",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-0706c6a1407cbe150885b-1938"
+  },
+  {
    "id": "shen-gangbo-1963",
    "type": "article-journal",
    "title": "朱騮先先生的二三事",
@@ -2859,6 +3192,29 @@
    "x-note": "《傳記文學》第 29 卷第 6 期（1976 年 12 月）朱家驊先生座談會紀錄所收的主講。",
    "x-privateNote": "bio0290060001；總第 175 期",
    "x-sortKey": "0-0706c88100525b0704f2f-1976"
+  },
+  {
+   "type": "chapter",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-foundBy": "站主藏書，2026-10-11 抽出，見 raw/books/reminiscences 的索引",
+   "container-title": "朱家驊先生紀念冊",
+   "issued": {
+    "literal": "年份未詳"
+   },
+   "id": "shen-gangbo-jiniance",
+   "title": "追記騮先先生的言行二三事",
+   "author": [
+    {
+     "literal": "沈剛伯"
+    }
+   ],
+   "page": "257–260",
+   "x-note": "文末註原載一月八日《新生報》。",
+   "x-localText": "data/raw/books/reminiscences/20261011_jiniance_shengangbo-zhuiji-liuxian-xiansheng-de-yanxing-ersanshi_p257-260.txt",
+   "x-sortKey": "0-0706c88100525b0704f2f-9999"
   },
   {
    "id": "che-shoutong-2018",
@@ -3037,6 +3393,30 @@
    "x-sortKey": "0-080676d090662516066c9-2021"
   },
   {
+   "id": "bksy-e49d2efc8110114e90b8640ccb40cfec",
+   "type": "article-newspaper",
+   "title": "法律教育會議昨在首都舉行",
+   "container-title": "司法黔報",
+   "collection-number": "第34期",
+   "page": "0页",
+   "issued": {
+    "date-parts": [
+     [
+      1948
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-bksy": "e49d2efc8110114e90b8640ccb40cfec",
+   "x-projected": "bksy-fetched",
+   "x-localText": "data/raw/articles/legal-education-bksy/1948-sifa-qianbao-34-report-conference.pdf",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-0806cd50905f8b110655908080b213067032008b7009066280605728090999612090fd1608209060884c-1948"
+  },
+  {
    "id": "yu-shuping-1976",
    "type": "article-journal",
    "title": "騮先先生的兩封信影響了我畢生的命運",
@@ -3066,6 +3446,59 @@
    "x-note": "《傳記文學》第 29 卷第 6 期（1976 年 12 月）朱家驊先生座談會紀錄所收的發言。",
    "x-privateNote": "bio0290060011；總第 175 期",
    "x-sortKey": "0-0904fde08053d40505e73-1976"
+  },
+  {
+   "id": "bksy-f17c17afbf48e385d26762005924971c",
+   "type": "article-newspaper",
+   "title": "法律教育會議紀要",
+   "author": [
+    {
+     "literal": "為公"
+    }
+   ],
+   "container-title": "震旦法律經濟雜誌",
+   "collection-number": "第2卷 第1期",
+   "page": "2页",
+   "issued": {
+    "date-parts": [
+     [
+      1945
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-bksy": "f17c17afbf48e385d26762005924971c",
+   "x-projected": "bksy-fetched",
+   "x-localText": "data/raw/articles/legal-education-bksy/1945-zhendan-2-1-conference-summary.pdf",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-09070ba040516c-1945"
+  },
+  {
+   "id": "bksy-57951027a4283faa074a8874b7b42fae",
+   "type": "article-newspaper",
+   "title": "省政要聞：四、教育：孔子誕辰仍應維持原定日期敎師節可另擇日舉行",
+   "container-title": "閩政導報",
+   "collection-number": "第33期",
+   "page": "7-8页",
+   "issued": {
+    "date-parts": [
+     [
+      1945
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-bksy": "57951027a4283faa074a8874b7b42fae",
+   "x-projected": "bksy-fetched",
+   "x-localText": "data/raw/web/teachers-day-dates/bksy/1945-minzheng-daobao-kongzi-jiaoshijie.pdf",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-0907701090653f0908981140805e05056db110655908080b20405b540305b501308a950708fb00404ecd17061c91407dad0906301100539f0805b9a04065e5120671f110654e1005e2b1307bc005053ef05053e616064c704065e51608209060884c-1945"
   },
   {
    "id": "hong-mei-2018",
@@ -3276,6 +3709,31 @@
    "x-sortKey": "0-10088811307d931507def-2022"
   },
   {
+   "id": "bksy-365f92f7bff7b024354e0d9c7c779d61",
+   "type": "article-newspaper",
+   "title": "配合憲政需要:教部推進法律教育,決定設法律教育委員會,全國各大學普設法律系",
+   "x-titleOrig": "配合宪政需要:教部推进法律教育,决定设法律教育委员会,全国各大学普设法律系",
+   "container-title": "法律知識",
+   "collection-number": "第1卷 第5期",
+   "page": "10页",
+   "issued": {
+    "date-parts": [
+     [
+      1947
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-bksy": "365f92f7bff7b024354e0d9c7c779d61",
+   "x-projected": "bksy-fetched",
+   "x-localText": "data/raw/articles/legal-education-bksy/1947-falv-zhishi-1-5-report-committee-founded.pdf",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-100914d060540816061b2090653f14097000908981110655911090e811063a812090320806cd50905f8b110655908080b20706c7a0805b9a1108a2d0806cd50905f8b110655908080b208059d410054e113067030605168110570b060540403059271605b78120666e1108a2d0806cd50905f8b0707cfb-1947"
+  },
+  {
    "id": "ma-cunkun-1971",
    "type": "article-journal",
    "title": "朱騮先先生二三事",
@@ -3337,6 +3795,93 @@
    "x-sortKey": "0-1009ad80605ef71106893-1976"
   },
   {
+   "id": "bksy-0a9b852199a661629729d9d72289f5be",
+   "type": "article-newspaper",
+   "title": "高等教育類：敎育部訓令：法字第一一九七六（卅七三月一日）：抄發法律敎育委員會決議仰切實注意幷提供有關調整大學法律系課程意見由",
+   "x-titleOrig": "高等教育類：敎育部訓令：法字第一一九七六（卅七三月一日）：抄發法律敎育委員會决議仰切實注意幷提供有關調整大學法律系課程意見由",
+   "container-title": "教育部公報",
+   "collection-number": "第20卷 第4期",
+   "page": "17-18页",
+   "issued": {
+    "date-parts": [
+     [
+      1948
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-bksy": "0a9b852199a661629729d9d72289f5be",
+   "x-projected": "bksy-fetched",
+   "x-localText": "data/raw/articles/legal-education-bksy/1948-jiaoyu-bu-gongbao-20-4-order-11976.pdf",
+   "x-readstatus": "fulltext",
+   "x-status": "merged",
+   "x-mergedInto": "SRC-jiaoyu-bu-gongbao-20-4",
+   "x-sortKey": "0-1009ad81207b49110655908080b2190985e110654e08080b211090e81008a130504ee40806cd50605b571107b2c0104e000104e000204e5d0204e03040516d04053450204e030304e0904067080104e0004065e50706284120767c0806cd50905f8b110654e08080b208059d410054e113067030706c7a2008b700604ef004052071405be60806ce8130610f0805e7712063d00804f9b060670919095dc1508abf160657403059271605b780806cd50905f8b0707cfb1508ab21207a0b130610f070898b0507531-1948"
+  },
+  {
+   "id": "bksy-4a457fd385cb72fab30273740214501a",
+   "type": "article-newspaper",
+   "title": "教育與文化:教部召開法律教育委員會",
+   "x-titleOrig": "教育与文化:教部召开法律教育委员会",
+   "author": [
+    {
+     "literal": "參"
+    }
+   ],
+   "container-title": "教育通訊(漢口)",
+   "collection-number": "复刊4 第12期",
+   "page": "31页",
+   "issued": {
+    "date-parts": [
+     [
+      1948
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-bksy": "4a457fd385cb72fab30273740214501a",
+   "x-projected": "bksy-fetched",
+   "x-localText": "data/raw/articles/legal-education-bksy/1948-jiaoyu-tongxun-4-12-report-convened.pdf",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-11053c3-1948"
+  },
+  {
+   "id": "bksy-54e668ebe6c34590c074c7da57a769b2",
+   "type": "article-newspaper",
+   "title": "教育與文化:法律教育委員會舉行六次會議",
+   "x-titleOrig": "教育与文化:法律教育委员会举行六次会议",
+   "author": [
+    {
+     "literal": "參"
+    }
+   ],
+   "container-title": "教育通訊(漢口)",
+   "collection-number": "复刊5 第10期",
+   "page": "32页",
+   "issued": {
+    "date-parts": [
+     [
+      1948
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-bksy": "54e668ebe6c34590c074c7da57a769b2",
+   "x-projected": "bksy-fetched",
+   "x-localText": "data/raw/articles/legal-education-bksy/1948-jiaoyu-tongxun-5-10-report-sixth.pdf",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-11053c3-1948"
+  },
+  {
    "id": "zhang-wen-2003",
    "type": "article-journal",
    "title": "朱家驊與 CC 系在中統局的較量",
@@ -3362,6 +3907,38 @@
    "x-foundBy": "知網經書童卡，2026-10-11",
    "x-privateNote": "期頁待核，全文 3 頁",
    "x-sortKey": "0-1105f350406587-2003"
+  },
+  {
+   "id": "bksy-399963b7d6052a36afda60be1d779931",
+   "type": "article-newspaper",
+   "title": "司法行政部顧問龐德:法律教育第一次報告書",
+   "x-titleOrig": "司法行政部顾问庞德:法律教育第一次报告书",
+   "author": [
+    {
+     "literal": "張企泰"
+    }
+   ],
+   "container-title": "中華法學雜誌",
+   "collection-number": "新编5 第8期",
+   "page": "67-92页",
+   "issued": {
+    "date-parts": [
+     [
+      1947
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-bksy": "399963b7d6052a36afda60be1d779931",
+   "x-projected": "bksy-fetched",
+   "x-localText": "data/raw/articles/legal-education-bksy/1947-zhonghua-faxue-5-8-pound-first-report.pdf",
+   "x-readstatus": "fulltext",
+   "x-status": "merged",
+   "x-mergedInto": "SRC-zhonghua-faxue-xinbian-5-8",
+   "x-sortKey": "0-1105f350604f011006cf0-1947"
   },
   {
    "id": "zhang-jian-1985",
@@ -3444,6 +4021,56 @@
    "x-foundBy": "知網經書童卡，2026-10-09",
    "x-privateNote": "原題簡體未錄；期號、頁碼未載於登記",
    "x-sortKey": "0-1105f351509ece-2015"
+  },
+  {
+   "id": "bksy-1f412e661cfbb923403bdef81c98f390",
+   "type": "article-newspaper",
+   "title": "教育要聞:中央部份:五、教部規定每年八月廿七日孔子誕辰為教師節，原有之「六，六」教育節自本年起廢止",
+   "x-titleOrig": "教育要闻:中央部份:五、教部规定每年八月廿七日孔子诞辰为教师节，原有之“六，六”教育节自本年起废止",
+   "container-title": "江西地方教育",
+   "collection-number": "第149/150期",
+   "page": "58页",
+   "issued": {
+    "date-parts": [
+     [
+      1939
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-bksy": "1f412e661cfbb923403bdef81c98f390",
+   "x-projected": "bksy-fetched",
+   "x-localText": "data/raw/web/teachers-day-dates/bksy/1939-jiangxi-jiaoyu-jiaoshijie.pdf",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-110655908080b20908981140805e0404e2d050592e11090e80604efd0404e94110655911090e8110898f0805b9a0706bcf0605e74020516b04067080405eff0204e0304065e50405b540305b501308a950708fb009070ba11065591005e2b1307bc0100539f06067090304e4b040516d040516d110655908080b21307bc006081ea050672c0605e741008d771505ee20406b62-1939"
+  },
+  {
+   "id": "bksy-167d98f3d0790918d5523a959376354b",
+   "type": "article-newspaper",
+   "title": "教育消息:中央部份:一、關於一般者:教部通令定孔子誕辰為教師節",
+   "x-titleOrig": "教育消息:中央部份:一、关于一般者:教部通令定孔子诞辰为教师节",
+   "container-title": "教育通訊(漢口)",
+   "collection-number": "第2卷 第33期",
+   "page": "2页",
+   "issued": {
+    "date-parts": [
+     [
+      1939
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-bksy": "167d98f3d0790918d5523a959376354b",
+   "x-projected": "bksy-fetched",
+   "x-localText": "data/raw/web/teachers-day-dates/bksy/1939-jiaoyu-tongxun-jiaoshijie.pdf",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-110655908080b21006d88100606f0404e2d050592e11090e80604efd0104e0019095dc08065bc0104e00100822c0808005110655911090e8110901a0504ee40805b9a0405b540305b501308a950708fb009070ba11065591005e2b1307bc0-1939"
   },
   {
    "id": "SRC-jiaoyu-tongxun-fukan-5-7",
@@ -3546,6 +4173,31 @@
    "x-sortKey": "0-110655908080b211090e8040516c1205831-1948"
   },
   {
+   "id": "bksy-d0c95b70142fd26423d79444214e0053",
+   "type": "article-newspaper",
+   "title": "教部訂期舉行法律教育會議,討論龐德第一次報告",
+   "x-titleOrig": "教部订期举行法律教育会议,讨论庞德第一次报告",
+   "container-title": "法聲",
+   "collection-number": "第42期",
+   "page": "1页",
+   "issued": {
+    "date-parts": [
+     [
+      1947
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-bksy": "d0c95b70142fd26423d79444214e0053",
+   "x-projected": "bksy-fetched",
+   "x-localText": "data/raw/articles/legal-education-bksy/1947-fasheng-42-report-pound-first.pdf",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-110655911090e80908a02120671f1608209060884c0806cd50905f8b110655908080b213067032008b701008a0e1508ad61909f901505fb71107b2c0104e000606b211205831070544a-1947"
+  },
+  {
    "id": "SRC-xiandai-pinglun-2-38",
    "type": "periodical",
    "title": "現代評論",
@@ -3605,6 +4257,66 @@
    ],
    "x-projected": "sources.json",
    "x-sortKey": "0-11073fe0504ee31208a551508ad6-9999"
+  },
+  {
+   "id": "bksy-ec56b0560af6e96842dbf9f2f954137a",
+   "type": "article-newspaper",
+   "title": "教育廳訓令：教字第七五○四號（二十八年七月三十一日）：令各縣縣政府、省立各校館區：奉部令定每年八月二十七日大成至聖先師孔子誕辰為教師節訂頒本省舉行敎師節暫行辦法令仰遵照由",
+   "x-titleOrig": "教育廳訓令：教字第七五○四號（二十八年七月三十一日）：令各縣縣政府、省立各校館區：奉部令定每年八月二十七日大成至聖先師孔子誕辰爲教師節訂頒本省舉行敎師節暫行辦法令仰遵照由",
+   "author": [
+    {
+     "literal": "許紹棣"
+    }
+   ],
+   "container-title": "浙江省政府公報",
+   "collection-number": "第3166期",
+   "page": "35-36,0页",
+   "issued": {
+    "date-parts": [
+     [
+      1939
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-bksy": "ec56b0560af6e96842dbf9f2f954137a",
+   "x-projected": "bksy-fetched",
+   "x-localText": "data/raw/web/teachers-day-dates/bksy/1939-zhejiang-gongbao-jiaoshijie.pdf",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-1108a311107d3912068e3-1939"
+  },
+  {
+   "type": "chapter",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-foundBy": "站主藏書，2026-10-11 抽出，見 raw/books/reminiscences 的索引",
+   "container-title": "浙江文史資料選輯",
+   "collection-number": "2",
+   "publisher": "中國人民政治協商會議浙江省委員會文史資料研究委員會",
+   "publisher-place": "杭州",
+   "issued": {
+    "date-parts": [
+     [
+      1962,
+      4
+     ]
+    ]
+   },
+   "id": "guo-zishao-1962",
+   "title": "阮毅成學步朱家驊",
+   "author": [
+    {
+     "literal": "郭子韶"
+    }
+   ],
+   "page": "100–104",
+   "x-localText": "data/raw/books/reminiscences/20261011_zhejiangwenshi2_guozishao-ruanyicheng-xuebu-zhujiahua_p100-104.txt",
+   "x-sortKey": "0-11090ed0305b5014097f6-1962"
   },
   {
    "id": "chen-zhuo-2013",
@@ -3794,6 +4506,67 @@
    "x-note": "收傅斯年所存的往來函電，含朱家驊致傅斯年各件；檔號與《傅斯年遺札》函號的對照尚未建立。",
    "x-privateNote": "李定榮 2021 引 25 處、黃麗安 2010 引 4 處（2026-12-14 全文計數）",
    "x-sortKey": "0-120508512065af0605e741706a941006848-9999"
+  },
+  {
+   "id": "fu-lecheng-1980",
+   "type": "chapter",
+   "title": "傅孟真先生年譜",
+   "author": [
+    {
+     "literal": "傅樂成"
+    }
+   ],
+   "container-title": "傅斯年全集",
+   "volume": "7",
+   "publisher": "聯經出版事業公司",
+   "publisher-place": "臺北",
+   "issued": {
+    "date-parts": [
+     [
+      1980,
+      9
+     ]
+    ]
+   },
+   "page": "249–373",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "年譜",
+   "x-readstatus": "fulltext",
+   "x-localText": "data/raw/books/fu-quanji-lianjing-1980",
+   "x-privateNote": "版權頁未核；只辨讀年譜部分",
+   "x-foundBy": "站主藏書掃描本，2026-12-06 收",
+   "x-sortKey": "0-12050851506a020606210-1980"
+  },
+  {
+   "id": "bksy-31df79a2940f88ae639e3554f11c142a",
+   "type": "article-newspaper",
+   "title": "教育與文化:教部法律教育委員會開會經過",
+   "x-titleOrig": "教育与文化:教部法律教育委员会开会经过",
+   "author": [
+    {
+     "literal": "傑"
+    }
+   ],
+   "container-title": "教育通訊(漢口)",
+   "collection-number": "复刊5 第1期",
+   "page": "30页",
+   "issued": {
+    "date-parts": [
+     [
+      1948
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-bksy": "31df79a2940f88ae639e3554f11c142a",
+   "x-projected": "bksy-fetched",
+   "x-localText": "data/raw/articles/legal-education-bksy/1948-jiaoyu-tongxun-5-1-report-meeting.pdf",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-1205091-1948"
   },
   {
    "id": "ji-fagen-2003",
@@ -4043,6 +4816,59 @@
    "x-sortKey": "0-130694a1606a390204eba-1964"
   },
   {
+   "type": "chapter",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-foundBy": "站主藏書，2026-10-11 抽出，見 raw/books/reminiscences 的索引",
+   "container-title": "朱家驊先生紀念冊",
+   "issued": {
+    "literal": "年份未詳"
+   },
+   "id": "yang-shuren-jiniance",
+   "title": "中央研究院最近的十年",
+   "author": [
+    {
+     "literal": "楊樹人"
+    }
+   ],
+   "page": "325–344",
+   "x-note": "紀念冊編者按稱原載《大陸雜誌》第 17 卷第 7 期，文末則註第 16 卷第 7 期。",
+   "x-localText": "data/raw/books/reminiscences/20261011_jiniance_yangshuren-zhongyang-yanjiuyuan-zuijin-de-shinian_p325-344.txt",
+   "x-sortKey": "0-130694a1606a390204eba-9999"
+  },
+  {
+   "id": "bksy-bfec3345d1314c2bd8161843fe62abf7",
+   "type": "article-newspaper",
+   "title": "教育與文化:教育部舉行法律教育會議",
+   "x-titleOrig": "教育与文化:教育部举行法律教育会议",
+   "author": [
+    {
+     "literal": "溪"
+    }
+   ],
+   "container-title": "教育通訊(漢口)",
+   "collection-number": "复刊1 第10期",
+   "page": "18页",
+   "issued": {
+    "date-parts": [
+     [
+      1946
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-bksy": "bfec3345d1314c2bd8161843fe62abf7",
+   "x-projected": "bksy-fetched",
+   "x-localText": "data/raw/articles/legal-education-bksy/1946-jiaoyu-tongxun-1-10-report-conference.pdf",
+   "x-readstatus": "fulltext",
+   "x-sortKey": "0-1306eaa-1946"
+  },
+  {
    "id": "bksy-952c43b8067f8b5e6f88d762dce1dc9b",
    "type": "article-newspaper",
    "title": "殫思竭慮,晨鐘暮鼓,樂育菁莪,澤溥彼土……:[題詞多幅]",
@@ -4077,6 +4903,35 @@
    "x-bksy": "952c43b8067f8b5e6f88d762dce1dc9b",
    "x-projected": "bksy",
    "x-sortKey": "0-15052891407dad16071be-1948"
+  },
+  {
+   "id": "fu-sinian-quanji-hunan-2003-7",
+   "type": "book",
+   "title": "傅斯年全集 第七卷",
+   "editor": [
+    {
+     "literal": "歐陽哲生"
+    }
+   ],
+   "publisher": "湖南教育出版社",
+   "publisher-place": "長沙",
+   "issued": {
+    "date-parts": [
+     [
+      2003,
+      9
+     ]
+    ]
+   },
+   "language": "zh-Hans",
+   "x-layer": "primary",
+   "x-kind": "函電",
+   "x-readstatus": "fulltext",
+   "x-localText": "data/raw/books/fu-quanji-hunan-2003",
+   "x-note": "書信集（1918–1950），附〈傅斯年先生年譜簡編〉。",
+   "x-privateNote": "作為《傅斯年遺札》的第二見證本，所收函多與遺札重出，逐封對齊未做",
+   "x-foundBy": "站主藏書掃描本，2026-12-06 收",
+   "x-sortKey": "0-1506b50120967d10054f2050751f-2003"
   },
   {
    "id": "jiang-fucong-1963",
@@ -4138,6 +4993,33 @@
    "x-note": "《傳記文學》第 29 卷第 6 期（1976 年 12 月）朱家驊先生座談會紀錄所收的發言。",
    "x-privateNote": "bio0290060003；總第 175 期",
    "x-sortKey": "0-15085231205fa91507481-1976"
+  },
+  {
+   "type": "chapter",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-foundBy": "站主藏書，2026-10-11 抽出，見 raw/books/reminiscences 的索引",
+   "container-title": "朱家驊先生紀念冊",
+   "issued": {
+    "literal": "年份未詳"
+   },
+   "id": "jiang-fucong-jiniance",
+   "title": "朱騮先先生的追憶",
+   "author": [
+    {
+     "literal": "蔣復璁"
+    }
+   ],
+   "page": "283–286",
+   "x-relation": {
+    "type": "reprint-of",
+    "target": "jiang-fucong-1963"
+   },
+   "x-note": "文末註原載《傳記文學》第 2 卷第 2 期。",
+   "x-localText": "data/raw/books/reminiscences/20261011_jiniance_jiangfucong-zhuliuxian-xiansheng-de-zhuiyi_p283-286.txt",
+   "x-sortKey": "0-15085231205fa91507481-9999"
   },
   {
    "id": "deng-chuankai-1976",
@@ -4281,6 +5163,35 @@
    "x-sortKey": "0-1709b4f07090a6070826f-2008"
   },
   {
+   "type": "chapter",
+   "language": "zh-Hant",
+   "x-layer": "secondary",
+   "x-kind": "回憶",
+   "x-readstatus": "fulltext",
+   "x-foundBy": "站主藏書，2026-10-11 抽出，見 raw/books/reminiscences 的索引",
+   "container-title": "湖州文史",
+   "collection-number": "5",
+   "publisher": "中國人民政治協商會議浙江省湖州市委員會文史資料研究委員會",
+   "issued": {
+    "date-parts": [
+     [
+      1987,
+      8
+     ]
+    ]
+   },
+   "id": "yan-zaikuan-1987",
+   "title": "朱家驊和教育事業",
+   "author": [
+    {
+     "literal": "嚴在寬"
+    }
+   ],
+   "page": "34–45",
+   "x-localText": "data/raw/books/reminiscences/20261011_huzhouwenshi5_yanzaikuan-zhujiahua-he-jiaoyu-shiye_p34-45.txt",
+   "x-sortKey": "0-19056b406057281405bec-1987"
+  },
+  {
    "id": "guan-guoxuan-1983",
    "type": "article-journal",
    "title": "朱家驊先生與中國地質學",
@@ -4374,6 +5285,38 @@
    "x-status": "merged",
    "x-mergedInto": "SRC-zhonghua-faxue-xinbian-5-8",
    "x-sortKey": "0-1909f901505fb7-1947"
+  },
+  {
+   "id": "bksy-6902229c92a049e63593a9ba05a923e7",
+   "type": "article-newspaper",
+   "title": "從歐美法律教育的經驗談到中國法律教育",
+   "x-titleOrig": "从欧美法律教育的经验谈到中国法律教育",
+   "author": [
+    {
+     "literal": "龐德"
+    }
+   ],
+   "container-title": "教育通訊(漢口)",
+   "collection-number": "复刊5 第7期",
+   "page": "10-17页",
+   "issued": {
+    "date-parts": [
+     [
+      1948
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-script": "hans-index",
+   "x-layer": "primary",
+   "x-kind": "報刊",
+   "x-bksy": "6902229c92a049e63593a9ba05a923e7",
+   "x-projected": "bksy-fetched",
+   "x-localText": "data/raw/articles/legal-education-bksy/1948-jiaoyu-tongxun-5-7-pound-lecture.pdf",
+   "x-readstatus": "fulltext",
+   "x-status": "merged",
+   "x-mergedInto": "SRC-jiaoyu-tongxun-fukan-5-7",
+   "x-sortKey": "0-1909f901505fb7-1948"
   },
   {
    "id": "pang-de-1948",

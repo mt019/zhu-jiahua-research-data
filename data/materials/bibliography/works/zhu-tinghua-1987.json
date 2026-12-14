@@ -1,0 +1,29 @@
+{
+ "type": "chapter",
+ "language": "zh-Hant",
+ "x-layer": "secondary",
+ "x-kind": "回憶",
+ "x-readstatus": "fulltext",
+ "x-foundBy": "站主藏書，2026-10-11 抽出，見 raw/books/reminiscences 的索引",
+ "container-title": "湖州文史",
+ "collection-number": "5",
+ "publisher": "中國人民政治協商會議浙江省湖州市委員會文史資料研究委員會",
+ "issued": {
+  "date-parts": [
+   [
+    1987,
+    8
+   ]
+  ]
+ },
+ "id": "zhu-tinghua-1987",
+ "title": "朱家驊與鶴和小學",
+ "author": [
+  {
+   "literal": "朱廷華"
+  }
+ ],
+ "page": "102–103",
+ "x-localText": "data/raw/books/reminiscences/20261011_huzhouwenshi5_zhutinghua-zhujiahua-yu-hehe-xiaoxue_p102-103.txt",
+ "x-privateNote": "目錄印作朱延华，內文作朱廷华"
+}

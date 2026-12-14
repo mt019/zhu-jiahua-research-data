@@ -1,0 +1,30 @@
+{
+ "id": "fu-lecheng-1980",
+ "type": "chapter",
+ "title": "傅孟真先生年譜",
+ "author": [
+  {
+   "literal": "傅樂成"
+  }
+ ],
+ "container-title": "傅斯年全集",
+ "volume": "7",
+ "publisher": "聯經出版事業公司",
+ "publisher-place": "臺北",
+ "issued": {
+  "date-parts": [
+   [
+    1980,
+    9
+   ]
+  ]
+ },
+ "page": "249–373",
+ "language": "zh-Hant",
+ "x-layer": "secondary",
+ "x-kind": "年譜",
+ "x-readstatus": "fulltext",
+ "x-localText": "data/raw/books/fu-quanji-lianjing-1980",
+ "x-privateNote": "版權頁未核；只辨讀年譜部分",
+ "x-foundBy": "站主藏書掃描本，2026-12-06 收"
+}

@@ -26,6 +26,7 @@ const LINK = [
   'data/derived/bksy-author-zhu-jiahua',
   'data/raw',
   'data/materials/speeches',
+  'data/materials/holdings',
   'node_modules',
 ];
 

@@ -108,10 +108,41 @@ const decisions = new Map();
 const decFile = path.join(M, 'bksy-decisions.tsv');
 if (fs.existsSync(decFile)) for (const r of readTsv(decFile)) decisions.set(r.id, r);
 for (const [id, d] of decisions) if (!bksyRecords.has(id)) report(`bksy-decisions：${id} 不在最新批 ${bksyRun}`);
+// 已取全文的報刊索引紀錄（bib-import-bksy-fetched.py 自各處 bksy-records.json 匯入）
+const fetched = new Map();
+const fetchedFile = path.join(M, 'bksy-fetched.tsv');
+if (fs.existsSync(fetchedFile)) for (const r of readTsv(fetchedFile)) fetched.set(r.id, r);
+const holdingsSha = new Map();
+const holdDir = path.join(ROOT, 'data/materials/holdings');
+if (fs.existsSync(holdDir)) for (const f of fs.readdirSync(holdDir).filter((f) => f.endsWith('.json'))) {
+  const h = readJson(path.join(holdDir, f));
+  if (h.sha256) holdingsSha.set(h.sha256, h.sourceId);
+}
+// 原件目錄裡的 bksy-records.json 不進版控；本機有時核對是否都已匯入。
+const rawDir = path.join(ROOT, 'data/raw');
+const findRecords = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+  const p = path.join(dir, e.name);
+  if (e.isDirectory() && !e.isSymbolicLink()) return findRecords(p);
+  return e.name === 'bksy-records.json' ? [p] : [];
+});
+if (fs.existsSync(rawDir)) for (const f of findRecords(rawDir)) {
+  const recs = readJson(f);
+  for (const r of (Array.isArray(recs) ? recs : Object.values(recs).find(Array.isArray) || [])) {
+    if (!fetched.has(r.id)) report(`報刊索引取件未匯入 bksy-fetched.tsv：${r.id}（${rel(f)}；跑 bib-import-bksy-fetched.py）`);
+  }
+}
+const fetchedEntry = (id, f) => {
+  const src = holdingsSha.get(f.sha256);
+  return {
+    'x-localText': f.localText, 'x-readstatus': 'fulltext',
+    ...(src ? { 'x-status': 'merged', 'x-mergedInto': src } : {}),
+  };
+};
 for (const [id, r] of bksyRecords) {
   const g = bksyGenre.get(id);
   const dec = decisions.get(id);
-  const take = dec ? dec.take === 'yes' : g && BKSY_TAKE.has(g.group);
+  const f = fetched.get(id);
+  const take = f || (dec ? dec.take === 'yes' : g && BKSY_TAKE.has(g.group));
   if (!take) continue;
   const authors = [r.author1, r.author2, r.author3].filter(Boolean).map((a) => ({ literal: hant(a) }));
   works.push({
@@ -122,6 +153,20 @@ for (const [id, r] of bksyRecords) {
     issued: r.year ? { 'date-parts': [[Number(r.year)]] } : { literal: '年份未詳' },
     genre: dec?.genre || g?.type || g?.group, language: 'zh-Hant', 'x-script': 'hans-index',
     'x-layer': 'primary', 'x-kind': '報刊', 'x-readstatus': 'biblio', 'x-bksy': id, 'x-projected': 'bksy',
+    ...(f ? fetchedEntry(id, f) : {}),
+  });
+}
+// 已取全文而不在朱家驊作者檢索裡的報刊（他人所撰、同時期報導）
+for (const [id, f] of fetched) {
+  if (bksyRecords.has(id)) continue;
+  const vi = f.volume_issue || '';
+  works.push({
+    id: `bksy-${id}`, type: 'article-newspaper', title: hant(f.title), ...(hant(f.title) !== f.title ? { 'x-titleOrig': f.title } : {}),
+    ...(f.author ? { author: f.author.split(/[;；,，]/).filter(Boolean).map((a) => ({ literal: hant(a.trim()) })) } : {}),
+    'container-title': hant(f.publication), ...(vi ? { 'collection-number': vi } : {}), ...(f.pages ? { page: f.pages } : {}),
+    issued: f.year ? { 'date-parts': [[Number(f.year)]] } : { literal: '年份未詳' },
+    language: 'zh-Hant', 'x-script': 'hans-index', 'x-layer': 'primary', 'x-kind': '報刊',
+    'x-bksy': id, 'x-projected': 'bksy-fetched', ...fetchedEntry(id, f),
   });
 }
 
@@ -136,7 +181,7 @@ for (const w of works) {
   if (w.type && !TYPES.has(w.type)) report(`條目 ${w.id}：type ${w.type} 不是本倉採用的 CSL 類型`);
   if (w['x-layer'] && !LAYERS[w['x-layer']]?.includes(w['x-kind'])) report(`條目 ${w.id}：x-kind ${w['x-kind']} 與 x-layer ${w['x-layer']} 不合`);
   if (w['x-readstatus'] && !READ.has(w['x-readstatus'])) report(`條目 ${w.id}：x-readstatus ${w['x-readstatus']} 不在 fulltext／abstract／biblio`);
-  if (w['x-readstatus'] === 'fulltext' && !w['x-projected']) {
+  if (w['x-readstatus'] === 'fulltext' && w['x-projected'] !== 'sources.json') {
     if (!w['x-localText']) report(`條目 ${w.id}：fulltext 而沒有 x-localText`);
     else if (!fs.existsSync(path.join(ROOT, w['x-localText']))) report(`條目 ${w.id}：本機全文不存在：${w['x-localText']}`);
   }
@@ -334,7 +379,7 @@ if (volTotal !== catalog.filter((r) => r.level === '冊').length) report(`冊目
 const official = [];
 for (const [id, r] of bksyRecords) {
   const g = bksyGenre.get(id);
-  if (g?.group !== '公文' || decisions.get(id)?.take === 'yes') continue;
+  if (g?.group !== '公文' || decisions.get(id)?.take === 'yes' || fetched.has(id)) continue;
   official.push({ id, title: hant(r.title), ...(hant(r.title) !== r.title ? { titleOrig: r.title } : {}), publication: hant(r.publication), year: r.year || '', volume: r.volume || '', issue: r.issue || '', pages: r.pages || '', genre: g.type });
 }
 if (!official.length) report('全國報刊索引公文清單 0 筆，這支什麼都沒看');
