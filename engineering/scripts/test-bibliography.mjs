@@ -27,6 +27,7 @@ const LINK = [
   'data/raw',
   'data/materials/speeches',
   'data/materials/holdings',
+  'data/materials/register',
   'node_modules',
 ];
 

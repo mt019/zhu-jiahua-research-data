@@ -372,6 +372,22 @@ for (const c of citations) if (c.target.startsWith('arc:')) {
   m.set(c.work, (m.get(c.work) || 0) + c.count);
 }
 const fond = catalog.find((r) => r.level === '全宗');
+// 冊頁用：被引的件（件名、日期、論著、次數），以及冊名裡的人名對人物權威檔（人才人事系列多以人名為冊名）。
+const volItems = new Map();
+for (const c of citations) if (c.target.startsWith('arc:') && c.target !== 'arc:301') {
+  const id = c.target.slice(4);
+  if (!volItems.has(id)) volItems.set(id, []);
+  volItems.get(id).push({ work: c.work, item: c.item, date: c.date, printedId: c.printedId, count: c.count });
+}
+const personByName = new Map();
+const personsFile = path.join(ROOT, 'data/materials/register/persons.tsv');
+if (fs.existsSync(personsFile)) for (const r of readTsv(personsFile)) if (r.name && r.id) personByName.set(r.name, r.id);
+const formsFile = path.join(ROOT, 'data/materials/register/person-names.tsv');
+if (fs.existsSync(formsFile)) for (const r of readTsv(formsFile)) {
+  if (r.form && r.form.length >= 2 && !r.ambiguous && !personByName.has(r.form)) personByName.set(r.form, r.person_id);
+}
+const personsIn = (title) => title.split(/[、，,]/).map((t) => t.replace(/[（(].*?[)）]/g, '').trim())
+  .map((n) => (personByName.has(n) ? { name: n, id: personByName.get(n) } : null)).filter(Boolean);
 const archiveOut = {
   schemaVersion: SCHEMA_VERSION,
   fond: { id: fond?.id, title: fond?.title, url: fond ? IMH_BASE + fond.detail : '', citedBy: Object.fromEntries(volCites.get('301') || []) },
@@ -384,6 +400,8 @@ const archiveOut = {
         oldId: oldIds.get(v.id)?.oldId || '', pages: Number(oldIds.get(v.id)?.pages) || null,
         access: v.access || '', url: IMH_BASE + v.detail,
         citedBy: Object.fromEntries(volCites.get(v.id) || []),
+        citedItems: volItems.get(v.id) || [],
+        persons: personsIn(v.title),
       })),
     };
   }),
