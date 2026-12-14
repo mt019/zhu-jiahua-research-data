@@ -120,6 +120,9 @@ for (const cfgFile of configs) {
   if (!rows.length) fail(`${id}.tsv 沒有任何列`)
 
   const skipped = { lai: 0, drnh: 0 }
+  const prevFile = join(root, `data/processed/persons/${id}.json`)
+  const prevContext = new Map()
+  if (existsSync(prevFile)) for (const sec of JSON.parse(readFileSync(prevFile, 'utf8')).sections ?? []) for (const row of sec.rows) if (row.source.kind === 'lai' && row.context) prevContext.set(`${row.seq}|${row.quote}`, row.context)
   const docs = new Map() // 稱呼一覽所數的件：key → 全文
   const out = []
   let prevSection = null
@@ -176,6 +179,11 @@ for (const cfgFile of configs) {
     let context = null
     if (r.source === 'fu' || r.source === 'zjh' || r.source === 'art') context = contextOf(text.split('\n'), r.quote)
     else if (r.source === 'chron') context = contextOf(text.split('\n').map((l) => l.trim()), r.quote, { joinLines: true })
+    else if (r.source === 'lai') {
+      // 賴志偉文字層只在本機（gitignore）：有就取摘句前後兩三句；沒有就沿用已提交產物裡的那段（--check 才不會因缺檔而報不同）
+      if (text) context = contextOf(text.split('\n').map((l) => l.trim()).filter((l) => !/^\d+$/.test(l)), r.quote, { joinLines: true })
+      else context = prevContext.get(`${r.seq}|${r.quote}`) ?? null
+    }
     if (['fu', 'zjh', 'chron', 'art'].includes(r.source) && !context) fail(`${where}：取不到前後文`)
     out.push({ seq: Number(r.seq), date: r.date || null, section: section.id, quote: r.quote, source: doc, context })
   }
@@ -217,6 +225,7 @@ for (const cfgFile of configs) {
     born: cfg.born,
     died: cfg.died,
     lifeSource: cfg.lifeSource,
+    lifeSourceHref: cfg.lifeSourceHref ?? null,
     scope: cfg.scope,
     epigraphs,
     formCounts,
