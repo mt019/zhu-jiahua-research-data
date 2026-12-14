@@ -191,6 +191,11 @@ def build():
     seen_works = 0
     exc_rows = read_tsv('unmatched-ids.tsv')
     exc = {r['id']: r['reason'] for r in exc_rows}
+    # 本機 OCR 底稿（gitignore）的辨讀錯，對原頁圖核過後登記在 ocr-corrections.tsv，抽取前替換；
+    # 原書自己的寫法照錄，不進此表。底稿重跑 OCR 後錯字消失，該列報出待刪。
+    ocr_fix = {}
+    for r in read_tsv('ocr-corrections.tsv'):
+        ocr_fix.setdefault(r['work'], []).append(r)
     printed_old = set()
     for w in works:
         p = ROOT / w['text']
@@ -198,6 +203,11 @@ def build():
             problems.append(f'{w["id"]}：全文檔不存在 {w["text"]}')
             continue
         text = p.read_text(errors='replace')
+        for r in ocr_fix.get(w['id'], []):
+            if r['wrong'] not in text:
+                problems.append(f'{w["id"]}：ocr-corrections.tsv 的「{r["wrong"]}」（刊本頁 {r["page"]}）在底稿裡找不到，底稿已改或重跑過，刪掉這一列')
+                continue
+            text = text.replace(r['wrong'], r['right'])
         if len(norm(text)) < MIN_TEXT:
             problems.append(f'{w["id"]}：全文去空白只有 {len(norm(text))} 字，視為沒有全文')
             continue

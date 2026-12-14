@@ -2,8 +2,8 @@
  "schemaVersion": 1,
  "registeredCitingWorks": 8,
  "counts": {
-  "works": 177,
-  "primary": 105,
+  "works": 186,
+  "primary": 114,
   "secondary": 72,
   "citations": 613
  },
@@ -285,6 +285,36 @@
    "citationCount": 0
   },
   {
+   "id": "SRC-shijie-zhengzhi-4-2",
+   "type": "periodical",
+   "title": "世界政治",
+   "issue": "第四卷第二期",
+   "volume": "4",
+   "number": "2",
+   "page": "111-112",
+   "issued": {
+    "date-parts": [
+     [
+      1939,
+      1,
+      3
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-layer": "primary",
+   "x-kind": "書外文獻",
+   "x-readstatus": "fulltext",
+   "x-units": [
+    "zjr"
+   ],
+   "x-projected": "sources.json",
+   "x-sortKey": "0-0504e16090754c090653f0806cbb-1939",
+   "citationChecked": false,
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
    "id": "si-kaiguo-2022",
    "type": "article-journal",
    "title": "徐悲鴻擬參加民國第四屆全國美展考釋——兼論抗戰勝利後「中國美術學院」的建設",
@@ -369,6 +399,35 @@
    "citationCount": 0
   },
   {
+   "id": "SRC-minyi-hankou-12",
+   "type": "periodical",
+   "title": "民意（漢口）",
+   "issue": "第十二期",
+   "number": "12",
+   "page": "14-15",
+   "issued": {
+    "date-parts": [
+     [
+      1937,
+      12,
+      5
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-layer": "primary",
+   "x-kind": "書外文獻",
+   "x-readstatus": "fulltext",
+   "x-units": [
+    "zjr"
+   ],
+   "x-projected": "sources.json",
+   "x-sortKey": "0-0506c11130610f1406f2203053e3-1937",
+   "citationChecked": false,
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
    "id": "gan-jiaxin-1976",
    "type": "article-journal",
    "title": "給國民黨帶來新觀念新作風的朱先生",
@@ -430,6 +489,34 @@
    "citationCount": 0
   },
   {
+   "id": "SRC-jiaotong-zazhi-1-12",
+   "type": "periodical",
+   "title": "交通雜誌",
+   "issue": "第一卷第十二期",
+   "volume": "1",
+   "number": "12",
+   "page": "141-145",
+   "issued": {
+    "date-parts": [
+     [
+      1933
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-layer": "primary",
+   "x-kind": "書外文獻",
+   "x-readstatus": "fulltext",
+   "x-units": [
+    "zjr"
+   ],
+   "x-projected": "sources.json",
+   "x-sortKey": "0-0604ea4110901a18096dc1408a8c-1933",
+   "citationChecked": false,
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
    "id": "bksy-official-documents",
    "type": "collection",
    "title": "全國報刊索引所收朱家驊署名公文",
@@ -471,6 +558,35 @@
    "x-projected": "bksy-fetched",
    "x-readstatus": "fulltext",
    "x-sortKey": "0-06059820704f550804f7f05075280506c11020529b0706c6a0504e3b1005e2d120767c08088681508ad60406587-1938",
+   "citationChecked": false,
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "SRC-anhui-banyuekan-5",
+   "type": "periodical",
+   "title": "安徽半月刊",
+   "issue": "第五期",
+   "number": "5",
+   "page": "1-7",
+   "issued": {
+    "date-parts": [
+     [
+      1931,
+      3,
+      2
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-layer": "primary",
+   "x-kind": "書外文獻",
+   "x-readstatus": "fulltext",
+   "x-units": [
+    "zjr"
+   ],
+   "x-projected": "sources.json",
+   "x-sortKey": "0-0605b891705fbd050534a0406708050520a-1931",
    "citationChecked": false,
    "citedBy": [],
    "citationCount": 0
@@ -3002,6 +3118,33 @@
    "citationCount": 0
   },
   {
+   "id": "SRC-judu-yuekan-35",
+   "type": "periodical",
+   "title": "拒毒月刊",
+   "issue": "第三十五期",
+   "number": "35",
+   "page": "19-20",
+   "issued": {
+    "date-parts": [
+     [
+      1929
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-layer": "primary",
+   "x-kind": "書外文獻",
+   "x-readstatus": "fulltext",
+   "x-units": [
+    "zjr"
+   ],
+   "x-projected": "sources.json",
+   "x-sortKey": "0-07062d20906bd20406708050520a-1929",
+   "citationChecked": false,
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
    "id": "SRC-gaizheng-tiaoyue-hui-fukan",
    "type": "periodical",
    "title": "改正條約會附刊",
@@ -3796,6 +3939,61 @@
    "citationCount": 0
   },
   {
+   "id": "SRC-zhejiang-minzheng-xunkan-8",
+   "type": "periodical",
+   "title": "浙江民政旬刊",
+   "issue": "第八期",
+   "number": "8",
+   "page": "1-6",
+   "issued": {
+    "date-parts": [
+     [
+      1929
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-layer": "primary",
+   "x-kind": "書外文獻",
+   "x-readstatus": "fulltext",
+   "x-units": [
+    "zjr"
+   ],
+   "x-projected": "sources.json",
+   "x-sortKey": "0-1006d590606c5f0506c11090653f06065ec050520a-1929",
+   "citationChecked": false,
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "SRC-zhejiang-jianshe-yuekan-10-10",
+   "type": "periodical",
+   "title": "浙江省建設月刊",
+   "issue": "第十卷第十期",
+   "volume": "10",
+   "number": "10",
+   "page": "1-8",
+   "issued": {
+    "date-parts": [
+     [
+      1937
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-layer": "primary",
+   "x-kind": "書外文獻",
+   "x-readstatus": "fulltext",
+   "x-units": [
+    "zjr"
+   ],
+   "x-projected": "sources.json",
+   "x-sortKey": "0-1006d590606c5f09077010805efa1108a2d0406708050520a-1937",
+   "citationChecked": false,
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
    "id": "yuan-jingwei-2022",
    "type": "article-journal",
    "title": "朱家驊、傅斯年與北京大學的復員（1944–1946）",
@@ -3972,6 +4170,63 @@
    "x-projected": "bksy-fetched",
    "x-readstatus": "fulltext",
    "x-sortKey": "0-11053c3-1948",
+   "citationChecked": false,
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "SRC-guowen-zhoubao-3-15",
+   "type": "periodical",
+   "title": "國聞週報",
+   "issue": "第三卷第十五期",
+   "volume": "3",
+   "number": "15",
+   "page": "12-15",
+   "issued": {
+    "date-parts": [
+     [
+      1926
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-layer": "primary",
+   "x-kind": "書外文獻",
+   "x-readstatus": "fulltext",
+   "x-units": [
+    "zjr"
+   ],
+   "x-projected": "sources.json",
+   "x-sortKey": "0-110570b140805e12090311205831-1926",
+   "citationChecked": false,
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "SRC-funv-yuekan-1-2",
+   "type": "periodical",
+   "title": "婦女月刊",
+   "issue": "第一卷第二期",
+   "volume": "1",
+   "number": "2",
+   "page": "1-18",
+   "issued": {
+    "date-parts": [
+     [
+      1941,
+      4
+     ]
+    ]
+   },
+   "language": "zh-Hant",
+   "x-layer": "primary",
+   "x-kind": "書外文獻",
+   "x-readstatus": "fulltext",
+   "x-units": [
+    "zjr"
+   ],
+   "x-projected": "sources.json",
+   "x-sortKey": "0-1105a6603059730406708050520a-1941",
    "citationChecked": false,
    "citedBy": [],
    "citationCount": 0

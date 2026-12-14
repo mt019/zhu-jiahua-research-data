@@ -51,6 +51,11 @@ def unknown_id(d):
         f.write('si-kaiguo-2022\t301-01-99-999\t\t測試件\t1948\t測試\n')
 
 
+def stale_ocr_fix(d):
+    with open(d / 'ocr-corrections.tsv', 'a') as f:
+        f.write('huang-lian-2010\t1\t底稿裡沒有的字串甲乙丙\t甲乙丙\t測試\n')
+
+
 def stale_exception(d):
     with open(d / 'unmatched-ids.tsv', 'a') as f:
         f.write('301-01-23-769\t\t目錄裡有的號碼，例外表不該留\n')
@@ -117,6 +122,7 @@ def raw_details_truncated(d):
 
 
 CASES = [
+    ('OCR 修正表過期', stale_ocr_fix, 'ocr-corrections.tsv'),
     ('全文檔不存在', missing_text, '全文檔不存在'),
     ('引用了目錄沒有的館藏號', unknown_id, '301-01-99-999'),
     ('例外表留著目錄已有的號碼', stale_exception, '現在目錄裡有了'),
