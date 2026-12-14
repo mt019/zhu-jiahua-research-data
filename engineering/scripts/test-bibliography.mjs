@@ -89,6 +89,7 @@ const cases = [
   ['報刊索引判定的 id 不在最新批', '不在最新批', (d) => fs.writeFileSync(path.join(d, 'data/materials/bibliography/bksy-decisions.tsv'),
     'id\ttake\tgenre\tnote\n00000000000000000000000000000000\tyes\t\t測試\n')],
   ['公開投影帶不公開欄', '帶了不公開欄', () => {}, { BIB_TEST_LEAK: '1' }],
+  ['母本被 .gitignore 排除', '被 .gitignore 排除', () => {}, { BIB_TEST_GITIGNORE: path.join(ROOT, 'data/materials/speeches/gcv/probe.json') }],
 ];
 
 const base = sandbox();

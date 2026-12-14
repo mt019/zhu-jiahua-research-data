@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 import OpenCC from 'opencc-js';
 
 // BIB_ROOT 只供 test-bibliography.mjs 在暫存複本上跑。
@@ -83,6 +84,13 @@ for (const f of fs.readdirSync(workDir).filter((f) => f.endsWith('.json')).sort(
   works.push(w);
 }
 if (!works.length) report('書目母本讀到 0 筆，這支什麼都沒看');
+// 母本若落在 .gitignore 的排除範圍，提交時不會有任何提示（2026-12-14 第一次提交即漏掉整個目錄）。
+if (!process.env.BIB_ROOT || process.env.BIB_TEST_GITIGNORE) {
+  const probe = process.env.BIB_TEST_GITIGNORE || path.join(M, 'id-schemes.json');
+  const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+  const r = spawnSync('git', ['check-ignore', '-q', '--no-index', probe], { cwd: repo });
+  if (r.status === 0) report(`書目母本被 .gitignore 排除，不會進版控：${rel(probe)}`);
+}
 
 // 投影：書外文獻刊物
 for (const s of units.get('src').values()) {
