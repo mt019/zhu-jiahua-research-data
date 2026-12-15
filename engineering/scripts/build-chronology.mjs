@@ -340,7 +340,7 @@ const doc = {
     bookPages: pageRanges(gcvBaseFiles.map((f) => Number(f.match(/\d+/)[0]))),
     pageCount: gcvBaseFiles.length,
     note:
-      '這批頁面以 Google Cloud Vision 辨讀稿為底稿，經過書眉、頁碼與版面雜訊的結構性剔除，標點依鄰字歸位為全形（含彎引號轉「」『』、句號串與重出），引號成對與否照辨讀稿原樣；各頁另有校訂表，為／爲、教／敎、強／强、真／眞、欸／欵、即／卽、眾／衆各組字形逐處回原頁圖核過，改回原書所排。全書未抽樣量測字準確率；要引用請先自行核對原頁圖。',
+      '這批頁面以 Google Cloud Vision 辨讀稿為底稿，經過書眉、頁碼與版面雜訊的結構性剔除，標點依鄰字歸位為全形（含彎引號轉「」『』、句號串與重出），引號成對與否照辨讀稿原樣；各頁另有校訂表，為／爲、教／敎、強／强、真／眞、欸／欵、即／卽、眾／衆各組字形逐處回原頁圖核過，改回原書所排。',
   },
   // 勘誤內容收在 data/materials/chronology/errata.json，本腳本不寫內容。
   errata: (({ note, ...rest }) => rest)(errataSource),
