@@ -227,7 +227,17 @@ for (const cfgFile of configs) {
     }
     if ((['fu', 'zjh', 'chron', 'art'].includes(r.source) || doc.transcribed) && !context) fail(`${where}：取不到前後文`)
     if (WORK_OF[doc.kind]) Object.assign(doc, { work: WORK_OF[doc.kind], cite: CITE[doc.kind] })
-    out.push({ seq: Number(r.seq), date: r.date || null, section: section.id, quote: r.quote, source: doc, context })
+    // 本站編註（tsv 的 note 欄）：注文中以「」引的原文，須在 note_ref 所指來源（fu:函號、zjh:篇號、chron:書頁）逐字找得到
+    let note = null
+    if (r.note) {
+      const [nk, nid] = (r.note_ref ?? '').split(':')
+      const nt = nk === 'fu' ? letters[nid] : nk === 'zjh' ? draft(nid)?.text : nk === 'chron' ? chronPage(nid) : null
+      const quotes = [...r.note.matchAll(/「([^「」]+)」/g)].map((m) => m[1])
+      if (quotes.length && !nt) fail(`${where}：編註引文的來源 ${r.note_ref || '（未填 note_ref）'} 取不到原文`)
+      for (const q of quotes) if (nt && !squash(nt).includes(squash(q))) fail(`${where}：編註引文在 ${r.note_ref} 找不到——${q}`)
+      note = { text: r.note }
+    }
+    out.push({ seq: Number(r.seq), date: r.date || null, section: section.id, quote: r.quote, source: doc, context, ...(note ? { note } : {}) })
   }
   const seqs = out.map((r) => r.seq)
   if (seqs.some((s, i) => i && s <= seqs[i - 1])) fail(`${id}.tsv 的 seq 未依序遞增`)
