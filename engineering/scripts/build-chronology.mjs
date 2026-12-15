@@ -2,9 +2,9 @@
 // 由年目索引、逐頁校訂全文、Google Cloud Vision 未校辨讀稿與《言論集》目次，組出前端要的年表。
 //
 // 輸入：data/derived/chronology/page_index.csv          1893–1963 共 71 個年目的起始頁
-//       data/derived/chronology/transcriptions/p*.md    原書 377–393（PDF 25–41）的人工校訂全文，最高優先
-//       data/materials/chronology/gcv/txt/pg-NN.txt     其餘原書 353–376、394–417（PDF 1–24、42–65）
-//                                                        的 Google Cloud Vision 未校辨讀稿
+//       data/derived/chronology/transcriptions/p*.md    全書唯一的校訂全文，由 build-chronology-text.mjs 產出：
+//                                                        原書 377–393（PDF 25–41）是 Vision 底稿的人工逐頁校訂（標「人工逐頁校訂」），
+//                                                        其餘頁面前言標 source: gcv（辨讀稿加逐處校訂表，標「未校辨讀稿」）
 //       data/derived/toc_index.json                     《言論集》198 篇，192 篇帶日期
 // 輸出：data/processed/chronology.json
 //
@@ -26,7 +26,6 @@ import { resolveErrataNotes } from './lib/errata-notes.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const txDir = join(root, 'data/derived/chronology/transcriptions')
-const gcvDir = join(root, 'data/materials/chronology/gcv/txt')
 const OUT = join(root, 'data/processed/chronology.json')
 const PAGE_OFFSET = 352
 
@@ -44,13 +43,15 @@ const index = csv.map((line) => {
 if (index.length !== 71) fail(`年目應為 71 個，讀到 ${index.length}`)
 
 // ── 校訂全文：一頁一檔，行是原書的硬換行，最高優先 ───────────────────────────
-const verifiedFiles = readdirSync(txDir).filter((f) => /^p\d+\.md$/.test(f)).sort((a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]))
-if (!verifiedFiles.length) fail('找不到校訂全文')
+const allFiles = readdirSync(txDir).filter((f) => /^p\d+\.md$/.test(f)).sort((a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]))
+if (!allFiles.length) fail('找不到校訂全文')
+const isGcvFile = (f) => /^source: gcv$/m.test(readFileSync(join(txDir, f), 'utf8').split('\n---\n')[0])
+const verifiedFiles = allFiles.filter((f) => !isGcvFile(f))
 const verifiedBookPages = new Set(verifiedFiles.map((f) => Number(f.match(/\d+/)[0])))
 const verifiedFirst = Math.min(...verifiedBookPages)
 const verifiedLast = Math.max(...verifiedBookPages)
 
-const linesFromVerified = (bookPage) => {
+const linesFromTranscription = (bookPage, isGcv) => {
   const raw = readFileSync(join(txDir, `p${bookPage}.md`), 'utf8')
   const body = raw.replace(/^---\n[\s\S]*?\n---\n/, '')
   const out = []
@@ -61,83 +62,10 @@ const linesFromVerified = (bookPage) => {
   }
   // 校訂稿的底稿是 macOS Vision，彎引號與半形標點是底稿留下的，原書排的是全形與「」。
   // 標點歸位只動標點的形，判準是鄰居字元，字一個不動，與校訂不衝突。
+  // GCV 頁的標點歸位在產出校訂全文時已做完，不再重做
+  if (isGcv) return out
   return out.map((l) => dots(cornerQuotes(widen(l))).text)
 }
-
-// ── Google Cloud Vision 未校辨讀稿：結構性拆解＋標點歸位，不做字形正規化 ──────
-// 校訂全文那七組一字兩形的正規化（為→爲等）是針對 macOS Vision 底稿逐頁核過原頁圖
-// 才敢做的；這裡換了辨讀引擎，同一組誤讀比例未經核對，不得沿用。標點歸位（半形轉
-// 全形、彎引號轉「」『』、句號串與重出）與讀稿產線共用 lib/punctuation.mjs，判準是
-// 鄰居字元的類別，與字形無關。逐處核過原頁圖的錯字收 corrections/pg-NN.tsv，
-// 每行「誤 TAB 正」，該頁至少命中一次，否則中止。
-const HEADER_TEXT = '朱家驊先生年譜簡編'
-const isCJK = (s) => /[㐀-鿿]/.test(s)
-// 版面上不該出現的符號：漢字、CJK 標點、全形符號、基本西文（含帶重音的歐洲人名字母）、
-// 少數常見標點與符號之外的字元，一律視為辨讀誤讀（本頁圖確認過原書 1964 年鉛印，
-// 不可能出現希臘文送氣符或天城文縮寫號這類符號），逐字元剔除，不猜測正確字形應是什麼。
-const STRAY_GLYPH = /[^㐀-鿿　-〿＀-￯ -~À-ſ–—‘’“”…○●〇]/g
-const stripStrayGlyphs = (s) => s.replace(STRAY_GLYPH, '')
-
-const linesFromGcv = (pdfPage, bookPage) => {
-  const raw = readFileSync(join(gcvDir, `pg-${String(pdfPage).padStart(2, '0')}.txt`), 'utf8')
-  let lines = raw.split('\n').map((l) => l.trim()).filter(Boolean)
-
-  // 書眉「朱家驊先生年譜簡編」多半是首行，但頁面轉角處的雜訊字元有時排在它前面，
-  // 只在前五行找，找不到就中止——寧可停下等人看，不猜書眉在哪。
-  const headerIdx = lines.slice(0, 5).findIndex((l) => l.replace(/^[·•●○\-\s]+/, '') === HEADER_TEXT)
-  if (headerIdx === -1) fail(`pg-${pdfPage}（原書第 ${bookPage} 頁）：前五行找不到書眉「${HEADER_TEXT}」`)
-  lines.splice(headerIdx, 1)
-
-  // 頁碼在頁尾，形式不一（-353-、354、·362、- 365 -、394~），但去掉非數字字元後
-  // 一定等於原書頁碼；全頁只找一次，找不到或找到兩次都中止。
-  const footerIdxs = lines.reduce((acc, l, i) => {
-    if (!isCJK(l) && l.replace(/[^0-9]/g, '') === String(bookPage)) acc.push(i)
-    return acc
-  }, [])
-  if (footerIdxs.length !== 1) fail(`pg-${pdfPage}（原書第 ${bookPage} 頁）：頁碼「${bookPage}」命中 ${footerIdxs.length} 次，須剛好 1 次`)
-  lines.splice(footerIdxs[0], 1)
-
-  // 版面裝飾線與污點常被讀成孤立的短字元（-、,、·、0、1、Sp、mang）。真正的正文
-  // 一定含漢字；不含漢字又在六個字以內的行，一律當雜訊丟棄。
-  lines = lines.filter((l) => isCJK(l) || l.length > 6)
-  // 首頁書眉下另印作者署名「胡頌平」（辨讀稿偶爾夾一個空格），只出現這一次，不是正文
-  lines = lines.filter((l) => !/^胡\s*頌\s*平$/.test(l))
-  // 行內偶爾夾雜辨讀引擎誤讀出的孤立符號（希臘文送氣符、天城文縮寫號一類），
-  // 這類符號不可能是 1964 年鉛印本身的字，逐字元剔除
-  lines = lines.map(stripStrayGlyphs).filter(Boolean)
-  // GCV 在直排欄位間插的空格是版面雜訊，原書漢字間不排空格。兩側是漢字或全形符號的
-  // 空格收掉；左鄰是緊跟著漢字的半形逗號句號也一併收（「九月, 先生」），收完 widen
-  // 才看得到全形鄰居。拉丁詞之間的空格兩側都不是漢字，不動。
-  const CJKISH = '[一-鿿㐀-䶿豈-﫿　-〿＀-￯]'
-  const SPACE_RUN = new RegExp(`(${CJKISH}[,.]?)[ \\t]+(?=${CJKISH})`, 'g')
-  // 彎引號要先轉成「」『』，widen 的鄰居判斷才認得它們是全形
-  lines = lines.map((l) => dots(widen(cornerQuotes(l.replace(SPACE_RUN, '$1')))).text)
-  const applyCorrections = (file, label, requireHit) => {
-    if (!existsSync(file)) return
-    for (const row of readFileSync(file, 'utf8').split('\n')) {
-      // 正欄留空＝刪去該串（辨讀稿把一欄的字排到頁尾去了，原位另有一條把它接回）。
-      // 因此先切欄再看內容，不先 trim——trim 會把行末那個 TAB 一併吃掉，空的正欄
-      // 就變成只有一欄的壞格式。
-      const t = row.replace(/\r$/, '')
-      if (!t.trim() || t.trimStart().startsWith('#')) continue
-      const [wrong, right] = t.split('\t')
-      if (!wrong || right === undefined) fail(`${file}：格式須為「誤 TAB 正」，讀到「${t}」`)
-      const hits = lines.reduce((n, l) => n + l.split(wrong).length - 1, 0)
-      if (!hits && requireHit) fail(`${label}：校訂表的「${wrong}」在本頁 0 命中`)
-      if (hits) {
-        lines = lines.map((l) => l.replaceAll(wrong, right))
-        gcvCommonHits.set(wrong, (gcvCommonHits.get(wrong) ?? 0) + hits)
-      }
-    }
-  }
-  // 全書性的 GCV 固定誤讀（同一個誤讀散在多頁），一張表套所有 GCV 頁，命中數建置完驗總數
-  applyCorrections(join(root, 'data/materials/chronology/corrections/gcv-common.tsv'), 'gcv-common', false)
-  // 該頁逐處核過原頁圖的錯字，每條在該頁至少命中一次
-  applyCorrections(join(root, 'data/materials/chronology/corrections', `pg-${String(pdfPage).padStart(2, '0')}.tsv`), `pg-${pdfPage}（原書第 ${bookPage} 頁）`, true)
-  return lines
-}
-// gcv-common.tsv 每一條在全書至少要命中一次，否則它已經失效（底稿換過或已被別的表改掉）
-const gcvCommonHits = new Map()
 
 // ── 兩層來源依 PDF 頁序合併成一條連續的行流 ───────────────────────────────────
 // 377–393（PDF 25–41）用校訂全文；其餘 353–376、394–417（PDF 1–24、42–65）
@@ -147,7 +75,8 @@ const stream = [] // { text, bookPage, source: 'verified' | 'gcv' }
 for (let pdfPage = 1; pdfPage <= 65; pdfPage += 1) {
   const bookPage = pdfPage + PAGE_OFFSET
   const source = verifiedBookPages.has(bookPage) ? 'verified' : 'gcv'
-  const lines = source === 'verified' ? linesFromVerified(bookPage) : linesFromGcv(pdfPage, bookPage)
+  if (!existsSync(join(txDir, `p${bookPage}.md`))) fail(`原書第 ${bookPage} 頁沒有校訂全文，先跑 build-chronology-text.mjs`)
+  const lines = linesFromTranscription(bookPage, source === 'gcv')
   for (const text of lines) stream.push({ text, bookPage, source })
 }
 
@@ -199,17 +128,6 @@ for (const line of stream) {
   current.text += line.text
 }
 if (runsArr.length !== index.length) fail(`偵測到 ${runsArr.length} 個年目抬頭，年目索引記了 ${index.length} 個，兩者須相等`)
-
-// gcv-common.tsv 的每一條在全書至少命中一次（0 命中＝這一條已失效，該刪或該查）
-const gcvCommonFile = join(root, 'data/materials/chronology/corrections/gcv-common.tsv')
-if (existsSync(gcvCommonFile)) {
-  for (const row of readFileSync(gcvCommonFile, 'utf8').split('\n')) {
-    const t = row.trim()
-    if (!t || t.startsWith('#')) continue
-    const wrong = t.split('\t')[0]
-    if (!gcvCommonHits.get(wrong)) fail(`gcv-common.tsv 的「${wrong}」全書 0 命中`)
-  }
-}
 
 // 年目依位置對齊 page_index.csv：兩邊都是逐年遞增排列，順序本身就是核對依據
 for (let i = 0; i < index.length; i += 1) runsArr[i].ce = index[i].ce
