@@ -80,6 +80,39 @@ const laiSpan = (printed) => [printed + 1, printed + 2].map((p) => laiPages[p] ?
 const drnhDir = join(root, 'data/raw/web/drnh')
 const drnhTranscriptDir = join(root, 'data/materials/archives/drnh')
 
+// 各來源所屬的書目條目（data/materials/bibliography/works/<id>.json）。每列的 source 帶 work 與 cite，
+// cite 由書目母本產生，前端照印，不另寫書名；母本改了書名或出版資訊，重建即跟著改。
+// art（報刊文章）的著錄在 data/materials/articles/index.json，不經此表。
+const WORK_OF = {
+  fu: 'fu-sinian-yizha-2011',
+  zjh: 'zhu-jiahua-speeches-1977',
+  chron: 'hu-songping-1964',
+  lai: 'lai-zhiwei-2004',
+  drnh: 'drnh-wang-zhaoming-shiliao',
+}
+const worksDir = join(root, 'data/materials/bibliography/works')
+const names = (list) => (list ?? []).map((a) => a.literal ?? [a.family, a.given].filter(Boolean).join('')).join('、')
+const yearOf = (w) => w.issued?.['date-parts']?.[0]?.[0] ?? w.issued?.literal ?? ''
+function citeOf(workId) {
+  const f = join(worksDir, `${workId}.json`)
+  if (!existsSync(f)) return null
+  const w = JSON.parse(readFileSync(f, 'utf8'))
+  switch (w.type) {
+    case 'book':
+      return `《${w.title}》`
+    case 'chapter':
+      return `${names(w.author)}，〈${w.title}〉，《${w['container-title']}》`
+    case 'thesis':
+      return `${names(w.author)}，《${w.title}》，${w.publisher}${w.genre ?? ''}，${yearOf(w)}`
+    case 'collection':
+      return `${w.archive}，${w.title}`
+    default:
+      return null
+  }
+}
+const CITE = Object.fromEntries(Object.entries(WORK_OF).map(([kind, id]) => [kind, citeOf(id)]))
+for (const [kind, id] of Object.entries(WORK_OF)) if (!CITE[kind]) fail(`書目母本缺 ${id}（來源 ${kind}），或其 type 未設出處格式`)
+
 // 前後文：摘句所在的那一段（遺札、言論集）或摘句前後各兩句（年譜，原書不分段），
 // 段落過長時同樣只取前後各兩句。回傳 { text, start, end, cutBefore, cutAfter }，
 // start／end 是摘句在 text 中的位置，前端據以標出摘句。賴志偉、國史館不給前後文。
@@ -193,6 +226,7 @@ for (const cfgFile of configs) {
       else context = prevContext.get(`${r.seq}|${r.quote}`) ?? null
     }
     if ((['fu', 'zjh', 'chron', 'art'].includes(r.source) || doc.transcribed) && !context) fail(`${where}：取不到前後文`)
+    if (WORK_OF[doc.kind]) Object.assign(doc, { work: WORK_OF[doc.kind], cite: CITE[doc.kind] })
     out.push({ seq: Number(r.seq), date: r.date || null, section: section.id, quote: r.quote, source: doc, context })
   }
   const seqs = out.map((r) => r.seq)

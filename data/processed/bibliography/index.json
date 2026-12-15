@@ -2,8 +2,8 @@
  "schemaVersion": 1,
  "registeredCitingWorks": 8,
  "counts": {
-  "works": 186,
-  "primary": 114,
+  "works": 187,
+  "primary": 115,
   "secondary": 72,
   "citations": 613
  },
@@ -3282,6 +3282,25 @@
    ],
    "page": "89–99",
    "x-sortKey": "0-070675c1105049-1962",
+   "citationChecked": false,
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "drnh-wang-zhaoming-shiliao",
+   "type": "collection",
+   "title": "汪兆銘史料",
+   "archive": "國史館",
+   "archive_location": "全宗 118",
+   "language": "zh-Hant",
+   "issued": {
+    "literal": "年份未詳"
+   },
+   "x-layer": "primary",
+   "x-kind": "檔案",
+   "x-readstatus": "biblio",
+   "x-note": "國史館檔案史料文物查詢系統所載全宗；本站所收各件以典藏號稱之，影像與目錄存 data/raw/web/drnh/。",
+   "x-sortKey": "0-0706c6a0605146140929805053f21006599-9999",
    "citationChecked": false,
    "citedBy": [],
    "citationCount": 0
