@@ -1,4 +1,5 @@
 import { readFile, readdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { checkDrafts } from '@phenomcanvas/prose-rules/ocr';
 import { buildEditorialNotes } from '@phenomcanvas/prose-rules/editorial-notes';
 import { dropHonorificSpace } from './lib/honorific-space.mjs';
@@ -586,11 +587,10 @@ if (chronology) {
       throw new Error(`${y.ce} 年的 transcriptionStatus 不是已知值：${y.text.transcriptionStatus}`);
     }
     for (const b of y.text.pageBreaks) {
-      if (b.bookPage >= 377 && b.bookPage <= 393 && b.source !== 'verified') {
-        throw new Error(`${y.ce} 年原書第 ${b.bookPage} 頁落在人工校訂範圍，pageBreak 的 source 卻是 ${b.source}`);
-      }
-      if ((b.bookPage < 377 || b.bookPage > 393) && b.source !== 'gcv') {
-        throw new Error(`${y.ce} 年原書第 ${b.bookPage} 頁在人工校訂範圍外，pageBreak 的 source 卻是 ${b.source}`);
+      // 來源標記看有沒有逐頁校訂表：有表的頁 source 是 verified，沒表的才是 gcv
+      const hasTable = existsSync(new URL(`../../data/materials/chronology/corrections/pg-${String(b.bookPage - 352).padStart(2, '0')}.tsv`, import.meta.url));
+      if (hasTable !== (b.source === 'verified')) {
+        throw new Error(`${y.ce} 年原書第 ${b.bookPage} 頁${hasTable ? '有' : '沒有'}校訂表，pageBreak 的 source 卻是 ${b.source}`);
       }
     }
   }

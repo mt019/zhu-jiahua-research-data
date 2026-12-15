@@ -4,7 +4,8 @@
 // 輸入：data/derived/chronology/page_index.csv          1893–1963 共 71 個年目的起始頁
 //       data/derived/chronology/transcriptions/p*.md    全書唯一的校訂全文，由 build-chronology-text.mjs 產出：
 //                                                        原書 377–393（PDF 25–41）是 Vision 底稿的人工逐頁校訂（標「人工逐頁校訂」），
-//                                                        其餘頁面前言標 source: gcv（辨讀稿加逐處校訂表，標「未校辨讀稿」）
+//                                                        其餘頁面前言標 source: gcv（Google Cloud Vision 底稿加逐處校訂表）；有校訂表的頁一律標「人工逐頁校訂」，
+//                                                        沒有校訂表才標「未校辨讀稿」
 //       data/derived/toc_index.json                     《言論集》198 篇，192 篇帶日期
 // 輸出：data/processed/chronology.json
 //
@@ -45,9 +46,23 @@ if (index.length !== 71) fail(`年目應為 71 個，讀到 ${index.length}`)
 // ── 校訂全文：一頁一檔，行是原書的硬換行，最高優先 ───────────────────────────
 const allFiles = readdirSync(txDir).filter((f) => /^p\d+\.md$/.test(f)).sort((a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]))
 if (!allFiles.length) fail('找不到校訂全文')
-const isGcvFile = (f) => /^source: gcv$/m.test(readFileSync(join(txDir, f), 'utf8').split('\n---\n')[0])
+// 來源標記看有沒有逐頁校訂表：原書 377–393 是 Vision 底稿加校訂表，其餘各頁是 Google Cloud Vision 底稿
+// 加校訂表（frontmatter 標 source: gcv 指底稿是哪一種引擎）。有校訂表的頁一律標 verified（逐頁校訂）。
+const corrDir = join(root, 'data/materials/chronology/corrections')
+const hasCorrections = (f) => existsSync(join(corrDir, `pg-${String(Number(f.match(/\d+/)[0]) - 352).padStart(2, '0')}.tsv`))
+const isGcvBase = (f) => /^source: gcv$/m.test(readFileSync(join(txDir, f), 'utf8').split('\n---\n')[0])
+const isGcvFile = (f) => isGcvBase(f) && !hasCorrections(f)
 const verifiedFiles = allFiles.filter((f) => !isGcvFile(f))
 const verifiedBookPages = new Set(verifiedFiles.map((f) => Number(f.match(/\d+/)[0])))
+const gcvBaseFiles = allFiles.filter((f) => isGcvBase(f) && Number(f.match(/\d+/)[0]) <= 417)
+const pageRanges = (pages) => {
+  const out = []
+  for (const p of [...pages].sort((a, b) => a - b)) {
+    if (out.length && out.at(-1)[1] === p - 1) out.at(-1)[1] = p
+    else out.push([p, p])
+  }
+  return out.map(([a, b]) => (a === b ? `${a}` : `${a}–${b}`)).join('、')
+}
 const verifiedFirst = Math.min(...verifiedBookPages)
 const verifiedLast = Math.max(...verifiedBookPages)
 
@@ -316,16 +331,16 @@ const doc = {
     bookPages: `${verifiedFirst}–${verifiedLast}`,
     pageCount: verifiedFiles.length,
     method:
-      'macOS Vision 辨讀底稿加逐頁對照原頁圖的人工校訂表；校訂表每條在該頁必須剛好命中一次。用字保留原書字形（爲、僞、眞、欵），檢索與需要通用形的呈現在讀取端各自套異體字對照表。',
+      '辨讀底稿（原書 377–393 為 macOS Vision，其餘各頁為 Google Cloud Vision）加逐頁對照原頁圖的人工校訂表；校訂表每條在該頁必須剛好命中一次。用字保留原書字形（爲、敎、强、眞、欵、卽、衆），檢索與需要通用形的呈現在讀取端各自套異體字對照表。',
     paragraphing:
       '原書的年目正文連排不分段。本站的分段只在句號之後、下一句以日期起頭的位置斷開，字句一字未動；建置時逐年比對各段接回去與原頁的行接起來是否相同。',
   },
   unreviewedOcr: {
     engine: 'Google Cloud Vision（DOCUMENT_TEXT_DETECTION，languageHints: zh-Hant）',
-    bookPages: `353–${verifiedFirst - 1}、${verifiedLast + 1}–417`,
-    pageCount: 65 - verifiedFiles.length,
+    bookPages: pageRanges(gcvBaseFiles.map((f) => Number(f.match(/\d+/)[0]))),
+    pageCount: gcvBaseFiles.length,
     note:
-      '這批頁面經過書眉、頁碼與版面雜訊的結構性剔除，標點依鄰字歸位為全形（含彎引號轉「」『』、句號串與重出），引號成對與否照辨讀稿原樣。字形未正規化——換了辨讀引擎，既有的異體字誤讀比例未經核對，不套用校訂全文那組替換表；逐處核過原頁圖的錯字另收校訂表。未經逐頁人工校對，全書未抽樣量測字準確率；要引用請先自行核對原頁圖。',
+      '這批頁面以 Google Cloud Vision 辨讀稿為底稿，經過書眉、頁碼與版面雜訊的結構性剔除，標點依鄰字歸位為全形（含彎引號轉「」『』、句號串與重出），引號成對與否照辨讀稿原樣；各頁另有校訂表，為／爲、教／敎、強／强、真／眞、欸／欵、即／卽、眾／衆各組字形逐處回原頁圖核過，改回原書所排。全書未抽樣量測字準確率；要引用請先自行核對原頁圖。',
   },
   // 勘誤內容收在 data/materials/chronology/errata.json，本腳本不寫內容。
   errata: (({ note, ...rest }) => rest)(errataSource),

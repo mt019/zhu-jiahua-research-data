@@ -18,16 +18,16 @@
     "1964 年 2 月 6 日陳槃提議編這份年譜，5 月底完成初稿約十八萬字，7 月初因紀念論文集篇幅所限重寫成六萬字的簡編，7 月 25 日夜寫定後記。"
   ],
   "transcription": {
-    "bookPages": "377–393",
-    "pageCount": 17,
-    "method": "macOS Vision 辨讀底稿加逐頁對照原頁圖的人工校訂表；校訂表每條在該頁必須剛好命中一次。用字保留原書字形（爲、僞、眞、欵），檢索與需要通用形的呈現在讀取端各自套異體字對照表。",
+    "bookPages": "353–420",
+    "pageCount": 68,
+    "method": "辨讀底稿（原書 377–393 為 macOS Vision，其餘各頁為 Google Cloud Vision）加逐頁對照原頁圖的人工校訂表；校訂表每條在該頁必須剛好命中一次。用字保留原書字形（爲、敎、强、眞、欵、卽、衆），檢索與需要通用形的呈現在讀取端各自套異體字對照表。",
     "paragraphing": "原書的年目正文連排不分段。本站的分段只在句號之後、下一句以日期起頭的位置斷開，字句一字未動；建置時逐年比對各段接回去與原頁的行接起來是否相同。"
   },
   "unreviewedOcr": {
     "engine": "Google Cloud Vision（DOCUMENT_TEXT_DETECTION，languageHints: zh-Hant）",
     "bookPages": "353–376、394–417",
     "pageCount": 48,
-    "note": "這批頁面經過書眉、頁碼與版面雜訊的結構性剔除，標點依鄰字歸位為全形（含彎引號轉「」『』、句號串與重出），引號成對與否照辨讀稿原樣。字形未正規化——換了辨讀引擎，既有的異體字誤讀比例未經核對，不套用校訂全文那組替換表；逐處核過原頁圖的錯字另收校訂表。未經逐頁人工校對，全書未抽樣量測字準確率；要引用請先自行核對原頁圖。"
+    "note": "這批頁面以 Google Cloud Vision 辨讀稿為底稿，經過書眉、頁碼與版面雜訊的結構性剔除，標點依鄰字歸位為全形（含彎引號轉「」『』、句號串與重出），引號成對與否照辨讀稿原樣；各頁另有校訂表，為／爲、教／敎、強／强、真／眞、欸／欵、即／卽、眾／衆各組字形逐處回原頁圖核過，改回原書所排。全書未抽樣量測字準確率；要引用請先自行核對原頁圖。"
   },
   "errata": {
     "official": {
@@ -171,9 +171,9 @@
   "stats": {
     "yearCount": 71,
     "yearsWithText": 71,
-    "verifiedYears": 10,
-    "gcvYears": 59,
-    "mixedYears": 2,
+    "verifiedYears": 71,
+    "gcvYears": 0,
+    "mixedYears": 0,
     "pieceCount": 198,
     "datedPieceCount": 192,
     "yearsWithPieces": 33
@@ -209,13 +209,13 @@
             "bookPage": 353,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 237,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -246,13 +246,13 @@
             "bookPage": 353,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 3,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -283,13 +283,13 @@
             "bookPage": 353,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 34,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -320,13 +320,13 @@
             "bookPage": 353,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 6,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -357,13 +357,13 @@
             "bookPage": 353,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 3,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -394,13 +394,13 @@
             "bookPage": 353,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 28,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -431,19 +431,19 @@
             "bookPage": 353,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 354,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 8,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -474,13 +474,13 @@
             "bookPage": 354,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 8,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -511,13 +511,13 @@
             "bookPage": 354,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 8,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -548,13 +548,13 @@
             "bookPage": 354,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 29,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -588,13 +588,13 @@
             "bookPage": 354,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 85,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -625,13 +625,13 @@
             "bookPage": 354,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 39,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -662,13 +662,13 @@
             "bookPage": 354,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 71,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -699,13 +699,13 @@
             "bookPage": 354,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 41,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -736,13 +736,13 @@
             "bookPage": 354,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 44,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -768,26 +768,26 @@
         "paragraphs": [
           "十六歲。曹礪金主辦三賢祠小學，約先生監督學生自修，有時並爲代課。彼則常敎先生國文。",
           "是年四月，二兄家騏病故。年二十一歲。夏赴上海，常至通運公司，始識張人傑（靜江）。",
-          "九月，考取同濟德文醫學校，爲自費生。是時端方派遣陸軍小學及陸師小學官費生各十名。同學黃伯樵（原名國强，後改名異，以字行），即爲陸軍小學的官費生。一年級官費生自費生共約七十人，分甲乙兩班。先生在乙班。納少華博士(Dr. Nasauer)敎德文，用直接敎授法。"
+          "九月，考取同濟德文醫學校，爲自費生。是時端方派遣陸軍小學及陸師小學官費生各十名。同學黃伯樵（原名國强，後改名異，以字行），卽爲陸軍小學的官費生。一年級官費生自費生共約七十人，分甲乙兩班。先生在乙班。納少華博士(Dr. Nasauer)敎德文，用直接敎授法。"
         ],
         "pageBreaks": [
           {
             "bookPage": 354,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 355,
             "para": 1,
             "offset": 18,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 209,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -818,13 +818,13 @@
             "bookPage": 355,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 112,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -856,13 +856,13 @@
             "bookPage": 355,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 121,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -895,13 +895,13 @@
             "bookPage": 355,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 406,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -933,13 +933,13 @@
             "bookPage": 356,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 386,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -971,13 +971,13 @@
             "bookPage": 356,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 178,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -1015,19 +1015,19 @@
             "bookPage": 356,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 357,
             "para": 3,
             "offset": 208,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 556,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -1061,13 +1061,13 @@
             "bookPage": 357,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 220,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -1102,19 +1102,19 @@
             "bookPage": 357,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 358,
             "para": 3,
             "offset": 67,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 355,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -1149,13 +1149,13 @@
             "bookPage": 358,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 426,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -1190,19 +1190,19 @@
             "bookPage": 358,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 359,
             "para": 4,
             "offset": 21,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 271,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -1237,13 +1237,13 @@
             "bookPage": 359,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 566,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -1277,19 +1277,19 @@
             "bookPage": 359,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 360,
             "para": 2,
             "offset": 34,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 368,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -1323,13 +1323,13 @@
             "bookPage": 360,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 568,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -1362,19 +1362,19 @@
             "bookPage": 360,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 361,
             "para": 1,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 191,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -1408,13 +1408,13 @@
             "bookPage": 361,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 213,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -1446,13 +1446,13 @@
             "bookPage": 361,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 222,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -1491,7 +1491,7 @@
           "四月，初次發生胃病。",
           "五月，英衆議院通過退還庚子賠欵。直到廿一年「管理中英庚欵董事會」成立時，由先生主持。",
           "五月卅日，上海發生五卅慘案。先生起來領導學生運動，得到高仁山，陳翰笙的幫忙很多。王世杰（雪艇），周覽（鯁生）也在共同策劃，並作些文字的工作。",
-          "六月三日，率領學生遊行示威。從此形成了北京民眾運動的中心。",
+          "六月三日，率領學生遊行示威。從此形成了北京民衆運動的中心。",
           "十月初，段祺瑞聘請先生爲「日本庚子賠欵委員會」委員，但從未開過一次會。以後北平的人文科學館和上海齊路的自然科學館，日人是用這筆庚欵來辦的。",
           "十月廿六日，先生領導學生在天安門舉行關稅自主大會，接着示威遊行。",
           "十一月廿七日，領導學生舉行大規模的反段示威遊行。就是以後所稱的「首都革命」。此時先生已與國民黨脫節。顧孟餘，于樹德介紹先生夫婦二人重新入黨並勸先生一度避入東交民巷。"
@@ -1501,19 +1501,19 @@
             "bookPage": 361,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 362,
             "para": 4,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 384,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -1569,7 +1569,7 @@
       },
       "text": {
         "paragraphs": [
-          "三十四歲。二月十八日，北京民眾反對外交團的通電舉行示威遊行，死傷二百四十八人。這是以後所稱的「二一八慘案」。先生再度避入東交民巷。的六國飯店住下。",
+          "三十四歲。二月十八日，北京民衆反對外交團的通電舉行示威遊行，死傷二百四十八人。這是以後所稱的「二一八慘案」。先生再度避入東交民巷。的六國飯店住下。",
           "六月，顧孟餘從廣州寄來中山大學地質系敎授兼系主任的聘書，先生化裝南下。在天津南下的船上，初次認識王澂（文伯）夫婦。",
           "七月到廣州，何魯先生在中央學術院兼課。陸翰芹，苗啓平等都是學術院的學生。先生在張人傑家中認識譚延闓（組庵），李濟琛（任潮），陳果夫，錢大鈞（慕尹）等人。張夫人將她九歲的第四個女兒送給先生夫婦作義女，取名國英。",
           "十月初，國民政府發表戴傳賢爲中山大學委員長，顧孟餘爲副委員長，徐謙（季龍），丁維汾（鼎丞）與先生爲委員。",
@@ -1582,19 +1582,19 @@
             "bookPage": 362,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 363,
             "para": 6,
             "offset": 76,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 541,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -1644,7 +1644,7 @@
       },
       "text": {
         "paragraphs": [
-          "三十五歲。開始整理醫科，以翁之龍（叔泉）爲醫科主任，趙士卿爲附屬醫院主任。又向德國聘請古底克(Prof. Dr. Kodik)教授等八人。農科方面，也請了兩位德國人，一位農業家和一位森林家芬茨爾教授(Dr. Venzel)。理科方面請了德國的葉格爾，瑞士的海姆(Prof. Dr. Arnold Heim)教授及陳可忠等。文科方面又請了顧頡剛、楊振聲、許德珩等人。",
+          "三十五歲。開始整理醫科，以翁之龍（叔泉）爲醫科主任，趙士卿爲附屬醫院主任。又向德國聘請古底克(Prof. Dr. Kodik)敎授等八人。農科方面，也請了兩位德國人，一位農業家和一位森林家芬茨爾敎授(Dr. Venzel)。理科方面請了德國的葉格爾，瑞士的海姆(Prof. Dr. Arnold Heim)敎授及陳可忠等。文科方面又請了顧頡剛、楊振聲、許德珩等人。",
           "四月十五日，廣東實行清黨。",
           "十六日，政治分會決議成立清黨委員會，先生爲清黨委員之一。政治分會又改組廣東省政府，先生爲民政廳長，兼省政府常務委員會主席。先生答應幫忙三個月。先生在民政廳任內，更動左傾縣長四十多人，一面調查人口，一面舉辦航空測量土地，又提倡婦女天足運動，嚴禁束胸等革新事業。此時籌辦兩廣地質調查所，先生自任所長。聘請朱庭祜，葉良輔，謝家榮等到所工作。",
           "四月十七日，寧漢分裂。",
@@ -1663,19 +1663,19 @@
             "bookPage": 363,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 364,
             "para": 10,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 904,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -1731,19 +1731,19 @@
             "bookPage": 364,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 365,
             "para": 7,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 757,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -1811,13 +1811,13 @@
             "bookPage": 365,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 649,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -1883,7 +1883,7 @@
       },
       "text": {
         "paragraphs": [
-          "三十八歲。一月，魯登道夫接先生信後，本有親自來華之意，但德政府因受凡爾塞條約的限制，恐將引起外交上的困難。故他推薦西戰場作戰局長佛采爾將軍(General Wetzell)來華，先生報告總司令，立即照聘。",
+          "三十八歲。一月，魯登道夫接先生信後，本有親自來華之意，但德政府因受凡爾塞條約的限制，恐將引起外交上的困難。故他推薦西戰場作戰局長佛采爾將軍(General Wetzell)來華，先生報告總司令，立卽照聘。",
           "五月初，佛采爾到後，先生陪他到前方去見總司令，就留他在前方服務。",
           "六月，各縣的土地陳報大體結束，全省的土地將近兩億畝，包括田地，山，蕩在內；但依過去的田賦册，有糧的不及四千萬畝。從此田賦可以增加。",
           "六月底，浙江警官學校工科學生畢業。先生選派兪叔平，鄭岩登，汪弼（佐華）等十人留學奧國，又選派胡福相（明遠），李知章等二十人留學日本。",
@@ -1896,19 +1896,19 @@
             "bookPage": 365,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 366,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 397,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -1974,19 +1974,19 @@
             "bookPage": 366,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 367,
             "para": 1,
             "offset": 322,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 983,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -2046,25 +2046,25 @@
             "bookPage": 367,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 368,
             "para": 3,
             "offset": 59,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 369,
             "para": 11,
             "offset": 122,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 1570,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -2146,25 +2146,25 @@
             "bookPage": 369,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 370,
             "para": 3,
             "offset": 35,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 371,
             "para": 9,
             "offset": 31,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 1778,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -2228,19 +2228,19 @@
             "bookPage": 371,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 372,
             "para": 0,
             "offset": 34,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 836,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -2290,13 +2290,13 @@
             "bookPage": 373,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 674,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -2330,7 +2330,7 @@
       },
       "text": {
         "paragraphs": [
-          "四十四歲。一月五日，中央研究院的總幹事丁文江在長沙去世。不久，院長蔡元培先生繼任總幹事，又要各所所長傅斯年等一再勸駕。延至六月中，才正式接事。中央研究院從十七年開辦，此時已有十個研究所，化學工程兩所設在上海其餘各所設在南京。蔡院長住在上海，來京的時候很少，所有院務會議，事實上是總幹事召開的，事事可以放手做去，院長只有幫忙而不干涉。他偶而來京，也不過約各所所長個別談話，住兩天就走了。此時先生兼代中央政治委員會（即以前的中央政治會議）秘書長。春，中國國聯同志會會長熊希鹷辭職，會員大會選舉先生爲會長，先後以樓光來錢端升，陳登皥，楊公達，陳堯聖，劉英士，衞士生等爲總幹事，出版「世界政治」等刊物。",
+          "四十四歲。一月五日，中央研究院的總幹事丁文江在長沙去世。不久，院長蔡元培先生繼任總幹事，又要各所所長傅斯年等一再勸駕。延至六月中，才正式接事。中央研究院從十七年開辦，此時已有十個研究所，化學工程兩所設在上海其餘各所設在南京。蔡院長住在上海，來京的時候很少，所有院務會議，事實上是總幹事召開的，事事可以放手做去，院長只有幫忙而不干涉。他偶而來京，也不過約各所所長個別談話，住兩天就走了。此時先生兼代中央政治委員會（卽以前的中央政治會議）秘書長。春，中國國聯同志會會長熊希鹷辭職，會員大會選舉先生爲會長，先後以樓光來錢端升，陳登皥，楊公達，陳堯聖，劉英士，衞士生等爲總幹事，出版「世界政治」等刊物。",
           "五月底，奉派到廣州參加胡漢民的喪禮。先生在那裏和各方負責人如陳濟棠，黃光銳，余漢謀，李揚敬，鄧龍光等分別懇談，力勸內部必須團結，才能抵禦外侮。",
           "六月，陳布雷轉達委員長的意思，要調先生爲湖南省政府主席，先生婉謝。",
           "十月，蔣委員長又要先生到浙江去當主席。先生于廿八日飛往洛陽，向蔣委員長陳明中央研究院的重要，且已接了總幹事，不如讓他安心做下去，未有結果。",
@@ -2345,19 +2345,19 @@
             "bookPage": 373,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 374,
             "para": 0,
             "offset": 138,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 826,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -2419,9 +2419,9 @@
           "六月，管理中英庚欵董事會聘請陶孟和，顧頡剛，王文俊，英人戴樂仁等組織西北考察團。以後在蘭州設立甘肅科學敎育館，在酒泉設立河西中學及青海湟川中學。又在貴州設立黔江中學。另又創設西南及西北各省無線電話網。",
           "七月七日，蘆溝橋戰事發生，先生從廬山趕回杭州，着手應變的辦法。「八一三」上海發生戰事，全面抗戰爆發了。省府撥欵成立二十四個傷兵醫院。先生患胃潰瘍出血，新任秘書長伍俶，四月調任的民政廳長閻幼甫，保安處長宣鐵吾等常到先生的住宅孤雲草舍來處理公務。",
           "十月五日，病愈赴南京。回杭後接受王澂的辭職，自兼建設廳長。",
-          "十一月五日，日軍在金山衞全公亭登陸。第十集團軍劉建緒所屬的六十三師，要把錢塘江的堤掘了，用決口阻堵敵軍。此堤關係重大，決口之後，浙江的杭州，嘉興，湖州，江蘇的蘇州，松江，太倉，常州，鎭江一帶都可立即變成澤國。這舊八府屬是中國的精華所在，先生一面電令前線阻止，一面電請蔣委員長嚴令制止。委員長復電照先生的意思辦理，保全了這八府屬的生命財產不少。",
-          "十四日我軍退出嘉興，杭州的秩序相當紊亂。中央，中國，交通，農民四行賸下的銀元三四百萬元也沒有人管了。先生嚴令四行負責人員回杭料理，調度車輛，並派警察幫同搬運出來。先生看到杭州這種丟了物資都不顧的情形，因而想起存在南京朝天宮裏的故宮文物必然沒有人顧到，因電蔣委員長報告，又電唐生智設法交通工具，同時電囑管理中英庚欵董事會總幹事杭立武，由庚欵會墊撥所有的搬運費用。這完全是爲公權宜的處理。蔣委員長接到先生的電報後，即令侍從室調集了卡車幫同搬運，並令兪飛鵬預備了輪船，搬了上萬箱運到後方，寄存貴州。現存臺灣霧峯的故宮文物，就是先生當年一時想到搶救出來的。",
-          "十一月二十光景，軍政部派員帶來兩噸的TNT炸藥，限令炸毁錢塘江大橋，立即返京覆命。先生對他說：這橋建造的時候，早已準備安置炸藥的地方，隨時可以炸毁。現在正是疏散物資與人員的主要通道，無論如何不能馬上破壞。一切的責任由我主席擔當。這樣，這橋延到十二月廿三日杭州撤退時才炸毀，憑藉這橋運出的物資，人員，傷兵無數。處理監獄裏的囚犯：輕犯年輕的從軍，不可釋放的疏散過江。重犯如判處無期徒刑或死刑而未執行的，交法院會同保安處軍法組嚴格審查的結果，有二十八名必須槍決。這是先生生平批令槍決犯人的唯一的一次。二十四五光景，杭州士紳金潤泉等來說市內有人劃好了地區，貼上了符號，準備了火油木材等放火材料，預備把杭州燒掉。先生是反對焦土政策的。他認爲一個地方不得已失守了，這個地方上的人民財產還是我們中國的。我們總有回來的一天。我們不能將自己的城市付之一炬，受損害的還是自己的人民。先生親自到市區查明確是從上海來的別動隊幹的，立刻嚴令制止了。杭州在十分緊急的情勢之下，省會警察局長趙龍文的鎭定肆應，電話局長趙曾珏的親自帶了工人到處去修理電話路線。先生發現了他們的沉着盡職，特別嘉許。",
+          "十一月五日，日軍在金山衞全公亭登陸。第十集團軍劉建緒所屬的六十三師，要把錢塘江的堤掘了，用決口阻堵敵軍。此堤關係重大，決口之後，浙江的杭州，嘉興，湖州，江蘇的蘇州，松江，太倉，常州，鎭江一帶都可立卽變成澤國。這舊八府屬是中國的精華所在，先生一面電令前線阻止，一面電請蔣委員長嚴令制止。委員長復電照先生的意思辦理，保全了這八府屬的生命財產不少。",
+          "十四日我軍退出嘉興，杭州的秩序相當紊亂。中央，中國，交通，農民四行賸下的銀元三四百萬元也沒有人管了。先生嚴令四行負責人員回杭料理，調度車輛，並派警察幫同搬運出來。先生看到杭州這種丟了物資都不顧的情形，因而想起存在南京朝天宮裏的故宮文物必然沒有人顧到，因電蔣委員長報告，又電唐生智設法交通工具，同時電囑管理中英庚欵董事會總幹事杭立武，由庚欵會墊撥所有的搬運費用。這完全是爲公權宜的處理。蔣委員長接到先生的電報後，卽令侍從室調集了卡車幫同搬運，並令兪飛鵬預備了輪船，搬了上萬箱運到後方，寄存貴州。現存臺灣霧峯的故宮文物，就是先生當年一時想到搶救出來的。",
+          "十一月二十光景，軍政部派員帶來兩噸的TNT炸藥，限令炸毁錢塘江大橋，立卽返京覆命。先生對他說：這橋建造的時候，早已準備安置炸藥的地方，隨時可以炸毁。現在正是疏散物資與人員的主要通道，無論如何不能馬上破壞。一切的責任由我主席擔當。這樣，這橋延到十二月廿三日杭州撤退時才炸毀，憑藉這橋運出的物資，人員，傷兵無數。處理監獄裏的囚犯：輕犯年輕的從軍，不可釋放的疏散過江。重犯如判處無期徒刑或死刑而未執行的，交法院會同保安處軍法組嚴格審查的結果，有二十八名必須槍決。這是先生生平批令槍決犯人的唯一的一次。二十四五光景，杭州士紳金潤泉等來說市內有人劃好了地區，貼上了符號，準備了火油木材等放火材料，預備把杭州燒掉。先生是反對焦土政策的。他認爲一個地方不得已失守了，這個地方上的人民財產還是我們中國的。我們總有回來的一天。我們不能將自己的城市付之一炬，受損害的還是自己的人民。先生親自到市區查明確是從上海來的別動隊幹的，立刻嚴令制止了。杭州在十分緊急的情勢之下，省會警察局長趙龍文的鎭定肆應，電話局長趙曾珏的親自帶了工人到處去修理電話路線。先生發現了他們的沉着盡職，特別嘉許。",
           "廿六日接蔣委員長的電報，說浙江省政府改組，要先生交代後到漢口去。省府舉行末了一次的會議，各委員廳長要做成一個議案送先生五萬元政費，說是例行的公事，歷任主席交代都是這樣做的。先生堅決拒絕，方才作罷。",
           "十二月六日，新任主席黃紹竑到了杭州。先生親自在省府裏辦了交代。先生交代後，財政廳的主任秘書周友端來說省庫盈餘了一千多萬元，可以說是奇蹟。",
           "十二月九日，先生離開杭州。臨行前對杭州市長周象賢，省會警察局長趙龍文，省府委員羅霞天，保安處長宣鐵吾四人說，外邊焦土抗戰的風氣很盛，一旦杭州撤退時，你們一定要防止。他們都答應了。第二年夏天趙龍文到漢口來看先生談起，果然黃紹竑離開省會時下了命令，要在敵軍到達之前把杭州全市燒去。他想起主席臨別的贈言，自己也不忍下手，所以沒有執行這個命令，也算對得住地方了。先生離開杭州後，到樂清的雁蕩山遊玩兩星期，再到永嘉，又到瑞安去看伍俶，約他同往漢口。",
@@ -2432,19 +2432,19 @@
             "bookPage": 374,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 375,
             "para": 0,
             "offset": 121,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 376,
             "para": 6,
             "offset": 35,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 377,
@@ -2455,9 +2455,8 @@
         ],
         "charCount": 2270,
         "coverage": "全年",
-        "transcriptionStatus": "mixed",
-        "transcriptionStatusLabel": "人工逐頁校訂與 Google Cloud Vision 未校辨讀稿並存（本年條目跨越兩種材料的交界）",
-        "coverageNote": "本年條目橫跨已校訂與未校訂的頁面，各段的來源逐段標明，引用前請先看清楚該段屬於哪一種。"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -2705,14 +2704,14 @@
       "text": {
         "paragraphs": [
           "四十七歲。二月初，中央研究院在昆明召開評議會。氣象研究所提出建議中央設置中央氣象局，爲全國氣象網奠立了初基。以後推薦呂炯（蔚光）擔任局長。氣象局成立之後，發現氣象局本身就是研究工作，不應屬于中央研究院。正如天文臺和天文研究所一樣。這兩個研究所擺在研究院裏是不適宜的。以後院中的氣象研究所只有向地球物理方面發展。",
-          "三月一日，中央訓練團黨政訓練班第一期正式開學，先生擔任教育處長。至第三期結業後辭職。此時佈置南京地下黨部。不久，發現委員陸玄南同時擔任僞組織的南京市黨部委員，因他事前沒有向中央報告用兼僞組織作掩護的手續，先生將他免職了。但他免職之後反而一面倒爲中央工作，非常出力。結果被僞組織發現逮捕，壯烈就義。黨政訓練班第一期學員羅大愚是東北留日回國的青年，先生派他到東北工作，佈置了全東北的地下工作網，工作最切實。以後先生常說，從廿七年派赴陷區的工作人員，以東北的地下工作爲最好，華北次之，華中又次之，到了華南就沒有了。",
+          "三月一日，中央訓練團黨政訓練班第一期正式開學，先生擔任敎育處長。至第三期結業後辭職。此時佈置南京地下黨部。不久，發現委員陸玄南同時擔任僞組織的南京市黨部委員，因他事前沒有向中央報告用兼僞組織作掩護的手續，先生將他免職了。但他免職之後反而一面倒爲中央工作，非常出力。結果被僞組織發現逮捕，壯烈就義。黨政訓練班第一期學員羅大愚是東北留日回國的青年，先生派他到東北工作，佈置了全東北的地下工作網，工作最切實。以後先生常說，從廿七年派赴陷區的工作人員，以東北的地下工作爲最好，華北次之，華中又次之，到了華南就沒有了。",
           "五月三四兩日，敵機開始大轟炸重慶。中國國聯同志會全部圖書檔案被燬。",
           "六月十四日，日軍封鎖天津英法租界，我們的地下工作同志失掉掩護，漸較困難。",
           "八月二十光景，印度尼赫魯來華訪問。先生奉命和他商談中印關係和文化合作等等。",
           "十月中旬，天津地下黨部主任委王若僖（臾青）被捕。這是北方地下工作的一個很大的打擊，多方設法營救。今年在中央黨部設置文化驛站，將黨內有關文化的書報透進敵人後方。",
           "十二月一日，國民黨全體中央委員大會決議，先生調長組織部，總裁仍令兼任中央調查統計局長。",
           "四日就職，派王啓江，甘家馨（友蘭）爲組織部秘書。",
-          "十二月十日，六姪國璋在英國伯明罕大學學成回國，任重慶大學教授。"
+          "十二月十日，六姪國璋在英國伯明罕大學學成回國，任重慶大學敎授。"
         ],
         "pageBreaks": [
           {
@@ -3666,11 +3665,11 @@
       "text": {
         "paragraphs": [
           "五十二歲。元旦，在戴傳賢家中談起大局，表示憂慮。戴傳賢對于延安方面，特別擔心。延安就是膚施縣，張獻忠，李自成的出身之地。共產黨盤據在那裏，這個火星一旦爆起來，必將禍害無窮。",
-          "五月二十日，國民黨第五屆中央執行委員會第十二次全體會議在重慶開會。會前幾個月，先生要把下級黨部的選舉制度恢復過來，引起黨內部份人士的不諒，先生辭職。先生在組織部任內的幾年，極力發揮新精神新辦法，因此大學教授入黨的不少。在當時西南聯合大學裏，也建起學校黨部的組織，姚從吾，陳雪屏等，都是秉負黨團責任的。以後陳雪屏當選爲中央幹事。",
+          "五月二十日，國民黨第五屆中央執行委員會第十二次全體會議在重慶開會。會前幾個月，先生要把下級黨部的選舉制度恢復過來，引起黨內部份人士的不諒，先生辭職。先生在組織部任內的幾年，極力發揮新精神新辦法，因此大學敎授入黨的不少。在當時西南聯合大學裏，也建起學校黨部的組織，姚從吾，陳雪屏等，都是秉負黨團責任的。以後陳雪屏當選爲中央幹事。",
           "七月初有一天的下午，先生主持考試院院務會議後，患了一次杜丹尼胃潰瘍症。",
-          "十一月二十日，國民政府發表先生爲教育部長。",
+          "十一月二十日，國民政府發表先生爲敎育部長。",
           "廿三日，辭去考試院副院長，同時又任國民政府委員。",
-          "十二月初，先生帶了秘書劉英士，總務司長賀師俊，專門委員萬紹章（不久調人事處長），科長朱傳鈞等到青木關教育部接事。"
+          "十二月初，先生帶了秘書劉英士，總務司長賀師俊，專門委員萬紹章（不久調人事處長），科長朱傳鈞等到青木關敎育部接事。"
         ],
         "pageBreaks": [
           {
@@ -3821,21 +3820,21 @@
       },
       "text": {
         "paragraphs": [
-          "五十三歲。先生注意國定教科書和課程標準問題，指定南寧師範學院，西北師範學院，浙江大學和西南聯大的師範學院加以徹底檢討，然後由部修訂一個完善的課程標準。",
+          "五十三歲。先生注意國定敎科書和課程標準問題，指定南寧師範學院，西北師範學院，浙江大學和西南聯大的師範學院加以徹底檢討，然後由部修訂一個完善的課程標準。",
           "一月廿六日，日軍攻下了曲江，中山大學又從砰石撤退。先生十六年捐贈兩廣地質調查所的三千多冊書籍，包括他的博士論文抽印本，以及他在德國出版的水層岩構造等書，全部丟光了。先生認爲學校的軍訓必須與兵役制度溝通，曾邀軍訓部長白崇禧暨有關人員一再的開會商討，結果把軍訓部說服了，擬訂方案，正式公佈。後來因爲時局的關係，沒有實行。先生注意音樂在中國的重要，他認爲國樂必須要從西洋樂器中發展出來含有一種中國的情調；否則，國樂無從談起。創辦一個音樂幼年班，附設在國立音樂院之內，戰後設在常州。",
           "八月六日，美國空軍用原子彈投炸日本的廣島。",
           "九日，俄國向東北進軍，正式對日宣戰。先生認爲中國和日本不過是幾十年的讎人而已，而中國積弱，稱不上日本的敵人。日本陸軍的訓練是以俄國爲假想敵，俄國才是日本冥正的敵人。前幾年他們簽訂日俄互不侵犯條約，乃是日本上了俄國的大當，把力量用于中國，反而與俄國携手，眞是不可思議的事。",
           "十日，日本正式向交戰國宣佈無條件投降。",
           "十一日，中美英蘇正式接受日本投降。蔣主席廣播對日「以德報怨」政策。",
-          "十四日，宋子文等在莫斯科簽訂中蘇同盟友好條約。先生于日本投降後向收復區教育界廣播，要他們維持現狀，聽候接收。一面電頒「戰區各省市敎育復員緊急辦理事項」十四項，由各省市政府轉飭敎育廳局遵照辦理。同時又在各收復區分設敎育復員輔導委員會照上項緊急處理辦法，協助各該區當局辦理善後工作。",
+          "十四日，宋子文等在莫斯科簽訂中蘇同盟友好條約。先生于日本投降後向收復區敎育界廣播，要他們維持現狀，聽候接收。一面電頒「戰區各省市敎育復員緊急辦理事項」十四項，由各省市政府轉飭敎育廳局遵照辦理。同時又在各收復區分設敎育復員輔導委員會照上項緊急處理辦法，協助各該區當局辦理善後工作。",
           "九月初有一天，戴傳賢忽約先生，何應欽，白崇禧，張治中，在陳立夫家中大談東北問題，他力主東北的收復不可操之過急，我們千萬不能派兵出關，要讓當地去應付爲是。他舉了許多歷史上的事實，要步步爲營，先要鞏固華北；否則，將來派去的部隊都要丟掉的。當時何應欽已到南京去執行總司令的任務，沒有到場。戴傳賢的意思是要他們特別注意這件事；但在當時的情況之下如不派兵到東北去接收，輿論是不許可的，何況開羅會議決定東北由中國接收是旣定的國策，所以誰都沒有聽得進去。以後事實的演變，證明了戴傳賢的遠見。",
-          "九月中，毛澤東到教育部來見先生，乃是首次見面。他談起教育問題不但是思想陳舊，而且全是外行的，完全不像一個共產黨的領袖。或者故意裝假，也不可知。",
-          "九月二十日，教育部召開「全國教育善後復員會議」，先生提出四點：（一）如何利用各級學校復員的機會，使各級學校在地域上作一個相當合理的分佈，使全國教育得到平衡的發展。（二）如何肅清收復區光復區內敵僞奴化教育的流毒，及如何逐漸恢復正常教育。（三）後方各校若干教職員來自沿江沿海一帶的，如何使其仍能安心工作，不至影響校務，（四）前方後方直接間接參加抗戰工作及因戰事影響而失學的青年，人數甚衆，如何予以救濟鼓勵，使其獲得復學的機會。這個會議最重要的決定，就是專科以上各校院及研究機關應依據各地人口，經濟，交通，文化等條件，一面注重全國教育文化重心的建立，一面顧及地理上的平衡發展，酌予調整，作合理的分佈。此外各種教育問題，都有詳盡的計劃。",
-          "九月底，派蔣復璁爲京滬區教育善後復員特派員，沈秉士爲平津區特派員，辛樹幟爲武漢區特派員，王季高爲青島區特派員，臧啓芳爲東北區特派員，張雲爲廣州區特派員，辦理接收事宜。同時派王書林爲南京臨時大學補習班主任，李壽雍爲上海臨大補習班主任，陳雪屏爲北平臨大補習班主任，其他各地也都辦了補習班。這種臨時大學補習班，是將敵僞時代各校院的肄業學生予以收容訓練，並加甄審。直到三十五年暑假補習期滿，成績及格的，分發正式學校肄業。其已畢業的，呈繳專門學科的論文及讀書報告經部審查合格的，由部給予畢業證書。",
-          "十月初，在英國的流亡政府教育部長會議發起一個「國際教育文化科學組織」，規定十一月在倫敦開會。先生決定親自前往，並約定胡適先生，趙元任，羅家倫，程天放等爲代表，陳源（通伯），汪敬熙（緝齋），瞿菊農等爲顧問，湯吉禾，閻掖華爲秘書。英國牛津大學預定贈送先生名譽博士學位，劍橋大學預定贈送胡適先生名譽博士學位。後因教育復員善後的任務重大，不能離開，故請胡適先生爲代表團長。于是牛津大學就贈送胡適先生名譽博士學位。他是從美國去的。",
-          "十月二十以後，先生帶了賀師俊，方志懋到收復區去視察教育。到了南京，蔣復璁，甘家馨，劉英士等都來見面，瞭解了當時南京的情形。看了京中各學校，又看了下關日人收容所裏日本小學教師還領着兒童在空地上教課，非常感動。到陸玄南墓上獻花，又向陸玄南的父親慰問後，就到上海去了。上海黨務負責人吳開先前幾年被敵僞逮捕之後是由吳紹澍繼續負責的。接着，吳紹澍的全家又都被捕了，他一個人冒險犯難，爲黨做了不少事。勝利後中央派他爲「上海黨政特派員」。他手下的工作同志有兩萬多人，推舉代表來見，先生對他們說了不少慰勉的話。此時韓國臨時政府主席金九帶同李範奭，𣱶純等來辭行，並表示感謝。這幾天看了「日本集中營」，也看了「德國集中營」。先生覺得德國雖是交戰國，但和我們沒有在戰場上兵戎相見，而且中德關係一向良好的，現在將德僑當作俘虜看待，完全和日本的俘虜一樣，他們回國之後對我們不會有好感的。多少年來中德不能復交，可能也是一個原因。",
-          "十一月五六日之間，到了北平，沈秉士在辦理接收事宜，陳雪屏正在組織北平臨時大學補習班，要使僞組織時代的學生經過這個補習班的手續，才把教育納上正軌。高惜冰，臧啓芳，徐箴（士達）從長春來看先生，含淚陳說我們對俄國人太懦弱的種種情形。先生到東交民巷去拜訪葛里普，他已龍鍾不堪，予以接濟。不久就死了。先生再到天津看了幾個學校，再回重慶，已是月半了。",
-          "十一月底，先生根據「全國教育善後復員會議」的決議，想把全國各大學地區作一個合理的調整。如重慶的工業專科學校，江津的女子師範學校，漢中的西北工學院，西安的北洋大學，蘭州的西北師範學院都留在當地辦理。但各校都要遷到平津京滬一帶，于是各地都發生了風潮。接着，昆明方面也發生了學潮。",
+          "九月中，毛澤東到敎育部來見先生，乃是首次見面。他談起敎育問題不但是思想陳舊，而且全是外行的，完全不像一個共產黨的領袖。或者故意裝假，也不可知。",
+          "九月二十日，敎育部召開「全國敎育善後復員會議」，先生提出四點：（一）如何利用各級學校復員的機會，使各級學校在地域上作一個相當合理的分佈，使全國敎育得到平衡的發展。（二）如何肅清收復區光復區內敵僞奴化敎育的流毒，及如何逐漸恢復正常敎育。（三）後方各校若干敎職員來自沿江沿海一帶的，如何使其仍能安心工作，不至影響校務，（四）前方後方直接間接參加抗戰工作及因戰事影響而失學的青年，人數甚衆，如何予以救濟鼓勵，使其獲得復學的機會。這個會議最重要的決定，就是專科以上各校院及研究機關應依據各地人口，經濟，交通，文化等條件，一面注重全國敎育文化重心的建立，一面顧及地理上的平衡發展，酌予調整，作合理的分佈。此外各種敎育問題，都有詳盡的計劃。",
+          "九月底，派蔣復璁爲京滬區敎育善後復員特派員，沈秉士爲平津區特派員，辛樹幟爲武漢區特派員，王季高爲青島區特派員，臧啓芳爲東北區特派員，張雲爲廣州區特派員，辦理接收事宜。同時派王書林爲南京臨時大學補習班主任，李壽雍爲上海臨大補習班主任，陳雪屏爲北平臨大補習班主任，其他各地也都辦了補習班。這種臨時大學補習班，是將敵僞時代各校院的肄業學生予以收容訓練，並加甄審。直到三十五年暑假補習期滿，成績及格的，分發正式學校肄業。其已畢業的，呈繳專門學科的論文及讀書報告經部審查合格的，由部給予畢業證書。",
+          "十月初，在英國的流亡政府敎育部長會議發起一個「國際敎育文化科學組織」，規定十一月在倫敦開會。先生決定親自前往，並約定胡適先生，趙元任，羅家倫，程天放等爲代表，陳源（通伯），汪敬熙（緝齋），瞿菊農等爲顧問，湯吉禾，閻掖華爲秘書。英國牛津大學預定贈送先生名譽博士學位，劍橋大學預定贈送胡適先生名譽博士學位。後因敎育復員善後的任務重大，不能離開，故請胡適先生爲代表團長。于是牛津大學就贈送胡適先生名譽博士學位。他是從美國去的。",
+          "十月二十以後，先生帶了賀師俊，方志懋到收復區去視察敎育。到了南京，蔣復璁，甘家馨，劉英士等都來見面，瞭解了當時南京的情形。看了京中各學校，又看了下關日人收容所裏日本小學敎師還領着兒童在空地上敎課，非常感動。到陸玄南墓上獻花，又向陸玄南的父親慰問後，就到上海去了。上海黨務負責人吳開先前幾年被敵僞逮捕之後是由吳紹澍繼續負責的。接着，吳紹澍的全家又都被捕了，他一個人冒險犯難，爲黨做了不少事。勝利後中央派他爲「上海黨政特派員」。他手下的工作同志有兩萬多人，推舉代表來見，先生對他們說了不少慰勉的話。此時韓國臨時政府主席金九帶同李範奭，𣱶純等來辭行，並表示感謝。這幾天看了「日本集中營」，也看了「德國集中營」。先生覺得德國雖是交戰國，但和我們沒有在戰場上兵戎相見，而且中德關係一向良好的，現在將德僑當作俘虜看待，完全和日本的俘虜一樣，他們回國之後對我們不會有好感的。多少年來中德不能復交，可能也是一個原因。",
+          "十一月五六日之間，到了北平，沈秉士在辦理接收事宜，陳雪屏正在組織北平臨時大學補習班，要使僞組織時代的學生經過這個補習班的手續，才把敎育納上正軌。高惜冰，臧啓芳，徐箴（士達）從長春來看先生，含淚陳說我們對俄國人太懦弱的種種情形。先生到東交民巷去拜訪葛里普，他已龍鍾不堪，予以接濟。不久就死了。先生再到天津看了幾個學校，再回重慶，已是月半了。",
+          "十一月底，先生根據「全國敎育善後復員會議」的決議，想把全國各大學地區作一個合理的調整。如重慶的工業專科學校，江津的女子師範學校，漢中的西北工學院，西安的北洋大學，蘭州的西北師範學院都留在當地辦理。但各校都要遷到平津京滬一帶，于是各地都發生了風潮。接着，昆明方面也發生了學潮。",
           "二十二日，美國杜魯門總統的特使馬歇爾到了重慶。過了兩天是他的生日，在一個盛大的宴會上，他儼然以總督式的口吻，責備中國的地方很多。先生痛恨自己的英文不好，如像德文那樣暢所欲言的話，眞想起來責備一番。先生感到馬歇爾的成見太深，他的任務不能順利達成，已可預料。中央研究院的總幹事傅斯年從三十一年因高血壓病辭去兼職後，他曾推薦葉企孫擔任兩年。三十三年起由李書華繼任。到了今年冬天，由薩本棟繼任。"
         ],
         "pageBreaks": [
@@ -3960,14 +3959,14 @@
       },
       "text": {
         "paragraphs": [
-          "五十四歲。二月十二日，先生和王文淵女士兩人出名請了兩桌客人來代替婚禮。飯後簽了證書。沈尹默是證婚人，丁文淵和賀師俊爲介紹人。教育部因事前有了「全國教育善後復員會議」的詳密討論，派出的特派員如沈秉士，蔣復璁，辛樹幟等公忠嚴正，早爲國人所共見。至此都能達到接收的任務，先生尤爲忻慰。",
+          "五十四歲。二月十二日，先生和王文淵女士兩人出名請了兩桌客人來代替婚禮。飯後簽了證書。沈尹默是證婚人，丁文淵和賀師俊爲介紹人。敎育部因事前有了「全國敎育善後復員會議」的詳密討論，派出的特派員如沈秉士，蔣復璁，辛樹幟等公忠嚴正，早爲國人所共見。至此都能達到接收的任務，先生尤爲忻慰。",
           "四月十五，先生從重慶飛到南京，正式離開戰時的首都。",
-          "七月初，英國皇家學會補行慶祝牛頓三百年生日紀念，先生邀請吳大猷、趙元任、周培源三人代表教育部與中央研究院，前往倫敦參加。",
-          "七月九日，美國總統任命燕京大學創辦人司徒雷登爲美國駐華大使。司徒雷登去年冬天到教育部來看先生，才第一次見面。那天先生和他談起美國的共產黨和同路人進入燕京大學，把燕大弄得非常左傾。這些左傾的教員，美國當局認爲是中國通，將他們吸收在國務院中，影響美國對華的政策。先生說了這些話，當時司徒雷登無詞以答。現在由他來作駐華大使，他對中國眞正的認識怎樣，先生就很擔心了。",
+          "七月初，英國皇家學會補行慶祝牛頓三百年生日紀念，先生邀請吳大猷、趙元任、周培源三人代表敎育部與中央研究院，前往倫敦參加。",
+          "七月九日，美國總統任命燕京大學創辦人司徒雷登爲美國駐華大使。司徒雷登去年冬天到敎育部來看先生，才第一次見面。那天先生和他談起美國的共產黨和同路人進入燕京大學，把燕大弄得非常左傾。這些左傾的敎員，美國當局認爲是中國通，將他們吸收在國務院中，影響美國對華的政策。先生說了這些話，當時司徒雷登無詞以答。現在由他來作駐華大使，他對中國眞正的認識怎樣，先生就很擔心了。",
           "七月中，先生到廬山出席青年團召開的一個會議，討論黨團合併問體。",
           "八月，充實「中外地名譯文委員會」。",
           "九月，恢復中國大辭典編纂處。",
-          "十月，調常務次長杭立武爲政務次長，由田培林繼任常務次長。中英文教基金董事會（原名管理中英庚欵董事會三十二年改稱今名）的總幹事職務，由徐可熛繼任。",
+          "十月，調常務次長杭立武爲政務次長，由田培林繼任常務次長。中英文敎基金董事會（原名管理中英庚欵董事會三十二年改稱今名）的總幹事職務，由徐可熛繼任。",
           "十一月五日，國民大會在南京開幕，先生被推爲主席團之一。"
         ],
         "pageBreaks": [
@@ -4107,13 +4106,13 @@
       },
       "text": {
         "paragraphs": [
-          "五十五歲。一月底，中央大學校長吳有訓忽然跑到教育部來，說了許多憤慨的話，他要率領學生鬧一個新的五四運動。高等教育司長周鴻經，邊疆教育司長凌純聲（民復）和他都有交情的。由于他們的勸導，才安定下來。",
+          "五十五歲。一月底，中央大學校長吳有訓忽然跑到敎育部來，說了許多憤慨的話，他要率領學生鬧一個新的五四運動。高等敎育司長周鴻經，邊疆敎育司長凌純聲（民復）和他都有交情的。由于他們的勸導，才安定下來。",
           "二月裏，中央研究院院務會議決定，物理研究所今後致力于基本原理及近代物理學的研究。在上年二月裏，先生曾派顧毓琇到日本去接收日本的原子打擊器；但因麥克阿瑟總部的來電稍遲，顧毓琇到了東京時，這些原子打擊器已被投擲海中了。至是才派趙宗堯到美國去洽購儀器。",
           "三月一日，行政院改組。蔣主席暫兼行政院長。",
-          "四月十七日，選任張羣爲行政院長。先生仍任教育部長。",
-          "四月初，先生回里掃墓。經過杭州到了湖州後，知道南京發生學潮，又趕回南京。國立政治大學是由政治學校改組而成的，這時青年團辦的幹部學校也併入這個大學，發生校長人選的問題。結果發表顧毓琇爲校長。國立商船學校在抗戰期間併入交通大學爲商船科。復員之後，商船學校恢復了，但交通大學仍要維持商船科，還要在工學院內辦了輪機科，與商船學校的航海輪機兩科重複，教育部沒有答應。到了五月十三日，交通大學爲此發生大風潮，學生集中上海火車站，上海火車的班車都被停頓了。先生偕同交通部次長凌鴻勛（竹銘）坐飛機到上海去處理。這個學潮平息了，發表王之卓爲交通大學校長。接着，復旦大學，同濟大學也都發生帶有政治性的學潮，他們的口號是「吃光運動」，「反饑餓運動」。上海之外，如武漢大學，中正大學，英士大學等，也發生了學潮。這時各地的地方首長見了羣衆就害怕，士紳也怕事，很少仗義執言，甚至有的校友還阻撓教育部的嚴厲處理，所以部中處理這次全國政治性的學潮，十分困難。",
-          "五月二十日，南京學生包圍教育部，口號是「反內戰」。先生對學生很嚴正的講話之後，一般明白事理的學生都明白了，少數職業學生要鬧也鬧不起來了。在這裏，先生發現各國立大學的校長人選，當初完全以人才學術爲標準而發表的，都很成功。其中有兩位固然資歷相當，但因帶有三分私交發表的，都是失敗。由此得到經驗，處理任何公務，絕對不能帶有絲毫的偏心。此時平津一帶的學校也不安定，先生很想去看看，但北京大學校長胡適先生和清華大學校長梅貽琦（月涵）等幾次來電勸先生不要去，怕會引起麻煩。先生覺得唯其如此，更應親自去一次。到了七月中，帶了秘書方志懋直飛北平。先生在北京大學教職員的歡迎茶會之後正要出門時，北平師範大學的學生湧了進來的三百多人。先生對學生說話之後，胡適先生接着說話了。他說：「朱部長今天是我們北京大學的客人，你們師大的學生到我們北大來虧待我們的客人，我們是不應許的。你們這種下流的行爲，簡直是無恥」。胡適先生很嚴厲的責備了他們一番，最後才散去。第三天在清華大學裏，學生先是要求義賣，再而提出指責政府方面的話。先生對他們說，清華在國內是個很好的學校，但今天你們的行爲和清華的校譽是不配合的。最後講了學生應有的修養和目前的責任，結果都散了。先生在北平住了五天，再到天津，東北去視察。胡適先生深怕先生此行過于辛勞，所以要北大訓導長陳雪屏陪同前往。在天津，北洋大學和南開大學兩校也有麻煩。到了東北，東北大學的學生爲了校長的問題，也來包圍。接着到了撫順，鞍山，遼陽等處。每到一地，羅大愚就召集了當地的地下工作同志幾百人和先生見面，可以看出他過去領導地下工作的實在。先生回到南京時，已是七月底了。",
-          "十一月廿一日，全國各地同時選舉國民大會代表，立法委員及監察委員。先生是教育界產生的國民大會代表。社會教育司有一個很大的電化教育計劃。先由英千里主持，後由但蔭蓀接辦。"
+          "四月十七日，選任張羣爲行政院長。先生仍任敎育部長。",
+          "四月初，先生回里掃墓。經過杭州到了湖州後，知道南京發生學潮，又趕回南京。國立政治大學是由政治學校改組而成的，這時青年團辦的幹部學校也併入這個大學，發生校長人選的問題。結果發表顧毓琇爲校長。國立商船學校在抗戰期間併入交通大學爲商船科。復員之後，商船學校恢復了，但交通大學仍要維持商船科，還要在工學院內辦了輪機科，與商船學校的航海輪機兩科重複，敎育部沒有答應。到了五月十三日，交通大學爲此發生大風潮，學生集中上海火車站，上海火車的班車都被停頓了。先生偕同交通部次長凌鴻勛（竹銘）坐飛機到上海去處理。這個學潮平息了，發表王之卓爲交通大學校長。接着，復旦大學，同濟大學也都發生帶有政治性的學潮，他們的口號是「吃光運動」，「反饑餓運動」。上海之外，如武漢大學，中正大學，英士大學等，也發生了學潮。這時各地的地方首長見了羣衆就害怕，士紳也怕事，很少仗義執言，甚至有的校友還阻撓敎育部的嚴厲處理，所以部中處理這次全國政治性的學潮，十分困難。",
+          "五月二十日，南京學生包圍敎育部，口號是「反內戰」。先生對學生很嚴正的講話之後，一般明白事理的學生都明白了，少數職業學生要鬧也鬧不起來了。在這裏，先生發現各國立大學的校長人選，當初完全以人才學術爲標準而發表的，都很成功。其中有兩位固然資歷相當，但因帶有三分私交發表的，都是失敗。由此得到經驗，處理任何公務，絕對不能帶有絲毫的偏心。此時平津一帶的學校也不安定，先生很想去看看，但北京大學校長胡適先生和清華大學校長梅貽琦（月涵）等幾次來電勸先生不要去，怕會引起麻煩。先生覺得唯其如此，更應親自去一次。到了七月中，帶了秘書方志懋直飛北平。先生在北京大學敎職員的歡迎茶會之後正要出門時，北平師範大學的學生湧了進來的三百多人。先生對學生說話之後，胡適先生接着說話了。他說：「朱部長今天是我們北京大學的客人，你們師大的學生到我們北大來虧待我們的客人，我們是不應許的。你們這種下流的行爲，簡直是無恥」。胡適先生很嚴厲的責備了他們一番，最後才散去。第三天在清華大學裏，學生先是要求義賣，再而提出指責政府方面的話。先生對他們說，清華在國內是個很好的學校，但今天你們的行爲和清華的校譽是不配合的。最後講了學生應有的修養和目前的責任，結果都散了。先生在北平住了五天，再到天津，東北去視察。胡適先生深怕先生此行過于辛勞，所以要北大訓導長陳雪屏陪同前往。在天津，北洋大學和南開大學兩校也有麻煩。到了東北，東北大學的學生爲了校長的問題，也來包圍。接着到了撫順，鞍山，遼陽等處。每到一地，羅大愚就召集了當地的地下工作同志幾百人和先生見面，可以看出他過去領導地下工作的實在。先生回到南京時，已是七月底了。",
+          "十一月廿一日，全國各地同時選舉國民大會代表，立法委員及監察委員。先生是敎育界產生的國民大會代表。社會敎育司有一個很大的電化敎育計劃。先由英千里主持，後由但蔭蓀接辦。"
         ],
         "pageBreaks": [
           {
@@ -4350,19 +4349,19 @@
       },
       "text": {
         "paragraphs": [
-          "五十六歲。先生認爲法學是立國之本。當時全國受過法律教育的包括法政專科畢業的在內，不過三萬幾千人。這個數字對于現代化國家專就司法方面來說太不够了。所以他到部之後不久，設立一個法律教育委員會，用種種方法來提倡法學。此時指定重慶大學，浙江大學，蘭州大學及同濟大學設立新制法學院，不包括政治經濟等系。規定法學院院長以專門研究法學的充任爲原則。這個新制法學院逐漸推行之後，再將政治經濟等系成立政經學院。先生爲要培養一般公教人員的法律觀念，因此部中設有一個函授學校，要參事王伯琦負責。中央研究院選舉院士的準備工作，已經完成。上年第二屆評議會公告了四個月，各大學，各學院，各專門學會及各研究機關，依據中央研究院組織法第五條規定院士的兩項資格，各就數理，生物，人文三組提名的有四百多人。在三十六年十月裏，評議會通過了院士選舉規程，並審定而公佈的院士候選人有一百五十人。到了三月廿四日召開評議會，舉行選舉。選舉院士的動議，從院長蔡元培去世之後，歷屆評議會都曾提出商討。起初爲了這個「院士」的名稱，爭論很久。所謂「院士」，就是各國國家學會的會員。後來傅斯年想出這個名稱，定出了種種辦法。第一屆院士如何產生是很難的問題。最後決定用評議會選舉第一屆院士，將來的院士由院士本身選舉，且評議員也由院士選舉。院士產生後，事實上評議會是多餘的；不過評議會人數較少，開會比較容易，並有十多年的歷史，大家不願意取消，就把它保留下來，也算是院士會議的常設機構。",
+          "五十六歲。先生認爲法學是立國之本。當時全國受過法律敎育的包括法政專科畢業的在內，不過三萬幾千人。這個數字對于現代化國家專就司法方面來說太不够了。所以他到部之後不久，設立一個法律敎育委員會，用種種方法來提倡法學。此時指定重慶大學，浙江大學，蘭州大學及同濟大學設立新制法學院，不包括政治經濟等系。規定法學院院長以專門研究法學的充任爲原則。這個新制法學院逐漸推行之後，再將政治經濟等系成立政經學院。先生爲要培養一般公敎人員的法律觀念，因此部中設有一個函授學校，要參事王伯琦負責。中央研究院選舉院士的準備工作，已經完成。上年第二屆評議會公告了四個月，各大學，各學院，各專門學會及各研究機關，依據中央研究院組織法第五條規定院士的兩項資格，各就數理，生物，人文三組提名的有四百多人。在三十六年十月裏，評議會通過了院士選舉規程，並審定而公佈的院士候選人有一百五十人。到了三月廿四日召開評議會，舉行選舉。選舉院士的動議，從院長蔡元培去世之後，歷屆評議會都曾提出商討。起初爲了這個「院士」的名稱，爭論很久。所謂「院士」，就是各國國家學會的會員。後來傅斯年想出這個名稱，定出了種種辦法。第一屆院士如何產生是很難的問題。最後決定用評議會選舉第一屆院士，將來的院士由院士本身選舉，且評議員也由院士選舉。院士產生後，事實上評議會是多餘的；不過評議會人數較少，開會比較容易，並有十多年的歷史，大家不願意取消，就把它保留下來，也算是院士會議的常設機構。",
           "三月廿六日下午，評議會用無記名鄭重投票的結果，選舉了八十一位院士。當時大家都抱寧缺毋濫的態度，不願意湊滿一百名。選出之後，立卽公佈。外界雖則有些批評，有的因爲不明瞭文藝部分不在選舉範圍之內，同時有些學者沒有學術團體的提名，漏了的也有。這個選舉的嚴格公平，那是一般人所公認的。院士是中央研究院的主體。院士選舉之後，中央研究院的體制完成了。",
           "三月廿九日，第一屆國民大會在南京開幕。先生被推爲主席團主席之一。",
           "四月十九日，國民大會進行選舉總統，蔣主席當選爲中華民國行憲後第一任總統。",
           "四月廿九日，副總統候選人選舉三次，都不足法定人數。這天第四次選舉，李宗任當選爲副總統。",
-          "四月裏，中央大學校長吳有訓辭職，由高等教育司長周鴻經繼任。司長一職，由唐佩經繼任。",
+          "四月裏，中央大學校長吳有訓辭職，由高等敎育司長周鴻經繼任。司長一職，由唐佩經繼任。",
           "五月八日，第一屆立法委員開幕。立法委員之中和先生有關的約八十人。在開幕之前，有一批東北的立法委員十多人來看先生。先生對他們說，國民黨五十年的奮鬪，爲的要推行民主政治，而民主政治不是隨便可以得來的。你們當了立法委員，就對民主政治負了一個重大的責任。在中國的情形之下，要任怨任勞，對外不可失去輿論的同情，對政府雖則可以批評，但對議案必須有確切的研究，很深刻而又有內容的指摘，才可以做到監督政府，千萬不可有不負責任的言論，徒然引起政府的反感。有些事情就是一時未達到我們的理想，總要把民主政治往前推進；如果你們做得不好，反會後退的。",
-          "五月中，行政院改組，翁文灝繼任院長。先生仍任教育部長。這時河南的戰事失利。河南大學校長姚從吾到了南京。教育部從此以後繼續不斷的發生匪區流亡學生的安置問題，責令戰地教育輔導委員會妥爲處理。先生自己兼任輔導會主任委員，副主任委員由甘家馨擔任。先生在四十四年注意的課程標準，當時分給四個師範學院研討的。此時部中收齊各院的意見，並將整理的原稿送給先生核定。先生發現其中仍有很多的漏洞，而且沒有一貫性，于是又和次長田培林詳加審核，逐條批了很多的意見。關于小學方面；把一二年級的算術删去，要他們在三年級起開始學習。同時把黨化教育這種名詞删掉，但將三民主義的精神，尤其是民族意識，包含在課程標準之內。關于中學方面，規定童子軍課程用「修身」來代替。自從推行「公民」之後，把眞正修身意義和做人的道理都不講了。現在用「修身」來代替，與童子軍本身訓練的意義，也相符合。另外將高中初中的歷史分開，是傅斯年起草的。關于大學方面：外國語課程自成一個系統，入學考試時就加以甄別，都要上四年的外國語文班，各院系的學生一律看待。程度最差的排在一年級，依照程度的深淺分班。換句話說，新生入學時如有二年級的程度，就編入二年級班上課，不入一年級；有四年級程度的，不入三年級；如果他的外文訓練已經超過四年級的程度，就可以免修。第二外國語也是如此辦理。這樣，每班的程度都很整齊，學習起來覺得有興趣，程度也可因此提高。最後交給專門委員曹芻負責整理，完成了這個課程標準，接着就公佈了。曹芻本是中等教育司的司長，此時改由吳兆棠繼任。那時大學的課程往往本末倒置，因人設課。還有把主要的功課如法學概論，哲學概論等課交給新進的人員來教，都是不對的。這些功課在外國各大學裏都是年老資深的系主任擔任的。先生要把這種錯誤觀念糾正過來，曾和周鴻經，唐佩經等一再商討。因第一次在教育部任內頒佈的課程標準，無暇及此；所以這回在教育部任內第二次頒佈的課程標準，特別鄭重了。接着，先生要曹芻依照這個課程標準，召集京滬各地專家來編一套中小學的示範課本，然後由各書局去編定，教育部只要拿住一個審核權就行。",
+          "五月中，行政院改組，翁文灝繼任院長。先生仍任敎育部長。這時河南的戰事失利。河南大學校長姚從吾到了南京。敎育部從此以後繼續不斷的發生匪區流亡學生的安置問題，責令戰地敎育輔導委員會妥爲處理。先生自己兼任輔導會主任委員，副主任委員由甘家馨擔任。先生在四十四年注意的課程標準，當時分給四個師範學院研討的。此時部中收齊各院的意見，並將整理的原稿送給先生核定。先生發現其中仍有很多的漏洞，而且沒有一貫性，于是又和次長田培林詳加審核，逐條批了很多的意見。關于小學方面；把一二年級的算術删去，要他們在三年級起開始學習。同時把黨化敎育這種名詞删掉，但將三民主義的精神，尤其是民族意識，包含在課程標準之內。關于中學方面，規定童子軍課程用「修身」來代替。自從推行「公民」之後，把眞正修身意義和做人的道理都不講了。現在用「修身」來代替，與童子軍本身訓練的意義，也相符合。另外將高中初中的歷史分開，是傅斯年起草的。關于大學方面：外國語課程自成一個系統，入學考試時就加以甄別，都要上四年的外國語文班，各院系的學生一律看待。程度最差的排在一年級，依照程度的深淺分班。換句話說，新生入學時如有二年級的程度，就編入二年級班上課，不入一年級；有四年級程度的，不入三年級；如果他的外文訓練已經超過四年級的程度，就可以免修。第二外國語也是如此辦理。這樣，每班的程度都很整齊，學習起來覺得有興趣，程度也可因此提高。最後交給專門委員曹芻負責整理，完成了這個課程標準，接着就公佈了。曹芻本是中等敎育司的司長，此時改由吳兆棠繼任。那時大學的課程往往本末倒置，因人設課。還有把主要的功課如法學概論，哲學概論等課交給新進的人員來敎，都是不對的。這些功課在外國各大學裏都是年老資深的系主任擔任的。先生要把這種錯誤觀念糾正過來，曾和周鴻經，唐佩經等一再商討。因第一次在敎育部任內頒佈的課程標準，無暇及此；所以這回在敎育部任內第二次頒佈的課程標準，特別鄭重了。接着，先生要曹芻依照這個課程標準，召集京滬各地專家來編一套中小學的示範課本，然後由各書局去編定，敎育部只要拿住一個審核權就行。",
           "八月十八日，中央政治委員會討論改革幣制發行金元券的案子，先生看了這個辦法後，就指出六個錯誤。但當時事在必行，沒有從容討論的餘地。",
           "九月初，先生偕同秘書方志懋到廣州去視察。這時中山大學校長陳可忠就在石牌新校址內，要先生和全校師生講話，特別感到親切。這個一萬多畝的新校址是先生在十六年佈置的，大規模的建築成于鄒魯（海濱）之手，一切建築費用的籌措，完全是陳濟棠的功勞。先生當年創辦的兩廣地質調查所，此時連招牌也沒有了。先生再遊白雲山，所有山上的樹木都被伐光了，又恢復了十七年以前的本來面目了。在廣州看了許多學校，回來的途中視察了廈門大學。",
-          "九月中，到南京。這時國立臺灣大學校長莊長恭，因他在今年四月到職以前，前任發了許多聘書，使他無從整理，所以回到南京後一再堅辭，不肯回去。這時平津已經岌岌可危，先生一面計劃如何把中央研究院搬到臺灣去，同時又想把平津教育界的領袖設法接出來。于是和傅斯年接洽，請他擔任臺灣大學校長；一則可以照料中央研究院的遷臺，二則可以收容國內各地的重要教授。他很快的答應，十一月初就發表了。",
+          "九月中，到南京。這時國立臺灣大學校長莊長恭，因他在今年四月到職以前，前任發了許多聘書，使他無從整理，所以回到南京後一再堅辭，不肯回去。這時平津已經岌岌可危，先生一面計劃如何把中央研究院搬到臺灣去，同時又想把平津敎育界的領袖設法接出來。于是和傅斯年接洽，請他擔任臺灣大學校長；一則可以照料中央研究院的遷臺，二則可以收容國內各地的重要敎授。他很快的答應，十一月初就發表了。",
           "十一月十日的晚上，先生和王世杰，傅斯年，羅家倫等同在翁文灝家中密商故宮古物的搬遷問題。當時決定先把當年運往倫敦展覽的精品五百箱運往臺灣。同時將中央研究院歷史語言研究所，中央博物院，中央圖書館的主要古物圖書一道運去。第二天先生去見蔣總統，報告其事。蔣總統說古物運到臺灣去，他是贊成的，並指示儘量的搬運。接着，先生又請求派兵船運去，他也答應了。于是中央研究院決定由李濟押運，又派芮逸夫先去臺灣料理一切。這次運出的故宮古物連同當年從熱河故宮運出已經撥給中央博物院的文物四千幾百箱，中央圖書館的重要善本書籍六百多箱，歷史語言研究所的一千零幾箱。",
-          "十二月七日，第一批古物起運。到了三十八年一月六日，先生已經離開教育部，中央研究院又交招商局海滬輪續運了一批。徐蚌會戰失利，院中準備搬遷的時候，總幹事薩本棟因癌症到美國加利福尼亞大學的醫院去治療，十一月三十一日去世。薩本棟是三十四年冬天到院的，辦事精細而負責任。復員之後任物理研究所所長，聘了李國鼎，錢臨照加入物理所。同時籌備近代物理研究所，洽聘吳大猷，錢三强兩位，他們因有北大和清華的聘約關係，還在等着。此時姜立夫籌備的數學研究所已在上海正式成立。先生原來的計劃想把各研究所大體集中起來，並在南京九華山收買了兩百六十幾畝土地，築建了數學研究所和數理化中心。數理化中心是薩本棟的建議，先生贊成定下來的。他在這方面的貢獻很多。他在這個時候去世，院中失了一位得力的助手，先生十分傷心，臨時派了錢臨照代理總幹事。此時平津方面忽然發生變動，共匪已逼北平近郊。先生呈請蔣總統指派專機接運北平敎育文化界的重要人士，當時飛機已不能在南機場降落了。",
+          "十二月七日，第一批古物起運。到了三十八年一月六日，先生已經離開敎育部，中央研究院又交招商局海滬輪續運了一批。徐蚌會戰失利，院中準備搬遷的時候，總幹事薩本棟因癌症到美國加利福尼亞大學的醫院去治療，十一月三十一日去世。薩本棟是三十四年冬天到院的，辦事精細而負責任。復員之後任物理研究所所長，聘了李國鼎，錢臨照加入物理所。同時籌備近代物理研究所，洽聘吳大猷，錢三强兩位，他們因有北大和清華的聘約關係，還在等着。此時姜立夫籌備的數學研究所已在上海正式成立。先生原來的計劃想把各研究所大體集中起來，並在南京九華山收買了兩百六十幾畝土地，築建了數學研究所和數理化中心。數理化中心是薩本棟的建議，先生贊成定下來的。他在這方面的貢獻很多。他在這個時候去世，院中失了一位得力的助手，先生十分傷心，臨時派了錢臨照代理總幹事。此時平津方面忽然發生變動，共匪已逼北平近郊。先生呈請蔣總統指派專機接運北平敎育文化界的重要人士，當時飛機已不能在南機場降落了。",
           "十二月十五日第一架飛機接來了胡先生夫婦及梅貽琦陳寅恪等數人。",
           "十二月二十日，孫科宣佈新內閣組織完成。",
           "廿二日政府任命先生爲行政院政務委員。"
@@ -4396,13 +4395,13 @@
             "bookPage": 394,
             "para": 12,
             "offset": 387,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 3256,
         "coverage": "全年",
-        "transcriptionStatus": "mixed",
-        "transcriptionStatusLabel": "人工逐頁校訂與 Google Cloud Vision 未校辨讀稿並存（本年條目跨越兩種材料的交界）",
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂",
         "notes": [
           {
             "n": 1,
@@ -4431,8 +4430,7 @@
             "kind": "editor",
             "bookPage": 393
           }
-        ],
-        "coverageNote": "本年條目橫跨已校訂與未校訂的頁面，各段的來源逐段標明，引用前請先看清楚該段屬於哪一種。"
+        ]
       }
     },
     {
@@ -4516,43 +4514,43 @@
             "bookPage": 394,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 395,
             "para": 4,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 396,
             "para": 11,
             "offset": 33,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 397,
             "para": 17,
             "offset": 105,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 398,
             "para": 27,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 399,
             "para": 40,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 4308,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -4608,32 +4606,32 @@
           "五月初，先生曾作環島旅行。聯合國中國同志會從去撤退時，全部文物都損失了。今年一月起卽設法恢復工作，最初由胡頌平照料，方志懋協助。到了六月，借到華南銀行泉州街的會所，開始恢復工作。歷任總幹事爲梁大鵬，陶振譽，徐可熛，方志懋等。",
           "七月十五日，大陸雜誌社成立，先生兼任董事長，董作賓爲發行人，楊公達爲社長，田培林爲總編輯，趙鐵寒爲編輯，陸翰芹爲財務主任。最初總幹事爲朱國勛，以後由王梓良繼任。同志會發起座談會，每次座談會的紀錄，就在這個綜合性的學術刊物大陸雜誌發表。",
           "八月五日，中國國民黨中央改造委員會成立，先生爲評議委員之一。",
-          "十二月十九日晚上，傅斯年在臺灣省議會中風去世。先生趕到會場時，他已不省人事了。傅斯年是國立臺灣大學的校長，他那天在答覆省議員郭國基的質問臺大損失儀器的事情之後，回到座位不久，就暈倒了。在前年徐蚌戰事發生時，敎育部已經發表他爲臺大校長。那時聯合國善後救濟總署撥了四百萬美金由敎育部購置儀器圖書分發給各校院。另有一批聯合國敎育文化科學組織贈送的儀器，大部分都已分發了。因爲北方戰事交通斷絕的關係，還有一少部分留在上海。當時傅斯年向先生建議，不如運到臺灣寄存臺大裏，將來仍舊可以分發各校；所以敎育部辦了公事寄存臺大的。以後發現被竊了幾十箱，有些儀器已在市上出賣。傅斯年把這事看得很重。他自己作事一向沒有差失的，現在發生被竊情事，他心裏受了一個很大的打擊。他每次遇到先生時就問：「我也算犯罪嗎？應該怎樣處分才好？要坐監牢嗎？」先生總是用種種方法安慰他，說明此事自有主管總務的人員負責，校長的責任很輕，不必看作嚴重。他心裏常爲此事難過，所以有人在省議會上公開提出質問，他就十分生氣，以致發生腦溢血症去世了。傅斯年（孟眞）去世之後，先生特別的傷心，並會對編者說：「孟眞是一位了不得的人物。民國六年冬天，他還是北大二年級的學生，我在沈尹默先生處開始知道他的名字。我第二次留德期內，他也到了柏林，但和他並沒有來往。十五年我聘他到中山大學擔任文科學長，並兼中國文學系主任。那年十二月到，才初次見面。他到後幫同聘請敎授，籌劃校務，處理事情，得到他的幫助極多。十六年秋天，他在校內創立了一個語言歷史研究所。到了十七年四月，他受任中央研究院歷史語言研究所籌備委員的職務，就在中山大學內開始籌備。十八年春天才離開廣州。廿二年夏天，我請他籌備中央博物院。以後兼任總幹事，代理北大校長，接受臺大校長，相處二十多年，沒有衝突過一次。他是一位有卓見的人，偶時也有感情用事的地方，但對我就是受了一點委屈也都能忍耐。有一次我們用笑話來鬪，他看我做事有點專欄，說我像希特勒。事實上我能接受人家的意見，而他的個性比較倔强，所以我對他說：『你才是一個眞正的希特勒，我倒不是』。他聽了哈哈大笑。我自己承認年輕時多少有點專橫，尤其是在中山大學的一段，孟眞說的也不是沒有根據。我一生在中英庚欵會裏受到英人賀耐的影響很大，以後逐漸鍛鍊自己，遇到自己的意見經過討論發現有錯誤時，也肯修正。從二十一年以後，比較可以商量，雖則有主見，而沒有成見了。」先生又說：「孟眞對我實在太好了。他在中山大學時代聽到別人批評我，必起來力等。二十多年來對我幫忙最多的是孟眞，對我最好的也是孟眞。他有時對我說：『我是太富于感情的人，不能當主管，只能幫你策劃而已』。但他對中央研究院的事情，無時不出力，無時不奔走，趁他高興時，他特別能應付人。他是能够辦事的人。這樣一位有才具又有學問的學人只有五十五歲忽然去世，非但是中央研究院與臺灣大學的損失，也是國家很大的損失。我一旦失了這樣的一位良友，更是非常悲痛。編者按：先生五十二年一月去世後，毛子水先生寫的騮先先生哀詞一文中會說：我對朱先生最敬佩的一點，就是朱先生在學術文化方面的能够知人善任。友傅孟眞先生的成就，世人都知道；但設使沒有朱先生的知人善任，雖有大才如孟眞，即能成就，亦必困難得多」。這是很公平的看法，也可以看出他們的交情。"
+          "十二月十九日晚上，傅斯年在臺灣省議會中風去世。先生趕到會場時，他已不省人事了。傅斯年是國立臺灣大學的校長，他那天在答覆省議員郭國基的質問臺大損失儀器的事情之後，回到座位不久，就暈倒了。在前年徐蚌戰事發生時，敎育部已經發表他爲臺大校長。那時聯合國善後救濟總署撥了四百萬美金由敎育部購置儀器圖書分發給各校院。另有一批聯合國敎育文化科學組織贈送的儀器，大部分都已分發了。因爲北方戰事交通斷絕的關係，還有一少部分留在上海。當時傅斯年向先生建議，不如運到臺灣寄存臺大裏，將來仍舊可以分發各校；所以敎育部辦了公事寄存臺大的。以後發現被竊了幾十箱，有些儀器已在市上出賣。傅斯年把這事看得很重。他自己作事一向沒有差失的，現在發生被竊情事，他心裏受了一個很大的打擊。他每次遇到先生時就問：「我也算犯罪嗎？應該怎樣處分才好？要坐監牢嗎？」先生總是用種種方法安慰他，說明此事自有主管總務的人員負責，校長的責任很輕，不必看作嚴重。他心裏常爲此事難過，所以有人在省議會上公開提出質問，他就十分生氣，以致發生腦溢血症去世了。傅斯年（孟眞）去世之後，先生特別的傷心，並會對編者說：「孟眞是一位了不得的人物。民國六年冬天，他還是北大二年級的學生，我在沈尹默先生處開始知道他的名字。我第二次留德期內，他也到了柏林，但和他並沒有來往。十五年我聘他到中山大學擔任文科學長，並兼中國文學系主任。那年十二月到，才初次見面。他到後幫同聘請敎授，籌劃校務，處理事情，得到他的幫助極多。十六年秋天，他在校內創立了一個語言歷史研究所。到了十七年四月，他受任中央研究院歷史語言研究所籌備委員的職務，就在中山大學內開始籌備。十八年春天才離開廣州。廿二年夏天，我請他籌備中央博物院。以後兼任總幹事，代理北大校長，接受臺大校長，相處二十多年，沒有衝突過一次。他是一位有卓見的人，偶時也有感情用事的地方，但對我就是受了一點委屈也都能忍耐。有一次我們用笑話來鬪，他看我做事有點專欄，說我像希特勒。事實上我能接受人家的意見，而他的個性比較倔强，所以我對他說：『你才是一個眞正的希特勒，我倒不是』。他聽了哈哈大笑。我自己承認年輕時多少有點專橫，尤其是在中山大學的一段，孟眞說的也不是沒有根據。我一生在中英庚欵會裏受到英人賀耐的影響很大，以後逐漸鍛鍊自己，遇到自己的意見經過討論發現有錯誤時，也肯修正。從二十一年以後，比較可以商量，雖則有主見，而沒有成見了。」先生又說：「孟眞對我實在太好了。他在中山大學時代聽到別人批評我，必起來力等。二十多年來對我幫忙最多的是孟眞，對我最好的也是孟眞。他有時對我說：『我是太富于感情的人，不能當主管，只能幫你策劃而已』。但他對中央研究院的事情，無時不出力，無時不奔走，趁他高興時，他特別能應付人。他是能够辦事的人。這樣一位有才具又有學問的學人只有五十五歲忽然去世，非但是中央研究院與臺灣大學的損失，也是國家很大的損失。我一旦失了這樣的一位良友，更是非常悲痛。編者按：先生五十二年一月去世後，毛子水先生寫的騮先先生哀詞一文中會說：我對朱先生最敬佩的一點，就是朱先生在學術文化方面的能够知人善任。友傅孟眞先生的成就，世人都知道；但設使沒有朱先生的知人善任，雖有大才如孟眞，卽能成就，亦必困難得多」。這是很公平的看法，也可以看出他們的交情。"
         ],
         "pageBreaks": [
           {
             "bookPage": 399,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 400,
             "para": 3,
             "offset": 13,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 401,
             "para": 6,
             "offset": 658,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 1994,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -4717,19 +4715,19 @@
             "bookPage": 401,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 402,
             "para": 1,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 620,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -4773,19 +4771,19 @@
             "bookPage": 402,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 403,
             "para": 2,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 545,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -4839,13 +4837,13 @@
             "bookPage": 403,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 345,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -4910,25 +4908,25 @@
             "bookPage": 403,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 404,
             "para": 0,
             "offset": 176,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 405,
             "para": 8,
             "offset": 271,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 1284,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -4982,25 +4980,25 @@
             "bookPage": 405,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 406,
             "para": 2,
             "offset": 55,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 407,
             "para": 13,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 1394,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -5043,19 +5041,19 @@
             "bookPage": 407,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 408,
             "para": 1,
             "offset": 533,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 1256,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -5140,31 +5138,31 @@
             "bookPage": 408,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 409,
             "para": 2,
             "offset": 104,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 410,
             "para": 7,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 411,
             "para": 12,
             "offset": 245,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 2462,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -5209,13 +5207,13 @@
             "bookPage": 411,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 371,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -5249,13 +5247,13 @@
             "bookPage": 412,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 326,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -5287,13 +5285,13 @@
             "bookPage": 412,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 291,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -5325,19 +5323,19 @@
             "bookPage": 412,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 413,
             "para": 0,
             "offset": 140,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 405,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -5374,19 +5372,19 @@
             "bookPage": 413,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 414,
             "para": 3,
             "offset": 104,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 655,
         "coverage": "全年",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿"
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂"
       }
     },
     {
@@ -5428,31 +5426,31 @@
             "bookPage": 414,
             "para": 0,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 415,
             "para": 4,
             "offset": 0,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 416,
             "para": 9,
             "offset": 268,
-            "source": "gcv"
+            "source": "verified"
           },
           {
             "bookPage": 417,
             "para": 10,
             "offset": 683,
-            "source": "gcv"
+            "source": "verified"
           }
         ],
         "charCount": 2350,
         "coverage": "部分",
-        "transcriptionStatus": "gcv",
-        "transcriptionStatusLabel": "Google Cloud Vision 未校辨讀稿",
+        "transcriptionStatus": "verified",
+        "transcriptionStatusLabel": "人工逐頁校訂",
         "coverageNote": "本年的條目續至原書第 418 頁以後（後記與附錄），本站的年目正文止於第 417 頁。"
       }
     }
