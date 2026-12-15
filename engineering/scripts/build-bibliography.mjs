@@ -386,8 +386,23 @@ const formsFile = path.join(ROOT, 'data/materials/register/person-names.tsv');
 if (fs.existsSync(formsFile)) for (const r of readTsv(formsFile)) {
   if (r.form && r.form.length >= 2 && !r.ambiguous && !personByName.has(r.form)) personByName.set(r.form, r.person_id);
 }
+// 每人的稱呼取人物權威檔 person-names.tsv 的全部形式（本名、字號、別名、職務稱謂），與函電檢索的 persons.forms 同源；
+// 冊檢索以此比對，故檢索「汪精衛」「精衛」可找到冊名只寫「汪兆銘」的冊。單字形式不收。
+const formsOf = new Map();
+if (fs.existsSync(formsFile)) for (const r of readTsv(formsFile)) {
+  if (!r.person_id || !r.form || r.form.length < 2) continue;
+  if (!formsOf.has(r.person_id)) formsOf.set(r.person_id, []);
+  if (!formsOf.get(r.person_id).includes(r.form)) formsOf.get(r.person_id).push(r.form);
+}
+const mainName = new Map();
+if (fs.existsSync(personsFile)) for (const r of readTsv(personsFile)) if (r.id && r.name) mainName.set(r.id, r.name);
+const personForms = (id) => {
+  const fs_ = formsOf.get(id) ?? [];
+  const main = mainName.get(id);
+  return [...(main && main.length >= 2 ? [main] : []), ...fs_.filter((f) => f !== main)];
+};
 const personsIn = (title) => title.split(/[、，,]/).map((t) => t.replace(/[（(].*?[)）]/g, '').trim())
-  .map((n) => (personByName.has(n) ? { name: n, id: personByName.get(n) } : null)).filter(Boolean);
+  .map((n) => (personByName.has(n) ? { name: n, id: personByName.get(n), forms: personForms(personByName.get(n)) } : null)).filter(Boolean);
 const archiveOut = {
   schemaVersion: SCHEMA_VERSION,
   fond: { id: fond?.id, title: fond?.title, url: fond ? IMH_BASE + fond.detail : '', citedBy: Object.fromEntries(volCites.get('301') || []) },
