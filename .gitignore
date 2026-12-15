@@ -52,6 +52,8 @@ data/materials/chronology/*
 !data/materials/articles/
 # 國史館檔案原件的逐字轉錄（人工依影像辨讀）進版控；影像在 data/raw/web/drnh/
 !data/materials/archives/
+# 《王世杰日記》日期與頁碼對照表（人工依目錄與頁眉核對）進版控；原件 PDF 在 data/raw/books/
+!data/materials/wang-shijie-diary/
 !data/materials/speeches/
 data/materials/speeches/*
 !data/materials/speeches/corrections/
