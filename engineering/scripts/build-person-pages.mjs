@@ -79,6 +79,8 @@ const laiSpan = (printed) => [printed + 1, printed + 2].map((p) => laiPages[p] ?
 
 const drnhDir = join(root, 'data/raw/web/drnh')
 const drnhTranscriptDir = join(root, 'data/materials/archives/drnh')
+// 王世杰日記：逐則校訂稿 data/materials/wang-shijie-diary/entries/<日期>.txt（# 行不計），ref 為日期，page 為書頁
+const wsjDir = join(root, 'data/materials/wang-shijie-diary/entries')
 
 // 各來源所屬的書目條目（data/materials/bibliography/works/<id>.json）。每列的 source 帶 work 與 cite，
 // cite 由書目母本產生，前端照印，不另寫書名；母本改了書名或出版資訊，重建即跟著改。
@@ -89,6 +91,7 @@ const WORK_OF = {
   chron: 'hu-songping-1964',
   lai: 'lai-zhiwei-2004',
   drnh: 'drnh-wang-zhaoming-shiliao',
+  wsj: 'wang-shijie-diary-2012',
 }
 const worksDir = join(root, 'data/materials/bibliography/works')
 const names = (list) => (list ?? []).map((a) => a.literal ?? [a.family, a.given].filter(Boolean).join('')).join('、')
@@ -198,13 +201,19 @@ for (const cfgFile of configs) {
         text = readFileSync(tf, 'utf8').split('\n').filter((l) => !l.startsWith('#')).join('\n')
       } else if (existsSync(f)) text = readFileSync(f, 'utf8')
       else skipped.drnh++
+    } else if (r.source === 'wsj') {
+      const f = join(wsjDir, `${r.ref}.txt`)
+      if (!existsSync(f)) { fail(`${where}：王世杰日記無 ${r.ref} 的校訂稿`); continue }
+      text = readFileSync(f, 'utf8').split('\n').filter((l) => !l.startsWith('#')).join('\n')
+      const [y, m, d] = r.ref.split('-').map(Number)
+      doc = { kind: 'wsj', id: r.ref, entryDate: `${y} 年 ${m} 月 ${d} 日`, page: Number(r.page) }
     } else if (r.source === 'art') {
       text = article(r.ref)
       if (!text) { fail(`${where}：報刊文章 ${r.ref} 未登記或無轉錄`); continue }
       const a = artIndex[r.ref]
       doc = { kind: 'art', id: r.ref, slug: a.slug, author: a.author, byline: a.byline, title: a.title, periodical: a.periodical, issue: a.issue, pages: a.pages, year: a.year }
     } else {
-      fail(`${where}：來源「${r.source}」不在 fu、zjh、chron、lai、drnh、art 之內`)
+      fail(`${where}：來源「${r.source}」不在 fu、zjh、chron、lai、drnh、wsj、art 之內`)
       continue
     }
     if (text !== null) {
@@ -218,7 +227,7 @@ for (const cfgFile of configs) {
     if (!section) { fail(`${where}：日期 ${r.date || '（未署）'} 不在任何分段內`); continue }
     prevSection = section
     let context = null
-    if (r.source === 'fu' || r.source === 'zjh' || r.source === 'art' || (r.source === 'drnh' && doc.transcribed)) context = contextOf(text.split('\n'), r.quote)
+    if (r.source === 'fu' || r.source === 'zjh' || r.source === 'art' || r.source === 'wsj' || (r.source === 'drnh' && doc.transcribed)) context = contextOf(text.split('\n'), r.quote)
     else if (r.source === 'chron') context = contextOf(text.split('\n').map((l) => l.trim()), r.quote, { joinLines: true })
     else if (r.source === 'lai') {
       // 賴志偉文字層只在本機（gitignore）：有就取摘句前後兩三句；沒有就沿用已提交產物裡的那段（--check 才不會因缺檔而報不同）
@@ -240,7 +249,9 @@ for (const cfgFile of configs) {
     out.push({ seq: Number(r.seq), date: r.date || null, section: section.id, quote: r.quote, source: doc, context, ...(note ? { note } : {}) })
   }
   const seqs = out.map((r) => r.seq)
-  if (seqs.some((s, i) => i && s <= seqs[i - 1])) fail(`${id}.tsv 的 seq 未依序遞增`)
+  // seq 是各列的固定編號（前端 ?row= 連結用），新列取未用過的號，不為插列而重編；顯示順序照 tsv 的排列
+  if (seqs.some((s) => !Number.isInteger(s) || s < 1)) fail(`${id}.tsv 的 seq 須為正整數`)
+  if (new Set(seqs).size !== seqs.length) fail(`${id}.tsv 的 seq 有重複`)
 
   // 稱呼一覽
   const foldForms = (t) => t.replace(/衞/g, '衛')

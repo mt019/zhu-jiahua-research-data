@@ -2,8 +2,8 @@
  "schemaVersion": 1,
  "registeredCitingWorks": 8,
  "counts": {
-  "works": 187,
-  "primary": 115,
+  "works": 188,
+  "primary": 116,
   "secondary": 72,
   "citations": 613
  },
@@ -176,6 +176,42 @@
    "x-authorOrig": "方志懋先生發言",
    "x-note": "《傳記文學》第 29 卷第 6 期（1976 年 12 月）朱家驊先生座談會紀錄所收的發言。",
    "x-sortKey": "0-04065b90705fd717061cb-1976",
+   "citationChecked": false,
+   "citedBy": [],
+   "citationCount": 0
+  },
+  {
+   "id": "wang-shijie-diary-2012",
+   "type": "book",
+   "title": "王世杰日記",
+   "author": [
+    {
+     "literal": "王世杰"
+    }
+   ],
+   "editor": [
+    {
+     "literal": "林美莉"
+    }
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2012,
+      12
+     ]
+    ]
+   },
+   "publisher": "中央研究院近代史研究所",
+   "publisher-place": "臺北",
+   "number-of-volumes": 2,
+   "ISBN": "978-986-03-5448-5",
+   "language": "zh-Hant",
+   "x-layer": "primary",
+   "x-kind": "著作",
+   "x-readstatus": "fulltext",
+   "x-note": "排印本，上下冊；林美莉編輯校訂。日期與頁碼對照見 data/materials/wang-shijie-diary/page-map.tsv。",
+   "x-sortKey": "0-040738b0504e160806770-2012",
    "citationChecked": false,
    "citedBy": [],
    "citationCount": 0
