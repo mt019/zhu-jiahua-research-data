@@ -203,7 +203,7 @@ for (const s of subjects.values()) {
   for (const e of s.events ?? []) push(`subjects.json:${s.slug}:events.${e.session}`, e.note, 'prose')
 }
 for (const d of docs.values()) {
-  for (const k of ['titleNote', 'authorNote', 'translatorNote', 'dateNote', 'account']) push(`related_index.json:${d.id}:${k}`, d[k], 'prose')
+  for (const k of ['byline', 'titleNote', 'authorNote', 'translatorNote', 'dateNote', 'account']) push(`related_index.json:${d.id}:${k}`, d[k], 'prose')
   ;(d.openQuestions ?? []).forEach((q, i) => push(`related_index.json:${d.id}:openQuestions[${i}]`, q, 'prose'))
 }
 for (const s of sources.values()) {
