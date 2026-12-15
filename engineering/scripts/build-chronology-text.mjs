@@ -28,6 +28,14 @@ const PAGE_OFFSET = 352
 const VISION_PDF_PAGES = new Set(Array.from({ length: 17 }, (_, i) => 25 + i))
 // PDF 68 是半色調遺像照片頁，只有圖說，沒有書眉與頁碼
 const PLATE_PDF_PAGES = new Set([68])
+// GCV 頁中，為／爲、教／敎、強／强、真／眞、欸／欵、税／稅 六組字形已逐處對原頁圖核過的 36 頁
+// （2026-12-15，glyph-sheet.py 裁核對圖；核過 302 處，原書全部排右式，通用形已逐處在校訂表改回）。
+// 其餘 GCV 頁沒有做過這項核對，仍標未定。
+const GLYPH_CHECKED_PDF_PAGES = new Set([
+  ...Array.from({ length: 10 }, (_, i) => 1 + i), ...Array.from({ length: 5 }, (_, i) => 12 + i),
+  ...Array.from({ length: 5 }, (_, i) => 18 + i), ...Array.from({ length: 4 }, (_, i) => 42 + i),
+  ...Array.from({ length: 4 }, (_, i) => 48 + i), 54, 55, 57, 58, ...Array.from({ length: 4 }, (_, i) => 60 + i),
+])
 const gcvCommonHits = new Map()
 
 const fail = (msg) => { console.error(`✗ ${msg}`); process.exit(1) }
@@ -100,7 +108,7 @@ for (const file of pages) {
     // 體例見 ~/.claude/rules/轉錄體例.md：檢索與需要通用形的呈現在讀取端各自套對照表。
     ...(isVision
       ? ['glyphPolicy: 原書字形', 'transcriptionStatus: 人工逐頁對照原頁圖校訂']
-      : ['source: gcv', 'glyphPolicy: 未定', 'transcriptionStatus: 辨讀稿加逐處校訂表']),
+      : ['source: gcv', `glyphPolicy: ${GLYPH_CHECKED_PDF_PAGES.has(pdfPage) ? '原書字形' : '未定'}`, 'transcriptionStatus: 辨讀稿加逐處校訂表']),
     '---',
     '',
     `# 《朱家驊先生年譜簡編》原書第 ${bookPage} 頁`,
