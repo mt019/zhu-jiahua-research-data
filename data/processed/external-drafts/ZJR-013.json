@@ -38,5 +38,58 @@
       "para": 0,
       "offset": 0
     }
+  ],
+  "headings": [
+    {
+      "para": 4,
+      "level": 1,
+      "text": "附頒法律系科目表修訂要點四項：",
+      "sourcePage": 18,
+      "anchor": "1948-law-curriculum-order-h4",
+      "tree": {
+        "id": "1948-law-curriculum-order-h4",
+        "title": "附頒法律系科目表修訂要點四項：",
+        "depth": 1,
+        "hint": "原刊第 18 頁"
+      }
+    }
+  ],
+  "paraStyles": [
+    {
+      "para": 1,
+      "style": "closing"
+    },
+    {
+      "para": 2,
+      "style": "closing"
+    },
+    {
+      "para": 3,
+      "style": "sign"
+    },
+    {
+      "para": 5,
+      "style": "item"
+    },
+    {
+      "para": 6,
+      "style": "item"
+    },
+    {
+      "para": 7,
+      "style": "subitem"
+    },
+    {
+      "para": 8,
+      "style": "subitem"
+    },
+    {
+      "para": 9,
+      "style": "item"
+    },
+    {
+      "para": 10,
+      "style": "item"
+    }
   ]
 }

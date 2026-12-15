@@ -43,5 +43,50 @@
       "head": "情形增加兩學分。",
       "why": "修訂要點第四項排兩欄，第二欄在下層頂端接續，是同一項的下半"
     }
-  ]
+  ],
+  "headings": [
+    {
+      "level": 1,
+      "text": "附頒法律系科目表修訂要點四項："
+    }
+  ],
+  "paraStyles": [
+    {
+      "head": "此令。",
+      "style": "closing"
+    },
+    {
+      "head": "附件如文",
+      "style": "closing"
+    },
+    {
+      "head": "部長朱家驊",
+      "style": "sign"
+    },
+    {
+      "head": "一、法學院共同必修科",
+      "style": "item"
+    },
+    {
+      "head": "二、設增下列",
+      "style": "item"
+    },
+    {
+      "head": "1.「憲法」",
+      "style": "subitem"
+    },
+    {
+      "head": "2.「法學緒論」",
+      "style": "subitem"
+    },
+    {
+      "head": "三、法律學系分組制",
+      "style": "item"
+    },
+    {
+      "head": "四、「民法債篇」",
+      "style": "item"
+    }
+  ],
+  "paraStylesNote": "原刊直排：結語兩行與署名在正文之後，署名排在欄的下方；修訂要點各項第二欄起低一格，二項下的 1.、2. 再低一格。"
 }

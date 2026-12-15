@@ -449,6 +449,7 @@ for (const src of sources) {
   // 6. 逐件輸出。
   const pageOf = Object.fromEntries(pageSpecs.map((s) => [s.page, s.sourcePage ?? s.page]))
   const matchedHeadings = new Set()
+  const matchedStyles = new Set()
   for (let i = 0; i < anchors.length; i += 1) {
     const a = anchors[i]
     const to = a.endAt ?? (i + 1 < anchors.length ? anchors[i + 1].at : endPos)
@@ -507,6 +508,20 @@ for (const src of sources) {
         if (seg.headingsNote) doc.headingsNote = seg.headingsNote
       }
     }
+    // 段落版式：公文的分項、子項、結語、署名。segmentation 的 paraStyles[] 以段首字串指認，
+    // 須在本件剛好命中一段；style 是封閉集合。原刊直排的「第二欄低一格」在橫排即懸掛縮排，
+    // 署名排在欄下方者橫排靠右。2026-12-15 ZJR-013 署名與要點分項全排成一般段落，站主退回。
+    if (seg.paraStyles?.length) {
+      const STYLES = new Set(['item', 'subitem', 'closing', 'sign'])
+      const mine = []
+      for (const s of seg.paraStyles) {
+        if (!STYLES.has(s.style)) fail(`${src.id}：段落版式「${s.head}」的 style ${s.style} 不在 ${[...STYLES].join('／')}`)
+        const idx = paras.map((p, k) => (p.startsWith(s.head) ? k : -1)).filter((k) => k >= 0)
+        if (idx.length > 1) fail(`${src.id} ${a.docId}：段落版式「${s.head}」命中 ${idx.length} 段，須剛好 1 段`)
+        if (idx.length === 1) { mine.push({ para: idx[0], style: s.style }); matchedStyles.add(s.head) }
+      }
+      if (mine.length) doc.paraStyles = mine.sort((x, y) => x.para - y.para)
+    }
     const marks = sideMarks.get(a.docId) ?? []
     if (marks.length) {
       doc.sideMarks = marks.map((mk) => {
@@ -532,6 +547,7 @@ for (const src of sources) {
     totalDocs += 1
   }
   for (const docId of sideMarks.keys()) fail(`${src.id}：side-marks.tsv 記著 ${docId}，本次沒有這一件的輸出`)
+  for (const st of seg.paraStyles ?? []) if (!matchedStyles.has(st.head)) fail(`${src.id}：段落版式「${st.head}」在任何一件的讀稿裡都沒有相符的段首`)
   for (const h of seg.headings ?? []) if (!matchedHeadings.has(h.text)) fail(`${src.id}：節標「${h.text}」在任何一件的讀稿裡都沒有整段相符的段落`)
   void streamText
 }
