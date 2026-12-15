@@ -388,9 +388,12 @@ if (fs.existsSync(formsFile)) for (const r of readTsv(formsFile)) {
 }
 // 每人的稱呼取人物權威檔 person-names.tsv 的全部形式（本名、字號、別名、職務稱謂），與函電檢索的 persons.forms 同源；
 // 冊檢索以此比對，故檢索「汪精衛」「精衛」可找到冊名只寫「汪兆銘」的冊。單字形式不收。
+// 限定函號（scope）的敬稱、稱號（汪先生、汪公、汪逆）只在那幾函指此人，不收；本名、字號、異名、外文名、譯名照收。
+const NAME_TYPES = new Set(['本名', '字', '號', '別名', '異名', '異寫', '外文名', '譯名']);
 const formsOf = new Map();
 if (fs.existsSync(formsFile)) for (const r of readTsv(formsFile)) {
   if (!r.person_id || !r.form || r.form.length < 2) continue;
+  if (r.scope && !NAME_TYPES.has(r.type)) continue;
   if (!formsOf.has(r.person_id)) formsOf.set(r.person_id, []);
   if (!formsOf.get(r.person_id).includes(r.form)) formsOf.get(r.person_id).push(r.form);
 }
