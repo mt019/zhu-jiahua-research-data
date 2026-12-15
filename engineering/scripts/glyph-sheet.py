@@ -9,7 +9,7 @@ import json, sys, os
 from PIL import Image, ImageDraw, ImageFont
 
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
-CAND = set('為爲教敎強强真眞税稅欸欵')
+CAND = set(os.environ.get('GLYPH_CAND', '為爲教敎強强真眞税稅欸欵'))
 DEFAULT = [*range(1,11),*range(12,17),*range(18,23),*range(42,46),*range(48,52),54,55,57,58,*range(60,64)]
 out = sys.argv[1]
 pages = [int(x) for x in sys.argv[2:]] or DEFAULT
